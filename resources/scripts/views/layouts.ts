@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useRouterState } from '@tanstack/react-router';
 import { useCurrentUser } from '@/api/account/queries';
@@ -10,6 +10,7 @@ import { useSiteSettings } from '@/api/settings/queries';
 import { SCREEN_ROOTS } from '@/extensions/registry';
 import type { CorePanelDestination } from '@/sdk/navigation';
 import { useBrandLogo } from './brand';
+import { setPageBrandName } from './pageTitle';
 import { createTestServer } from './fixtures';
 import { navItemDestination, useNavigation, type NavArea, type NavigationModel, type NavItem } from './navigation';
 import { implementViews } from './registry';
@@ -128,6 +129,8 @@ declare module './registry' {
 function useBrand(): LayoutBrand {
     const { name } = useSiteSettings();
     const logoUrl = useBrandLogo();
+
+    useEffect(() => setPageBrandName(name), [name]);
 
     return useMemo(() => ({ name, logoUrl }), [name, logoUrl]);
 }

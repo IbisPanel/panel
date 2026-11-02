@@ -43,6 +43,18 @@ test('update general', function () {
     expect((string) Setting::fetch('settings::pterodactyl:auth:2fa_required'))->toBe('1');
     expect(Setting::fetch('settings::app:locale'))->toBe('en');
 });
+test('company name is trimmed and rejects blank or overlong values', function () {
+    $payload = validGeneralPayload();
+    $payload['branding']['name'] = '  Stax Hosting  ';
+    $this->putJson(route('api.admin.settings.general'), $payload)->assertNoContent();
+    $this->assertDatabaseHas('settings', ['key' => 'settings::app:name', 'value' => 'Stax Hosting']);
+
+    foreach (['   ', str_repeat('A', 192)] as $invalid) {
+        $payload['branding']['name'] = $invalid;
+        $this->putJson(route('api.admin.settings.general'), $payload)->assertUnprocessable();
+    }
+    $this->assertDatabaseHas('settings', ['key' => 'settings::app:name', 'value' => 'Stax Hosting']);
+});
 test('update mail', function () {
     // Mail settings only update when SMTP is the selected driver, mirroring the legacy MailController guard.
     config()->set('mail.default', 'smtp');

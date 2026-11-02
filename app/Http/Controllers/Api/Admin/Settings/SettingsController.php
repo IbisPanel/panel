@@ -18,7 +18,7 @@ class SettingsController extends AdminApiController
 {
     private const array SETTINGS_EXAMPLE = [
         'general' => [
-            'app:name' => 'Pterodactyl',
+            'app:name' => 'IbisPanel',
             'pterodactyl:auth:2fa_required' => 0,
             'app:locale' => 'en',
         ],
@@ -30,7 +30,7 @@ class SettingsController extends AdminApiController
             'mail:mailers:smtp:username' => 'panel@example.com',
             'mail:mailers:smtp:password' => '',
             'mail:from:address' => 'panel@example.com',
-            'mail:from:name' => 'Pterodactyl',
+            'mail:from:name' => 'IbisPanel',
         ],
         'advanced' => [
             'recaptcha:enabled' => false,

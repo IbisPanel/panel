@@ -62,13 +62,10 @@ function NavigationBar({ model }: { model: AppLayoutModel }) {
                 <div id='logo' className='flex-1 min-w-0'>
                     <PanelLink
                         destination={{ to: '/' }}
-                        className='block truncate text-xl sm:text-2xl font-header font-medium px-4 no-underline text-foreground hover:text-accent transition-colors duration-150'
+                        className='flex items-center gap-2 truncate text-xl sm:text-2xl font-header font-medium px-4 no-underline text-foreground hover:text-accent transition-colors duration-150'
                     >
-                        {model.brand.logoUrl ? (
-                            <img src={model.brand.logoUrl} alt={model.brand.name} className='h-8 w-auto' />
-                        ) : (
-                            model.brand.name
-                        )}
+                        <img src='/brand/ibis-icon-192.png' alt='' className='h-8 w-8 shrink-0 object-contain' />
+                        <span className='truncate'>{model.brand.name}</span>
                     </PanelLink>
                 </div>
                 <div className='flex h-full shrink-0 items-center justify-center'>

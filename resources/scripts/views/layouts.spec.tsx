@@ -107,13 +107,12 @@ describe('layout.app', () => {
         expect(screen.queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument();
     });
 
-    it('shows the theme logo in place of the panel name', async () => {
+    it('shows the official ibis icon beside the configured panel name', async () => {
         await renderLayout('layout.app', { fixtures: { 'layout.app': 'logo' } });
 
-        expect(await screen.findByRole('img', { name: 'Pterodactyl' })).toHaveAttribute(
-            'src',
-            '/favicons/android-chrome-192x192.png'
-        );
+        const home = await screen.findByRole('link', { name: 'Pterodactyl' });
+
+        expect(home.querySelector('img')).toHaveAttribute('src', '/brand/ibis-icon-192.png');
     });
 
     it('offers a scheme switcher only when the theme has more than one scheme', async () => {

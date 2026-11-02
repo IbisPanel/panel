@@ -13,6 +13,14 @@ class UpdateGeneralSettingsRequest extends AdminApiRequest
 {
     use AvailableLanguages;
 
+    protected function prepareForValidation(): void
+    {
+        $name = $this->input('branding.name');
+        if (is_string($name)) {
+            $this->merge(['branding' => array_merge((array) $this->input('branding', []), ['name' => trim($name)])]);
+        }
+    }
+
     public function permissions(): array
     {
         return [Permissions::AdminSettingsUpdate];
