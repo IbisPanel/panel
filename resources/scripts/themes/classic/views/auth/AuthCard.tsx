@@ -17,23 +17,12 @@ export default function AuthCard({ title, submit, className, children }: Props) 
             <Form form={{ handleSubmit: submit }} className='w-full flex'>
                 <div className='md:flex w-full bg-card text-card-foreground shadow-lg rounded-lg p-6 md:pl-0 mx-1'>
                     <div className='flex-none select-none mb-6 md:mb-0 self-center'>
-                        <IbisMark className='block w-32 md:w-56 h-auto mx-auto md:px-12' />
+                        <IbisMark className='block w-32 md:w-48 h-auto mx-auto md:px-4' />
                     </div>
                     <div className='flex-1'>{children}</div>
                 </div>
             </Form>
-            <p className='text-center text-muted-foreground text-xs mt-4'>
-                &copy; 2015 - <span suppressHydrationWarning>{new Date().getFullYear()}</span>
-                &nbsp;
-                <a
-                    rel='noopener nofollow noreferrer'
-                    href='https://pterodactyl.io'
-                    target='_blank'
-                    className='no-underline text-muted-foreground hover:text-muted-foreground'
-                >
-                    Pterodactyl Software
-                </a>
-            </p>
+            <p className='text-center text-muted-foreground text-xs mt-4'>&copy; 2026 Ibis Panel Software</p>
         </div>
     );
 }
