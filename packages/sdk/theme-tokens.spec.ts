@@ -56,9 +56,10 @@ describe('theme token contract', () => {
         expect(sdkCss).toContain('--container-sidebar: var(--layout-sidebar-width);');
     });
 
-    it('keeps the stock theme-color in step with the Blade shell', () => {
+    it('keeps the active default theme-color in step with the Blade shell', () => {
         const shell = read('../../resources/views/templates/wrapper.blade.php');
-        const color = /--theme-color:\s*([^;]+);/.exec(panelCss)?.[1];
+        const identityCss = read('../../resources/scripts/assets/ibispanel.css');
+        const color = /--theme-color:\s*([^;]+);/.exec(identityCss)?.[1];
 
         expect(color).toBeDefined();
         expect(shell).toContain(`<meta name="theme-color" content="${color}" data-theme-token>`);

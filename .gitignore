@@ -34,6 +34,7 @@ resources/lang/locales.js
 
 /public/build
 /public/hot
+/public/storage
 result
 
 # Scribe generated output

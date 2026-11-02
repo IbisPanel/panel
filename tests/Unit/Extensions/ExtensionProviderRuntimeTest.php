@@ -291,10 +291,10 @@ test('head tags are rendered into the layout for guests and replace the panel de
     expect($html)
         ->toContain('<link rel="manifest" href="/extensions/pwa/manifest.webmanifest">')
         ->toContain('<meta name="theme-color" content="#0f172a&quot;&gt;&lt;script&gt;">')
-        ->not->toContain('/favicons/manifest.json')
+        ->not->toContain('/brand/manifest.json')
         ->not->toContain('#0e4688')
         ->not->toContain('Disabled')
-        ->toContain('/favicons/favicon.ico');
+        ->toContain('/brand/ibis-icon-32.png');
 });
 
 test('head tag callbacks are resolved when rendered, cached, and never break the page', function (): void {
