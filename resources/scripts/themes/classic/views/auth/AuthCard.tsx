@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn, Form } from '@/sdk';
-import PterodactylMark from './PterodactylMark';
+import IbisMark from './IbisMark';
 
 interface Props {
     title: string;
@@ -17,7 +17,7 @@ export default function AuthCard({ title, submit, className, children }: Props) 
             <Form form={{ handleSubmit: submit }} className='w-full flex'>
                 <div className='md:flex w-full bg-card text-card-foreground shadow-lg rounded-lg p-6 md:pl-0 mx-1'>
                     <div className='flex-none select-none mb-6 md:mb-0 self-center'>
-                        <PterodactylMark className='block w-32 md:w-56 h-auto mx-auto md:px-12' />
+                        <IbisMark className='block w-32 md:w-56 h-auto mx-auto md:px-12' />
                     </div>
                     <div className='flex-1'>{children}</div>
                 </div>

@@ -1,3 +1,5 @@
+> **IbisPanel foundation.** This repository is an independently maintained derivative of Pterodactyl 2.0 beta.2. Phase 1A applies the IbisPanel name, official artwork and restrained color tokens to the existing panel UI. The Pterodactyl history, license and technical references below are retained for attribution and compatibility. See [Phase 1A validation](PHASE-1A.md) for the changes and current runtime limits.
+
 <p align="center">
   <a href="https://pterodactyl.io">
     <picture>

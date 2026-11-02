@@ -1,0 +1,25 @@
+/* IbisPanel identity over the classic panel. Layout, component recipes and state colors remain upstream. */
+:root {
+    --brand-logo: url('/brand/ibis-wordmark.png');
+}
+
+.dark {
+    --theme-color: #031426;
+    --background: #031426;
+    --card: #0d2940;
+    --popover: #17364c;
+    --primary: #00e5ec;
+    --primary-foreground: #031426;
+    --accent: #00e5ec;
+    --accent-foreground: #031426;
+    --ring: #00e5ec;
+    --border: #315064;
+}
+
+/* The supplied wordmark has light lettering; give it a deliberate navy plaque in light themes. */
+.light #logo img,
+.light .ibis-auth-mark {
+    background: #031426;
+    border-radius: 0.25rem;
+    padding: 0.125rem 0.25rem;
+}

@@ -2,7 +2,7 @@
 {{-- The theme's scheme class, id and setting attributes (ThemeDocument::htmlAttributes); values are escaped here. --}}
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @foreach ($theme->htmlAttributes() as $attribute => $value){{ $attribute }}="{{ $value }}" @endforeach>
     <head>
-        <title>{{ config('app.name', 'Pterodactyl') }}</title>
+        <title>{{ config('app.name', 'IbisPanel') }}</title>
 
         @section('meta')
             <meta charset="utf-8">
@@ -13,29 +13,21 @@
             {{-- An extension that registers one of these elements (registerHeadTags)
                  replaces the panel's default instead of adding a second one. --}}
             @unless ($extensionHead->replaces('link', 'apple-touch-icon'))
-                <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+                <link rel="apple-touch-icon" sizes="192x192" href="/brand/ibis-icon-192.png">
             @endunless
             @unless ($extensionHead->replaces('link', 'icon'))
-                <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg">
-                <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
-                <link rel="icon" type="image/png" href="/favicons/favicon-16x16.png" sizes="16x16">
+                <link rel="icon" type="image/png" href="/brand/ibis-icon-32.png" sizes="32x32">
             @endunless
             @unless ($extensionHead->replaces('link', 'manifest'))
-                <link rel="manifest" href="/favicons/manifest.json">
-            @endunless
-            @unless ($extensionHead->replaces('link', 'mask-icon'))
-                <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#3d7bfd">
+                <link rel="manifest" href="/brand/manifest.json">
             @endunless
             @unless ($extensionHead->replaces('link', 'shortcut icon'))
-                <link rel="shortcut icon" href="/favicons/favicon.ico">
-            @endunless
-            @unless ($extensionHead->replaces('meta', 'msapplication-config'))
-                <meta name="msapplication-config" content="/favicons/browserconfig.xml">
+                <link rel="shortcut icon" type="image/png" href="/brand/ibis-icon-32.png">
             @endunless
             {{-- data-theme-token: the SPA keeps this tag equal to the --theme-color token.
                  A theme-color registered by an extension is left exactly as rendered. --}}
             @unless ($extensionHead->replaces('meta', 'theme-color'))
-                <meta name="theme-color" content="#0e4688" data-theme-token>
+                <meta name="theme-color" content="#031426" data-theme-token>
             @endunless
             {{ $extensionHead }}
         @show

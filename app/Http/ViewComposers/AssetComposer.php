@@ -38,7 +38,7 @@ class AssetComposer
         $view->with('extensionHead', $this->extensionHeadTags);
         $view->with('theme', $theme);
         $view->with('siteConfiguration', [
-            'name' => config('app.name', 'Pterodactyl'),
+            'name' => config('app.name', 'IbisPanel'),
             'locale' => config('app.locale', 'en'),
             'recaptcha' => [
                 'enabled' => config('recaptcha.enabled', false),
