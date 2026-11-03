@@ -1249,6 +1249,7 @@ export type ClientServerAttributes = {
     docker_image: string;
     egg_features: Array<string> | null;
     egg_tags: Array<string>;
+    capabilities: Array<string>;
     feature_limits: {
         databases: number | null;
         allocations: number | null;

@@ -21,6 +21,19 @@ test('server details expose the tags of its egg', function () {
     $server->egg->tags()->attach(Tag::factory()->create(['name' => 'Survival', 'slug' => 'survival']));
     $this->actingAs($user)->getJson($this->link($server))->assertOk()->assertJsonPath('attributes.egg_tags', ['survival']);
 });
+test('server details expose conservative administrator configured capabilities', function () {
+    [$user, $server] = $this->generateTestAccount();
+    $egg = $server->egg;
+    $egg->tags()->detach();
+    $egg->features = ['minecraft.java', 'minecraft.properties', 'minecraft.plugins'];
+    $egg->save();
+
+    $this->actingAs($user)->getJson($this->link($server))->assertOk()->assertJsonPath('attributes.capabilities', []);
+
+    $egg->tags()->attach(Tag::query()->firstOrCreate(['slug' => 'minecraft'], ['name' => 'Minecraft']));
+    $this->actingAs($user)->getJson($this->link($server))->assertOk()
+        ->assertJsonPath('attributes.capabilities', ['minecraft.java', 'minecraft.properties', 'minecraft.plugins']);
+});
 test('subuser permissions are returned in meta', function () {
     [$user, $server] = $this->generateTestAccount([Permissions::ControlConsole->value, Permissions::WebsocketConnect->value]);
     $response = $this->actingAs($user)->getJson($this->link($server))->assertOk()->assertJsonPath('meta.is_server_owner', false);

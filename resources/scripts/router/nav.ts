@@ -1,4 +1,5 @@
 import type { ExtensionScreenRegistration } from '@/extensions/registry';
+import type { ServerCapability } from '@/api/server/capabilities';
 
 export type NavArea = 'account' | 'server' | 'admin';
 
@@ -7,6 +8,8 @@ export interface RouteNavMeta {
     exact?: boolean;
     /** Subuser permissions; any one shows the link. */
     permission?: string | string[];
+    /** Server capability required for this core navigation entry. */
+    capability?: ServerCapability;
     params?: Record<string, string>;
     /** Sent with the link, e.g. the file manager's root directory. */
     hash?: string;

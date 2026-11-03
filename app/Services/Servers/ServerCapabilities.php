@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Pterodactyl\Services\Servers;
+
+use Illuminate\Auth\Access\AuthorizationException;
+use Pterodactyl\Models\Egg;
+use Pterodactyl\Models\Server;
+
+/**
+ * Resolves workload capabilities from administrator-managed Egg metadata.
+ * These values are advisory for navigation; every feature endpoint must also
+ * call require() after its normal user permission check.
+ */
+final class ServerCapabilities
+{
+    public const string MINECRAFT_JAVA = 'minecraft.java';
+
+    public const string MINECRAFT_BEDROCK = 'minecraft.bedrock';
+
+    public const string MINECRAFT_PROPERTIES = 'minecraft.properties';
+
+    public const string MINECRAFT_PLUGINS = 'minecraft.plugins';
+
+    public const string MINECRAFT_MODS = 'minecraft.mods';
+
+    public const string SERVICE_HTTP = 'service.http';
+
+    public const string SERVICE_BACKGROUND_WORKER = 'service.background-worker';
+
+    /** @return list<string> */
+    public function forServer(Server $server): array
+    {
+        $server->loadMissing('egg.tags');
+
+        return $server->egg === null ? [] : $this->forEgg($server->egg);
+    }
+
+    /** @return list<string> */
+    public function forEgg(Egg $egg): array
+    {
+        $tags = array_fill_keys($egg->tagSlugs(), true);
+        $features = array_fill_keys(array_map('strtolower', $egg->inherit_features ?? []), true);
+        $capabilities = [];
+
+        $java = isset($tags['minecraft'], $features[self::MINECRAFT_JAVA]) && ! isset($tags['bedrock']);
+        $bedrock = isset($tags['minecraft'], $tags['bedrock'], $features[self::MINECRAFT_BEDROCK]);
+
+        if ($java) {
+            $capabilities[] = self::MINECRAFT_JAVA;
+            foreach ([self::MINECRAFT_PROPERTIES, self::MINECRAFT_PLUGINS, self::MINECRAFT_MODS] as $capability) {
+                if (isset($features[$capability])) {
+                    $capabilities[] = $capability;
+                }
+            }
+        }
+
+        if ($bedrock) {
+            $capabilities[] = self::MINECRAFT_BEDROCK;
+        }
+
+        foreach ([self::SERVICE_HTTP, self::SERVICE_BACKGROUND_WORKER] as $capability) {
+            if (isset($features[$capability])) {
+                $capabilities[] = $capability;
+            }
+        }
+
+        return $capabilities;
+    }
+
+    public function supports(Server $server, string $capability): bool
+    {
+        return in_array($capability, $this->forServer($server), true);
+    }
+
+    /** @throws AuthorizationException */
+    public function require(Server $server, string $capability): void
+    {
+        if (! $this->supports($server, $capability)) {
+            throw new AuthorizationException('This server does not support the requested feature.');
+        }
+    }
+}

@@ -1,6 +1,7 @@
 import { useCallback, useMemo, type ReactElement, type ReactNode } from 'react';
 import { useMatchRoute } from '@tanstack/react-router';
 import { selectServerPermissions, useServerQuery } from '@/api/server/queries';
+import { hasServerCapability } from '@/api/server/capabilities';
 import type { Server } from '@/api/server/types';
 import {
     findExtensionScreen,
@@ -87,6 +88,7 @@ function isListed(entry: AreaNavEntry, server: Server | undefined): boolean {
 
     return (
         (!required.length || required.some((permission) => hasPermission(permissions, permission))) &&
+        (entry.capability === undefined || hasServerCapability(server, entry.capability)) &&
         matchesScreenCondition(entry.screen?.when, server)
     );
 }

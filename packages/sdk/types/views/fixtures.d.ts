@@ -10,6 +10,7 @@ export interface TestServerOptions {
     status?: Server['attributes']['status'];
     eggFeatures?: string[];
     eggTags?: string[];
+    capabilities?: string[];
 }
 /** A server payload for fixtures and tests. */
 export declare function createTestServer(options?: TestServerOptions): Server;

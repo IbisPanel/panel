@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Pterodactyl\Tests\Pest\Unit\Services\Servers\ServerCapabilitiesTest;
+
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\Collection;
+use Pterodactyl\Models\Egg;
+use Pterodactyl\Models\Server;
+use Pterodactyl\Models\Tag;
+use Pterodactyl\Services\Servers\ServerCapabilities;
+
+function egg(array $tags, array $features, string $name = 'Unknown'): Egg
+{
+    $egg = new Egg(['name' => $name, 'features' => $features]);
+    $egg->setRelation('tags', new Collection(array_map(fn (string $slug): Tag => new Tag(['name' => $slug, 'slug' => $slug]), $tags)));
+
+    return $egg;
+}
+
+function server(Egg $egg): Server
+{
+    $server = new Server;
+    $server->setRelation('egg', $egg);
+
+    return $server;
+}
+
+test('unknown egg and display names confer no capabilities', function (): void {
+    $resolver = new ServerCapabilities;
+
+    expect($resolver->forEgg(egg([], [], 'Paper')))->toBe([])
+        ->and($resolver->forEgg(egg(['minecraft'], [], 'Paper')))->toBe([]);
+});
+
+test('explicit java features require the minecraft tag and omit unrelated tools', function (): void {
+    $resolver = new ServerCapabilities;
+    $features = ['minecraft.java', 'minecraft.properties', 'minecraft.plugins'];
+
+    expect($resolver->forEgg(egg([], $features)))->toBe([])
+        ->and($resolver->forEgg(egg(['minecraft'], $features)))->toBe([
+            ServerCapabilities::MINECRAFT_JAVA,
+            ServerCapabilities::MINECRAFT_PROPERTIES,
+            ServerCapabilities::MINECRAFT_PLUGINS,
+        ]);
+});
+
+test('bedrock metadata cannot enable java plugin or mod tools', function (): void {
+    $resolver = new ServerCapabilities;
+
+    expect($resolver->forEgg(egg(['minecraft', 'bedrock'], [
+        'minecraft.bedrock', 'minecraft.java', 'minecraft.properties', 'minecraft.plugins', 'minecraft.mods',
+    ])))->toBe([ServerCapabilities::MINECRAFT_BEDROCK]);
+});
+
+test('service capabilities do not imply minecraft support', function (): void {
+    $resolver = new ServerCapabilities;
+
+    expect($resolver->forEgg(egg(['voice'], ['service.http', 'minecraft.java', 'minecraft.mods'])))->toBe([ServerCapabilities::SERVICE_HTTP]);
+});
+
+test('backend guard denies unsupported operations', function (): void {
+    $resolver = new ServerCapabilities;
+    $server = server(egg([], [], 'Node.js HTTP'));
+
+    expect(fn () => $resolver->require($server, ServerCapabilities::MINECRAFT_MODS))
+        ->toThrow(AuthorizationException::class);
+});
+
+test('backend guard permits an explicitly supported operation', function (): void {
+    $resolver = new ServerCapabilities;
+    $server = server(egg(['minecraft'], ['minecraft.java', 'minecraft.plugins']));
+
+    $resolver->require($server, ServerCapabilities::MINECRAFT_PLUGINS);
+
+    expect($resolver->supports($server, ServerCapabilities::MINECRAFT_PLUGINS))->toBeTrue();
+});

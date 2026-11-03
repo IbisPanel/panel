@@ -16,6 +16,7 @@ use Pterodactyl\Models\Egg;
 use Pterodactyl\Models\EggVariable;
 use Pterodactyl\Models\Server;
 use Pterodactyl\Models\Subuser;
+use Pterodactyl\Services\Servers\ServerCapabilities;
 use UnexpectedValueException;
 
 /**
@@ -30,6 +31,7 @@ use UnexpectedValueException;
 #[ResponseField('feature_limits.backups', 'integer', example: 5, nullable: true)]
 #[ResponseField('egg_features', schema: ['type' => 'array', 'nullable' => true, 'items' => ['type' => 'string'], 'example' => ['eula']])]
 #[ResponseField('egg_tags', schema: ['type' => 'array', 'items' => ['type' => 'string'], 'example' => ['minecraft']])]
+#[ResponseField('capabilities', schema: ['type' => 'array', 'items' => ['type' => 'string'], 'example' => ['minecraft.java', 'minecraft.plugins']])]
 class ServerResource extends ClientResource
 {
     protected array $eagerLoads = ['egg.variables', 'egg.configFrom', 'egg.tags', 'serverVariables', 'node', 'transfer', 'subusers', 'allocation'];
@@ -88,6 +90,7 @@ class ServerResource extends ClientResource
             'docker_image' => $server->image,
             'egg_features' => $egg->inherit_features,
             'egg_tags' => $egg->tagSlugs(),
+            'capabilities' => app(ServerCapabilities::class)->forEgg($egg),
             'feature_limits' => [
                 'databases' => $server->database_limit,
                 'allocations' => $server->allocation_limit,

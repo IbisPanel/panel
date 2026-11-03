@@ -11,6 +11,7 @@ export interface TestServerOptions {
     status?: Server['attributes']['status'];
     eggFeatures?: string[];
     eggTags?: string[];
+    capabilities?: string[];
 }
 
 /** A server payload for fixtures and tests. */
@@ -37,6 +38,7 @@ export function createTestServer(options: TestServerOptions = {}): Server {
             docker_image: 'test/image',
             egg_features: options.eggFeatures ?? [],
             egg_tags: options.eggTags ?? [],
+            capabilities: options.capabilities ?? [],
             feature_limits: { databases: 1, allocations: 1, backups: 1 },
             status: options.status ?? null,
             is_suspended: options.status === 'suspended',

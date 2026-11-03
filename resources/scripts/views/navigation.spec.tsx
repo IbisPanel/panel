@@ -10,7 +10,7 @@ import {
     registerScreen,
     type ScreenOptions,
 } from '@/extensions/registry';
-import { publishAreaNav } from '@/router/nav';
+import { getAreaNav, publishAreaNav } from '@/router/nav';
 import { resolvePanelDestination } from '@/sdk/navigation';
 import {
     createExtensionTestHost,
@@ -148,6 +148,27 @@ it('lists the server items the subuser may open and whose egg rules match', asyn
     await renderServer(<Items area='server' />, subuser({ permissions: ['backup.read'], eggTags: ['minecraft'] }));
 
     expect(listed().map((item) => item.id)).toEqual(['index', 'backups', 'mods', 'domains', 'tickets', 'logs']);
+});
+
+it('hides capability-gated core links until the server payload allows them', async () => {
+    const original = getAreaNav('server');
+
+    publishAreaNav('server', [
+        ...original,
+        { segment: 'properties', label: 'Properties', capability: 'minecraft.properties' },
+    ]);
+
+    try {
+        await renderServer(<Items area='server' />, subuser({ owner: true }));
+        expect(listed().map((item) => item.label)).not.toContain('Properties');
+
+        cleanup();
+        host?.dispose();
+        await renderServer(<Items area='server' />, subuser({ owner: true, capabilities: ['minecraft.properties'] }));
+        expect(listed().map((item) => item.label)).toContain('Properties');
+    } finally {
+        publishAreaNav('server', original);
+    }
 });
 
 it('picks the most specific active item', async () => {
