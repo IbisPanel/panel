@@ -18,6 +18,8 @@ export { default as ListRow, type ListRowProps } from "../components/elements/Li
 export { default as Stat, type StatProps, type StatVariant } from "../components/elements/Stat.js";
 export { default as ChartCard, type ChartCardProps } from "../components/elements/ChartCard.js";
 export { default as PageFooter, type PageFooterProps } from "../components/elements/PageFooter.js";
+export { default as CountryFlag } from "../components/region/CountryFlag.js";
+export { default as AnnouncementBanners } from "../components/dashboard/AnnouncementBanners.js";
 export { default as Badge, type BadgeProps, type BadgeSize, type BadgeVariant } from "../components/elements/Badge.js";
 export { default as ProgressBar, type ProgressBarProps, type ProgressBarVariant, } from "../components/elements/ProgressBar.js";
 export { default as Code, type CodeProps } from "../components/elements/Code.js";

@@ -828,6 +828,12 @@ const panelChildren = [
     }),
     createRoute({
         getParentRoute: () => panelRoute,
+        path: 'announcements',
+        staticData: { nav: { label: 'Announcements', icon: 'megaphone' } },
+        component: componentRoute(() => import('@/components/admin/announcements/AnnouncementsContainer')),
+    }),
+    createRoute({
+        getParentRoute: () => panelRoute,
         path: 'settings/mail',
         loader: async ({ context }) => {
             await context.queryClient.ensureQueryData({ ...adminSettingsQueryOptions(), revalidateIfStale: true });

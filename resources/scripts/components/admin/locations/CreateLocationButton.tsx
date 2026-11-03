@@ -8,6 +8,8 @@ import SpinnerOverlay from '@/components/elements/SpinnerOverlay';
 import Button from '@/components/elements/Button';
 import { NewButton } from '@/components/elements/NewButton';
 import { validateShortCode } from '@/components/admin/locations/locationForm';
+import { countryOptions } from '@/lib/region';
+import Switch from '@/components/ui/Switch';
 
 type CreateLocationDialogProps = {
     open: boolean;
@@ -19,7 +21,15 @@ function CreateLocationDialog({ open, onClose }: CreateLocationDialogProps) {
 
     const { withExtensionPayload } = useExtensionPayload('admin.location');
     const form = useAppForm({
-        defaultValues: { short: '', long: '', extensions: initialExtensionValues() },
+        defaultValues: {
+            short: '',
+            long: '',
+            country_code: '',
+            region_name: '',
+            display_label: '',
+            region_visible: false,
+            extensions: initialExtensionValues(),
+        },
         onSubmit: async ({ value }) => {
             try {
                 await createLocation.mutateAsync(createAdminLocationInput(withExtensionPayload(value)));
@@ -71,6 +81,27 @@ function CreateLocationDialog({ open, onClose }: CreateLocationDialogProps) {
                                 id='long'
                                 label='Description'
                                 description='A longer description of this location.'
+                            />
+                        )}
+                    </form.AppField>
+                </div>
+                <div className='mt-6 space-y-4'>
+                    <form.AppField name='country_code'>
+                        {(field) => <field.SelectField id='country_code' label='Country' options={countryOptions} />}
+                    </form.AppField>
+                    <form.AppField name='region_name'>
+                        {(field) => <field.TextField id='region_name' label='Region' />}
+                    </form.AppField>
+                    <form.AppField name='display_label'>
+                        {(field) => <field.TextField id='display_label' label='Location label (optional)' />}
+                    </form.AppField>
+                    <form.AppField name='region_visible'>
+                        {(field) => (
+                            <Switch
+                                id='region_visible'
+                                label='Show region to users'
+                                checked={field.state.value}
+                                onChange={field.handleChange}
                             />
                         )}
                     </form.AppField>

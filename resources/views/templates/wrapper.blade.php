@@ -79,6 +79,22 @@
     </head>
     <body class="{{ $css['body'] ?? 'bg-background' }}">
         @section('content')
+            <div id="ibis-boot-loader" role="status" aria-label="Loading IbisPanel">
+                @if (!empty($siteConfiguration['loader']['url']))
+                    <img class="ibis-loader-custom" src="{{ $siteConfiguration['loader']['url'] }}" alt="">
+                @else
+                    <img class="ibis-loader-default" src="/brand/ibis-icon-192.png" alt="">
+                @endif
+                <span>Loading IbisPanel…</span>
+            </div>
+            <style>
+                #ibis-boot-loader { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: #031426; color: #c7d5e3; font: 500 1rem system-ui, sans-serif; }
+                #ibis-boot-loader img { max-width: min(160px, 45vw); max-height: 160px; object-fit: contain; }
+                #ibis-boot-loader .ibis-loader-default { animation: ibis-breathe 1.6s ease-in-out infinite alternate; }
+                @keyframes ibis-breathe { to { opacity: .45; transform: scale(.94); } }
+                @media (prefers-reduced-motion: reduce) { #ibis-boot-loader .ibis-loader-default { animation: none; } #ibis-boot-loader .ibis-loader-custom { display: none; } }
+            </style>
+            <script>setTimeout(function () { document.getElementById('ibis-boot-loader')?.remove(); }, 8000);</script>
             @yield('above-container')
             @yield('container')
             @yield('below-container')

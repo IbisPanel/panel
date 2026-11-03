@@ -16,6 +16,8 @@ import AdminContentBlock from '@/components/admin/AdminContentBlock';
 import ExtensionFormFields from '@/components/admin/extensions/ExtensionFormFields';
 import { initialExtensionValues, useExtensionPayload } from '@/extensions/forms';
 import { validateShortCode } from '@/components/admin/locations/locationForm';
+import { countryOptions } from '@/lib/region';
+import Switch from '@/components/ui/Switch';
 import TitledGreyBox from '@/components/elements/TitledGreyBox';
 import Icon from '@/components/elements/Icon';
 import Button from '@/components/elements/Button';
@@ -32,6 +34,10 @@ import { cardTitleClass } from '@/components/ui/typography';
 const locationToValues = (location: AdminLocation): LocationValues => ({
     short: location.attributes.short,
     long: location.attributes.long ?? '',
+    country_code: location.attributes.country_code ?? '',
+    region_name: location.attributes.region_name ?? '',
+    display_label: location.attributes.display_label ?? '',
+    region_visible: location.attributes.region_visible ?? false,
     extensions: initialExtensionValues(),
 });
 
@@ -151,6 +157,29 @@ function LocationDetailForm({ location }: { location: AdminLocation }) {
                                     id='long'
                                     label='Description'
                                     description='A longer description of this location.'
+                                />
+                            )}
+                        </form.AppField>
+                    </div>
+                    <div className='mt-6 space-y-4'>
+                        <form.AppField name='country_code'>
+                            {(field) => (
+                                <field.SelectField id='country_code' label='Country' options={countryOptions} />
+                            )}
+                        </form.AppField>
+                        <form.AppField name='region_name'>
+                            {(field) => <field.TextField id='region_name' label='Region' />}
+                        </form.AppField>
+                        <form.AppField name='display_label'>
+                            {(field) => <field.TextField id='display_label' label='Location label (optional)' />}
+                        </form.AppField>
+                        <form.AppField name='region_visible'>
+                            {(field) => (
+                                <Switch
+                                    id='region_visible'
+                                    label='Show region to users'
+                                    checked={!!field.state.value}
+                                    onChange={field.handleChange}
                                 />
                             )}
                         </form.AppField>

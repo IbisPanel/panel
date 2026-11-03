@@ -43,6 +43,7 @@
         "clsx": "^2.1.1",
         "codemirror": "^6.0.2",
         "dayjs": "^1.11.21",
+        "flag-icons": "7.6.0",
         "ghostty-web": "^0.4.0",
         "i18next": "^25.8.0",
         "i18next-http-backend": "^3.0.2",

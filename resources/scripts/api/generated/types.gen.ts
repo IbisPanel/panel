@@ -338,6 +338,10 @@ export type AdminLocationAttributes = {
     id: number;
     short: string;
     long: string;
+    country_code: string | null;
+    region_name: string | null;
+    display_label: string | null;
+    region_visible: boolean;
     nodes_count: number;
     servers_count: number;
     created_at: string;
@@ -1363,6 +1367,11 @@ export type ClientServerAttributes = {
     uuid: string;
     name: string;
     node: string;
+    region: {
+        country_code?: string | null;
+        name?: string | null;
+        label?: string | null;
+    } | null;
     is_node_under_maintenance: boolean;
     sftp_details: {
         ip: string;
@@ -2209,6 +2218,22 @@ export type AdminCreateLocationRequest = {
      * The long. Must be between 1 and 191 characters.
      */
     long?: string | null;
+    /**
+     * The country code. This field is required when <code>region_visible</code> is <code>true</code>. Must match the regex /^[A-Z]{2}$/. Must be 2 characters.
+     */
+    country_code?: string | null;
+    /**
+     * The region name. This field is required when <code>region_visible</code> is <code>true</code>. Must not be greater than 100 characters.
+     */
+    region_name?: string | null;
+    /**
+     * The display label. Must not be greater than 100 characters.
+     */
+    display_label?: string | null;
+    /**
+     * The region visible.
+     */
+    region_visible?: boolean;
     extensions?: ExtensionFields;
 };
 
@@ -2221,6 +2246,22 @@ export type AdminUpdateLocationRequest = {
      * The long. Must be between 1 and 191 characters.
      */
     long?: string | null;
+    /**
+     * The country code. This field is required when <code>region_visible</code> is <code>true</code>. Must match the regex /^[A-Z]{2}$/. Must be 2 characters.
+     */
+    country_code?: string | null;
+    /**
+     * The region name. This field is required when <code>region_visible</code> is <code>true</code>. Must not be greater than 100 characters.
+     */
+    region_name?: string | null;
+    /**
+     * The display label. Must not be greater than 100 characters.
+     */
+    display_label?: string | null;
+    /**
+     * The region visible.
+     */
+    region_visible?: boolean;
     extensions?: ExtensionFields;
 };
 
@@ -2542,6 +2583,10 @@ export type AdminUpdateGeneralSettingsRequest = {
      * The default locale.
      */
     default_locale: string;
+};
+
+export type AdminUploadLoaderRequest = {
+    image: string;
 };
 
 export type AdminUpdateMailSettingsRequest = {
@@ -2979,6 +3024,22 @@ export type ApplicationCreateLocationRequest = {
      * The long. Must be between 1 and 191 characters.
      */
     long?: string | null;
+    /**
+     * The country code. This field is required when <code>region_visible</code> is <code>true</code>. Must match the regex /^[A-Z]{2}$/. Must be 2 characters.
+     */
+    country_code?: string | null;
+    /**
+     * The region name. This field is required when <code>region_visible</code> is <code>true</code>. Must not be greater than 100 characters.
+     */
+    region_name?: string | null;
+    /**
+     * The display label. Must not be greater than 100 characters.
+     */
+    display_label?: string | null;
+    /**
+     * The region visible.
+     */
+    region_visible?: boolean;
     extensions?: ExtensionFields;
 };
 
@@ -2991,6 +3052,22 @@ export type ApplicationUpdateLocationRequest = {
      * The long. Must be between 1 and 191 characters.
      */
     long?: string | null;
+    /**
+     * The country code. This field is required when <code>region_visible</code> is <code>true</code>. Must match the regex /^[A-Z]{2}$/. Must be 2 characters.
+     */
+    country_code?: string | null;
+    /**
+     * The region name. This field is required when <code>region_visible</code> is <code>true</code>. Must not be greater than 100 characters.
+     */
+    region_name?: string | null;
+    /**
+     * The display label. Must not be greater than 100 characters.
+     */
+    display_label?: string | null;
+    /**
+     * The region visible.
+     */
+    region_visible?: boolean;
     extensions?: ExtensionFields;
 };
 
@@ -3736,6 +3813,43 @@ export type AdminListActivityFilterOptionsResponseBody = {
     };
 };
 
+export type AdminListAnnouncementsResponseBody = {
+    data?: Array<{
+        id?: number;
+        title?: string;
+        body?: string;
+        type?: string;
+        published?: boolean;
+        dismissible?: boolean;
+        starts_at?: string | null;
+        expires_at?: string | null;
+    }>;
+    current_page?: number;
+    total?: number;
+};
+
+export type AdminCreateAnnouncementResponseBody = {
+    id?: number;
+    title?: string;
+    body?: string;
+    type?: string;
+    published?: boolean;
+    dismissible?: boolean;
+    starts_at?: string | null;
+    expires_at?: string | null;
+};
+
+export type AdminUpdateAnnouncementResponseBody = {
+    id?: number;
+    title?: string;
+    body?: string;
+    type?: string;
+    published?: boolean;
+    dismissible?: boolean;
+    starts_at?: string | null;
+    expires_at?: string | null;
+};
+
 export type AdminListExtensionsResponseBody = {
     data?: Array<{
         id?: string;
@@ -3936,6 +4050,18 @@ export type AdminListEggCatalogResponseBody = {
  */
 export type AdminExportEggResponseBody = string;
 
+export type AdminGetLoaderResponseBody = {
+    url?: string | null;
+};
+
+export type AdminUploadLoaderResponseBody = {
+    url?: string;
+};
+
+export type AdminResetLoaderResponseBody = {
+    url?: string | null;
+};
+
 export type ApplicationGetNodeConfigurationResponseBody = {
     debug?: boolean;
     uuid?: string;
@@ -3960,6 +4086,17 @@ export type ApplicationGetNodeConfigurationResponseBody = {
     allowed_mounts?: Array<string>;
     remote?: string;
 };
+
+export type ClientListActiveAnnouncementsResponseBody = Array<{
+    id?: number;
+    title?: string;
+    body?: string;
+    type?: string;
+    published?: boolean;
+    dismissible?: boolean;
+    starts_at?: string | null;
+    expires_at?: string | null;
+}>;
 
 export type ClientGetExtensionJobProgressResponseBody = {
     /**
@@ -4108,6 +4245,8 @@ export type AdminListActivityPerPageQueryParameter = number;
  * Comma-separated relationships to include. Supports actor.
  */
 export type AdminListActivityIncludeQueryParameter = string;
+
+export type AdminUpdateAnnouncementAnnouncementIdPathParameter = number;
 
 export type AdminGetExtensionSettingsExtensionPathParameter = string;
 
@@ -5105,6 +5244,8 @@ export type ClientListClientServersFilterExternalIdQueryParameter = string;
  */
 export type ClientListClientServersFilterWildcardQueryParameter = string;
 
+export type ClientDismissAnnouncementAnnouncementIdPathParameter = number;
+
 export type ClientGetExtensionJobProgressExtensionPathParameter = string;
 
 export type ClientGetExtensionJobProgressJobPathParameter = string;
@@ -5504,6 +5645,124 @@ export type AdminListActivityFilterOptionsResponses = {
 };
 
 export type AdminListActivityFilterOptionsResponse = AdminListActivityFilterOptionsResponses[keyof AdminListActivityFilterOptionsResponses];
+
+export type AdminListAnnouncementsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/admin/announcements';
+};
+
+export type AdminListAnnouncementsErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+};
+
+export type AdminListAnnouncementsError = AdminListAnnouncementsErrors[keyof AdminListAnnouncementsErrors];
+
+export type AdminListAnnouncementsResponses = {
+    /**
+     * Announcements returned.
+     */
+    200: AdminListAnnouncementsResponseBody;
+};
+
+export type AdminListAnnouncementsResponse = AdminListAnnouncementsResponses[keyof AdminListAnnouncementsResponses];
+
+export type AdminCreateAnnouncementData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/admin/announcements';
+};
+
+export type AdminCreateAnnouncementErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+};
+
+export type AdminCreateAnnouncementError = AdminCreateAnnouncementErrors[keyof AdminCreateAnnouncementErrors];
+
+export type AdminCreateAnnouncementResponses = {
+    /**
+     * Announcement created.
+     */
+    201: AdminCreateAnnouncementResponseBody;
+};
+
+export type AdminCreateAnnouncementResponse = AdminCreateAnnouncementResponses[keyof AdminCreateAnnouncementResponses];
+
+export type AdminDeleteAnnouncementData = {
+    body?: never;
+    path: {
+        /**
+         * The ID of the announcement.
+         */
+        announcement_id: AdminUpdateAnnouncementAnnouncementIdPathParameter;
+    };
+    query?: never;
+    url: '/api/admin/announcements/{announcement_id}';
+};
+
+export type AdminDeleteAnnouncementErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+    /**
+     * The requested resource could not be found.
+     */
+    404: ErrorEnvelope;
+};
+
+export type AdminDeleteAnnouncementError = AdminDeleteAnnouncementErrors[keyof AdminDeleteAnnouncementErrors];
+
+export type AdminDeleteAnnouncementResponses = {
+    /**
+     * Announcement deleted.
+     */
+    204: void;
+};
+
+export type AdminDeleteAnnouncementResponse = AdminDeleteAnnouncementResponses[keyof AdminDeleteAnnouncementResponses];
+
+export type AdminUpdateAnnouncementData = {
+    body?: never;
+    path: {
+        /**
+         * The ID of the announcement.
+         */
+        announcement_id: AdminUpdateAnnouncementAnnouncementIdPathParameter;
+    };
+    query?: never;
+    url: '/api/admin/announcements/{announcement_id}';
+};
+
+export type AdminUpdateAnnouncementErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+    /**
+     * The requested resource could not be found.
+     */
+    404: ErrorEnvelope;
+};
+
+export type AdminUpdateAnnouncementError = AdminUpdateAnnouncementErrors[keyof AdminUpdateAnnouncementErrors];
+
+export type AdminUpdateAnnouncementResponses = {
+    /**
+     * Announcement updated.
+     */
+    200: AdminUpdateAnnouncementResponseBody;
+};
+
+export type AdminUpdateAnnouncementResponse = AdminUpdateAnnouncementResponses[keyof AdminUpdateAnnouncementResponses];
 
 export type AdminListExtensionsData = {
     body?: never;
@@ -10114,6 +10373,85 @@ export type AdminUpdateGeneralSettingsResponses = {
 
 export type AdminUpdateGeneralSettingsResponse = AdminUpdateGeneralSettingsResponses[keyof AdminUpdateGeneralSettingsResponses];
 
+export type AdminResetLoaderData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/admin/settings/loader';
+};
+
+export type AdminResetLoaderErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+};
+
+export type AdminResetLoaderError = AdminResetLoaderErrors[keyof AdminResetLoaderErrors];
+
+export type AdminResetLoaderResponses = {
+    /**
+     * Default loader restored.
+     */
+    200: AdminResetLoaderResponseBody;
+};
+
+export type AdminResetLoaderResponse = AdminResetLoaderResponses[keyof AdminResetLoaderResponses];
+
+export type AdminGetLoaderData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/admin/settings/loader';
+};
+
+export type AdminGetLoaderErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+};
+
+export type AdminGetLoaderError = AdminGetLoaderErrors[keyof AdminGetLoaderErrors];
+
+export type AdminGetLoaderResponses = {
+    /**
+     * Loader configuration returned.
+     */
+    200: AdminGetLoaderResponseBody;
+};
+
+export type AdminGetLoaderResponse = AdminGetLoaderResponses[keyof AdminGetLoaderResponses];
+
+export type AdminUploadLoaderData = {
+    body: AdminUploadLoaderRequest;
+    path?: never;
+    query?: never;
+    url: '/api/admin/settings/loader';
+};
+
+export type AdminUploadLoaderErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+    /**
+     * The submitted data is invalid.
+     */
+    422: ValidationErrorEnvelope;
+};
+
+export type AdminUploadLoaderError = AdminUploadLoaderErrors[keyof AdminUploadLoaderErrors];
+
+export type AdminUploadLoaderResponses = {
+    /**
+     * Loader updated.
+     */
+    200: AdminUploadLoaderResponseBody;
+};
+
+export type AdminUploadLoaderResponse = AdminUploadLoaderResponses[keyof AdminUploadLoaderResponses];
+
 export type AdminUpdateMailSettingsData = {
     body?: AdminUpdateMailSettingsRequest;
     path?: never;
@@ -12777,6 +13115,65 @@ export type ClientListServerPermissionsResponses = {
 };
 
 export type ClientListServerPermissionsResponse = ClientListServerPermissionsResponses[keyof ClientListServerPermissionsResponses];
+
+export type ClientListActiveAnnouncementsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/client/announcements';
+};
+
+export type ClientListActiveAnnouncementsErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+};
+
+export type ClientListActiveAnnouncementsError = ClientListActiveAnnouncementsErrors[keyof ClientListActiveAnnouncementsErrors];
+
+export type ClientListActiveAnnouncementsResponses = {
+    /**
+     * Active announcements returned.
+     */
+    200: ClientListActiveAnnouncementsResponseBody;
+};
+
+export type ClientListActiveAnnouncementsResponse = ClientListActiveAnnouncementsResponses[keyof ClientListActiveAnnouncementsResponses];
+
+export type ClientDismissAnnouncementData = {
+    body?: never;
+    path: {
+        /**
+         * The ID of the announcement.
+         */
+        announcement_id: ClientDismissAnnouncementAnnouncementIdPathParameter;
+    };
+    query?: never;
+    url: '/api/client/announcements/{announcement_id}/dismiss';
+};
+
+export type ClientDismissAnnouncementErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+    /**
+     * The requested resource could not be found.
+     */
+    404: ErrorEnvelope;
+};
+
+export type ClientDismissAnnouncementError = ClientDismissAnnouncementErrors[keyof ClientDismissAnnouncementErrors];
+
+export type ClientDismissAnnouncementResponses = {
+    /**
+     * Announcement dismissed.
+     */
+    204: void;
+};
+
+export type ClientDismissAnnouncementResponse = ClientDismissAnnouncementResponses[keyof ClientDismissAnnouncementResponses];
 
 export type ClientGetExtensionJobProgressData = {
     body?: never;

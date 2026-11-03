@@ -8,6 +8,7 @@ use Pterodactyl\Http\Controllers\Api\Client;
 use Pterodactyl\Http\Controllers\Api\Client\AccountController;
 use Pterodactyl\Http\Controllers\Api\Client\ActivityLogController;
 use Pterodactyl\Http\Controllers\Api\Client\ActivityLogFilterController;
+use Pterodactyl\Http\Controllers\Api\Client\AnnouncementController;
 use Pterodactyl\Http\Controllers\Api\Client\ApiKeyController;
 use Pterodactyl\Http\Controllers\Api\Client\ClientController;
 use Pterodactyl\Http\Controllers\Api\Client\ExtensionProgressController;
@@ -45,6 +46,8 @@ use Pterodactyl\Http\Middleware\RequireTwoFactorAuthentication;
 */
 Route::get('/', [ClientController::class, 'index'])->name('api:client.index');
 Route::get('/permissions', [ClientController::class, 'permissions']);
+Route::get('/announcements', [AnnouncementController::class, 'index']);
+Route::post('/announcements/{announcement:id}/dismiss', [AnnouncementController::class, 'dismiss']);
 Route::get('/extension-progress/{extension}/{job}', [ExtensionProgressController::class, 'user'])->where('extension', '[a-z][a-z0-9-]{0,47}')->whereUuid('job')->name('api:client.extension-progress');
 
 Route::prefix('/account')->middleware(AccountSubject::class)->group(function (): void {

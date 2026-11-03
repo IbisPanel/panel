@@ -32,6 +32,7 @@ use UnexpectedValueException;
 #[ResponseField('egg_features', schema: ['type' => 'array', 'nullable' => true, 'items' => ['type' => 'string'], 'example' => ['eula']])]
 #[ResponseField('egg_tags', schema: ['type' => 'array', 'items' => ['type' => 'string'], 'example' => ['minecraft']])]
 #[ResponseField('capabilities', schema: ['type' => 'array', 'items' => ['type' => 'string'], 'example' => ['minecraft.java', 'minecraft.plugins']])]
+#[ResponseField('region', nullable: true, schema: ['type' => 'object', 'properties' => ['country_code' => ['type' => 'string', 'nullable' => true], 'name' => ['type' => 'string', 'nullable' => true], 'label' => ['type' => 'string', 'nullable' => true]]])]
 class ServerResource extends ClientResource
 {
     protected array $eagerLoads = ['egg.variables', 'egg.configFrom', 'egg.tags', 'serverVariables', 'node', 'transfer', 'subusers', 'allocation'];
@@ -56,7 +57,7 @@ class ServerResource extends ClientResource
         $user = $this->getUser();
         $server = $this->resource;
 
-        $server->loadMissing(['egg.tags', 'node', 'transfer']);
+        $server->loadMissing(['egg.tags', 'node.location', 'transfer']);
 
         $egg = $server->egg ?? throw new UnexpectedValueException('The server does not have an egg relationship.');
 
@@ -71,6 +72,11 @@ class ServerResource extends ClientResource
             'uuid' => $server->uuid,
             'name' => $server->name,
             'node' => $server->node->name,
+            'region' => $server->node->location?->region_visible ? [
+                'country_code' => $server->node->location->country_code,
+                'name' => $server->node->location->region_name,
+                'label' => $server->node->location->display_label,
+            ] : null,
             'is_node_under_maintenance' => $server->node->isUnderMaintenance(),
             'sftp_details' => [
                 'ip' => $server->node->fqdn,

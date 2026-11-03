@@ -26,6 +26,10 @@ final readonly class CreateLocation implements CreatesLocations
         return [
             'short' => ['required', 'string', 'between:1,60', Rule::unique('locations', 'short')->ignore($location)],
             'long' => ['string', 'nullable', 'between:1,191'],
+            'country_code' => ['required_if:region_visible,true', 'nullable', 'string', 'size:2', 'regex:/^[A-Z]{2}$/'],
+            'region_name' => ['required_if:region_visible,true', 'nullable', 'string', 'max:100'],
+            'display_label' => ['nullable', 'string', 'max:100'],
+            'region_visible' => ['boolean'],
         ];
     }
 

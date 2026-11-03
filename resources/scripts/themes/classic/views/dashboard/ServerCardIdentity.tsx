@@ -1,5 +1,5 @@
 import { Server as ServerIcon } from 'lucide-react';
-import { cn, ListRow } from '@/sdk';
+import { cn, CountryFlag, ListRow } from '@/sdk';
 import { Slot, type ViewProps } from '@/sdk/theme';
 
 export default function ServerCardIdentity({ model, server, className }: ViewProps<'dashboard.serverCard.identity'>) {
@@ -11,6 +11,14 @@ export default function ServerCardIdentity({ model, server, className }: ViewPro
             <div>
                 <ListRow.Title>{model.name}</ListRow.Title>
                 {!!model.description && <ListRow.Description>{model.description}</ListRow.Description>}
+                {server.attributes.region && (
+                    <p className='text-xs text-muted-foreground'>
+                        <CountryFlag code={server.attributes.region.country_code} />{' '}
+                        {server.attributes.region.label ||
+                            server.attributes.region.name ||
+                            server.attributes.region.country_code}
+                    </p>
+                )}
             </div>
             <Slot name='dashboard.serverRow.name.after' data={server} />
         </div>

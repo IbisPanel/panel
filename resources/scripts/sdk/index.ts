@@ -37,6 +37,8 @@ export { default as ListRow, type ListRowProps } from '@/components/elements/Lis
 export { default as Stat, type StatProps, type StatVariant } from '@/components/elements/Stat';
 export { default as ChartCard, type ChartCardProps } from '@/components/elements/ChartCard';
 export { default as PageFooter, type PageFooterProps } from '@/components/elements/PageFooter';
+export { default as CountryFlag } from '@/components/region/CountryFlag';
+export { default as AnnouncementBanners } from '@/components/dashboard/AnnouncementBanners';
 export { default as Badge, type BadgeProps, type BadgeSize, type BadgeVariant } from '@/components/elements/Badge';
 export {
     default as ProgressBar,

@@ -11,6 +11,11 @@ export interface ServerSftpModel {
 export interface ServerDebugModel {
     /** The name of the node running the server. */
     readonly node: string;
+    readonly region?: {
+        country_code?: string | null;
+        name?: string | null;
+        label?: string | null;
+    } | null;
     readonly uuid: string;
 }
 export interface ServerDetailsValues {

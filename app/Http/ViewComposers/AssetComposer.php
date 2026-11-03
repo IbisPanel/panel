@@ -7,6 +7,7 @@ namespace Pterodactyl\Http\ViewComposers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Pterodactyl\Http\Controllers\Api\Admin\Settings\LoaderController;
 use Pterodactyl\Services\Extensions\ExtensionHeadTags;
 use Pterodactyl\Services\Extensions\ExtensionRepository;
 use Pterodactyl\Services\Helpers\AssetHashService;
@@ -40,6 +41,7 @@ class AssetComposer
         $view->with('siteConfiguration', [
             'name' => config('app.name', 'IbisPanel'),
             'locale' => config('app.locale', 'en'),
+            'loader' => ['url' => LoaderController::url()],
             'recaptcha' => [
                 'enabled' => config('recaptcha.enabled', false),
                 'siteKey' => config('recaptcha.website_key', ''),

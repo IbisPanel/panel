@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Route;
 use Pterodactyl\Http\Controllers\Api\Admin\ActivityController;
 use Pterodactyl\Http\Controllers\Api\Admin\ActivityFilterController;
+use Pterodactyl\Http\Controllers\Api\Admin\Announcements\AnnouncementController;
 use Pterodactyl\Http\Controllers\Api\Admin\ApiKeys\ApiKeyController;
 use Pterodactyl\Http\Controllers\Api\Admin\DatabaseHosts\DatabaseHostController;
 use Pterodactyl\Http\Controllers\Api\Admin\Eggs\EggCatalogController;
@@ -53,6 +54,7 @@ use Pterodactyl\Http\Controllers\Api\Admin\Servers\TransferController;
 use Pterodactyl\Http\Controllers\Api\Admin\Servers\TransferProgressController;
 use Pterodactyl\Http\Controllers\Api\Admin\Settings\AdvancedController;
 use Pterodactyl\Http\Controllers\Api\Admin\Settings\GeneralController;
+use Pterodactyl\Http\Controllers\Api\Admin\Settings\LoaderController;
 use Pterodactyl\Http\Controllers\Api\Admin\Settings\MailController;
 use Pterodactyl\Http\Controllers\Api\Admin\Settings\SettingsController;
 use Pterodactyl\Http\Controllers\Api\Admin\Settings\TestMailController;
@@ -70,6 +72,11 @@ Route::get('/languages', LanguagesController::class)->name('api.admin.languages'
 
 Route::get('/activity', ActivityController::class)->name('api.admin.activity');
 Route::get('/activity/filters', ActivityFilterController::class)->name('api.admin.activity.filters');
+
+Route::get('/announcements', [AnnouncementController::class, 'index']);
+Route::post('/announcements', [AnnouncementController::class, 'store']);
+Route::put('/announcements/{announcement:id}', [AnnouncementController::class, 'update']);
+Route::delete('/announcements/{announcement:id}', [AnnouncementController::class, 'destroy']);
 
 /*
 |--------------------------------------------------------------------------
@@ -426,6 +433,9 @@ Route::prefix('/tags')->name('api.admin.tags')->group(function (): void {
 Route::prefix('/settings')->name('api.admin.settings')->group(function (): void {
     Route::get('/', [SettingsController::class, 'index']);
     Route::put('/general', GeneralController::class)->name('.general');
+    Route::get('/loader', [LoaderController::class, 'show']);
+    Route::post('/loader', [LoaderController::class, 'store']);
+    Route::delete('/loader', [LoaderController::class, 'destroy']);
     Route::put('/mail', MailController::class)->name('.mail');
     Route::post('/mail/test', TestMailController::class)->name('.mail.test');
     Route::put('/advanced', AdvancedController::class)->name('.advanced');
