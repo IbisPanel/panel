@@ -11,6 +11,7 @@ export interface TestServerOptions {
     eggFeatures?: string[];
     eggTags?: string[];
     capabilities?: string[];
+    propertiesFile?: string | null;
 }
 /** A server payload for fixtures and tests. */
 export declare function createTestServer(options?: TestServerOptions): Server;

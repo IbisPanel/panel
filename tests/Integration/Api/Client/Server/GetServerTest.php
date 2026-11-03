@@ -26,6 +26,7 @@ test('server details expose conservative administrator configured capabilities',
     $egg = $server->egg;
     $egg->tags()->detach();
     $egg->features = ['minecraft.java', 'minecraft.properties', 'minecraft.plugins'];
+    $egg->config_files = json_encode(['server.properties' => ['parser' => 'properties', 'find' => []]]);
     $egg->save();
 
     $this->actingAs($user)->getJson($this->link($server))->assertOk()->assertJsonPath('attributes.capabilities', []);

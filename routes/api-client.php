@@ -18,6 +18,7 @@ use Pterodactyl\Http\Controllers\Api\Client\Servers\DatabaseController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\FileController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\FileUploadController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\LogController;
+use Pterodactyl\Http\Controllers\Api\Client\Servers\MinecraftPropertiesController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\NetworkAllocationController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\PowerController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\ResourceUtilizationController;
@@ -98,6 +99,8 @@ Route::group([
         ->get('/websocket', WebsocketController::class)
         ->name('api:client:server.ws');
     Route::get('/resources', ResourceUtilizationController::class)->name('api:client:server.resources');
+    Route::get('/properties', [MinecraftPropertiesController::class, 'show']);
+    Route::put('/properties', [MinecraftPropertiesController::class, 'update']);
     Route::get('/logs', LogController::class)->name('api:client:server.logs');
     Route::get('/extension-progress/{extension}/{job}', [ExtensionProgressController::class, 'server'])->where('extension', '[a-z][a-z0-9-]{0,47}')->whereUuid('job')->name('api:client:server.extension-progress');
     Route::get('/activity', Client\Servers\ActivityLogController::class)->name('api:client:server.activity');

@@ -43,13 +43,18 @@ final class ServerCapabilities
         $tags = array_fill_keys($egg->tagSlugs(), true);
         $features = array_fill_keys(array_map('strtolower', $egg->inherit_features ?? []), true);
         $capabilities = [];
+        $propertiesPath = MinecraftPropertiesFile::pathForEgg($egg);
 
-        $java = isset($tags['minecraft'], $features[self::MINECRAFT_JAVA]) && ! isset($tags['bedrock']);
+        $java = isset($tags['minecraft']) && ! isset($tags['bedrock'])
+            && (isset($features[self::MINECRAFT_JAVA]) || $propertiesPath !== null);
         $bedrock = isset($tags['minecraft'], $tags['bedrock'], $features[self::MINECRAFT_BEDROCK]);
 
         if ($java) {
             $capabilities[] = self::MINECRAFT_JAVA;
-            foreach ([self::MINECRAFT_PROPERTIES, self::MINECRAFT_PLUGINS, self::MINECRAFT_MODS] as $capability) {
+            if ($propertiesPath !== null) {
+                $capabilities[] = self::MINECRAFT_PROPERTIES;
+            }
+            foreach ([self::MINECRAFT_PLUGINS, self::MINECRAFT_MODS] as $capability) {
                 if (isset($features[$capability])) {
                     $capabilities[] = $capability;
                 }

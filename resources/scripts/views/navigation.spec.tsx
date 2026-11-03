@@ -164,7 +164,10 @@ it('hides capability-gated core links until the server payload allows them', asy
 
         cleanup();
         host?.dispose();
-        await renderServer(<Items area='server' />, subuser({ owner: true, capabilities: ['minecraft.properties'] }));
+        await renderServer(
+            <Items area='server' />,
+            subuser({ owner: true, capabilities: ['minecraft.properties'], propertiesFile: '/server.properties' })
+        );
         expect(listed().map((item) => item.label)).toContain('Properties');
     } finally {
         publishAreaNav('server', original);

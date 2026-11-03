@@ -1392,6 +1392,7 @@ export type ClientServerAttributes = {
     egg_features: Array<string> | null;
     egg_tags: Array<string>;
     capabilities: Array<string>;
+    properties_file: string | null;
     feature_limits: {
         databases: number | null;
         allocations: number | null;
@@ -3469,6 +3470,17 @@ export type ClientDeleteSshKeyRequest = {
     fingerprint: string;
 };
 
+export type ClientUpdateMinecraftPropertiesRequest = {
+    /**
+     * Must not be greater than 1048576 characters.
+     */
+    content?: string;
+    /**
+     * Must match the regex /^[a-f0-9]{64}$/D.
+     */
+    original_hash: string;
+};
+
 export type ClientSendServerCommandRequest = {
     /**
      * The console command to send. Must be at least 1 character.
@@ -4150,6 +4162,17 @@ export type ClientGetWebsocketCredentialsResponseBody = {
         token?: string;
         socket?: string;
     };
+};
+
+export type ClientReadMinecraftPropertiesResponseBody = {
+    path?: string;
+    content?: string;
+    hash?: string;
+};
+
+export type ClientUpdateMinecraftPropertiesResponseBody = {
+    path?: string;
+    hash?: string;
 };
 
 export type ClientGetServerExtensionJobProgressResponseBody = {
@@ -5297,6 +5320,8 @@ export type ClientGetServerServerUuidPathParameter = string;
 export type ClientGetWebsocketCredentialsServerUuidPathParameter = string;
 
 export type ClientGetServerResourcesServerUuidPathParameter = string;
+
+export type ClientReadMinecraftPropertiesServerUuidPathParameter = string;
 
 /**
  * Number of lines to return. Defaults to the maximum of 100.
@@ -13828,6 +13853,86 @@ export type ClientGetServerResourcesResponses = {
 };
 
 export type ClientGetServerResourcesResponse = ClientGetServerResourcesResponses[keyof ClientGetServerResourcesResponses];
+
+export type ClientReadMinecraftPropertiesData = {
+    body?: never;
+    path: {
+        /**
+         * The server UUID.
+         */
+        server_uuid: ClientReadMinecraftPropertiesServerUuidPathParameter;
+    };
+    query?: never;
+    url: '/api/client/servers/{server_uuid}/properties';
+};
+
+export type ClientReadMinecraftPropertiesErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+    /**
+     * The API key does not have permission to perform this action.
+     */
+    403: ErrorEnvelope;
+    /**
+     * The requested resource could not be found.
+     */
+    404: ErrorEnvelope;
+};
+
+export type ClientReadMinecraftPropertiesError = ClientReadMinecraftPropertiesErrors[keyof ClientReadMinecraftPropertiesErrors];
+
+export type ClientReadMinecraftPropertiesResponses = {
+    /**
+     * Current file contents and revision hash.
+     */
+    200: ClientReadMinecraftPropertiesResponseBody;
+};
+
+export type ClientReadMinecraftPropertiesResponse = ClientReadMinecraftPropertiesResponses[keyof ClientReadMinecraftPropertiesResponses];
+
+export type ClientUpdateMinecraftPropertiesData = {
+    body: ClientUpdateMinecraftPropertiesRequest;
+    path: {
+        /**
+         * The server UUID.
+         */
+        server_uuid: ClientReadMinecraftPropertiesServerUuidPathParameter;
+    };
+    query?: never;
+    url: '/api/client/servers/{server_uuid}/properties';
+};
+
+export type ClientUpdateMinecraftPropertiesErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+    /**
+     * The API key does not have permission to perform this action.
+     */
+    403: ErrorEnvelope;
+    /**
+     * The requested resource could not be found.
+     */
+    404: ErrorEnvelope;
+    /**
+     * The submitted data is invalid.
+     */
+    422: ValidationErrorEnvelope;
+};
+
+export type ClientUpdateMinecraftPropertiesError = ClientUpdateMinecraftPropertiesErrors[keyof ClientUpdateMinecraftPropertiesErrors];
+
+export type ClientUpdateMinecraftPropertiesResponses = {
+    /**
+     * Saved revision hash.
+     */
+    200: ClientUpdateMinecraftPropertiesResponseBody;
+};
+
+export type ClientUpdateMinecraftPropertiesResponse = ClientUpdateMinecraftPropertiesResponses[keyof ClientUpdateMinecraftPropertiesResponses];
 
 export type ClientGetServerLogsData = {
     body?: never;

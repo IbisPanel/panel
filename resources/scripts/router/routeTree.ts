@@ -78,6 +78,7 @@ import { RouteAccessDenied } from '@/router/RouteError';
 import { eggIdParam, idParam, scheduleIdParam } from '@/router/params';
 import { parseRedirectSearch } from '@/router/redirect';
 import { componentRoute, layoutRoute, pageRoute, requireServerPermission } from '@/router/viewRoutes';
+import { hasServerCapability } from '@/api/server/capabilities';
 import { preloadView } from '@/views/View';
 import {
     parseActivitySearch,
@@ -279,6 +280,28 @@ const serverChildren = [
         path: 'files/$action',
         beforeLoad: requireServerPermission('file.*'),
         component: pageRoute('page.server.files.editor', 'file.*', FileEditorFrame),
+    }),
+    createRoute({
+        getParentRoute: () => serverRoute,
+        path: 'properties',
+        staticData: {
+            nav: {
+                label: 'Properties',
+                permission: 'file.read',
+                capability: 'minecraft.properties',
+                icon: 'sliders-horizontal',
+            },
+        },
+        beforeLoad: async ({ context, params }) => {
+            requireServerPermission('file.read')({ context });
+
+            const server = await context.queryClient.ensureQueryData(serverQueryOptions(params.id));
+
+            if (!hasServerCapability(server, 'minecraft.properties') || !server.attributes.properties_file) {
+                throw new RouteAccessDenied();
+            }
+        },
+        component: componentRoute(() => import('@/components/server/properties/PropertiesPage')),
     }),
     createRoute({
         getParentRoute: () => serverRoute,

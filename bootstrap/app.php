@@ -78,7 +78,10 @@ $app = Application::configure(basePath: $_ENV['APP_BASE_PATH'] ?? dirname(__DIR_
         $middleware->trimStrings(except: [
             'password',
             'password_confirmation',
-            fn (Request $request): bool => $request->is('api/client/servers/*/files', 'api/client/servers/*/files/*'),
+            fn (Request $request): bool => $request->is('api/client/servers/*/files', 'api/client/servers/*/files/*', 'api/client/servers/*/properties'),
+        ]);
+        $middleware->convertEmptyStringsToNull(except: [
+            fn (Request $request): bool => $request->is('api/client/servers/*/properties'),
         ]);
 
         $middleware->preventRequestForgery(except: ['remote/*', 'daemon/*']);

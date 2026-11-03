@@ -90,6 +90,7 @@ export interface ServerStatsModel {
         readonly rx: number;
         readonly tx: number;
     };
+    readonly region: Server['attributes']['region'];
 }
 /** Rolling samples any chart can draw; `t` is a performance.now() timestamp, newest last. */
 export interface ServerGraphsModel {

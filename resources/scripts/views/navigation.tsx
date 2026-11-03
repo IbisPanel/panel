@@ -88,7 +88,9 @@ function isListed(entry: AreaNavEntry, server: Server | undefined): boolean {
 
     return (
         (!required.length || required.some((permission) => hasPermission(permissions, permission))) &&
-        (entry.capability === undefined || hasServerCapability(server, entry.capability)) &&
+        (entry.capability === undefined ||
+            (hasServerCapability(server, entry.capability) &&
+                (entry.capability !== 'minecraft.properties' || !!server?.attributes.properties_file))) &&
         matchesScreenCondition(entry.screen?.when, server)
     );
 }

@@ -1,5 +1,5 @@
-import { Clock, CloudDownload, CloudUpload, Cpu, HardDrive, MemoryStick, Wifi } from 'lucide-react';
-import { bytesToString, cn, CopyOnClick, Stat } from '@/sdk';
+import { Clock, CloudDownload, CloudUpload, Cpu, Globe2, HardDrive, MemoryStick, Wifi } from 'lucide-react';
+import { bytesToString, cn, CopyOnClick, countryName, CountryFlag, Stat } from '@/sdk';
 import type { ServerRunState, ServerStatMetric, UiTone, ViewProps } from '@/sdk/theme';
 
 const tile = 'col-span-3 md:col-span-2 lg:col-span-6';
@@ -109,6 +109,20 @@ export default function Stats({ model, className }: ViewProps<'server.stats'>) {
                 unavailable={offline}
                 className={tile}
             />
+            {model.region && (
+                <Stat
+                    icon={Globe2}
+                    label='Region'
+                    value={
+                        <span className='inline-flex items-center gap-2'>
+                            <CountryFlag code={model.region.country_code} />
+                            {model.region.country_code ? countryName(model.region.country_code) : model.region.name}
+                        </span>
+                    }
+                    limit={[model.region.name, model.region.label].filter(Boolean).join(' · ') || undefined}
+                    className='col-span-6 md:col-span-2 lg:col-span-6'
+                />
+            )}
         </div>
     );
 }

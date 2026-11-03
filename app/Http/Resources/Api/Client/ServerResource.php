@@ -16,6 +16,7 @@ use Pterodactyl\Models\Egg;
 use Pterodactyl\Models\EggVariable;
 use Pterodactyl\Models\Server;
 use Pterodactyl\Models\Subuser;
+use Pterodactyl\Services\Servers\MinecraftPropertiesFile;
 use Pterodactyl\Services\Servers\ServerCapabilities;
 use UnexpectedValueException;
 
@@ -32,6 +33,7 @@ use UnexpectedValueException;
 #[ResponseField('egg_features', schema: ['type' => 'array', 'nullable' => true, 'items' => ['type' => 'string'], 'example' => ['eula']])]
 #[ResponseField('egg_tags', schema: ['type' => 'array', 'items' => ['type' => 'string'], 'example' => ['minecraft']])]
 #[ResponseField('capabilities', schema: ['type' => 'array', 'items' => ['type' => 'string'], 'example' => ['minecraft.java', 'minecraft.plugins']])]
+#[ResponseField('properties_file', 'string', nullable: true, example: '/server.properties')]
 #[ResponseField('region', nullable: true, schema: ['type' => 'object', 'properties' => ['country_code' => ['type' => 'string', 'nullable' => true], 'name' => ['type' => 'string', 'nullable' => true], 'label' => ['type' => 'string', 'nullable' => true]]])]
 class ServerResource extends ClientResource
 {
@@ -97,6 +99,9 @@ class ServerResource extends ClientResource
             'egg_features' => $egg->inherit_features,
             'egg_tags' => $egg->tagSlugs(),
             'capabilities' => app(ServerCapabilities::class)->forEgg($egg),
+            'properties_file' => app(ServerCapabilities::class)->supports($server, ServerCapabilities::MINECRAFT_PROPERTIES)
+                ? MinecraftPropertiesFile::pathForEgg($egg)
+                : null,
             'feature_limits' => [
                 'databases' => $server->database_limit,
                 'allocations' => $server->allocation_limit,

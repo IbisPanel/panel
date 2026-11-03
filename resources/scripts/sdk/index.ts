@@ -38,6 +38,7 @@ export { default as Stat, type StatProps, type StatVariant } from '@/components/
 export { default as ChartCard, type ChartCardProps } from '@/components/elements/ChartCard';
 export { default as PageFooter, type PageFooterProps } from '@/components/elements/PageFooter';
 export { default as CountryFlag } from '@/components/region/CountryFlag';
+export { countryName } from '@/lib/region';
 export { default as AnnouncementBanners } from '@/components/dashboard/AnnouncementBanners';
 export { default as Badge, type BadgeProps, type BadgeSize, type BadgeVariant } from '@/components/elements/Badge';
 export {

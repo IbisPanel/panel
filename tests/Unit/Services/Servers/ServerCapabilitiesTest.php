@@ -19,6 +19,14 @@ function egg(array $tags, array $features, string $name = 'Unknown'): Egg
     return $egg;
 }
 
+function propertiesEgg(array $tags, array $features): Egg
+{
+    $egg = egg($tags, $features);
+    $egg->config_files = json_encode(['server.properties' => ['parser' => 'properties', 'find' => []]]);
+
+    return $egg;
+}
+
 function server(Egg $egg): Server
 {
     $server = new Server;
@@ -39,11 +47,20 @@ test('explicit java features require the minecraft tag and omit unrelated tools'
     $features = ['minecraft.java', 'minecraft.properties', 'minecraft.plugins'];
 
     expect($resolver->forEgg(egg([], $features)))->toBe([])
-        ->and($resolver->forEgg(egg(['minecraft'], $features)))->toBe([
+        ->and($resolver->forEgg(propertiesEgg(['minecraft'], $features)))->toBe([
             ServerCapabilities::MINECRAFT_JAVA,
             ServerCapabilities::MINECRAFT_PROPERTIES,
             ServerCapabilities::MINECRAFT_PLUGINS,
         ]);
+});
+
+test('a Minecraft tag and a verified Java properties parser enable the editor without changing imported Eggs', function (): void {
+    $resolver = new ServerCapabilities;
+
+    expect($resolver->forEgg(propertiesEgg(['minecraft'], [])))->toBe([
+        ServerCapabilities::MINECRAFT_JAVA,
+        ServerCapabilities::MINECRAFT_PROPERTIES,
+    ])->and($resolver->forEgg(propertiesEgg(['minecraft', 'bedrock'], [])))->toBe([]);
 });
 
 test('bedrock metadata cannot enable java plugin or mod tools', function (): void {

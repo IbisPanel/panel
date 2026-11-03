@@ -12,6 +12,7 @@ export interface TestServerOptions {
     eggFeatures?: string[];
     eggTags?: string[];
     capabilities?: string[];
+    propertiesFile?: string | null;
 }
 
 /** A server payload for fixtures and tests. */
@@ -40,6 +41,7 @@ export function createTestServer(options: TestServerOptions = {}): Server {
             egg_features: options.eggFeatures ?? [],
             egg_tags: options.eggTags ?? [],
             capabilities: options.capabilities ?? [],
+            properties_file: options.propertiesFile ?? null,
             feature_limits: { databases: 1, allocations: 1, backups: 1 },
             status: options.status ?? null,
             is_suspended: options.status === 'suspended',

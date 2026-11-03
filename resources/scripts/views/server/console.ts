@@ -104,6 +104,7 @@ export interface ServerStatsModel {
     readonly disk: ServerStatMetric;
     /** Bytes received and sent since the server started. */
     readonly network: { readonly rx: number; readonly tx: number };
+    readonly region: Server['attributes']['region'];
 }
 
 /** Rolling samples any chart can draw; `t` is a performance.now() timestamp, newest last. */
@@ -212,6 +213,7 @@ function useServerStatsModel(): ServerStatsModel {
             memory: metric(stats.memory, mbToBytes(limits.memory)),
             disk: metric(stats.disk, mbToBytes(limits.disk)),
             network: { rx: stats.rx, tx: stats.tx },
+            region: server.attributes.region,
         };
     }, [server, state, stats]);
 }
@@ -299,6 +301,7 @@ const statsFixture = (state: ServerRunState | null, options: Partial<ServerStats
     memory: metric(state === 'running' ? 1.4 * GiB : 0, 2 * GiB),
     disk: metric(3.2 * GiB, 10 * GiB),
     network: state === 'running' ? { rx: 48_234_112, tx: 9_812_004 } : { rx: 0, tx: 0 },
+    region: { country_code: 'IN', name: 'Local WSL', label: 'WSL Development' },
     ...options,
 });
 
