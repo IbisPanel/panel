@@ -10,6 +10,7 @@ import { relationshipData } from '@/api/relationships';
 import Button from '@/components/elements/Button';
 import Card from '@/components/elements/Card';
 import ServerContentBlock from '@/components/elements/ServerContentBlock';
+import Switch from '@/components/ui/Switch';
 import { encodePathSegments } from '@/helpers';
 import {
     applyPropertyChanges,
@@ -27,6 +28,81 @@ const inputClass =
     'w-full min-h-10 rounded-md border border-input-border bg-input px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-60';
 const definitions = new Map(PROPERTY_DEFINITIONS.map((definition) => [definition.key, definition]));
 
+function optionLabel(option: string): string {
+    if (option === 'true') {
+        return 'Enabled';
+    }
+
+    if (option === 'false') {
+        return 'Disabled';
+    }
+
+    return option;
+}
+
+function PropertyControl({
+    definition,
+    value,
+    onChange,
+    disabled,
+    id,
+}: {
+    definition: PropertyDefinition;
+    value: string;
+    onChange: (value: string) => void;
+    disabled: boolean;
+    id: string;
+}) {
+    if (definition.field === 'boolean' && (value === 'true' || value === 'false')) {
+        return (
+            <div className='flex min-h-10 items-center gap-3'>
+                <Switch
+                    id={id}
+                    aria-label={definition.label}
+                    checked={value === 'true'}
+                    disabled={disabled}
+                    onChange={(checked) => onChange(checked ? 'true' : 'false')}
+                />
+                <span className='text-sm text-muted-foreground'>{value === 'true' ? 'Enabled' : 'Disabled'}</span>
+            </div>
+        );
+    }
+
+    if (definition.field === 'select' || definition.field === 'boolean') {
+        const options = definition.field === 'boolean' ? ['true', 'false'] : (definition.options ?? []);
+
+        return (
+            <select
+                id={id}
+                className={inputClass}
+                value={value}
+                disabled={disabled}
+                onChange={(event) => onChange(event.target.value)}
+            >
+                {options.map((option) => (
+                    <option key={option} value={option}>
+                        {optionLabel(option)}
+                    </option>
+                ))}
+                {!options.includes(value) && <option value={value}>{value} (custom)</option>}
+            </select>
+        );
+    }
+
+    return (
+        <input
+            id={id}
+            className={inputClass}
+            type={definition.field === 'number' ? 'number' : 'text'}
+            min={definition.min}
+            max={definition.max}
+            value={value}
+            disabled={disabled}
+            onChange={(event) => onChange(event.target.value)}
+        />
+    );
+}
+
 function Setting({
     definition,
     value,
@@ -43,7 +119,7 @@ function Setting({
     const id = `property-${definition.key}`;
 
     return (
-        <div className='grid gap-3 border-b border-border py-4 last:border-0 sm:grid-cols-[minmax(0,1fr)_minmax(190px,260px)] sm:items-start'>
+        <div className='flex min-w-0 flex-col justify-between gap-4 rounded-md border border-border bg-background/30 p-4'>
             <div>
                 <label htmlFor={id} className='font-medium text-sm'>
                     {definition.label}
@@ -58,45 +134,13 @@ function Setting({
                 )}
             </div>
             <div>
-                {definition.field === 'select' || definition.field === 'boolean' ? (
-                    <select
-                        id={id}
-                        className={inputClass}
-                        value={value}
-                        disabled={disabled}
-                        onChange={(event) => onChange(event.target.value)}
-                    >
-                        {definition.field === 'boolean' ? (
-                            <>
-                                <option value='true'>Enabled</option>
-                                <option value='false'>Disabled</option>
-                                {value !== 'true' && value !== 'false' && (
-                                    <option value={value}>{value} (custom)</option>
-                                )}
-                            </>
-                        ) : (
-                            definition.options?.map((option) => (
-                                <option key={option} value={option}>
-                                    {option}
-                                </option>
-                            ))
-                        )}
-                        {definition.field === 'select' && !definition.options?.includes(value) && (
-                            <option value={value}>{value} (custom)</option>
-                        )}
-                    </select>
-                ) : (
-                    <input
-                        id={id}
-                        className={inputClass}
-                        type={definition.field === 'number' ? 'number' : 'text'}
-                        min={definition.min}
-                        max={definition.max}
-                        value={value}
-                        disabled={disabled}
-                        onChange={(event) => onChange(event.target.value)}
-                    />
-                )}
+                <PropertyControl
+                    definition={definition}
+                    value={value}
+                    onChange={onChange}
+                    disabled={disabled}
+                    id={id}
+                />
                 {error && (
                     <p role='alert' className='mt-1 text-xs text-destructive'>
                         {error}
@@ -328,18 +372,27 @@ export default function PropertiesPage() {
                                 ))}
                             </div>
                             {visible.length ? (
-                                visible.map((property) => (
-                                    <Setting
-                                        key={property.line}
-                                        definition={definitions.get(property.key)!}
-                                        value={changes[property.key] ?? property.value}
-                                        onChange={(value) =>
-                                            setChanges((current) => ({ ...current, [property.key]: value }))
-                                        }
-                                        disabled={!canUpdate || saving}
-                                        error={errors[property.key]}
-                                    />
-                                ))
+                                <>
+                                    <p className='py-3 text-xs text-muted-foreground'>
+                                        {term
+                                            ? `Search results: ${visible.length}`
+                                            : `${category} settings: ${visible.length}`}
+                                    </p>
+                                    <div className='grid grid-cols-1 gap-3 lg:grid-cols-2'>
+                                        {visible.map((property) => (
+                                            <Setting
+                                                key={property.line}
+                                                definition={definitions.get(property.key)!}
+                                                value={changes[property.key] ?? property.value}
+                                                onChange={(value) =>
+                                                    setChanges((current) => ({ ...current, [property.key]: value }))
+                                                }
+                                                disabled={!canUpdate || saving}
+                                                error={errors[property.key]}
+                                            />
+                                        ))}
+                                    </div>
+                                </>
                             ) : (
                                 <p className='py-8 text-center text-sm text-muted-foreground'>
                                     No settings in this group match the current file.

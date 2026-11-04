@@ -62,6 +62,7 @@ class ServerResource extends ClientResource
         $server->loadMissing(['egg.tags', 'node.location', 'transfer']);
 
         $egg = $server->egg ?? throw new UnexpectedValueException('The server does not have an egg relationship.');
+        $capabilities = app(ServerCapabilities::class)->forServer($server);
 
         return [
             'server_owner' => $user->id === $server->owner_id,
@@ -98,8 +99,8 @@ class ServerResource extends ClientResource
             'docker_image' => $server->image,
             'egg_features' => $egg->inherit_features,
             'egg_tags' => $egg->tagSlugs(),
-            'capabilities' => app(ServerCapabilities::class)->forEgg($egg),
-            'properties_file' => app(ServerCapabilities::class)->supports($server, ServerCapabilities::MINECRAFT_PROPERTIES)
+            'capabilities' => $capabilities,
+            'properties_file' => in_array(ServerCapabilities::MINECRAFT_PROPERTIES, $capabilities, true)
                 ? MinecraftPropertiesFile::pathForEgg($egg)
                 : null,
             'feature_limits' => [

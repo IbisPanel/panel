@@ -305,6 +305,36 @@ const serverChildren = [
     }),
     createRoute({
         getParentRoute: () => serverRoute,
+        path: 'plugins',
+        staticData: {
+            nav: { label: 'Plugins', permission: 'file.read', capability: 'minecraft.plugins', icon: 'plug' },
+        },
+        beforeLoad: async ({ context, params }) => {
+            requireServerPermission('file.read')({ context });
+            const server = await context.queryClient.ensureQueryData(serverQueryOptions(params.id));
+
+            if (!hasServerCapability(server, 'minecraft.plugins')) {
+                throw new RouteAccessDenied();
+            }
+        },
+        component: componentRoute(() => import('@/components/server/minecraft/PluginsPage')),
+    }),
+    createRoute({
+        getParentRoute: () => serverRoute,
+        path: 'mods',
+        staticData: { nav: { label: 'Mods', permission: 'file.read', capability: 'minecraft.mods', icon: 'blocks' } },
+        beforeLoad: async ({ context, params }) => {
+            requireServerPermission('file.read')({ context });
+            const server = await context.queryClient.ensureQueryData(serverQueryOptions(params.id));
+
+            if (!hasServerCapability(server, 'minecraft.mods')) {
+                throw new RouteAccessDenied();
+            }
+        },
+        component: componentRoute(() => import('@/components/server/minecraft/ModsPage')),
+    }),
+    createRoute({
+        getParentRoute: () => serverRoute,
         path: 'databases',
         staticData: { nav: { label: 'Databases', permission: 'database.*', icon: 'database' } },
         beforeLoad: requireServerPermission('database.*'),

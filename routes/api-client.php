@@ -18,6 +18,8 @@ use Pterodactyl\Http\Controllers\Api\Client\Servers\DatabaseController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\FileController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\FileUploadController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\LogController;
+use Pterodactyl\Http\Controllers\Api\Client\Servers\MinecraftContentController;
+use Pterodactyl\Http\Controllers\Api\Client\Servers\MinecraftContentProfileController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\MinecraftPropertiesController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\NetworkAllocationController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\PowerController;
@@ -101,6 +103,17 @@ Route::group([
     Route::get('/resources', ResourceUtilizationController::class)->name('api:client:server.resources');
     Route::get('/properties', [MinecraftPropertiesController::class, 'show']);
     Route::put('/properties', [MinecraftPropertiesController::class, 'update']);
+    Route::get('/minecraft-profile', [MinecraftContentProfileController::class, 'show']);
+    Route::put('/minecraft-profile', [MinecraftContentProfileController::class, 'update']);
+    Route::delete('/minecraft-profile', [MinecraftContentProfileController::class, 'destroy']);
+    Route::prefix('/minecraft-content/{type}')->where(['type' => 'plugin|mod'])->group(function (): void {
+        Route::get('/catalog', [MinecraftContentController::class, 'search']);
+        Route::get('/projects/{project}', [MinecraftContentController::class, 'versions']);
+        Route::get('/projects/{project}/versions/{version}', [MinecraftContentController::class, 'release']);
+        Route::get('/installed', [MinecraftContentController::class, 'installed']);
+        Route::post('/install', [MinecraftContentController::class, 'install']);
+        Route::delete('/installed/{id}', [MinecraftContentController::class, 'remove']);
+    });
     Route::get('/logs', LogController::class)->name('api:client:server.logs');
     Route::get('/extension-progress/{extension}/{job}', [ExtensionProgressController::class, 'server'])->where('extension', '[a-z][a-z0-9-]{0,47}')->whereUuid('job')->name('api:client:server.extension-progress');
     Route::get('/activity', Client\Servers\ActivityLogController::class)->name('api:client:server.activity');

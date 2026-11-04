@@ -52,5 +52,26 @@ describe('Java properties editing', () => {
         expect(validateProperty(find('online-mode'), 'maybe')).toBeTruthy();
         expect(validateProperty(find('motd'), 'line\nbreak')).toBeTruthy();
         expect(validateProperty(find('difficulty'), 'hard')).toBeNull();
+        expect(validateProperty(find('view-distance'), '2')).toMatch(/from 3/);
+        expect(validateProperty(find('entity-broadcast-range-percentage'), '1001')).toBeTruthy();
+        expect(validateProperty(find('op-permission-level'), '5')).toBeTruthy();
+        expect(validateProperty(find('pause-when-empty-seconds'), '-1')).toBeNull();
+    });
+
+    it('exposes common Java settings while leaving version-specific and secret keys in the raw file', () => {
+        const keys = new Set(PROPERTY_DEFINITIONS.map(({ key }) => key));
+
+        expect(keys.size).toBeGreaterThan(40);
+        for (const key of ['enable-status', 'level-name', 'enable-query', 'enforce-secure-profile', 'max-tick-time']) {
+            expect(keys.has(key)).toBe(true);
+        }
+
+        expect(keys.has('management-server-secret')).toBe(false);
+        expect(keys.has('rcon.password')).toBe(false);
+        const content = '# keep formatting\r\nmanagement-server-secret=private\r\nmax-tick-time = 60000\r\n';
+
+        expect(applyPropertyChanges(content, { 'max-tick-time': '30000' })).toBe(
+            '# keep formatting\r\nmanagement-server-secret=private\r\nmax-tick-time = 30000\r\n'
+        );
     });
 });

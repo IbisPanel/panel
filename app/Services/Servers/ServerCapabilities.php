@@ -34,7 +34,24 @@ final class ServerCapabilities
     {
         $server->loadMissing('egg.tags');
 
-        return $server->egg === null ? [] : $this->forEgg($server->egg);
+        if ($server->egg === null) {
+            return [];
+        }
+
+        $capabilities = $this->forEgg($server->egg);
+        if (! in_array(self::MINECRAFT_JAVA, $capabilities, true) || ! $server->exists) {
+            return $capabilities;
+        }
+
+        $profile = app(MinecraftContentProfile::class)->forServer($server);
+        $type = $profile === null ? null : MinecraftContentProfile::typeFor($profile['software']);
+        if ($type === 'plugin') {
+            $capabilities[] = self::MINECRAFT_PLUGINS;
+        } elseif ($type === 'mod') {
+            $capabilities[] = self::MINECRAFT_MODS;
+        }
+
+        return $capabilities;
     }
 
     /** @return list<string> */
@@ -53,11 +70,6 @@ final class ServerCapabilities
             $capabilities[] = self::MINECRAFT_JAVA;
             if ($propertiesPath !== null) {
                 $capabilities[] = self::MINECRAFT_PROPERTIES;
-            }
-            foreach ([self::MINECRAFT_PLUGINS, self::MINECRAFT_MODS] as $capability) {
-                if (isset($features[$capability])) {
-                    $capabilities[] = $capability;
-                }
             }
         }
 

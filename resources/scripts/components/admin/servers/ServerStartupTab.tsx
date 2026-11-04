@@ -24,6 +24,7 @@ import { TextInput } from '@/components/form/controls';
 import { ServerError } from '@/components/elements/ScreenBlock';
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { relationshipData } from '@/api/relationships';
+import MinecraftProfileForm from '@/components/admin/servers/MinecraftProfileForm';
 
 interface Props {
     server: AdminServer;
@@ -373,5 +374,10 @@ export default function ServerStartupTab() {
         return <ServerError message='Access to this resource is not allowed due to the current installation state.' />;
     }
 
-    return <ServerStartupTabContent key={server.attributes.id} server={server} />;
+    return (
+        <>
+            <ServerStartupTabContent key={server.attributes.id} server={server} />
+            <MinecraftProfileForm uuid={server.attributes.uuid} />
+        </>
+    );
 }

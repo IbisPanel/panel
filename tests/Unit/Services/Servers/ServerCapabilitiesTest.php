@@ -10,6 +10,9 @@ use Pterodactyl\Models\Egg;
 use Pterodactyl\Models\Server;
 use Pterodactyl\Models\Tag;
 use Pterodactyl\Services\Servers\ServerCapabilities;
+use Pterodactyl\Tests\TestCase;
+
+uses(TestCase::class);
 
 function egg(array $tags, array $features, string $name = 'Unknown'): Egg
 {
@@ -42,7 +45,7 @@ test('unknown egg and display names confer no capabilities', function (): void {
         ->and($resolver->forEgg(egg(['minecraft'], [], 'Paper')))->toBe([]);
 });
 
-test('explicit java features require the minecraft tag and omit unrelated tools', function (): void {
+test('explicit java features require the minecraft tag and content tools require a server profile', function (): void {
     $resolver = new ServerCapabilities;
     $features = ['minecraft.java', 'minecraft.properties', 'minecraft.plugins'];
 
@@ -50,7 +53,6 @@ test('explicit java features require the minecraft tag and omit unrelated tools'
         ->and($resolver->forEgg(propertiesEgg(['minecraft'], $features)))->toBe([
             ServerCapabilities::MINECRAFT_JAVA,
             ServerCapabilities::MINECRAFT_PROPERTIES,
-            ServerCapabilities::MINECRAFT_PLUGINS,
         ]);
 });
 
@@ -85,11 +87,12 @@ test('backend guard denies unsupported operations', function (): void {
         ->toThrow(AuthorizationException::class);
 });
 
-test('backend guard permits an explicitly supported operation', function (): void {
+test('backend guard permits an explicitly supported Java operation', function (): void {
     $resolver = new ServerCapabilities;
     $server = server(egg(['minecraft'], ['minecraft.java', 'minecraft.plugins']));
 
-    $resolver->require($server, ServerCapabilities::MINECRAFT_PLUGINS);
+    $resolver->require($server, ServerCapabilities::MINECRAFT_JAVA);
 
-    expect($resolver->supports($server, ServerCapabilities::MINECRAFT_PLUGINS))->toBeTrue();
+    expect($resolver->supports($server, ServerCapabilities::MINECRAFT_JAVA))->toBeTrue()
+        ->and($resolver->supports($server, ServerCapabilities::MINECRAFT_PLUGINS))->toBeFalse();
 });

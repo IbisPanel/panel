@@ -77,6 +77,7 @@ class PterodactylDocumentation
         'mount_id' => ['integer', 'The mount ID.', 1],
         'node' => ['integer', 'The node ID.', 1],
         'node_id' => ['integer', 'The node ID.', 1],
+        'project' => ['string', 'The Modrinth project identifier.', 'Vebnzrzj'],
         'schedule' => ['integer', 'The schedule ID.', 1],
         'schedule_id' => ['integer', 'The schedule ID.', 1],
         'server' => ['string', 'The server UUID.', 'd3aac109-e5a0-4331-b03e-3454f7e02bbe'],
@@ -86,10 +87,12 @@ class PterodactylDocumentation
         'subuser' => ['integer', 'The subuser ID.', 1],
         'task' => ['integer', 'The task ID.', 1],
         'task_id' => ['integer', 'The task ID.', 1],
+        'type' => ['string', 'The Minecraft content type (plugin or mod).', 'plugin'],
         'user' => ['integer', 'The user ID.', 1],
         'user_id' => ['integer', 'The user ID.', 1],
         'variable' => ['integer', 'The variable ID.', 1],
         'variable_id' => ['integer', 'The variable ID.', 1],
+        'version' => ['string', 'The Modrinth release identifier.', 'b0mk8uS6'],
     ];
 
     private const array FIELD_DESCRIPTIONS = [
