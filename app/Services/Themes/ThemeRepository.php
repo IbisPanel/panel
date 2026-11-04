@@ -21,8 +21,8 @@ class ThemeRepository
     /** The built-in theme every chain ends in. */
     public const string CLASSIC = 'classic';
 
-    /** Classic's light tokens are unaudited, so it only offers its dark scheme. */
-    public const array CLASSIC_SCHEMES = ['dark'];
+    /** The first-party classic theme supports both branded schemes. */
+    public const array CLASSIC_SCHEMES = ['dark', 'light'];
 
     /** The `settings` row naming the active theme; without it classic is active. */
     public const string SETTING = 'pterodactyl:theme';

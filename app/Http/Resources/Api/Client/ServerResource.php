@@ -16,6 +16,7 @@ use Pterodactyl\Models\Egg;
 use Pterodactyl\Models\EggVariable;
 use Pterodactyl\Models\Server;
 use Pterodactyl\Models\Subuser;
+use Pterodactyl\Services\Appearance\AppearanceSettings;
 use Pterodactyl\Services\Servers\MinecraftPropertiesFile;
 use Pterodactyl\Services\Servers\ServerCapabilities;
 use UnexpectedValueException;
@@ -35,6 +36,7 @@ use UnexpectedValueException;
 #[ResponseField('capabilities', schema: ['type' => 'array', 'items' => ['type' => 'string'], 'example' => ['minecraft.java', 'minecraft.plugins']])]
 #[ResponseField('properties_file', 'string', nullable: true, example: '/server.properties')]
 #[ResponseField('region', nullable: true, schema: ['type' => 'object', 'properties' => ['country_code' => ['type' => 'string', 'nullable' => true], 'name' => ['type' => 'string', 'nullable' => true], 'label' => ['type' => 'string', 'nullable' => true]]])]
+#[ResponseField('banner_url', 'string', nullable: true, example: '/storage/appearance/example.webp')]
 class ServerResource extends ClientResource
 {
     protected array $eagerLoads = ['egg.variables', 'egg.configFrom', 'egg.tags', 'serverVariables', 'node', 'transfer', 'subusers', 'allocation'];
@@ -80,6 +82,7 @@ class ServerResource extends ClientResource
                 'name' => $server->node->location->region_name,
                 'label' => $server->node->location->display_label,
             ] : null,
+            'banner_url' => app(AppearanceSettings::class)->bannerFor($server),
             'is_node_under_maintenance' => $server->node->isUnderMaintenance(),
             'sftp_details' => [
                 'ip' => $server->node->fqdn,

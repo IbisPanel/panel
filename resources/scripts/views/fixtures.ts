@@ -13,6 +13,7 @@ export interface TestServerOptions {
     eggTags?: string[];
     capabilities?: string[];
     propertiesFile?: string | null;
+    bannerUrl?: string | null;
 }
 
 /** A server payload for fixtures and tests. */
@@ -32,6 +33,7 @@ export function createTestServer(options: TestServerOptions = {}): Server {
             name: options.name ?? 'Test server',
             node: 'Test node',
             region: null,
+            banner_url: options.bannerUrl ?? null,
             is_node_under_maintenance: false,
             sftp_details: { ip: '127.0.0.1', port: 2022 },
             description: null,

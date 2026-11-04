@@ -17,6 +17,147 @@
     --border: #315064;
 }
 
+.light {
+    --theme-color: #eff6f8;
+    --background: #eff6f8;
+    --foreground: #112c3b;
+    --card: #ffffff;
+    --card-foreground: #112c3b;
+    --popover: #e3f1f3;
+    --popover-foreground: #112c3b;
+    --muted: #e8f0f2;
+    --muted-foreground: #466372;
+    --border: #b8cdd3;
+    --secondary: #deebee;
+    --secondary-foreground: #112c3b;
+}
+
+.dark {
+    --accent: var(--ibis-accent, #00e5ec);
+    --ring: var(--ibis-accent, #00e5ec);
+    --primary: var(--ibis-accent, #00e5ec);
+}
+.light {
+    --primary: color-mix(in srgb, var(--ibis-accent, #00e5ec) 45%, #002837);
+    --accent: var(--primary);
+    --accent-foreground: #fff;
+    --ring: var(--primary);
+    --primary-foreground: #fff;
+}
+
+.ibis-auth-logo-light {
+    display: none;
+}
+.light .ibis-auth-logo-dark {
+    display: none;
+}
+.light .ibis-auth-logo-light {
+    display: block;
+}
+
+body:has(.ibis-auth-mark) {
+    background-image: linear-gradient(rgb(3 20 38 / 0.72), rgb(3 20 38 / 0.84)), var(--ibis-login-background);
+    background-size: cover;
+    background-position: center;
+}
+.light body:has(.ibis-auth-mark) {
+    background-image: linear-gradient(rgb(239 246 248 / 0.82), rgb(239 246 248 / 0.9)), var(--ibis-login-background);
+}
+
+body[data-ibis-glass='on'] .ibis-server-row,
+body[data-ibis-glass='on'] .ibis-appearance-preview {
+    background: color-mix(in srgb, var(--card) 86%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 80%, white 20%);
+    backdrop-filter: blur(9px);
+}
+
+.ibis-server-row[data-appearance-layout='premium'],
+.ibis-server-row[data-appearance-layout='banner'] {
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    padding: 1.1rem 1.25rem;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 0.08);
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+}
+.ibis-server-status {
+    display: none;
+}
+.ibis-server-row[data-appearance-layout='premium'] .ibis-server-status,
+.ibis-server-row[data-appearance-layout='banner'] .ibis-server-status {
+    display: inline-flex;
+    margin-top: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted-foreground);
+}
+.ibis-server-row[data-status='success'] .ibis-server-status {
+    color: var(--success);
+}
+.ibis-server-row[data-status='danger'] .ibis-server-status {
+    color: var(--destructive);
+}
+.ibis-server-row[data-appearance-layout='premium'] .ibis-server-title,
+.ibis-server-row[data-appearance-layout='banner'] .ibis-server-title {
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+.ibis-server-row[data-appearance-layout='premium'] .ibis-server-description,
+.ibis-server-row[data-appearance-layout='banner'] .ibis-server-description {
+    margin-top: 0.25rem;
+}
+.ibis-server-row[data-appearance-layout='premium']:hover,
+.ibis-server-row[data-appearance-layout='banner']:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: 0 18px 34px rgb(0 0 0 / 0.15);
+}
+.ibis-server-row[data-appearance-layout='banner'] {
+    padding: 0 1.25rem 1.25rem;
+}
+.ibis-server-banner {
+    height: clamp(6rem, 12vw, 10rem);
+    margin: 0 -1.25rem;
+    background: linear-gradient(125deg, #0d2940, #164764 55%, #0b253b);
+    background-position: center;
+    background-size: cover;
+}
+.ibis-appearance-preview[data-preview-mode='dark'] {
+    background: #0d2940;
+    color: #edf7fb;
+}
+.ibis-appearance-preview[data-preview-mode='light'] {
+    background: #fff;
+    color: #112c3b;
+}
+.ibis-appearance-preview span[style*='background'] {
+    color: #031426;
+}
+.ibis-appearance-banner {
+    background-image: linear-gradient(120deg, #0c2940, #23566d);
+}
+@media (max-width: 639px) {
+    .ibis-server-row[data-appearance-layout='banner'] {
+        padding-bottom: 1rem;
+    }
+    .ibis-server-banner {
+        height: 6rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ibis-server-row {
+        transition: none !important;
+    }
+    .ibis-server-row:hover {
+        transform: none !important;
+    }
+}
+
 /* The supplied wordmark has light lettering; give it a deliberate navy plaque in light themes. */
 .light #logo img,
 .light .ibis-auth-mark {

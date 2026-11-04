@@ -1,6 +1,7 @@
 import { Layers, LogOut, Moon, Sun, UserCog } from 'lucide-react';
 import { Avatar, DropdownMenu, Icon, PanelLink, SpinnerOverlay, Tooltip } from '@/sdk';
 import { Main, Slot, View, type AppLayoutLink, type AppLayoutModel, type ViewProps } from '@/sdk/theme';
+import { panelAppearance } from '../appearance';
 
 const navItemClass = [
     'flex h-full shrink-0 items-center px-3 sm:px-6 no-underline text-muted-foreground cursor-pointer',
@@ -55,6 +56,9 @@ function SchemeMenu({
 }
 
 function NavigationBar({ model }: { model: AppLayoutModel }) {
+    const appearance = panelAppearance();
+    const navLogo = model.scheme === 'light' ? appearance.assets?.nav_logo_light : appearance.assets?.nav_logo;
+
     return (
         <div className='w-full bg-background shadow-md overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden'>
             <SpinnerOverlay visible={model.signingOut} />
@@ -64,7 +68,11 @@ function NavigationBar({ model }: { model: AppLayoutModel }) {
                         destination={{ to: '/' }}
                         className='flex items-center gap-2 truncate text-xl sm:text-2xl font-header font-medium px-4 no-underline text-foreground hover:text-accent transition-colors duration-150'
                     >
-                        <img src='/brand/ibis-icon-192.png' alt='' className='h-8 w-8 shrink-0 object-contain' />
+                        <img
+                            src={navLogo ?? '/brand/ibis-icon-192.png'}
+                            alt=''
+                            className='h-8 w-8 shrink-0 object-contain'
+                        />
                         <span className='truncate'>{model.brand.name}</span>
                     </PanelLink>
                 </div>

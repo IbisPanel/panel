@@ -15,6 +15,7 @@ import {
     Switch,
 } from '@/sdk';
 import { Slot, View, type ServerListItem, type ServerListModel, type UiTone, type ViewProps } from '@/sdk/theme';
+import { panelAppearance } from '../appearance';
 
 /** Running is good, starting and stopping are on their way, and anything else is down. */
 function status({ state }: ServerListItem): UiTone {
@@ -25,16 +26,33 @@ function status({ state }: ServerListItem): UiTone {
     return state.power === 'running' ? 'success' : 'warning';
 }
 
-function ServerRow({ item, className }: { item: ServerListItem; className?: string }) {
+function ServerRow({
+    item,
+    className,
+    layout,
+}: {
+    item: ServerListItem;
+    className?: string;
+    layout: 'compact' | 'premium' | 'banner';
+}) {
     const { server } = item;
+    const banner = server.attributes.banner_url;
 
     return (
         <ListRow
             destination={{ to: '/server/$id', params: { id: item.identifier } }}
             aria-label={item.name}
             status={status(item)}
-            className={cn('grid grid-cols-12 gap-4', className)}
+            className={cn('ibis-server-row grid grid-cols-12 gap-4', className)}
+            data-appearance-layout={layout}
         >
+            {layout === 'banner' && (
+                <div
+                    className='ibis-server-banner col-span-12'
+                    style={banner ? { backgroundImage: `url("${banner}")` } : undefined}
+                    aria-hidden
+                />
+            )}
             <Slot name='dashboard.serverRow.before' data={server} />
             <div className='col-span-12'>
                 <View name='dashboard.serverCard' server={server} />
@@ -71,6 +89,7 @@ function NoServers({ model }: { model: ServerListModel }) {
 }
 
 export default function ServerList({ model, className }: ViewProps<'dashboard.serverList'>) {
+    const layout = panelAppearance().card_layout ?? 'compact';
     const others = model.scope === 'others';
     const { pagination } = model;
 
@@ -111,7 +130,12 @@ export default function ServerList({ model, className }: ViewProps<'dashboard.se
                     {({ items }) =>
                         items.length > 0 ? (
                             items.map((item, index) => (
-                                <ServerRow key={item.uuid} item={item} className={index > 0 ? 'mt-2' : undefined} />
+                                <ServerRow
+                                    key={item.uuid}
+                                    item={item}
+                                    layout={layout}
+                                    className={index > 0 ? 'mt-2' : undefined}
+                                />
                             ))
                         ) : (
                             <NoServers model={model} />

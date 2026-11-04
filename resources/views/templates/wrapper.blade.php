@@ -2,7 +2,7 @@
 {{-- The theme's scheme class, id and setting attributes (ThemeDocument::htmlAttributes); values are escaped here. --}}
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @foreach ($theme->htmlAttributes() as $attribute => $value){{ $attribute }}="{{ $value }}" @endforeach>
     <head>
-        <title>{{ config('app.name', 'IbisPanel') }}</title>
+        <title>{{ $siteConfiguration['name'] ?? config('app.name', 'IbisPanel') }}</title>
 
         @section('meta')
             <meta charset="utf-8">
@@ -13,16 +13,16 @@
             {{-- An extension that registers one of these elements (registerHeadTags)
                  replaces the panel's default instead of adding a second one. --}}
             @unless ($extensionHead->replaces('link', 'apple-touch-icon'))
-                <link rel="apple-touch-icon" sizes="192x192" href="/brand/ibis-icon-192.png">
+                <link rel="apple-touch-icon" href="{{ $appearance['assets']['favicon'] }}">
             @endunless
             @unless ($extensionHead->replaces('link', 'icon'))
-                <link rel="icon" type="image/png" href="/brand/ibis-icon-32.png" sizes="32x32">
+                <link rel="icon" href="{{ $appearance['assets']['favicon'] }}">
             @endunless
             @unless ($extensionHead->replaces('link', 'manifest'))
-                <link rel="manifest" href="/brand/manifest.json">
+                <link rel="manifest" href="/appearance/manifest.webmanifest">
             @endunless
             @unless ($extensionHead->replaces('link', 'shortcut icon'))
-                <link rel="shortcut icon" type="image/png" href="/brand/ibis-icon-32.png">
+                <link rel="shortcut icon" href="{{ $appearance['assets']['favicon'] }}">
             @endunless
             {{-- data-theme-token: the SPA keeps this tag equal to the --theme-color token.
                  A theme-color registered by an extension is left exactly as rendered. --}}
@@ -62,6 +62,7 @@
 
         {{-- Setting tokens, escaped by their settings (ThemeSetting::tokenValue), so they print as is. --}}
         <style id="theme-settings">{!! $theme->style() !!}</style>
+        <style id="ibis-appearance">:root:root{--ibis-accent:{{ $appearance['accent'] }};--ibis-login-background:{{ $appearance['assets']['login_background'] ? 'url('.$appearance['assets']['login_background'].')' : 'none' }};}</style>
 
         @yield('assets')
         {!! $asset->css($asset::STYLESHEET_ENTRY) !!}
@@ -77,7 +78,7 @@
             <link rel="modulepreload" href="{{ $entry }}">
         @endforeach
     </head>
-    <body class="{{ $css['body'] ?? 'bg-background' }}">
+    <body class="{{ $css['body'] ?? 'bg-background' }}" data-ibis-card-layout="{{ $appearance['card_layout'] }}" data-ibis-glass="{{ $appearance['glass'] ? 'on' : 'off' }}">
         @section('content')
             <div id="ibis-boot-loader" role="status" aria-label="Loading IbisPanel">
                 @if (!empty($siteConfiguration['loader']['url']))

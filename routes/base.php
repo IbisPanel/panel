@@ -7,7 +7,19 @@ use Pterodactyl\Http\Controllers\Base\ExtensionFileController;
 use Pterodactyl\Http\Controllers\Base\IndexController;
 use Pterodactyl\Http\Controllers\Base\LocaleController;
 use Pterodactyl\Http\Middleware\RequireTwoFactorAuthentication;
+use Pterodactyl\Services\Appearance\AppearanceSettings;
 use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
+
+Route::get('/appearance/manifest.webmanifest', function (AppearanceSettings $appearance) {
+    return response()->json([
+        'name' => config('app.name', 'IbisPanel'),
+        'short_name' => config('app.name', 'IbisPanel'),
+        'icons' => [$appearance->manifestIcon()],
+        'display' => 'standalone',
+        'background_color' => '#031426',
+        'theme_color' => $appearance->get('accent'),
+    ])->header('Content-Type', 'application/manifest+json')->header('Cache-Control', 'no-cache');
+})->withoutMiddleware(['web', 'auth.session', 'auth', RequireTwoFactorAuthentication::class]);
 
 Route::get('/', [IndexController::class, 'index'])->name('index')->fallback();
 Route::get('/account', [IndexController::class, 'index'])

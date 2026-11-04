@@ -7,6 +7,7 @@ namespace Pterodactyl\Services\Themes;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
+use Pterodactyl\Services\Appearance\AppearanceSettings;
 use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
 use Pterodactyl\Services\Extensions\ExtensionManifest;
 use Pterodactyl\Services\Extensions\ExtensionRepository;
@@ -36,6 +37,7 @@ class ThemeResolver
         private readonly ThemeRepository $themes,
         private readonly ExtensionRepository $extensions,
         private readonly ExtensionAssetPublisher $assets,
+        private readonly AppearanceSettings $appearance,
     ) {
         $this->documents = new WeakMap;
     }
@@ -71,7 +73,7 @@ class ThemeResolver
             settings: $settings,
             tokens: $tokens,
             attributes: $attributes,
-            scheme: in_array($preference, $schemes, true) ? $preference : $schemes[0],
+            scheme: in_array($preference, $schemes, true) ? $preference : (in_array($this->appearance->get('default_mode'), $schemes, true) ? $this->appearance->get('default_mode') : $schemes[0]),
             schemes: $schemes,
             systemScheme: $preference === 'system' && count($schemes) > 1,
             safeMode: $safeMode,

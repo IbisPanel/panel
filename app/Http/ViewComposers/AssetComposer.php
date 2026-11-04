@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Pterodactyl\Http\Controllers\Api\Admin\Settings\LoaderController;
+use Pterodactyl\Services\Appearance\AppearanceSettings;
 use Pterodactyl\Services\Extensions\ExtensionHeadTags;
 use Pterodactyl\Services\Extensions\ExtensionRepository;
 use Pterodactyl\Services\Helpers\AssetHashService;
@@ -25,6 +26,7 @@ class AssetComposer
         private readonly ExtensionHeadTags $extensionHeadTags,
         private readonly ThemeResolver $themes,
         private readonly Request $request,
+        private readonly AppearanceSettings $appearance,
     ) {}
 
     /**
@@ -38,8 +40,10 @@ class AssetComposer
         // Rendered lazily by the layout; resolving the tags never throws.
         $view->with('extensionHead', $this->extensionHeadTags);
         $view->with('theme', $theme);
+        $view->with('appearance', $this->appearance->publicValues());
         $view->with('siteConfiguration', [
             'name' => config('app.name', 'IbisPanel'),
+            'appearance' => $this->appearance->publicValues(),
             'locale' => config('app.locale', 'en'),
             'loader' => ['url' => LoaderController::url()],
             'recaptcha' => [

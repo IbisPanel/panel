@@ -1372,6 +1372,7 @@ export type ClientServerAttributes = {
         name?: string | null;
         label?: string | null;
     } | null;
+    banner_url: string | null;
     is_node_under_maintenance: boolean;
     sftp_details: {
         ip: string;
@@ -2588,6 +2589,38 @@ export type AdminUpdateGeneralSettingsRequest = {
 
 export type AdminUploadLoaderRequest = {
     image: string;
+};
+
+export type AdminUpdateAppearanceSettingsRequest = {
+    /**
+     * Must be at least 1 character. Must not be greater than 100 characters.
+     */
+    company_name: string;
+    /**
+     * Must match the regex /^#[0-9a-fA-F]{6}$/.
+     */
+    accent: string;
+    default_mode: string;
+    card_layout: string;
+    glass: boolean;
+    banners_enabled: boolean;
+};
+
+export type AdminUploadAppearanceImageRequest = {
+    slot: string;
+    /**
+     * This field is required when <code>slot</code> is <code>egg_banner</code> or <code>server_banner</code>. Must be at least 1.
+     */
+    target_id?: number | null;
+    image: string;
+};
+
+export type AdminResetAppearanceImageRequest = {
+    slot: string;
+    /**
+     * This field is required when <code>slot</code> is <code>egg_banner</code> or <code>server_banner</code>. Must be at least 1.
+     */
+    target_id?: number | null;
 };
 
 export type AdminUpdateMailSettingsRequest = {
@@ -4102,6 +4135,37 @@ export type AdminUploadLoaderResponseBody = {
 
 export type AdminResetLoaderResponseBody = {
     url?: string | null;
+};
+
+export type AdminGetAppearanceSettingsResponseBody = {
+    company_name?: string;
+    accent?: string;
+    default_mode?: string;
+    card_layout?: string;
+    glass?: boolean;
+    banners_enabled?: boolean;
+};
+
+export type AdminUpdateAppearanceSettingsResponseBody = {
+    company_name?: string;
+    accent?: string;
+    default_mode?: string;
+    card_layout?: string;
+    glass?: boolean;
+    banners_enabled?: boolean;
+};
+
+export type AdminResetAppearanceDefaultsResponseBody = {
+    card_layout?: string;
+    default_mode?: string;
+};
+
+export type AdminUploadAppearanceImageResponseBody = {
+    company_name?: string;
+};
+
+export type AdminResetAppearanceImageResponseBody = {
+    company_name?: string;
 };
 
 export type ApplicationGetNodeConfigurationResponseBody = {
@@ -10657,6 +10721,143 @@ export type AdminUploadLoaderResponses = {
 };
 
 export type AdminUploadLoaderResponse = AdminUploadLoaderResponses[keyof AdminUploadLoaderResponses];
+
+export type AdminGetAppearanceSettingsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/admin/settings/appearance';
+};
+
+export type AdminGetAppearanceSettingsErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+};
+
+export type AdminGetAppearanceSettingsError = AdminGetAppearanceSettingsErrors[keyof AdminGetAppearanceSettingsErrors];
+
+export type AdminGetAppearanceSettingsResponses = {
+    /**
+     * Appearance returned, including asset and banner maps.
+     */
+    200: AdminGetAppearanceSettingsResponseBody;
+};
+
+export type AdminGetAppearanceSettingsResponse = AdminGetAppearanceSettingsResponses[keyof AdminGetAppearanceSettingsResponses];
+
+export type AdminUpdateAppearanceSettingsData = {
+    body: AdminUpdateAppearanceSettingsRequest;
+    path?: never;
+    query?: never;
+    url: '/api/admin/settings/appearance';
+};
+
+export type AdminUpdateAppearanceSettingsErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+    /**
+     * The submitted data is invalid.
+     */
+    422: ValidationErrorEnvelope;
+};
+
+export type AdminUpdateAppearanceSettingsError = AdminUpdateAppearanceSettingsErrors[keyof AdminUpdateAppearanceSettingsErrors];
+
+export type AdminUpdateAppearanceSettingsResponses = {
+    /**
+     * Appearance updated, including asset and banner maps.
+     */
+    200: AdminUpdateAppearanceSettingsResponseBody;
+};
+
+export type AdminUpdateAppearanceSettingsResponse = AdminUpdateAppearanceSettingsResponses[keyof AdminUpdateAppearanceSettingsResponses];
+
+export type AdminResetAppearanceDefaultsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/admin/settings/appearance/reset';
+};
+
+export type AdminResetAppearanceDefaultsErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+};
+
+export type AdminResetAppearanceDefaultsError = AdminResetAppearanceDefaultsErrors[keyof AdminResetAppearanceDefaultsErrors];
+
+export type AdminResetAppearanceDefaultsResponses = {
+    /**
+     * Defaults restored.
+     */
+    200: AdminResetAppearanceDefaultsResponseBody;
+};
+
+export type AdminResetAppearanceDefaultsResponse = AdminResetAppearanceDefaultsResponses[keyof AdminResetAppearanceDefaultsResponses];
+
+export type AdminResetAppearanceImageData = {
+    body: AdminResetAppearanceImageRequest;
+    path?: never;
+    query?: never;
+    url: '/api/admin/settings/appearance/image';
+};
+
+export type AdminResetAppearanceImageErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+    /**
+     * The submitted data is invalid.
+     */
+    422: ValidationErrorEnvelope;
+};
+
+export type AdminResetAppearanceImageError = AdminResetAppearanceImageErrors[keyof AdminResetAppearanceImageErrors];
+
+export type AdminResetAppearanceImageResponses = {
+    /**
+     * Image restored; the response also includes the updated asset and banner maps.
+     */
+    200: AdminResetAppearanceImageResponseBody;
+};
+
+export type AdminResetAppearanceImageResponse = AdminResetAppearanceImageResponses[keyof AdminResetAppearanceImageResponses];
+
+export type AdminUploadAppearanceImageData = {
+    body: AdminUploadAppearanceImageRequest;
+    path?: never;
+    query?: never;
+    url: '/api/admin/settings/appearance/image';
+};
+
+export type AdminUploadAppearanceImageErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+    /**
+     * The submitted data is invalid.
+     */
+    422: ValidationErrorEnvelope;
+};
+
+export type AdminUploadAppearanceImageError = AdminUploadAppearanceImageErrors[keyof AdminUploadAppearanceImageErrors];
+
+export type AdminUploadAppearanceImageResponses = {
+    /**
+     * Image updated; the response also includes the updated asset and banner maps.
+     */
+    200: AdminUploadAppearanceImageResponseBody;
+};
+
+export type AdminUploadAppearanceImageResponse = AdminUploadAppearanceImageResponses[keyof AdminUploadAppearanceImageResponses];
 
 export type AdminUpdateMailSettingsData = {
     body?: AdminUpdateMailSettingsRequest;

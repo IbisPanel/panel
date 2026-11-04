@@ -2,6 +2,26 @@ import { Server as ServerIcon } from 'lucide-react';
 import { cn, countryName, CountryFlag, ListRow } from '@/sdk';
 import { Slot, type ViewProps } from '@/sdk/theme';
 
+function statusLabel(state: ViewProps<'dashboard.serverCard.identity'>['model']['state']): string {
+    if (state.kind === 'loading') {
+        return 'Loading';
+    }
+
+    if (state.kind === 'unavailable') {
+        return state.reason.replaceAll('-', ' ');
+    }
+
+    if (state.power === 'running') {
+        return 'Online';
+    }
+
+    if (state.power === 'offline') {
+        return 'Offline';
+    }
+
+    return state.power;
+}
+
 export default function ServerCardIdentity({ model, server, className }: ViewProps<'dashboard.serverCard.identity'>) {
     return (
         <div className={cn('flex items-center col-span-12 sm:col-span-5 lg:col-span-6', className)}>
@@ -9,8 +29,11 @@ export default function ServerCardIdentity({ model, server, className }: ViewPro
                 <ServerIcon size='1em' className='inline-block' />
             </ListRow.Icon>
             <div>
-                <ListRow.Title>{model.name}</ListRow.Title>
-                {!!model.description && <ListRow.Description>{model.description}</ListRow.Description>}
+                <ListRow.Title className='ibis-server-title'>{model.name}</ListRow.Title>
+                {!!model.description && (
+                    <ListRow.Description className='ibis-server-description'>{model.description}</ListRow.Description>
+                )}
+                <span className='ibis-server-status'>{statusLabel(model.state)}</span>
                 {server.attributes.region && (
                     <p className='text-xs text-muted-foreground'>
                         <CountryFlag code={server.attributes.region.country_code} />{' '}

@@ -42,6 +42,7 @@ use Pterodactyl\Models\Tag;
 use Pterodactyl\Models\Task;
 use Pterodactyl\Models\User;
 use Pterodactyl\Models\UserSSHKey;
+use Pterodactyl\Services\Appearance\AppearanceSettings;
 use Pterodactyl\Services\Daemon\DaemonManager;
 use Pterodactyl\Services\Servers\EnvironmentService;
 use ReflectionFunctionAbstract;
@@ -119,6 +120,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->scoped(AppearanceSettings::class);
         $this->app->singleton(DaemonManager::class);
 
         // Keys registered through setEnvironmentKey() must survive to every consumer,
