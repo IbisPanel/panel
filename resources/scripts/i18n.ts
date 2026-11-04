@@ -30,7 +30,27 @@ export function localeLoadPath(namespaces: string[]): string {
     return revision ? `${localePath}&revision=${revision}` : localePath;
 }
 
-export const initialLanguage = (): string => getBootstrapUser()?.language || getBootstrapSiteSettings()?.locale || 'en';
+// The fallback chain keeps explicit user choice ahead of the guest cookie and provider default.
+// oxlint-disable-next-line eslint/complexity
+export const initialLanguage = (): string => {
+    const settings = getBootstrapSiteSettings();
+    const appearance = settings?.appearance;
+
+    if (!appearance) {
+        return getBootstrapUser()?.language || settings?.locale || 'en';
+    }
+
+    const enabled = appearance?.enabled_languages ?? ['en'];
+    const guestCookie = document.cookie
+        .split('; ')
+        .find((part) => part.startsWith('ibis_language='))
+        ?.split('=')[1];
+    const preferred = getBootstrapUser()?.language || (appearance?.allow_language_override ? guestCookie : null);
+
+    return preferred && enabled.includes(preferred as 'en' | 'hi' | 'es')
+        ? preferred
+        : (appearance?.default_language ?? settings?.locale ?? 'en');
+};
 
 export function followCurrentUserLanguage(queryClient: QueryClient, instance: I18n = i18n): () => void {
     const currentUserHash = hashKey(currentUserQueryKey);

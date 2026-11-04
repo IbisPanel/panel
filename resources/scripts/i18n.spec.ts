@@ -27,6 +27,24 @@ beforeEach(() => {
 afterEach(() => {
     delete (window as BootstrapWindow).PterodactylUser;
     delete (window as BootstrapWindow).SiteConfiguration;
+    document.cookie = 'ibis_language=; max-age=0; path=/';
+});
+
+it('uses an allowed anonymous choice and falls back when the provider disables it', async () => {
+    const { initialLanguage } = await import('@/i18n');
+
+    (window as BootstrapWindow).SiteConfiguration = {
+        locale: 'en',
+        appearance: { default_language: 'en', enabled_languages: ['en', 'hi', 'es'], allow_language_override: true },
+    };
+    document.cookie = 'ibis_language=hi; path=/';
+    expect(initialLanguage()).toBe('hi');
+
+    (window as BootstrapWindow).SiteConfiguration = {
+        locale: 'en',
+        appearance: { default_language: 'es', enabled_languages: ['en', 'hi', 'es'], allow_language_override: false },
+    };
+    expect(initialLanguage()).toBe('es');
 });
 
 it('starts in the signed-in user language, then the site locale, then English', async () => {

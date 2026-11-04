@@ -25,14 +25,14 @@ use Pterodactyl\Services\Appearance\AppearanceSettings;
 class AppearanceController extends AdminApiController
 {
     #[Endpoint('Get appearance settings', 'Returns the first-party branding, theme, card and banner settings.')]
-    #[ScribeResponse(['company_name' => 'IbisPanel', 'accent' => '#00e5ec', 'default_mode' => 'dark', 'card_layout' => 'compact', 'glass' => false, 'banners_enabled' => true], description: 'Appearance returned, including asset and banner maps.')]
+    #[ScribeResponse(['company_name' => 'IbisPanel', 'accent' => '#00e5ec', 'default_mode' => 'legacy', 'navigation_position' => 'left', 'roundness' => 35, 'storage_unit' => 'binary', 'card_layout' => 'compact', 'glass' => false, 'banners_enabled' => true], description: 'Appearance returned, including asset and banner maps.')]
     public function show(AppearanceSettings $appearance): JsonResponse
     {
         return response()->json($appearance->adminValues());
     }
 
     #[Endpoint('Update appearance settings', 'Sets the company name, accent, default scheme, card layout, glass and banner visibility.')]
-    #[ScribeResponse(['company_name' => 'IbisPanel', 'accent' => '#00e5ec', 'default_mode' => 'dark', 'card_layout' => 'compact', 'glass' => false, 'banners_enabled' => true], description: 'Appearance updated, including asset and banner maps.')]
+    #[ScribeResponse(['company_name' => 'IbisPanel', 'accent' => '#00e5ec', 'default_mode' => 'legacy', 'navigation_position' => 'left', 'roundness' => 35, 'storage_unit' => 'binary', 'card_layout' => 'compact', 'glass' => false, 'banners_enabled' => true], description: 'Appearance updated, including asset and banner maps.')]
     public function update(Request $request, AppearanceSettings $appearance): JsonResponse
     {
         abort_if(config('pterodactyl.load_environment_only'), 403);
@@ -40,7 +40,18 @@ class AppearanceController extends AdminApiController
         $data = $request->validate([
             'company_name' => ['required', 'string', 'min:1', 'max:100'],
             'accent' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
-            'default_mode' => ['required', Rule::in(['dark', 'light'])],
+            'default_mode' => ['required', Rule::in(['system', 'oled', 'light', 'legacy'])],
+            'allow_user_override' => ['required', 'boolean'],
+            'available_modes' => ['required', 'array', 'min:1'],
+            'available_modes.*' => [Rule::in(['system', 'oled', 'light', 'legacy']), 'distinct'],
+            'navigation_position' => ['required', Rule::in(['left', 'top'])],
+            'roundness' => ['required', 'integer', 'between:0,100'],
+            'storage_unit' => ['required', Rule::in(['decimal', 'binary'])],
+            'default_language' => ['required', Rule::in(['en', 'hi', 'es'])],
+            'enabled_languages' => ['required', 'array', 'min:1'],
+            'enabled_languages.*' => [Rule::in(['en', 'hi', 'es']), 'distinct'],
+            'allow_language_override' => ['required', 'boolean'],
+            'language_suggestions' => ['required', 'boolean'],
             'card_layout' => ['required', Rule::in(['compact', 'premium', 'banner'])],
             'glass' => ['required', 'boolean'],
             'banners_enabled' => ['required', 'boolean'],
@@ -51,20 +62,26 @@ class AppearanceController extends AdminApiController
         if ($this->contrastWithNavy($data['accent']) < 4.5) {
             throw ValidationException::withMessages(['accent' => 'Choose a brighter accent for readable controls in dark mode.']);
         }
+        if (! in_array($data['default_mode'], $data['available_modes'], true)) {
+            throw ValidationException::withMessages(['available_modes' => 'Include the default appearance in the available modes.']);
+        }
+        if (! in_array($data['default_language'], $data['enabled_languages'], true)) {
+            throw ValidationException::withMessages(['enabled_languages' => 'Include the default language in the enabled languages.']);
+        }
 
         Setting::put('settings::app:name', $data['company_name']);
         config()->set('app.name', $data['company_name']);
         unset($data['company_name']);
 
         foreach ($data as $key => $value) {
-            $appearance->put($key, is_bool($value) ? ($value ? '1' : '0') : (string) $value);
+            $appearance->put($key, is_array($value) ? implode(',', $value) : (is_bool($value) ? ($value ? '1' : '0') : (string) $value));
         }
 
         return $this->show($appearance);
     }
 
     #[Endpoint('Reset appearance defaults', 'Restores theme, layout and effect defaults without deleting brand images.')]
-    #[ScribeResponse(['card_layout' => 'compact', 'default_mode' => 'dark'], description: 'Defaults restored.')]
+    #[ScribeResponse(['card_layout' => 'compact', 'default_mode' => 'legacy'], description: 'Defaults restored.')]
     public function reset(AppearanceSettings $appearance): JsonResponse
     {
         abort_if(config('pterodactyl.load_environment_only'), 403);

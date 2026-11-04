@@ -25,3 +25,15 @@ export function useExtensionTranslation(group = 'messages'): ExtensionTranslatio
 
     return { locale: i18n.language, ready, t: (key, values) => t(key, { ...values, nsSeparator: false }) };
 }
+
+/** The panel's own Laravel translation groups, with English as the i18next fallback. */
+export function usePanelTranslation(group: string): ExtensionTranslation {
+    const { t, i18n, ready } = useTranslation(group, { useSuspense: false });
+
+    return { locale: i18n.language, ready, t: (key, values) => t(key, { ...values, nsSeparator: false }) };
+}
+
+export function changeGuestLanguage(language: string): void {
+    document.cookie = `ibis_language=${language}; path=/; max-age=31536000; samesite=lax`;
+    window.location.reload();
+}

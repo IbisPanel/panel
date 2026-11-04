@@ -8,6 +8,7 @@ use Closure;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 use Pterodactyl\Models\User;
+use Pterodactyl\Services\Appearance\AppearanceSettings;
 use Symfony\Component\HttpFoundation\Response;
 
 class LanguageMiddleware
@@ -15,7 +16,7 @@ class LanguageMiddleware
     /**
      * LanguageMiddleware constructor.
      */
-    public function __construct(private readonly Application $app) {}
+    public function __construct(private readonly Application $app, private readonly AppearanceSettings $appearance) {}
 
     /**
      * Handle an incoming request and set the user's preferred language.
@@ -27,7 +28,10 @@ class LanguageMiddleware
     public function handle(Request $request, Closure $next): mixed
     {
         $user = $request->user();
-        $this->app->setLocale($user instanceof User ? $user->language : config()->string('app.locale', 'en'));
+        $enabled = explode(',', $this->appearance->get('enabled_languages') ?? AppearanceSettings::DEFAULTS['enabled_languages']);
+        $default = $this->appearance->get('default_language') ?? 'en';
+        $locale = $user instanceof User ? $user->language : ($this->appearance->get('allow_language_override') === '1' ? $request->cookie('ibis_language') : null);
+        $this->app->setLocale(in_array($locale, $enabled, true) ? $locale : $default);
 
         return $next($request);
     }

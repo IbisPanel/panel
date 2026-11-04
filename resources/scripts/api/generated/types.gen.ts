@@ -2601,6 +2601,14 @@ export type AdminUpdateAppearanceSettingsRequest = {
      */
     accent: string;
     default_mode: string;
+    allow_user_override: boolean;
+    available_modes?: Array<string>;
+    navigation_position: string;
+    /**
+     * Must be between 0 and 100.
+     */
+    roundness: number;
+    storage_unit: string;
     card_layout: string;
     glass: boolean;
     banners_enabled: boolean;
@@ -4141,6 +4149,9 @@ export type AdminGetAppearanceSettingsResponseBody = {
     company_name?: string;
     accent?: string;
     default_mode?: string;
+    navigation_position?: string;
+    roundness?: number;
+    storage_unit?: string;
     card_layout?: string;
     glass?: boolean;
     banners_enabled?: boolean;
@@ -4150,6 +4161,9 @@ export type AdminUpdateAppearanceSettingsResponseBody = {
     company_name?: string;
     accent?: string;
     default_mode?: string;
+    navigation_position?: string;
+    roundness?: number;
+    storage_unit?: string;
     card_layout?: string;
     glass?: boolean;
     banners_enabled?: boolean;

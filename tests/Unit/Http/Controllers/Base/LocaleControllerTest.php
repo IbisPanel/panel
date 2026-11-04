@@ -11,6 +11,15 @@ test('returns nested translations with frontend placeholders', function () {
     $this->getJson('/locales/locale.json?locale=en&namespace=auth')->assertOk()->assertJsonPath('en.auth.throttle', 'Too many login attempts. Please try again in {{seconds}} seconds.')->assertJsonPath('en.auth.forgot_password.label', 'Forgot Password?');
 });
 
+test('returns multiple languages and namespaces in the i18next multiload format', function (): void {
+    $this->getJson('/locales/locale.json?locale=en+hi&namespace=translation+appearance')
+        ->assertOk()
+        ->assertJsonPath('en.appearance.login_title', 'Login to Continue')
+        ->assertJsonPath('hi.appearance.login_title', 'जारी रखने के लिए लॉग इन करें');
+    $this->getJson('/locales/locale.json?locale=en+..&namespace=appearance')->assertUnprocessable();
+    $this->getJson('/locales/locale.json?locale=en&namespace=appearance+..%2Fprivate')->assertUnprocessable();
+});
+
 test('serves namespaced extension translations and rejects path traversal', function (): void {
     $directory = sys_get_temp_dir().'/ptero-locale-'.uniqid();
     \Illuminate\Support\Facades\File::ensureDirectoryExists($directory.'/en');

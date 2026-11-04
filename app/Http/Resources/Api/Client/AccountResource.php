@@ -27,6 +27,7 @@ class AccountResource extends ClientResource
             'first_name' => $this->resource->name_first,
             'last_name' => $this->resource->name_last,
             'language' => $this->resource->language,
+            'appearance_mode' => $this->resource->getAttributes()['appearance_mode'] ?? null,
         ];
     }
 }

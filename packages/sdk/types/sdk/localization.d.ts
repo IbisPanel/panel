@@ -6,3 +6,6 @@ export interface ExtensionTranslation {
 }
 /** resources/lang/<locale>/<group>.php, registered with loadExtensionTranslations(). */
 export declare function useExtensionTranslation(group?: string): ExtensionTranslation;
+/** The panel's own Laravel translation groups, with English as the i18next fallback. */
+export declare function usePanelTranslation(group: string): ExtensionTranslation;
+export declare function changeGuestLanguage(language: string): void;

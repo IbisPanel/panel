@@ -62,7 +62,7 @@
 
         {{-- Setting tokens, escaped by their settings (ThemeSetting::tokenValue), so they print as is. --}}
         <style id="theme-settings">{!! $theme->style() !!}</style>
-        <style id="ibis-appearance">:root:root{--ibis-accent:{{ $appearance['accent'] }};--ibis-login-background:{{ $appearance['assets']['login_background'] ? 'url('.$appearance['assets']['login_background'].')' : 'none' }};}</style>
+        <style id="ibis-appearance">:root:root{--ibis-accent:{{ $appearance['accent'] }};--ibis-roundness:{{ $appearance['roundness'] / 100 }};--ibis-login-background:{{ $appearance['assets']['login_background'] ? 'url('.$appearance['assets']['login_background'].')' : 'none' }};}</style>
 
         @yield('assets')
         {!! $asset->css($asset::STYLESHEET_ENTRY) !!}
@@ -78,7 +78,7 @@
             <link rel="modulepreload" href="{{ $entry }}">
         @endforeach
     </head>
-    <body class="{{ $css['body'] ?? 'bg-background' }}" data-ibis-card-layout="{{ $appearance['card_layout'] }}" data-ibis-glass="{{ $appearance['glass'] ? 'on' : 'off' }}">
+    <body class="{{ $css['body'] ?? 'bg-background' }}" data-ibis-card-layout="{{ $appearance['card_layout'] }}" data-ibis-glass="{{ $appearance['glass'] ? 'on' : 'off' }}" data-ibis-nav="{{ $appearance['navigation_position'] }}">
         @section('content')
             <div id="ibis-boot-loader" role="status" aria-label="Loading IbisPanel">
                 @if (!empty($siteConfiguration['loader']['url']))

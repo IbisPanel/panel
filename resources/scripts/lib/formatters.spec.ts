@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { bytesRatioToString, bytesToString, ip, mbToBytes } from '@/lib/formatters';
 
 describe('@/lib/formatters.ts', () => {
@@ -49,11 +49,20 @@ describe('@/lib/formatters.ts', () => {
             [0, 1_073_741_824, '0 / 1 GiB'],
             [4_194_304_000, 62_914_560_000, '3.91 / 58.59 GiB'],
             [20_971_520_000, 471_859_200_000, '19.53 / 439.45 GiB'],
-            [524_288, 2_147_483_648, '0 / 2 GiB'],
+            [524_288, 2_147_483_648, '<0.01 / 2 GiB'],
             [3_221_225_472, 2_147_483_648, '3 / 2 GiB'],
         ])('should format %d of %d bytes as "%s"', (used, total, output) => {
             expect(bytesRatioToString(used, total)).toBe(output);
         });
+    });
+
+    it('uses decimal units only for display when selected by the administrator', () => {
+        vi.stubGlobal('window', { SiteConfiguration: { appearance: { storage_unit: 'decimal' } } });
+        expect(bytesToString(1_000_000)).toBe('1 MB');
+        expect(bytesToString(1_073_741_824)).toBe('1.07 GB');
+        expect(bytesRatioToString(500_000, 1_000_000_000)).toBe('<0.01 / 1 GB');
+        vi.unstubAllGlobals();
+        expect(mbToBytes(1)).toBe(1_048_576);
     });
 
     describe('ip()', () => {

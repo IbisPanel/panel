@@ -11,9 +11,23 @@ use Illuminate\Support\Str;
 use Pterodactyl\Jobs\RevokeSftpAccessJob;
 use Pterodactyl\Models\Subuser;
 use Pterodactyl\Models\User;
+use Pterodactyl\Services\Appearance\AppearanceSettings;
 use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
+test('appearance and language preferences persist per user and respect provider controls', function (): void {
+    $user = User::factory()->create();
+    $settings = app(AppearanceSettings::class);
+    $this->actingAs($user)->putJson('/api/client/account/preferences', ['appearance_mode' => 'oled', 'language' => 'hi'])->assertNoContent();
+    $this->assertDatabaseHas('users', ['id' => $user->id, 'appearance_mode' => 'oled', 'language' => 'hi']);
+    $this->getJson('/api/client/account')->assertOk()->assertJsonPath('attributes.appearance_mode', 'oled')->assertJsonPath('attributes.language', 'hi');
+    $this->putJson('/api/client/account/preferences', ['language' => 'fr'])->assertUnprocessable();
+    $settings->put('allow_user_override', '0');
+    $this->putJson('/api/client/account/preferences', ['appearance_mode' => 'light'])->assertUnprocessable();
+    $settings->put('allow_language_override', '0');
+    $this->putJson('/api/client/account/preferences', ['language' => 'es'])->assertUnprocessable();
+    $this->assertSame('oled', $user->fresh()->appearance_mode);
+});
 test('account details are returned', function (): void {
     /** @var User $user */
     $user = User::factory()->create();

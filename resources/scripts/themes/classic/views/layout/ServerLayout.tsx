@@ -2,6 +2,7 @@ import { ExternalLink } from 'lucide-react';
 import { Icon, SubNavigation, SubNavigationLayout } from '@/sdk';
 import { Main, Slot, type NavItem, type ViewProps } from '@/sdk/theme';
 import { tabLabel } from './tabLabel';
+import { panelAppearance } from '../appearance';
 
 /** An icon in the row; it is named once the navigation collapses or moves it into the menu. */
 function AdminLinkLabel({ placement }: { placement: 'row' | 'menu' }) {
@@ -16,6 +17,10 @@ function AdminLinkLabel({ placement }: { placement: 'row' | 'menu' }) {
 }
 
 export default function ServerLayout({ model, className, children }: ViewProps<'layout.server'>) {
+    if (panelAppearance().navigation_position === 'left') {
+        return <Main>{children}</Main>;
+    }
+
     const { adminLink } = model;
     const items: readonly NavItem[] = adminLink ? [...model.nav.items, adminLink] : model.nav.items;
 

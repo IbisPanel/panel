@@ -36,6 +36,7 @@ use Pterodactyl\Traits\Helpers\AvailableLanguages;
     'name_last',
     'password',
     'language',
+    'appearance_mode',
     'use_totp',
     'totp_secret',
     'totp_authenticated_at',

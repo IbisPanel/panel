@@ -57,10 +57,16 @@ class ThemeResolver
 
         [$id, $chain] = $safeMode ? [ThemeRepository::CLASSIC, []] : $this->usable(array_filter([is_string($preview) ? $preview : null, $this->themes->active()]));
         $schemes = $this->themes->schemes($chain);
-        $preference = $request->cookie(self::SCHEME_COOKIE);
+        $mode = $this->appearance->mode($request);
+        $preference = match ($mode) {
+            'light' => 'light',
+            'system' => 'system',
+            default => 'dark',
+        };
         $styled = array_find(array_reverse($chain), fn (ExtensionManifest $theme): bool => $theme->theme?->stylesheet !== null);
         $stylesheet = $styled?->theme?->stylesheet;
         [$settings, $tokens, $attributes] = $this->settings($chain);
+        $attributes['data-ibis-mode'] = $mode;
 
         return new ThemeDocument(
             id: $id,
@@ -73,9 +79,9 @@ class ThemeResolver
             settings: $settings,
             tokens: $tokens,
             attributes: $attributes,
-            scheme: in_array($preference, $schemes, true) ? $preference : (in_array($this->appearance->get('default_mode'), $schemes, true) ? $this->appearance->get('default_mode') : $schemes[0]),
+            scheme: in_array($preference, $schemes, true) ? $preference : (in_array('dark', $schemes, true) ? 'dark' : $schemes[0]),
             schemes: $schemes,
-            systemScheme: $preference === 'system' && count($schemes) > 1,
+            systemScheme: $mode === 'system' && count($schemes) > 1,
             safeMode: $safeMode,
             preview: $preview !== null && $id === $preview,
             stylesheet: $styled === null || $stylesheet === null ? null : $this->assets->assetUrl($styled, Str::after($stylesheet, 'dist/')),

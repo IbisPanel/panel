@@ -3,7 +3,16 @@ export interface SiteSettings {
     locale: string;
     appearance?: {
         accent: string;
-        default_mode: 'dark' | 'light';
+        default_mode: 'system' | 'oled' | 'light' | 'legacy';
+        allow_user_override: boolean;
+        available_modes: ('system' | 'oled' | 'light' | 'legacy')[];
+        navigation_position: 'left' | 'top';
+        roundness: number;
+        storage_unit: 'decimal' | 'binary';
+        default_language: 'en' | 'hi' | 'es';
+        enabled_languages: ('en' | 'hi' | 'es')[];
+        allow_language_override: boolean;
+        language_suggestions: boolean;
         card_layout: 'compact' | 'premium' | 'banner';
         glass: boolean;
         banners_enabled: boolean;

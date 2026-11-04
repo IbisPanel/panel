@@ -1,6 +1,7 @@
 // The SDK's own helpers, which ./index re-exports. They live apart so the index only re-exports, and the
 // build can point an import of one SDK value at its own module (scripts/classic-sdk-imports.mjs).
-import { useCurrentUser as usePanelUser } from '@/api/account/queries';
+import { setCurrentUserQueryData, useCurrentUser as usePanelUser } from '@/api/account/queries';
+import { queryClient } from '@/api/queryClient';
 import type { UserData as SdkUser } from '@/api/account/types';
 import {
     useCurrentServer as usePanelServer,
@@ -28,6 +29,10 @@ export function useCurrentUser(): SdkUser {
 
 export function useSiteSettings(): SdkSiteSettings {
     return usePanelSettings();
+}
+
+export function updateLanguagePreference(language: string): void {
+    setCurrentUserQueryData(queryClient, { language });
 }
 
 export function useCurrentServer<TData = SdkServer>(select?: (server: SdkServer) => TData): TData | undefined {

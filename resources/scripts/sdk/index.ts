@@ -124,6 +124,7 @@ export {
     useServerPermission,
     useServerWebsocketEvent,
     useSiteSettings,
+    updateLanguagePreference,
 } from './core';
 export { usePermissions } from '@/plugins/usePermissions';
 export { useExtensionCallback as useExtensionAction } from '@/extensions/context';

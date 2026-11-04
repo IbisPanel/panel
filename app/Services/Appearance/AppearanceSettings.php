@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Pterodactyl\Services\Appearance;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Pterodactyl\Models\Server;
 use Pterodactyl\Models\Setting;
@@ -15,8 +16,17 @@ class AppearanceSettings
 
     public const array DEFAULTS = [
         'accent' => '#00e5ec',
-        'default_mode' => 'dark',
-        'card_layout' => 'compact',
+        'default_mode' => 'legacy',
+        'allow_user_override' => '1',
+        'available_modes' => 'system,oled,light,legacy',
+        'navigation_position' => 'left',
+        'roundness' => '35',
+        'storage_unit' => 'binary',
+        'default_language' => 'en',
+        'enabled_languages' => 'en,hi,es',
+        'allow_language_override' => '1',
+        'language_suggestions' => '0',
+        'card_layout' => 'premium',
         'glass' => '0',
         'banners_enabled' => '1',
     ];
@@ -32,6 +42,7 @@ class AppearanceSettings
     ];
 
     private ?array $values = null;
+
     private array $filesPresent = [];
 
     public function values(): array
@@ -49,13 +60,41 @@ class AppearanceSettings
 
     public function get(string $key): ?string
     {
+        if ($key === 'default_language') {
+            return config()->string('app.locale', 'en');
+        }
+
         return $this->values()[$key] ?? self::DEFAULTS[$key] ?? null;
     }
 
     public function put(string $key, ?string $value): void
     {
+        if ($key === 'default_language') {
+            Setting::put('settings::app:locale', $value);
+            config()->set('app.locale', $value);
+
+            return;
+        }
+
         Setting::put(self::PREFIX.$key, $value);
         $this->values[$key] = $value;
+    }
+
+    /** The browser choice is ignored when the provider disables overrides or that mode. */
+    public function mode(Request $request): string
+    {
+        $available = explode(',', $this->get('available_modes') ?? self::DEFAULTS['available_modes']);
+        $stored = $request->user()?->getAttributes()['appearance_mode'] ?? $request->cookie('ibis_appearance');
+        if ($stored === null) {
+            $previous = $request->cookie('pterodactyl_scheme');
+            $stored = $previous === 'dark' ? 'legacy' : $previous;
+        }
+        $default = $this->get('default_mode');
+        $default = $default === 'dark' ? 'legacy' : $default;
+        $choice = $this->get('allow_user_override') === '1' && is_string($stored) && in_array($stored, $available, true)
+            ? $stored : $default;
+
+        return in_array($choice, ['system', 'oled', 'light', 'legacy'], true) ? $choice : 'legacy';
     }
 
     public function asset(string $key): ?string
@@ -105,7 +144,16 @@ class AppearanceSettings
 
         return [
             'accent' => $this->get('accent'),
-            'default_mode' => $this->get('default_mode'),
+            'default_mode' => $this->get('default_mode') === 'dark' ? 'legacy' : $this->get('default_mode'),
+            'allow_user_override' => $this->get('allow_user_override') === '1',
+            'available_modes' => explode(',', $this->get('available_modes') ?? self::DEFAULTS['available_modes']),
+            'navigation_position' => $this->get('navigation_position'),
+            'roundness' => (int) $this->get('roundness'),
+            'storage_unit' => $this->get('storage_unit'),
+            'default_language' => $this->get('default_language'),
+            'enabled_languages' => explode(',', $this->get('enabled_languages') ?? self::DEFAULTS['enabled_languages']),
+            'allow_language_override' => $this->get('allow_language_override') === '1',
+            'language_suggestions' => $this->get('language_suggestions') === '1',
             'card_layout' => $this->get('card_layout'),
             'glass' => $this->get('glass') === '1',
             'banners_enabled' => $this->get('banners_enabled') === '1',

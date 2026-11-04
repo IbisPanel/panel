@@ -17,12 +17,13 @@ use Pterodactyl\Models\User;
 use Pterodactyl\Notifications\AccountCreated;
 use Pterodactyl\Rules\UserEmail;
 use Pterodactyl\Rules\Username;
+use Pterodactyl\Services\Appearance\AppearanceSettings;
 use Pterodactyl\Services\Extensions\ExtensionFields;
 use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class CreateUser implements CreatesUsers
 {
-    public function __construct(private ExtensionFields $extensions) {}
+    public function __construct(private ExtensionFields $extensions, private AppearanceSettings $appearance) {}
 
     /**
      * Rules every new password must pass, wherever it is set. The policy itself is
@@ -62,6 +63,7 @@ final readonly class CreateUser implements CreatesUsers
 
         // Blank fields take their defaults, so a blank password, spaces included, is no password at all.
         $attributes = array_filter($attributes, filled(...));
+        $attributes['language'] ??= $this->appearance->get('default_language') ?? 'en';
         $generateResetToken = ! isset($attributes['password']);
         $attributes['password'] ??= Str::random(30);
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Settings\AppearanceControllerTest;
 
 use Illuminate\Http\UploadedFile;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Pterodactyl\Models\Server;
 use Pterodactyl\Services\Appearance\AppearanceSettings;
@@ -14,14 +15,14 @@ uses(AdminApiIntegrationTestCase::class);
 
 test('appearance settings persist and reject invalid values', function (): void {
     $url = '/api/admin/settings/appearance';
-    $payload = ['company_name' => 'Ibis Hosting', 'accent' => '#20c7dc', 'default_mode' => 'light', 'card_layout' => 'banner', 'glass' => true, 'banners_enabled' => false];
+    $payload = ['company_name' => 'Ibis Hosting', 'accent' => '#20c7dc', 'default_mode' => 'light', 'allow_user_override' => true, 'available_modes' => ['system', 'oled', 'light', 'legacy'], 'navigation_position' => 'left', 'roundness' => 35, 'storage_unit' => 'binary', 'default_language' => 'en', 'enabled_languages' => ['en', 'hi', 'es'], 'allow_language_override' => true, 'language_suggestions' => false, 'card_layout' => 'banner', 'glass' => true, 'banners_enabled' => false];
     $this->putJson($url, $payload)->assertOk()->assertJsonPath('card_layout', 'banner')->assertJsonPath('company_name', 'Ibis Hosting');
     $this->assertDatabaseHas('settings', ['key' => AppearanceSettings::PREFIX.'accent', 'value' => '#20c7dc']);
     $this->putJson($url, [...$payload, 'accent' => 'url(javascript:alert(1))'])->assertUnprocessable();
     $this->putJson($url, [...$payload, 'accent' => '#000000'])->assertUnprocessable();
     $this->putJson($url, [...$payload, 'company_name' => '   '])->assertUnprocessable();
     $this->putJson($url, [...$payload, 'card_layout' => 'unapproved'])->assertUnprocessable();
-    $this->postJson($url.'/reset')->assertOk()->assertJsonPath('card_layout', 'compact');
+    $this->postJson($url.'/reset')->assertOk()->assertJsonPath('card_layout', 'premium');
 });
 
 test('image uploads are validated, scoped and restorable', function (): void {
@@ -61,4 +62,16 @@ test('non administrators cannot change appearance or upload images', function ()
     $this->getJson('/api/admin/settings/appearance')->assertForbidden();
     $this->putJson('/api/admin/settings/appearance', [])->assertForbidden();
     $this->postJson('/api/admin/settings/appearance/image', [])->assertForbidden();
+});
+
+test('appearance choice respects the provider default, legacy cookie and allowed modes', function (): void {
+    $appearance = app(AppearanceSettings::class);
+    $request = fn (array $cookies = []) => Request::create('/', 'GET', [], $cookies);
+    $this->assertSame('legacy', $appearance->mode($request()));
+    $this->assertSame('light', $appearance->mode($request(['pterodactyl_scheme' => 'light'])));
+    $this->assertSame('oled', $appearance->mode($request(['ibis_appearance' => 'oled'])));
+    $appearance->put('available_modes', 'system,light,legacy');
+    $this->assertSame('legacy', $appearance->mode($request(['ibis_appearance' => 'oled'])));
+    $appearance->put('allow_user_override', '0');
+    $this->assertSame('legacy', $appearance->mode($request(['ibis_appearance' => 'light'])));
 });

@@ -7,6 +7,8 @@ namespace Pterodactyl\Http\Controllers\Api\Client;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Knuckles\Scribe\Attributes\BodyParam;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
@@ -19,6 +21,7 @@ use Pterodactyl\Http\Requests\Api\Client\Account\UpdateEmailRequest;
 use Pterodactyl\Http\Requests\Api\Client\Account\UpdatePasswordRequest;
 use Pterodactyl\Http\Resources\Api\Client\AccountResource;
 use Pterodactyl\Models\User;
+use Pterodactyl\Services\Appearance\AppearanceSettings;
 use Throwable;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
@@ -81,6 +84,28 @@ class AccountController extends ClientApiController
     public function updatePassword(UpdatePasswordRequest $request, UpdatesUserPasswords $passwords): JsonResponse
     {
         $passwords->update($request->user(), $request->string('password')->toString());
+
+        return new JsonResponse([], Response::HTTP_NO_CONTENT);
+    }
+
+    #[Endpoint('Update account preferences', 'Saves the authenticated user appearance and language preferences.')]
+    #[ScribeResponse(status: 204, description: 'Preferences updated.')]
+    public function updatePreferences(Request $request, AppearanceSettings $appearance): JsonResponse
+    {
+        $languages = explode(',', $appearance->get('enabled_languages') ?? 'en');
+        $modes = explode(',', $appearance->get('available_modes') ?? AppearanceSettings::DEFAULTS['available_modes']);
+        $data = $request->validate([
+            'language' => ['sometimes', 'string', Rule::in($languages)],
+            'appearance_mode' => ['sometimes', 'nullable', Rule::in($modes)],
+        ]);
+        if (array_key_exists('language', $data) && $appearance->get('allow_language_override') !== '1') {
+            throw ValidationException::withMessages(['language' => 'Language selection is disabled by the administrator.']);
+        }
+        if (array_key_exists('appearance_mode', $data) && $appearance->get('allow_user_override') !== '1') {
+            throw ValidationException::withMessages(['appearance_mode' => 'Appearance selection is disabled by the administrator.']);
+        }
+
+        $request->user()->fill($data)->save();
 
         return new JsonResponse([], Response::HTTP_NO_CONTENT);
     }
