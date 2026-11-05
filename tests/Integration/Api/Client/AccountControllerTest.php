@@ -15,6 +15,76 @@ use Pterodactyl\Services\Appearance\AppearanceSettings;
 use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
+
+test('a user can update their own identity without changing ownership or privileges', function (): void {
+    $user = User::factory()->create(['root_admin' => true]);
+    $server = $this->createServerModel(['owner_id' => $user->id]);
+    $other = User::factory()->create();
+
+    $this->actingAs($user)->putJson('/api/client/account/profile', [
+        'first_name' => 'New',
+        'last_name' => 'Name',
+        'username' => 'Renamed_User',
+        'current_password' => 'password',
+    ])->assertOk()->assertJsonPath('attributes.username', 'renamed_user')
+        ->assertJsonPath('attributes.first_name', 'New');
+
+    $updated = $user->fresh();
+    expect($updated->id)->toBe($user->id)
+        ->and($updated->uuid)->toBe($user->uuid)
+        ->and($updated->root_admin)->toBeTrue()
+        ->and($server->fresh()->owner_id)->toBe($user->id)
+        ->and($other->fresh()->username)->toBe($other->username);
+    $this->getJson('/api/client/account')->assertOk()->assertJsonPath('attributes.username', 'renamed_user');
+    $this->assertActivityFor('user:account.profile-updated', $user, $user);
+});
+
+test('changing a username requires the current password before uniqueness is checked', function (): void {
+    $user = User::factory()->create();
+    $other = User::factory()->create(['username' => 'already_taken']);
+    $payload = ['first_name' => 'First', 'last_name' => 'Last', 'username' => $other->username];
+
+    $this->actingAs($user)->putJson('/api/client/account/profile', $payload)
+        ->assertBadRequest()->assertJsonPath('errors.0.code', 'InvalidPasswordProvidedException');
+    $this->putJson('/api/client/account/profile', [...$payload, 'current_password' => 'invalid'])
+        ->assertBadRequest()->assertJsonPath('errors.0.code', 'InvalidPasswordProvidedException');
+    $this->putJson('/api/client/account/profile', [...$payload, 'current_password' => 'password'])
+        ->assertUnprocessable()->assertJsonPath('errors.0.meta.rule', 'unique');
+    expect($user->fresh()->username)->toBe($user->username);
+});
+
+test('profile validation rejects malformed names and usernames without changing the account', function (): void {
+    $user = User::factory()->create();
+    $base = ['first_name' => 'Valid', 'last_name' => 'Name', 'username' => $user->username];
+
+    $this->actingAs($user)->putJson('/api/client/account/profile', [...$base, 'first_name' => ''])
+        ->assertUnprocessable();
+    $this->putJson('/api/client/account/profile', [...$base, 'username' => 'bad name', 'current_password' => 'password'])
+        ->assertUnprocessable();
+    $this->putJson('/api/client/account/profile', [...$base, 'last_name' => str_repeat('x', 192)])
+        ->assertUnprocessable();
+    expect($user->fresh()->name_first)->toBe($user->name_first)
+        ->and($user->fresh()->username)->toBe($user->username);
+});
+
+test('sound preferences are private, opt-in and validated', function (): void {
+    $user = User::factory()->create();
+    $other = User::factory()->create();
+    $preferences = ['enabled' => true, 'volume' => 48, 'started' => 'bright', 'stopped' => 'soft'];
+
+    $this->actingAs($user)->getJson('/api/client/account')->assertOk()
+        ->assertJsonPath('attributes.sound_preferences.enabled', false);
+    $this->putJson('/api/client/account/preferences', ['sound_preferences' => $preferences])->assertNoContent();
+    $this->getJson('/api/client/account')->assertOk()
+        ->assertJsonPath('attributes.sound_preferences.volume', 48);
+    expect($other->fresh()->sound_preferences)->toBeNull();
+    $this->putJson('/api/client/account/preferences', ['sound_preferences' => [...$preferences, 'volume' => 101]])
+        ->assertUnprocessable();
+    $this->putJson('/api/client/account/preferences', ['sound_preferences' => [...$preferences, 'started' => 'unknown']])
+        ->assertUnprocessable();
+    expect($user->fresh()->sound_preferences)->toBe($preferences);
+});
+
 test('appearance and language preferences persist per user and respect provider controls', function (): void {
     $user = User::factory()->create();
     $settings = app(AppearanceSettings::class);

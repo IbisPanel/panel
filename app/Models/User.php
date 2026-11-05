@@ -37,6 +37,7 @@ use Pterodactyl\Traits\Helpers\AvailableLanguages;
     'password',
     'language',
     'appearance_mode',
+    'sound_preferences',
     'use_totp',
     'totp_secret',
     'totp_authenticated_at',
@@ -65,6 +66,13 @@ class User extends Authenticatable implements Identifiable
 
     public const string RESOURCE_NAME = 'user';
 
+    public const array SOUND_DEFAULTS = [
+        'enabled' => false,
+        'volume' => 35,
+        'started' => 'soft',
+        'stopped' => 'soft',
+    ];
+
     protected $attributes = [
         'external_id' => null,
         'root_admin' => false,
@@ -82,6 +90,7 @@ class User extends Authenticatable implements Identifiable
             'root_admin' => 'boolean',
             'use_totp' => 'boolean',
             'gravatar' => 'boolean',
+            'sound_preferences' => 'array',
             'password' => 'hashed',
             'totp_authenticated_at' => 'datetime',
         ];

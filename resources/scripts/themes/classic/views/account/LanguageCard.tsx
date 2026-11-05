@@ -41,7 +41,7 @@ export default function LanguageCard() {
     };
 
     return (
-        <ContentBox className='mb-8' title={t('language')}>
+        <ContentBox className='ibis-account-language' title={t('language')}>
             <label className='block text-sm'>
                 {t('choose_language')}
                 <select

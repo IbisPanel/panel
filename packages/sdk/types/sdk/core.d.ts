@@ -8,6 +8,7 @@ export declare function cn(...classes: (string | false | null | undefined)[]): s
 export declare function useCurrentUser(): SdkUser;
 export declare function useSiteSettings(): SdkSiteSettings;
 export declare function updateLanguagePreference(language: string): void;
+export declare function updateCurrentUser(updates: Partial<SdkUser>): void;
 export declare function useCurrentServer<TData = SdkServer>(select?: (server: SdkServer) => TData): TData | undefined;
 export declare function useCurrentServerPermissions(): string[];
 /** Identity helper giving extension entrypoints full typing: `export default definePterodactylExtension({...})`. */

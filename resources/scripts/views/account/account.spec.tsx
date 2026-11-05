@@ -3,7 +3,12 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as AccountQueries from '@/api/account/queries';
+import { currentUserQueryKey } from '@/api/account/queries';
+import type { UserData } from '@/api/account/types';
+import http from '@/api/http';
 import { createExtensionTestHost, renderView, type ExtensionTestHost } from '@/sdk/testing';
+import PanelSoundsCard from '@/themes/classic/views/account/PanelSoundsCard';
+import ProfileCard from '@/themes/classic/views/account/ProfileCard';
 import { View } from '../View';
 
 const mocks = vi.hoisted(() => ({
@@ -48,6 +53,23 @@ let host: ExtensionTestHost | undefined;
 
 beforeEach(() => {
     vi.clearAllMocks();
+    (window as Window & { PterodactylUser?: object }).PterodactylUser = {
+        uuid: 'account-test-user',
+        username: 'alex',
+        email: 'alex@example.test',
+        root_admin: false,
+        use_totp: false,
+        language: 'en',
+        name_first: 'Alex',
+        name_last: 'Doe',
+        created_at: '2026-01-01T00:00:00Z',
+        updated_at: '2026-01-01T00:00:00Z',
+    };
+    (window as Window & { SiteConfiguration?: object }).SiteConfiguration = {
+        name: 'Test panel',
+        locale: 'en',
+        recaptcha: { enabled: false, siteKey: '' },
+    };
     mocks.apiKeys.mockReturnValue({ object: 'list', data: [] });
     mocks.sshKeys.mockReturnValue({ object: 'list', data: [] });
 });
@@ -56,6 +78,8 @@ afterEach(() => {
     cleanup();
     host?.dispose();
     host = undefined;
+    delete (window as Window & { PterodactylUser?: object }).PterodactylUser;
+    delete (window as Window & { SiteConfiguration?: object }).SiteConfiguration;
 });
 
 async function renderLive(children: ReactNode) {
@@ -92,6 +116,71 @@ describe('account views from fixtures', () => {
         expect(container).toHaveTextContent('Never');
         expect(within(container).getByRole('button', { name: 'Sort Description ascending' })).toBeInTheDocument();
         unmount();
+    });
+});
+
+const accountUser: UserData = {
+    uuid: 'profile-user',
+    username: 'alex',
+    firstName: 'Alex',
+    lastName: 'Doe',
+    email: 'alex@example.test',
+    language: 'en',
+    rootAdmin: false,
+    useTotp: false,
+    createdAt: new Date(0),
+    updatedAt: new Date(0),
+};
+
+describe('account customization', () => {
+    it('requires the current password for a username edit and refreshes the account label after saving', async () => {
+        const put = vi.spyOn(http, 'put').mockResolvedValue({
+            data: {
+                attributes: {
+                    first_name: 'Alex',
+                    last_name: 'Doe',
+                    username: 'new_name',
+                },
+            },
+        });
+
+        host = createExtensionTestHost({ path: '/account', user: accountUser });
+        await act(async () => render(<ProfileCard />, { wrapper: host!.Wrapper }));
+
+        fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'New_Name' } });
+        expect(screen.getByRole('button', { name: 'Save profile' })).toBeDisabled();
+        fireEvent.change(screen.getByLabelText('Current password to change username'), {
+            target: { value: 'current' },
+        });
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Save profile' })));
+
+        expect(put).toHaveBeenCalledWith('/api/client/account/profile', {
+            first_name: 'Alex',
+            last_name: 'Doe',
+            username: 'New_Name',
+            current_password: 'current',
+        });
+        expect(host.queryClient.getQueryData<UserData>(currentUserQueryKey)?.username).toBe('new_name');
+        expect(await screen.findByText('@new_name · User')).toBeVisible();
+        put.mockRestore();
+    });
+
+    it('keeps sounds off by default and persists each user’s opt-in preference', async () => {
+        const put = vi.spyOn(http, 'put').mockResolvedValue({ status: 204 });
+
+        host = createExtensionTestHost({ path: '/account', user: accountUser });
+        await act(async () => render(<PanelSoundsCard />, { wrapper: host!.Wrapper }));
+
+        expect(screen.getByLabelText('Enable panel sounds')).not.toBeChecked();
+        fireEvent.click(screen.getByLabelText('Enable panel sounds'));
+        expect(screen.getByText('35%')).toBeVisible();
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Save sounds' })));
+
+        expect(put).toHaveBeenCalledWith('/api/client/account/preferences', {
+            sound_preferences: { enabled: true, volume: 35, started: 'soft', stopped: 'soft' },
+        });
+        expect(host.queryClient.getQueryData<UserData>(currentUserQueryKey)?.soundPreferences?.enabled).toBe(true);
+        put.mockRestore();
     });
 });
 

@@ -1,4 +1,4 @@
-import type { UserData } from '@/api/account/types';
+import { normalizePanelSounds, type PanelSoundPreferences, type UserData } from '@/api/account/types';
 import type { SiteSettings } from '@/api/settings/types';
 import type { DevelopmentPayload } from '@/extensions/development';
 import type { SiteExtensionEntry } from '@/extensions/registry';
@@ -35,6 +35,10 @@ interface ExtendedWindow extends Window {
         root_admin: boolean;
         use_totp: boolean;
         language: string;
+        name_first?: string;
+        name_last?: string;
+        appearance_mode?: UserData['appearanceMode'];
+        sound_preferences?: PanelSoundPreferences | null;
         updated_at: string;
         created_at: string;
     };
@@ -49,6 +53,10 @@ export const getBootstrapUser = (): UserData | undefined => {
               username: user.username,
               email: user.email,
               language: user.language,
+              firstName: user.name_first,
+              lastName: user.name_last,
+              appearanceMode: user.appearance_mode,
+              soundPreferences: normalizePanelSounds(user.sound_preferences),
               rootAdmin: user.root_admin,
               useTotp: user.use_totp,
               createdAt: new Date(user.created_at),

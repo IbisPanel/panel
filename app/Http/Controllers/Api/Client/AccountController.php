@@ -16,9 +16,12 @@ use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
 use Pterodactyl\Contracts\Users\UpdatesUserEmails;
 use Pterodactyl\Contracts\Users\UpdatesUserPasswords;
+use Pterodactyl\Contracts\Users\UpdatesUsers;
+use Pterodactyl\Facades\Activity;
 use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
 use Pterodactyl\Http\Requests\Api\Client\Account\UpdateEmailRequest;
 use Pterodactyl\Http\Requests\Api\Client\Account\UpdatePasswordRequest;
+use Pterodactyl\Http\Requests\Api\Client\Account\UpdateProfileRequest;
 use Pterodactyl\Http\Resources\Api\Client\AccountResource;
 use Pterodactyl\Models\User;
 use Pterodactyl\Services\Appearance\AppearanceSettings;
@@ -53,6 +56,26 @@ class AccountController extends ClientApiController
     public function index(Request $request): AccountResource
     {
         return AccountResource::make($request->user());
+    }
+
+    #[Endpoint('Update account profile', 'Updates the authenticated user’s first name, last name and username. Changing the username requires the current password.')]
+    #[BodyParam('current_password', 'string', 'Current password, required when changing the username.', required: false)]
+    #[ResponseFromResource(AccountResource::class, User::class, resourceKey: 'user')]
+    public function updateProfile(UpdateProfileRequest $request, UpdatesUsers $users): AccountResource
+    {
+        $user = $request->user();
+        $original = [$user->name_first, $user->name_last, $user->username];
+        $updated = $users->update($user, [
+            'name_first' => $request->string('first_name')->toString(),
+            'name_last' => $request->string('last_name')->toString(),
+            'username' => $request->string('username')->toString(),
+        ]);
+
+        if ($original !== [$updated->name_first, $updated->name_last, $updated->username]) {
+            Activity::event('user:account.profile-updated')->subject($updated)->log();
+        }
+
+        return AccountResource::make($updated);
     }
 
     /**
@@ -97,6 +120,11 @@ class AccountController extends ClientApiController
         $data = $request->validate([
             'language' => ['sometimes', 'string', Rule::in($languages)],
             'appearance_mode' => ['sometimes', 'nullable', Rule::in($modes)],
+            'sound_preferences' => ['sometimes', 'array:enabled,volume,started,stopped'],
+            'sound_preferences.enabled' => ['required_with:sound_preferences', 'boolean'],
+            'sound_preferences.volume' => ['required_with:sound_preferences', 'integer', 'between:0,100'],
+            'sound_preferences.started' => ['required_with:sound_preferences', Rule::in(['off', 'soft', 'bright'])],
+            'sound_preferences.stopped' => ['required_with:sound_preferences', Rule::in(['off', 'soft', 'bright'])],
         ]);
         if (array_key_exists('language', $data) && $appearance->get('allow_language_override') !== '1') {
             throw ValidationException::withMessages(['language' => 'Language selection is disabled by the administrator.']);

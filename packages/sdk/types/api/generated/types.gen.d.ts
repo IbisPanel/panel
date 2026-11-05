@@ -1436,6 +1436,13 @@ export type ClientUserAttributes = {
     first_name: string;
     last_name: string;
     language: string;
+    appearance_mode: string | null;
+    sound_preferences: {
+        enabled: boolean;
+        volume: number;
+        started: string;
+        stopped: string;
+    };
 };
 export type ClientUserResource = {
     object: string;
@@ -2403,6 +2410,10 @@ export type AdminUpdateAppearanceSettingsRequest = {
      */
     roundness: number;
     storage_unit: string;
+    default_language: string;
+    enabled_languages?: Array<string>;
+    allow_language_override: boolean;
+    language_suggestions: boolean;
     card_layout: string;
     glass: boolean;
     banners_enabled: boolean;
@@ -2638,7 +2649,7 @@ export type ApplicationCreateUserRequest = {
     /**
      * The locale code.
      */
-    language?: 'en';
+    language?: 'en' | 'es' | 'hi';
     /**
      * Whether the user has administrator privileges.
      */
@@ -2673,7 +2684,7 @@ export type ApplicationUpdateUserRequest = {
     /**
      * The locale code.
      */
-    language?: 'en';
+    language?: 'en' | 'es' | 'hi';
     /**
      * Whether the user has administrator privileges.
      */
@@ -3249,6 +3260,46 @@ export type ClientUpdateAccountPasswordRequest = {
      * Confirmation matching the new password.
      */
     password_confirmation: string;
+};
+export type ClientUpdateAccountProfileRequest = {
+    /**
+     * The first name. Must be between 1 and 191 characters.
+     */
+    first_name: string;
+    /**
+     * The last name. Must be between 1 and 191 characters.
+     */
+    last_name: string;
+    /**
+     * The username. Must be between 1 and 191 characters.
+     */
+    username: string;
+    /**
+     * Current password, required when changing the username.
+     */
+    current_password?: string;
+};
+export type ClientUpdateAccountPreferencesRequest = {
+    language?: string;
+    appearance_mode?: string | null;
+    sound_preferences?: {
+        /**
+         * This field is required when <code>sound_preferences</code> is present.
+         */
+        enabled?: boolean;
+        /**
+         * This field is required when <code>sound_preferences</code> is present. Must be between 0 and 100.
+         */
+        volume?: number;
+        /**
+         * This field is required when <code>sound_preferences</code> is present.
+         */
+        started?: string;
+        /**
+         * This field is required when <code>sound_preferences</code> is present.
+         */
+        stopped?: string;
+    };
 };
 export type ClientCreateAccountApiKeyRequest = {
     /**
@@ -12153,6 +12204,55 @@ export type ClientUpdateAccountPasswordResponses = {
     204: void;
 };
 export type ClientUpdateAccountPasswordResponse = ClientUpdateAccountPasswordResponses[keyof ClientUpdateAccountPasswordResponses];
+export type ClientUpdateAccountProfileData = {
+    body: ClientUpdateAccountProfileRequest;
+    path?: never;
+    query?: never;
+    url: '/api/client/account/profile';
+};
+export type ClientUpdateAccountProfileErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+    /**
+     * The API key does not have permission to perform this action.
+     */
+    403: ErrorEnvelope;
+    /**
+     * The submitted data is invalid.
+     */
+    422: ValidationErrorEnvelope;
+};
+export type ClientUpdateAccountProfileError = ClientUpdateAccountProfileErrors[keyof ClientUpdateAccountProfileErrors];
+export type ClientUpdateAccountProfileResponses = {
+    200: ClientUserResource;
+};
+export type ClientUpdateAccountProfileResponse = ClientUpdateAccountProfileResponses[keyof ClientUpdateAccountProfileResponses];
+export type ClientUpdateAccountPreferencesData = {
+    body?: ClientUpdateAccountPreferencesRequest;
+    path?: never;
+    query?: never;
+    url: '/api/client/account/preferences';
+};
+export type ClientUpdateAccountPreferencesErrors = {
+    /**
+     * Authentication credentials were missing or invalid.
+     */
+    401: ErrorEnvelope;
+    /**
+     * The submitted data is invalid.
+     */
+    422: ValidationErrorEnvelope;
+};
+export type ClientUpdateAccountPreferencesError = ClientUpdateAccountPreferencesErrors[keyof ClientUpdateAccountPreferencesErrors];
+export type ClientUpdateAccountPreferencesResponses = {
+    /**
+     * Preferences updated.
+     */
+    204: void;
+};
+export type ClientUpdateAccountPreferencesResponse = ClientUpdateAccountPreferencesResponses[keyof ClientUpdateAccountPreferencesResponses];
 export type ClientListAccountActivityData = {
     body?: never;
     path?: never;

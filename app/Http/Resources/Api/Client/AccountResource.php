@@ -28,6 +28,7 @@ class AccountResource extends ClientResource
             'last_name' => $this->resource->name_last,
             'language' => $this->resource->language,
             'appearance_mode' => $this->resource->getAttributes()['appearance_mode'] ?? null,
+            'sound_preferences' => $this->resource->sound_preferences ?? User::SOUND_DEFAULTS,
         ];
     }
 }

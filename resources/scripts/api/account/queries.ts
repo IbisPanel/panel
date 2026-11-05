@@ -1,6 +1,6 @@
 import { queryOptions, useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import type { UserData } from '@/api/account/types';
+import { normalizePanelSounds, type UserData } from '@/api/account/types';
 import { getBootstrapUser } from '@/bootstrap';
 import {
     clientUpdateAccountEmailMutation,
@@ -27,8 +27,14 @@ const getBootstrapCurrentUser = (): UserData => {
 const withAccount = (user: UserData, { attributes }: ClientUserResource): UserData => ({
     ...user,
     username: attributes.username,
+    firstName: attributes.first_name,
+    lastName: attributes.last_name,
     email: attributes.email,
     language: attributes.language,
+    appearanceMode: (['system', 'oled', 'light', 'legacy'].includes(attributes.appearance_mode ?? '')
+        ? attributes.appearance_mode
+        : null) as UserData['appearanceMode'],
+    soundPreferences: normalizePanelSounds(attributes.sound_preferences),
     rootAdmin: attributes.admin,
 });
 

@@ -65,6 +65,9 @@ Route::prefix('/account')->middleware(AccountSubject::class)->group(function ():
         ->middleware('throttle')
         ->name('api:client.account.update-email');
     Route::put('/password', [AccountController::class, 'updatePassword'])->name('api:client.account.update-password');
+    Route::put('/profile', [AccountController::class, 'updateProfile'])
+        ->middleware('throttle')
+        ->name('api:client.account.update-profile');
     Route::put('/preferences', [AccountController::class, 'updatePreferences'])->name('api:client.account.update-preferences');
 
     Route::get('/activity', ActivityLogController::class)->name('api:client.account.activity');

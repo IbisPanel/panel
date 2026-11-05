@@ -101,6 +101,8 @@ export * from './ui';
 
 export { default as http, httpErrorToHuman } from '@/api/http';
 export { queryClient } from '@/api/queryClient';
+export { DEFAULT_PANEL_SOUNDS, type PanelSoundChoice, type PanelSoundPreferences } from '@/api/account/types';
+export { playPanelSound } from '@/lib/panelSounds';
 export * from './server';
 export * from './mutations';
 export * from './navigation';
@@ -126,6 +128,7 @@ export {
     useServerWebsocketEvent,
     useSiteSettings,
     updateLanguagePreference,
+    updateCurrentUser,
 } from './core';
 export { usePermissions } from '@/plugins/usePermissions';
 export { useExtensionCallback as useExtensionAction } from '@/extensions/context';

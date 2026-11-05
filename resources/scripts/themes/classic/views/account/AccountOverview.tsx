@@ -1,8 +1,8 @@
-import { Alert, cn, PageContentBlock, PageHeading } from '@/sdk';
+import { Alert, PageContentBlock, PageHeading } from '@/sdk';
 import { Slot, View, type ViewProps } from '@/sdk/theme';
 import LanguageCard from './LanguageCard';
-
-const CARD_WIDTH = 'w-full sm:w-[calc(50%_-_1rem)] md:w-auto md:flex-1';
+import PanelSoundsCard from './PanelSoundsCard';
+import ProfileCard from './ProfileCard';
 
 export default function AccountOverview({ model, className }: ViewProps<'page.account.overview'>) {
     return (
@@ -14,11 +14,17 @@ export default function AccountOverview({ model, className }: ViewProps<'page.ac
                 </Alert>
             )}
             <Slot name='account.overview.before' />
-            <LanguageCard />
-            <div className={cn('flex flex-wrap lg:grid lg:grid-cols-3 mb-10', model.twoFactorRequired && 'mt-4')}>
-                <View name='account.password' className={CARD_WIDTH} />
-                <View name='account.email' className={cn(CARD_WIDTH, 'mt-8 sm:mt-0 sm:ml-8')} />
-                <View name='account.twoFactor' className={cn(CARD_WIDTH, 'md:ml-8 mt-8 md:mt-0')} />
+            <div className='ibis-account-grid mb-10 grid gap-5 lg:grid-cols-2'>
+                <div className='min-w-0 space-y-5'>
+                    <ProfileCard />
+                    <LanguageCard />
+                    <PanelSoundsCard />
+                </div>
+                <div className='min-w-0 space-y-5'>
+                    <View name='account.password' />
+                    <View name='account.email' />
+                    <View name='account.twoFactor' />
+                </div>
             </div>
             <Slot name='account.overview.after' />
         </PageContentBlock>

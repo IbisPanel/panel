@@ -9,6 +9,7 @@ import Spinner from '@/components/elements/Spinner';
 import { ServerError } from '@/components/elements/ScreenBlock';
 import InstallListener from '@/components/server/InstallListener';
 import StatsListener from '@/components/server/StatsListener';
+import ServerSoundListener from '@/components/server/ServerSoundListener';
 import TransferListener from '@/components/server/TransferListener';
 import WebsocketHandler from '@/components/server/WebsocketHandler';
 import { useIsRenderedRoute } from '@/router/renderedRoute';
@@ -39,6 +40,7 @@ function ServerContent({ id, server }: { id: string; server: Server }) {
             <TransferListener />
             <WebsocketHandler />
             <StatsListener />
+            <ServerSoundListener />
             {inConflictState && (!rootAdmin || !location.pathname.endsWith(`/server/${identifier}`)) ? (
                 <View name='server.conflict' />
             ) : (

@@ -35,6 +35,10 @@ export function updateLanguagePreference(language: string): void {
     setCurrentUserQueryData(queryClient, { language });
 }
 
+export function updateCurrentUser(updates: Partial<SdkUser>): void {
+    setCurrentUserQueryData(queryClient, updates);
+}
+
 export function useCurrentServer<TData = SdkServer>(select?: (server: SdkServer) => TData): TData | undefined {
     return usePanelServer(select);
 }

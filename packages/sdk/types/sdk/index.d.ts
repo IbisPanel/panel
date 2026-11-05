@@ -54,6 +54,8 @@ export { toast } from 'sonner';
 export * from "./ui.js";
 export { default as http, httpErrorToHuman } from "../api/http.js";
 export { queryClient } from "../api/queryClient.js";
+export { DEFAULT_PANEL_SOUNDS, type PanelSoundChoice, type PanelSoundPreferences } from "../api/account/types.js";
+export { playPanelSound } from "../lib/panelSounds.js";
 export * from "./server.js";
 export * from "./mutations.js";
 export * from "./navigation.js";
@@ -66,7 +68,7 @@ export { useDebouncedCallback, type DebouncedCallback } from "../plugins/useDebo
 export { useShortcut, type Shortcut } from "../plugins/useShortcut.js";
 export { useCurrentResource, type ExtensionResourceContext } from "../extensions/resourceContext.js";
 export type { SdkUser, SdkSiteSettings, SdkServer };
-export { cn, defineConfiguredExtension, definePterodactylExtension, useCurrentServer, useCurrentServerPermissions, useCurrentServerRequired, useCurrentServerUuid, useCurrentUser, useServerPermission, useServerWebsocketEvent, useSiteSettings, updateLanguagePreference, } from "./core.js";
+export { cn, defineConfiguredExtension, definePterodactylExtension, useCurrentServer, useCurrentServerPermissions, useCurrentServerRequired, useCurrentServerUuid, useCurrentUser, useServerPermission, useServerWebsocketEvent, useSiteSettings, updateLanguagePreference, updateCurrentUser, } from "./core.js";
 export { usePermissions } from "../plugins/usePermissions.js";
 export { useExtensionCallback as useExtensionAction } from "../extensions/context.js";
 export { SLOT_NAMES } from "../extensions/registry.js";
