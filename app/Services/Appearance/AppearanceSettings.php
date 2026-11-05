@@ -112,28 +112,27 @@ class AppearanceSettings
             return null;
         }
 
-        foreach (['server_banner_'.$server->id, 'egg_banner_'.$server->egg_id, 'global_banner'] as $key) {
+        foreach (['server_banner_'.$server->id, 'egg_banner_'.$server->egg_id] as $key) {
             $path = $this->get($key);
             if ($path && str_starts_with($path, 'appearance/') && $this->exists($path)) {
                 return Storage::disk('public')->url($path);
             }
         }
 
-        // Egg tags are administrator-managed workload metadata, unlike a server's display name.
-        // Keep custom server, Egg and global images above these optional shipped defaults.
-        $tags = $server->egg?->tagSlugs() ?? [];
-        $workload = match (true) {
-            in_array('minecraft', $tags, true) => 'minecraft',
-            in_array('hytale', $tags, true) => 'hytale',
-            in_array('fivem', $tags, true) => 'fivem',
-            count(array_intersect($tags, ['discord-bot', 'discordjs', 'discord-js'])) > 0 => 'discord-bot',
-            count(array_intersect($tags, ['nodejs', 'node-js'])) > 0 => 'nodejs',
-            count(array_intersect($tags, ['web-app', 'website'])) > 0 => 'web-app',
-            count(array_intersect($tags, ['python-app', 'python'])) > 0 => 'python-app',
-            default => 'generic-server',
-        };
+        $artwork = app(WorkloadArtwork::class);
+        $category = $artwork->category($server);
+        if ($category !== 'generic-server') {
+            return $artwork->banner($category);
+        }
 
-        return '/brand/banners/'.$workload.'.webp';
+        return $this->uploadedImage('global_banner') ?? $artwork->banner($category);
+    }
+
+    public function iconFor(Server $server): string
+    {
+        return $this->uploadedImage('server_icon_'.$server->id)
+            ?? $this->uploadedImage('egg_icon_'.$server->egg_id)
+            ?? app(WorkloadArtwork::class)->icon(app(WorkloadArtwork::class)->category($server));
     }
 
     public function manifestIcon(): array
@@ -182,7 +181,17 @@ class AppearanceSettings
             'company_name' => config('app.name', 'IbisPanel'),
             'egg_banners' => $this->bannerMap('egg_banner_'),
             'server_banners' => $this->bannerMap('server_banner_'),
+            'egg_icons' => $this->bannerMap('egg_icon_'),
+            'server_icons' => $this->bannerMap('server_icon_'),
         ];
+    }
+
+    private function uploadedImage(string $key): ?string
+    {
+        $path = $this->get($key);
+
+        return $path && str_starts_with($path, 'appearance/') && $this->exists($path)
+            ? Storage::disk('public')->url($path) : null;
     }
 
     private function bannerMap(string $prefix): array

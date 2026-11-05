@@ -75,6 +75,59 @@ test('built-in banners use egg workload tags and a neutral fallback', function (
     }
 });
 
+test('workload artwork honors specific uploads, category defaults and generic fallback', function (): void {
+    Storage::fake('public');
+    $server = Server::factory()->withRelationships()->create(['owner_id' => $this->getAdminUser()->id]);
+    $appearance = app(AppearanceSettings::class);
+    $server->egg->tags()->detach();
+    $server->egg->unsetRelation('tags');
+    $this->assertSame('/brand/workloads/generic-server.svg', $appearance->iconFor($server));
+
+    $minecraft = Tag::findOrCreateFromSlugs(['minecraft'])->first();
+    $server->egg->tags()->sync([$minecraft->id]);
+    $server->egg->unsetRelation('tags');
+    $this->assertSame('/brand/workloads/minecraft.svg', $appearance->iconFor($server));
+    $this->assertSame('/brand/banners/minecraft.webp', $appearance->bannerFor($server));
+
+    $url = '/api/admin/settings/appearance/image';
+    foreach ([['egg_icon', $server->egg_id], ['server_icon', $server->id]] as [$slot, $id]) {
+        $this->post($url, ['slot' => $slot, 'target_id' => $id, 'image' => UploadedFile::fake()->image($slot.'.png', 128, 128)], ['Accept' => 'application/json'])->assertOk();
+    }
+    $this->assertSame(Storage::disk('public')->url($appearance->get('server_icon_'.$server->id)), $appearance->iconFor($server));
+    $this->deleteJson($url, ['slot' => 'server_icon', 'target_id' => $server->id])->assertOk();
+    $this->assertSame(Storage::disk('public')->url($appearance->get('egg_icon_'.$server->egg_id)), $appearance->iconFor($server));
+    $this->deleteJson($url, ['slot' => 'egg_icon', 'target_id' => $server->egg_id])->assertOk();
+    $this->assertSame('/brand/workloads/minecraft.svg', $appearance->iconFor($server));
+    $this->post($url, ['slot' => 'server_icon', 'target_id' => $server->id, 'image' => UploadedFile::fake()->image('wide.png', 128, 64)], ['Accept' => 'application/json'])->assertUnprocessable();
+});
+
+test('workload imagery follows Egg tags and capabilities rather than server names', function (): void {
+    $server = Server::factory()->withRelationships()->create(['owner_id' => $this->getAdminUser()->id, 'name' => 'An unrelated name']);
+    $artwork = app(\Pterodactyl\Services\Appearance\WorkloadArtwork::class);
+    foreach ([
+        'minecraft' => 'minecraft',
+        'discord-bot' => 'discord-bot',
+        'nodejs' => 'nodejs',
+        'static-website' => 'static-website',
+        'web-app' => 'web-app',
+        'fivem' => 'fivem',
+        'hytale' => 'hytale',
+        'python-app' => 'python-app',
+    ] as $tagSlug => $category) {
+        $tag = Tag::findOrCreateFromSlugs([$tagSlug])->first();
+        $server->egg->tags()->sync([$tag->id]);
+        $server->egg->unsetRelation('tags');
+        $this->assertSame($category, $artwork->category($server));
+        $this->assertFileExists(public_path(ltrim($artwork->icon($category), '/')));
+        $this->assertFileExists(public_path(ltrim($artwork->banner($category), '/')));
+    }
+    $bedrock = Tag::findOrCreateFromSlugs(['minecraft', 'bedrock']);
+    $server->egg->tags()->sync($bedrock->pluck('id'));
+    $server->egg->unsetRelation('tags');
+    $this->assertSame('minecraft-bedrock', $artwork->category($server));
+    $this->assertSame('/brand/banners/minecraft.webp', $artwork->banner('minecraft-bedrock'));
+});
+
 test('non administrators cannot change appearance or upload images', function (): void {
     $this->actingAsNonAdmin();
     $this->getJson('/api/admin/settings/appearance')->assertForbidden();

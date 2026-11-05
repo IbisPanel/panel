@@ -14,6 +14,7 @@ export interface TestServerOptions {
     capabilities?: string[];
     propertiesFile?: string | null;
     bannerUrl?: string | null;
+    iconUrl?: string;
 }
 
 /** A server payload for fixtures and tests. */
@@ -34,6 +35,7 @@ export function createTestServer(options: TestServerOptions = {}): Server {
             node: 'Test node',
             region: null,
             banner_url: options.bannerUrl ?? null,
+            icon_url: options.iconUrl ?? '/brand/workloads/generic-server.svg',
             is_node_under_maintenance: false,
             sftp_details: { ip: '127.0.0.1', port: 2022 },
             description: null,

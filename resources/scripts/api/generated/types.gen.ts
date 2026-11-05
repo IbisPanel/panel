@@ -1373,6 +1373,7 @@ export type ClientServerAttributes = {
         label?: string | null;
     } | null;
     banner_url: string | null;
+    icon_url: string;
     is_node_under_maintenance: boolean;
     sftp_details: {
         ip: string;
@@ -2628,7 +2629,7 @@ export type AdminUpdateAppearanceSettingsRequest = {
 export type AdminUploadAppearanceImageRequest = {
     slot: string;
     /**
-     * This field is required when <code>slot</code> is <code>egg_banner</code> or <code>server_banner</code>. Must be at least 1.
+     * This field is required when <code>slot</code> is <code>egg_banner</code>, <code>server_banner</code>, <code>egg_icon</code>, or <code>server_icon</code>. Must be at least 1.
      */
     target_id?: number | null;
     image: string;
@@ -2637,7 +2638,7 @@ export type AdminUploadAppearanceImageRequest = {
 export type AdminResetAppearanceImageRequest = {
     slot: string;
     /**
-     * This field is required when <code>slot</code> is <code>egg_banner</code> or <code>server_banner</code>. Must be at least 1.
+     * This field is required when <code>slot</code> is <code>egg_banner</code>, <code>server_banner</code>, <code>egg_icon</code>, or <code>server_icon</code>. Must be at least 1.
      */
     target_id?: number | null;
 };

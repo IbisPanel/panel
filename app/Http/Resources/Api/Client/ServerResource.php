@@ -37,6 +37,7 @@ use UnexpectedValueException;
 #[ResponseField('properties_file', 'string', nullable: true, example: '/server.properties')]
 #[ResponseField('region', nullable: true, schema: ['type' => 'object', 'properties' => ['country_code' => ['type' => 'string', 'nullable' => true], 'name' => ['type' => 'string', 'nullable' => true], 'label' => ['type' => 'string', 'nullable' => true]]])]
 #[ResponseField('banner_url', 'string', nullable: true, example: '/storage/appearance/example.webp')]
+#[ResponseField('icon_url', 'string', example: '/brand/workloads/minecraft.svg')]
 class ServerResource extends ClientResource
 {
     protected array $eagerLoads = ['egg.variables', 'egg.configFrom', 'egg.tags', 'serverVariables', 'node', 'transfer', 'subusers', 'allocation'];
@@ -83,6 +84,7 @@ class ServerResource extends ClientResource
                 'label' => $server->node->location->display_label,
             ] : null,
             'banner_url' => app(AppearanceSettings::class)->bannerFor($server),
+            'icon_url' => app(AppearanceSettings::class)->iconFor($server),
             'is_node_under_maintenance' => $server->node->isUnderMaintenance(),
             'sftp_details' => [
                 'ip' => $server->node->fqdn,

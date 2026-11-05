@@ -1,7 +1,8 @@
-import { Clock3, Copy, Globe2, HardDrive, Server, Wifi } from 'lucide-react';
+import { Clock3, Copy, Globe2, HardDrive, Wifi } from 'lucide-react';
 import { Alert, CopyOnClick, countryName, CountryFlag, ServerContentBlock } from '@/sdk';
 import { Slot, View, type ServerConsoleModel, type ViewProps } from '@/sdk/theme';
 import { panelAppearance } from '../../appearance';
+import WorkloadIcon from '../../shared/WorkloadIcon';
 
 const notices = {
     maintenance: 'The node of this server is currently under maintenance and all actions are unavailable.',
@@ -26,10 +27,10 @@ export default function ConsolePage({ model, className }: ViewProps<'page.server
             <Slot name='server.console.before' data={model.server} />
             <div className='ibis-console-identity mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card p-3 sm:gap-4 sm:p-4'>
                 {banner && (
-                    <img className='ibis-console-identity-banner' src={banner} alt='' aria-hidden loading='lazy' />
+                    <img className='ibis-console-identity-banner' src={banner} alt='' aria-hidden decoding='async' />
                 )}
-                <div className='flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary'>
-                    <Server size={22} aria-hidden />
+                <div className='ibis-workload-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-primary/10'>
+                    <WorkloadIcon src={model.server.attributes.icon_url} />
                 </div>
                 <div className='min-w-0 flex-1'>
                     <div className='flex flex-wrap items-center gap-2'>

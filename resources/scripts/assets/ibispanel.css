@@ -704,19 +704,78 @@ body[data-ibis-glass='on'] .ibis-server-row {
     );
     border-color: color-mix(in srgb, var(--border) 76%, var(--primary));
 }
+.ibis-console-identity:has(.ibis-console-identity-banner) {
+    background: #071a2c;
+    color: #f1f8ff;
+}
+.ibis-console-identity:has(.ibis-console-identity-banner) h1 {
+    color: #fff;
+    text-shadow: 0 1px 5px rgb(0 0 0 / 0.8);
+}
+.ibis-console-identity:has(.ibis-console-identity-banner) .text-muted-foreground {
+    color: #d6e5f0;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 0.9);
+}
 .ibis-console-identity-banner {
     position: absolute;
-    z-index: -1;
+    z-index: 0;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.24;
-    mask-image: linear-gradient(90deg, transparent 15%, #000 100%);
+    opacity: 0.9;
+}
+.ibis-console-identity:has(.ibis-console-identity-banner)::after {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    content: '';
+    background: linear-gradient(90deg, rgb(3 17 33 / 0.92) 0%, rgb(3 17 33 / 0.7) 42%, rgb(3 17 33 / 0.1) 100%);
 }
 .ibis-console-identity > :not(.ibis-console-identity-banner) {
     position: relative;
     z-index: 1;
+}
+.ibis-workload-icon {
+    overflow: hidden;
+    background: #0b3042;
+}
+.ibis-workload-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.ibis-workload-card-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    object-fit: contain;
+}
+.ibis-server-row[data-appearance-layout='banner'] .ibis-server-card-icon,
+.ibis-server-row[data-appearance-layout='premium'] .ibis-server-card-icon {
+    display: flex;
+}
+.light .ibis-console-identity:has(.ibis-console-identity-banner) {
+    border-color: #8db8c4;
+    background: #e5f2f5;
+}
+.light .ibis-console-identity:has(.ibis-console-identity-banner)::after {
+    background: linear-gradient(
+        90deg,
+        rgb(239 247 249 / 0.96) 0%,
+        rgb(239 247 249 / 0.79) 42%,
+        rgb(239 247 249 / 0.05) 100%
+    );
+}
+.light .ibis-console-identity:has(.ibis-console-identity-banner) h1 {
+    color: #102b3c;
+    text-shadow: none;
+}
+.light .ibis-console-identity:has(.ibis-console-identity-banner) .text-muted-foreground {
+    color: #315365;
+    text-shadow: none;
+}
+.light .ibis-console-identity-banner {
+    opacity: 1;
 }
 .ibis-console-status[data-state='running'] {
     border-color: color-mix(in srgb, var(--success) 50%, transparent);
@@ -1107,7 +1166,10 @@ html.dark[data-ibis-mode='oled'] .ibis-console-title {
     background: #111;
 }
 html.dark[data-ibis-mode='oled'] .ibis-console-identity-banner {
-    display: none;
+    opacity: 0.77;
+}
+html.dark[data-ibis-mode='oled'] .ibis-console-identity:has(.ibis-console-identity-banner)::after {
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.94) 0%, rgb(0 0 0 / 0.65) 45%, rgb(0 0 0 / 0.08) 100%);
 }
 html.dark[data-ibis-mode='oled'] .ibis-side-link:hover,
 html.dark[data-ibis-mode='oled'] .ibis-side-link[data-status='active'] {

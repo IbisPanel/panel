@@ -33,6 +33,8 @@ type Appearance = {
     assets: Record<Slot, string | null>;
     egg_banners: Record<string, string | null>;
     server_banners: Record<string, string | null>;
+    egg_icons: Record<string, string | null>;
+    server_icons: Record<string, string | null>;
 };
 type Draft = Pick<
     Appearance,
@@ -139,7 +141,9 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
     });
     const [draft, setDraft] = useState<Draft | null>(null);
     const [busy, setBusy] = useState(false);
-    const [targetType, setTargetType] = useState<'egg_banner' | 'server_banner'>('egg_banner');
+    const [targetType, setTargetType] = useState<'egg_banner' | 'server_banner' | 'egg_icon' | 'server_icon'>(
+        'egg_banner'
+    );
     const [targetId, setTargetId] = useState('');
     const [targetFile, setTargetFile] = useState<File | null>(null);
     const [targetFileUrl, setTargetFileUrl] = useState<string | null>(null);
@@ -299,9 +303,15 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
             true
         );
 
-    const upload = (slot: Slot | 'egg_banner' | 'server_banner', image: File, id?: number) => {
-        if (!['image/png', 'image/jpeg', 'image/webp'].includes(image.type) || image.size > 4 * 1024 * 1024) {
-            toast.error('Choose a PNG, JPEG or WebP image under 4 MB.');
+    const upload = (
+        slot: Slot | 'egg_banner' | 'server_banner' | 'egg_icon' | 'server_icon',
+        image: File,
+        id?: number
+    ) => {
+        const limit = slot.endsWith('_icon') ? 512 * 1024 : 4 * 1024 * 1024;
+
+        if (!['image/png', 'image/jpeg', 'image/webp'].includes(image.type) || image.size > limit) {
+            toast.error(`Choose a PNG, JPEG or WebP image under ${slot.endsWith('_icon') ? '512 KB' : '4 MB'}.`);
 
             return;
         }
@@ -309,7 +319,7 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
         setPendingImages((current) => ({ ...current, [`${slot}:${id ?? ''}`]: image }));
     };
 
-    const clear = (slot: Slot | 'egg_banner' | 'server_banner', id?: number) =>
+    const clear = (slot: Slot | 'egg_banner' | 'server_banner' | 'egg_icon' | 'server_icon', id?: number) =>
         setPendingImages((current) => ({ ...current, [`${slot}:${id ?? ''}`]: null }));
     const stagedUrl = (slot: Slot, current: string | null): string | null => {
         const key = `${slot}:`;
@@ -365,7 +375,12 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
     }
 
     const targetKey = `${targetType}:${targetId}`;
-    let targetUrl = targetType === 'egg_banner' ? data.egg_banners[targetId] : data.server_banners[targetId];
+    let targetUrl = {
+        egg_banner: data.egg_banners,
+        server_banner: data.server_banners,
+        egg_icon: data.egg_icons,
+        server_icon: data.server_icons,
+    }[targetType][targetId];
 
     if (targetKey in pendingImages) {
         targetUrl = pendingImages[targetKey] ? pendingUrls[targetKey] : null;
@@ -738,14 +753,14 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                     </div>
                 </section>
                 <section hidden={editorSection !== 'banners'} className='rounded-lg border border-border bg-card p-5'>
-                    <h2 className='text-xl font-semibold'>Egg and server banners</h2>
+                    <h2 className='text-xl font-semibold'>Egg and server artwork</h2>
                     <p className='mt-1 text-sm text-muted-foreground'>
-                        A server banner takes priority over its Egg banner, then the global banner. Other workloads use
-                        the neutral fallback until an image is assigned.
+                        Server artwork overrides its Egg artwork. Otherwise, the workload artwork is used; unknown
+                        workloads use the global or generic banner.
                     </p>
                     <div className='mt-5 grid gap-4 sm:grid-cols-2'>
                         <label className='text-sm'>
-                            Banner scope
+                            Artwork scope
                             <select
                                 className={`${inputClass} mt-2`}
                                 value={targetType}
@@ -756,10 +771,12 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                             >
                                 <option value='egg_banner'>Egg default</option>
                                 <option value='server_banner'>Individual server</option>
+                                <option value='egg_icon'>Egg icon</option>
+                                <option value='server_icon'>Individual server icon</option>
                             </select>
                         </label>
                         <label className='text-sm'>
-                            Existing {targetType === 'egg_banner' ? 'Egg' : 'server'} ID
+                            Existing {targetType.startsWith('egg_') ? 'Egg' : 'server'} ID
                             <input
                                 className={`${inputClass} mt-2`}
                                 type='number'
@@ -775,13 +792,13 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                     {(targetFileUrl || targetUrl) && (
                         <img
                             src={targetFileUrl || targetUrl || undefined}
-                            alt='Current banner preview'
-                            className='mt-4 h-32 w-full rounded-md object-cover'
+                            alt='Current artwork preview'
+                            className={`mt-4 rounded-md ${targetType.endsWith('_icon') ? 'h-24 w-24 object-contain' : 'h-32 w-full object-cover'}`}
                         />
                     )}
                     <div className='mt-4 flex flex-wrap gap-3'>
                         <ImageChooser
-                            label='Egg or server banner image'
+                            label='Egg or server artwork image'
                             filename={targetFile?.name ?? null}
                             disabled={busy}
                             onSelect={setTargetFile}
@@ -799,7 +816,7 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                                 }
                             }}
                         >
-                            Stage banner
+                            Stage artwork
                         </button>
                         <button
                             type='button'
@@ -807,7 +824,7 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                             disabled={busy || !targetUrl}
                             onClick={() => clear(targetType, Number(targetId))}
                         >
-                            Reset banner
+                            Reset artwork
                         </button>
                     </div>
                 </section>
@@ -877,9 +894,13 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                                     Object.fromEntries(
                                         Object.entries(current).filter(([key]) =>
                                             editorSection === 'branding'
-                                                ? key.startsWith('egg_banner:') || key.startsWith('server_banner:')
+                                                ? ['egg_banner:', 'server_banner:', 'egg_icon:', 'server_icon:'].some(
+                                                      (prefix) => key.startsWith(prefix)
+                                                  )
                                                 : !key.startsWith('egg_banner:') &&
                                                   !key.startsWith('server_banner:') &&
+                                                  !key.startsWith('egg_icon:') &&
+                                                  !key.startsWith('server_icon:') &&
                                                   key !== 'global_banner:'
                                         )
                                     )

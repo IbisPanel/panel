@@ -1,6 +1,6 @@
-import { Server as ServerIcon } from 'lucide-react';
 import { cn, countryName, CountryFlag, ListRow } from '@/sdk';
 import { Slot, type ViewProps } from '@/sdk/theme';
+import WorkloadIcon from '../shared/WorkloadIcon';
 
 function statusLabel(state: ViewProps<'dashboard.serverCard.identity'>['model']['state']): string {
     if (state.kind === 'loading') {
@@ -26,7 +26,7 @@ export default function ServerCardIdentity({ model, server, className }: ViewPro
     return (
         <div className={cn('ibis-server-card-identity flex min-w-0 items-center', className)}>
             <ListRow.Icon className='ibis-server-card-icon mr-4'>
-                <ServerIcon size='1em' className='inline-block' />
+                <WorkloadIcon className='ibis-workload-card-icon' src={server.attributes.icon_url} />
             </ListRow.Icon>
             <div className='ibis-server-card-name min-w-0'>
                 <ListRow.Title className='ibis-server-title'>{model.name}</ListRow.Title>

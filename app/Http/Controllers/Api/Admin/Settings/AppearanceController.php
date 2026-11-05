@@ -8,8 +8,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Rules\File;
+use Illuminate\Validation\ValidationException;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
@@ -98,9 +98,9 @@ class AppearanceController extends AdminApiController
     {
         abort_if(config('pterodactyl.load_environment_only'), 403);
         $data = $request->validate([
-            'slot' => ['required', Rule::in([...array_keys(AppearanceSettings::ASSETS), 'egg_banner', 'server_banner'])],
-            'target_id' => ['required_if:slot,egg_banner,server_banner', 'nullable', 'integer', 'min:1'],
-            'image' => ['required', File::image()->types(['png', 'jpg', 'jpeg', 'webp'])->max($request->input('slot') === 'favicon' ? 512 : 4096), $request->input('slot') === 'favicon' ? 'dimensions:ratio=1/1,max_width=512,max_height=512' : 'dimensions:max_width=3200,max_height=1800'],
+            'slot' => ['required', Rule::in([...array_keys(AppearanceSettings::ASSETS), 'egg_banner', 'server_banner', 'egg_icon', 'server_icon'])],
+            'target_id' => ['required_if:slot,egg_banner,server_banner,egg_icon,server_icon', 'nullable', 'integer', 'min:1'],
+            'image' => ['required', File::image()->types(['png', 'jpg', 'jpeg', 'webp'])->max(in_array($request->input('slot'), ['favicon', 'egg_icon', 'server_icon'], true) ? 512 : 4096), in_array($request->input('slot'), ['favicon', 'egg_icon', 'server_icon'], true) ? 'dimensions:ratio=1/1,max_width=512,max_height=512' : 'dimensions:max_width=3200,max_height=1800'],
         ]);
         $key = $this->key($data['slot'], $data['target_id'] ?? null);
         $old = $appearance->get($key);
@@ -117,8 +117,8 @@ class AppearanceController extends AdminApiController
     {
         abort_if(config('pterodactyl.load_environment_only'), 403);
         $data = $request->validate([
-            'slot' => ['required', Rule::in([...array_keys(AppearanceSettings::ASSETS), 'egg_banner', 'server_banner'])],
-            'target_id' => ['required_if:slot,egg_banner,server_banner', 'nullable', 'integer', 'min:1'],
+            'slot' => ['required', Rule::in([...array_keys(AppearanceSettings::ASSETS), 'egg_banner', 'server_banner', 'egg_icon', 'server_icon'])],
+            'target_id' => ['required_if:slot,egg_banner,server_banner,egg_icon,server_icon', 'nullable', 'integer', 'min:1'],
         ]);
         $key = $this->key($data['slot'], $data['target_id'] ?? null);
         $old = $appearance->get($key);
@@ -130,16 +130,16 @@ class AppearanceController extends AdminApiController
 
     private function key(string $slot, ?int $id): string
     {
-        if ($slot === 'egg_banner') {
+        if (in_array($slot, ['egg_banner', 'egg_icon'], true)) {
             abort_unless(Egg::query()->whereKey($id)->exists(), 404);
 
-            return 'egg_banner_'.$id;
+            return $slot.'_'.$id;
         }
 
-        if ($slot === 'server_banner') {
+        if (in_array($slot, ['server_banner', 'server_icon'], true)) {
             abort_unless(Server::query()->whereKey($id)->exists(), 404);
 
-            return 'server_banner_'.$id;
+            return $slot.'_'.$id;
         }
 
         return $slot;
@@ -154,7 +154,7 @@ class AppearanceController extends AdminApiController
 
     private function contrastWithNavy(string $hex): float
     {
-        $rgb = array_map(fn ($part) => hexdec($part) / 255, str_split(substr($hex, 1), 2));
+        $rgb = array_map(fn ($part) => hexdec($part) / 255, mb_str_split(mb_substr($hex, 1), 2));
         $linear = array_map(fn ($channel) => $channel <= 0.04045 ? $channel / 12.92 : (($channel + 0.055) / 1.055) ** 2.4, $rgb);
         $luminance = 0.2126 * $linear[0] + 0.7152 * $linear[1] + 0.0722 * $linear[2];
 

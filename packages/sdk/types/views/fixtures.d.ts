@@ -13,6 +13,7 @@ export interface TestServerOptions {
     capabilities?: string[];
     propertiesFile?: string | null;
     bannerUrl?: string | null;
+    iconUrl?: string;
 }
 /** A server payload for fixtures and tests. */
 export declare function createTestServer(options?: TestServerOptions): Server;
