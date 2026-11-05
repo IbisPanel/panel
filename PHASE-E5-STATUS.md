@@ -31,7 +31,7 @@ Updated: 2026-11-05. Resume here without repeating E.4 research or altering old 
 - The Appearance editor's draft image previews use file data URLs. An authenticated browser test injected a real 1920 px WebP into the draft: preview loaded, and Reset removed it. The draft was not saved. The existing accessible upload control, four preview modes, expanded preview, navigation setting and roundness control remain operational.
 - Focused frontend layout suite: 20 passed. TypeScript, lint and production build passed. Authenticated captures at 1440 expanded/collapsed, 1024 expanded, 768 and 390 px are at `references/phase-e5/console-*.png`. Additional captures cover OLED, Legacy and Light console styling and the Appearance editor/draft upload. System preview was exercised with dark and light OS emulation; the existing top navigation was covered by layout tests, but a live top-navigation screenshot was not taken.
 - Comparing the actual capture against `screenshots/03-target-ibis-neon-concept.png`: the left categorization, navy/cyan contrast, compact identity/metrics and dominant terminal are substantially closer. The real chart panels remain simpler than the concept and show only sampled telemetry. The current account preference is Dark OLED, so its normal capture is near-black rather than Legacy navy.
-- Stage 2 changes are ready for a separate local commit and exact Windows/WSL synchronization.
+- Stage 2 commit: `4fc9d44dc33c8165a463b5ce88263aea7218792d`; Windows and WSL share the same commit object and clean working trees.
 
 ## Remaining
 
