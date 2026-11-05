@@ -15,7 +15,12 @@ export default function Graphs({ model, className }: ViewProps<'server.graphs'>)
     const { live, windowMs } = model;
 
     return (
-        <div className={cn('grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-4', className)}>
+        <div
+            className={cn(
+                'ibis-console-graphs grid min-w-0 gap-3',
+                className
+            )}
+        >
             <ChartCard title='CPU Load'>
                 <AreaChart
                     data={model.cpu.points}
@@ -24,6 +29,7 @@ export default function Graphs({ model, className }: ViewProps<'server.graphs'>)
                     windowMs={windowMs}
                     suggestedMax={model.cpu.limit}
                     tickFormatter={(value) => `${value.toFixed(2)}%`}
+                    height={132}
                 />
             </ChartCard>
             <ChartCard title='Memory'>
@@ -34,6 +40,7 @@ export default function Graphs({ model, className }: ViewProps<'server.graphs'>)
                     windowMs={windowMs}
                     suggestedMax={model.memory.limit}
                     tickFormatter={(value) => `${value}MiB`}
+                    height={132}
                 />
             </ChartCard>
             <ChartCard
@@ -55,6 +62,7 @@ export default function Graphs({ model, className }: ViewProps<'server.graphs'>)
                     live={live}
                     windowMs={windowMs}
                     tickFormatter={bytesToString}
+                    height={132}
                 />
             </ChartCard>
         </div>

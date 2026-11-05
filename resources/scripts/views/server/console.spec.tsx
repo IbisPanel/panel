@@ -144,8 +144,8 @@ describe('server.stats', () => {
 
         expect(header.getByText('42.50%')).toBeVisible();
         expect(screen.getAllByText('512 MiB')).toHaveLength(2);
-        expect(header.getByText('1h 2m 3s')).toBeVisible();
-        expect(header.getByText('/ 100%')).toBeVisible();
+        expect(header.getByText('of 100%')).toBeVisible();
+        expect(header.getByText('Network transferred')).toBeVisible();
     });
 
     it('flags usage close to the limits', async () => {

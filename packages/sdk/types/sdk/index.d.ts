@@ -12,6 +12,7 @@ export { default as Button, ButtonStyle, LinkButton, RouterLinkButton, type Butt
 export { default as Spinner, type SpinnerProps, type SpinnerSize } from "../components/elements/Spinner.js";
 export { default as Icon } from "../components/elements/Icon.js";
 export { default as NamedIcon, loadIconNames, type NamedIconProps } from "../components/elements/NamedIcon.js";
+export { usePersistedState } from "../plugins/usePersistedState.js";
 export { default as Can } from "../components/elements/Can.js";
 export { default as Card, type CardProps } from "../components/elements/Card.js";
 export { default as ListRow, type ListRowProps } from "../components/elements/ListRow.js";

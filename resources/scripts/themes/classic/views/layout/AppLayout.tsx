@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Layers, LogOut, Menu, Moon, Sun, UserCog } from 'lucide-react';
+import { Layers, LogOut, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun, UserCog } from 'lucide-react';
 import {
     Avatar,
     DropdownMenu,
     Icon,
-    NavigationLabel,
+    NamedIcon,
     PanelLink,
     SpinnerOverlay,
     Tooltip,
     http,
     httpErrorToHuman,
     toast,
+    usePersistedState,
 } from '@/sdk';
 import {
     Main,
@@ -20,6 +21,7 @@ import {
     View,
     type AppLayoutLink,
     type AppLayoutModel,
+    type NavigationModel,
     type ViewProps,
 } from '@/sdk/theme';
 import { chooseAppearanceMode, currentAppearanceMode, panelAppearance, type AppearanceMode } from '../appearance';
@@ -123,20 +125,22 @@ function NavigationBar({
                         <Icon icon={Menu} />
                     </button>
                 )}
-                <div id='logo' className='flex-1 min-w-0'>
-                    <PanelLink
-                        destination={{ to: '/' }}
-                        className='flex items-center gap-2 truncate text-xl sm:text-2xl font-header font-medium px-4 no-underline text-foreground hover:text-accent transition-colors duration-150'
-                    >
-                        <img
-                            src={navLogo ?? '/brand/ibis-icon-192.png'}
-                            alt=''
-                            className='h-8 w-8 shrink-0 object-contain'
-                        />
-                        <span className='truncate'>{model.brand.name}</span>
-                    </PanelLink>
-                </div>
-                <div className='flex h-full shrink-0 items-center justify-center'>
+                {!leftMode && (
+                    <div id='logo' className='flex-1 min-w-0'>
+                        <PanelLink
+                            destination={{ to: '/' }}
+                            className='flex items-center gap-2 truncate text-xl sm:text-2xl font-header font-medium px-4 no-underline text-foreground hover:text-accent transition-colors duration-150'
+                        >
+                            <img
+                                src={navLogo ?? '/brand/ibis-icon-192.png'}
+                                alt=''
+                                className='h-8 w-8 shrink-0 object-contain'
+                            />
+                            <span className='truncate'>{model.brand.name}</span>
+                        </PanelLink>
+                    </div>
+                )}
+                <div className={`flex h-full items-center justify-center ${leftMode ? 'ml-auto' : 'shrink-0'}`}>
                     <Slot name='nav.items.before' />
                     <View name='app.search' className={navItemClass} />
                     {!leftMode &&
@@ -165,11 +169,65 @@ function NavigationBar({
     );
 }
 
+function AreaNavigation({ nav, close }: { nav: NavigationModel; close: () => void }) {
+    const groups = nav.items.reduce<Record<string, typeof nav.items>>((result, item) => {
+        const group = item.group ?? 'Other';
+
+        result[group] = [...(result[group] ?? []), item];
+
+        return result;
+    }, {});
+    const order = [
+        'General',
+        'Management',
+        'Minecraft',
+        ...Object.keys(groups).filter((group) => !['General', 'Management', 'Minecraft'].includes(group)),
+    ].filter((group) => groups[group]?.length);
+
+    return (
+        <nav aria-label='Area navigation' className='flex flex-col gap-1 p-2'>
+            {order.map((group) => (
+                <div key={group} className='ibis-side-group'>
+                    <h2 className='ibis-side-heading'>{group}</h2>
+                    <Navigation items={groups[group]}>
+                        {(item, state) => (
+                            <NavigationLink
+                                item={item}
+                                key={item.id}
+                                title={item.label}
+                                className='ibis-side-link'
+                                aria-label={item.label}
+                                onClick={close}
+                            >
+                                {item.icon && <NamedIcon name={item.icon} size={17} className='shrink-0' aria-hidden />}
+                                <span className='ibis-side-text'>{item.label}</span>
+                                {state.badge}
+                            </NavigationLink>
+                        )}
+                    </Navigation>
+                </div>
+            ))}
+        </nav>
+    );
+}
+
+function activeAreaNavigation(model: AppLayoutModel): NavigationModel | null {
+    return model.area.kind === 'server' || model.area.kind === 'account' ? model.area.nav : null;
+}
+
+function sidebarLogo(model: AppLayoutModel): string | null | undefined {
+    const assets = panelAppearance().assets;
+
+    return model.scheme === 'light' ? assets?.nav_logo_light : assets?.nav_logo;
+}
+
 export default function AppLayout({ model, className, children }: ViewProps<'layout.app'>) {
     const leftMode = panelAppearance().navigation_position === 'left' && model.area.kind !== 'admin';
     const [mobileOpen, setMobileOpen] = useState(false);
-    const [collapsed, setCollapsed] = useState(false);
-    const areaNav = model.area.kind === 'server' || model.area.kind === 'account' ? model.area.nav : null;
+    const [collapsedSetting, setCollapsed] = usePersistedState('ibis:sidebar-collapsed', false);
+    const collapsed = collapsedSetting ?? false;
+    const areaNav = activeAreaNavigation(model);
+    const navLogo = sidebarLogo(model);
 
     useEffect(() => {
         if (!mobileOpen) {
@@ -204,59 +262,72 @@ export default function AppLayout({ model, className, children }: ViewProps<'lay
                         className={`ibis-app-sidebar ${mobileOpen ? 'is-open' : ''} ${collapsed ? 'is-collapsed' : ''}`}
                         aria-label='Panel navigation'
                     >
-                        <div className='flex items-center justify-between gap-2 px-3 py-2'>
-                            <strong className={collapsed ? 'sr-only' : 'text-sm'}>
-                                {model.area.kind === 'server' ? model.area.name : model.brand.name}
-                            </strong>
+                        <div className='flex items-center justify-between gap-2 px-3 py-3'>
+                            <PanelLink
+                                destination={{ to: '/' }}
+                                className='flex min-w-0 items-center gap-2 text-foreground no-underline'
+                                title={model.brand.name}
+                            >
+                                <img
+                                    src={navLogo ?? '/brand/ibis-icon-192.png'}
+                                    alt=''
+                                    className='h-8 w-8 shrink-0 object-contain'
+                                />
+                                <strong className='ibis-sidebar-brand-name truncate text-base'>
+                                    {model.brand.name}
+                                </strong>
+                            </PanelLink>
                             <button
                                 type='button'
-                                className='rounded-md px-2 py-1 text-xs'
+                                className='hidden rounded-md p-2 text-muted-foreground hover:bg-popover hover:text-foreground lg:block'
                                 aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
                                 onClick={() => setCollapsed((value) => !value)}
                             >
-                                {collapsed ? '›' : '‹'}
+                                {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
                             </button>
                         </div>
-                        <nav aria-label='Main navigation' className='flex flex-col gap-1 p-2'>
-                            {model.links.map((link) => (
-                                <PanelLink
-                                    key={link.id}
-                                    destination={link.destination}
-                                    exact={link.exact}
-                                    title={link.label}
-                                    className='ibis-side-link'
-                                    onClick={() => setMobileOpen(false)}
-                                >
-                                    <LinkIcon link={link} user={model.user} />
-                                    <span>{link.label}</span>
-                                </PanelLink>
-                            ))}
-                        </nav>
-                        {areaNav && (
-                            <nav
-                                aria-label='Area navigation'
-                                className='flex flex-col gap-1 border-t border-border p-2'
-                            >
-                                <Navigation items={areaNav.items}>
-                                    {(item, state) => (
-                                        <NavigationLink
-                                            item={item}
-                                            key={item.id}
-                                            title={item.label}
+                        <div className='ibis-sidebar-scroll'>
+                            <nav aria-label='Main navigation' className='flex flex-col gap-1 p-2'>
+                                {model.links
+                                    .filter((link) => link.id === 'dashboard')
+                                    .map((link) => (
+                                        <PanelLink
+                                            key={link.id}
+                                            destination={link.destination}
+                                            exact={link.exact}
+                                            title={link.label}
                                             className='ibis-side-link'
+                                            aria-label={link.label}
                                             onClick={() => setMobileOpen(false)}
                                         >
-                                            <NavigationLabel
-                                                label={item.label}
-                                                group={item.group}
-                                                icon={item.icon}
-                                                badge={state.badge}
-                                            />
-                                        </NavigationLink>
-                                    )}
-                                </Navigation>
+                                            <LinkIcon link={link} user={model.user} />
+                                            <span className='ibis-side-text'>{link.label}</span>
+                                        </PanelLink>
+                                    ))}
                             </nav>
-                        )}
+                            {areaNav && <AreaNavigation nav={areaNav} close={() => setMobileOpen(false)} />}
+                            <nav
+                                aria-label='Account navigation'
+                                className='mt-auto flex flex-col gap-1 border-t border-border p-2'
+                            >
+                                {model.links
+                                    .filter((link) => link.id !== 'dashboard')
+                                    .map((link) => (
+                                        <PanelLink
+                                            key={link.id}
+                                            destination={link.destination}
+                                            exact={link.exact}
+                                            title={link.label}
+                                            className='ibis-side-link'
+                                            aria-label={link.label}
+                                            onClick={() => setMobileOpen(false)}
+                                        >
+                                            <LinkIcon link={link} user={model.user} />
+                                            <span className='ibis-side-text'>{link.label}</span>
+                                        </PanelLink>
+                                    ))}
+                            </nav>
+                        </div>
                     </aside>
                     <div className='min-w-0 flex-1'>
                         <Main>{children}</Main>

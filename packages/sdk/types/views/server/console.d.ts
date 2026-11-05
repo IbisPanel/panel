@@ -8,6 +8,10 @@ export type { ServerGraphPoint, ServerNetworkPoint, ServerRunState, ServerStatMe
 export interface ServerConsoleModel {
     readonly name: string;
     readonly description: string | null;
+    readonly state: ServerRunState | null;
+    readonly address: string | null;
+    readonly uptime: number;
+    readonly region: Server['attributes']['region'];
     /** Why most actions are unavailable right now, shown above the console. */
     readonly notice: 'maintenance' | 'installing' | 'transferring' | null;
     /** The server as the API returns it, which the console slots receive. */

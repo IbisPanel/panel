@@ -31,6 +31,7 @@ export {
 export { default as Spinner, type SpinnerProps, type SpinnerSize } from '@/components/elements/Spinner';
 export { default as Icon } from '@/components/elements/Icon';
 export { default as NamedIcon, loadIconNames, type NamedIconProps } from '@/components/elements/NamedIcon';
+export { usePersistedState } from '@/plugins/usePersistedState';
 export { default as Can } from '@/components/elements/Can';
 export { default as Card, type CardProps } from '@/components/elements/Card';
 export { default as ListRow, type ListRowProps } from '@/components/elements/ListRow';

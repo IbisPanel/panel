@@ -265,13 +265,13 @@ const serverChildren = [
     createRoute({
         getParentRoute: () => serverRoute,
         path: '/',
-        staticData: { nav: { label: 'Console', exact: true, icon: 'square-terminal' } },
+        staticData: { nav: { label: 'Console', exact: true, icon: 'square-terminal', group: 'General' } },
         component: () => null,
     }),
     createRoute({
         getParentRoute: () => serverRoute,
         path: 'files',
-        staticData: { nav: { label: 'Files', permission: 'file.*', hash: '/', icon: 'folder' } },
+        staticData: { nav: { label: 'Files', permission: 'file.*', hash: '/', icon: 'folder', group: 'Management' } },
         beforeLoad: requireServerPermission('file.*'),
         component: pageRoute('page.server.files', 'file.*'),
     }),
@@ -290,6 +290,7 @@ const serverChildren = [
                 permission: 'file.read',
                 capability: 'minecraft.properties',
                 icon: 'sliders-horizontal',
+                group: 'Minecraft',
             },
         },
         beforeLoad: async ({ context, params }) => {
@@ -307,7 +308,13 @@ const serverChildren = [
         getParentRoute: () => serverRoute,
         path: 'plugins',
         staticData: {
-            nav: { label: 'Plugins', permission: 'file.read', capability: 'minecraft.plugins', icon: 'plug' },
+            nav: {
+                label: 'Plugins',
+                permission: 'file.read',
+                capability: 'minecraft.plugins',
+                icon: 'plug',
+                group: 'Minecraft',
+            },
         },
         beforeLoad: async ({ context, params }) => {
             requireServerPermission('file.read')({ context });
@@ -322,7 +329,15 @@ const serverChildren = [
     createRoute({
         getParentRoute: () => serverRoute,
         path: 'mods',
-        staticData: { nav: { label: 'Mods', permission: 'file.read', capability: 'minecraft.mods', icon: 'blocks' } },
+        staticData: {
+            nav: {
+                label: 'Mods',
+                permission: 'file.read',
+                capability: 'minecraft.mods',
+                icon: 'blocks',
+                group: 'Minecraft',
+            },
+        },
         beforeLoad: async ({ context, params }) => {
             requireServerPermission('file.read')({ context });
             const server = await context.queryClient.ensureQueryData(serverQueryOptions(params.id));
@@ -336,7 +351,7 @@ const serverChildren = [
     createRoute({
         getParentRoute: () => serverRoute,
         path: 'databases',
-        staticData: { nav: { label: 'Databases', permission: 'database.*', icon: 'database' } },
+        staticData: { nav: { label: 'Databases', permission: 'database.*', icon: 'database', group: 'Management' } },
         beforeLoad: requireServerPermission('database.*'),
         loader: async ({ context }) => {
             await context.queryClient.ensureQueryData({
@@ -349,7 +364,9 @@ const serverChildren = [
     createRoute({
         getParentRoute: () => serverRoute,
         path: 'schedules',
-        staticData: { nav: { label: 'Schedules', permission: 'schedule.*', icon: 'calendar-clock' } },
+        staticData: {
+            nav: { label: 'Schedules', permission: 'schedule.*', icon: 'calendar-clock', group: 'Management' },
+        },
         beforeLoad: requireServerPermission('schedule.*'),
         loader: async ({ context }) => {
             await context.queryClient.ensureQueryData({
@@ -384,7 +401,7 @@ const serverChildren = [
     createRoute({
         getParentRoute: () => serverRoute,
         path: 'users',
-        staticData: { nav: { label: 'Users', permission: 'user.*', icon: 'users' } },
+        staticData: { nav: { label: 'Users', permission: 'user.*', icon: 'users', group: 'Management' } },
         beforeLoad: requireServerPermission('user.*'),
         loader: async ({ context }) => {
             await Promise.all([
@@ -400,7 +417,7 @@ const serverChildren = [
     createRoute({
         getParentRoute: () => serverRoute,
         path: 'backups',
-        staticData: { nav: { label: 'Backups', permission: 'backup.*', icon: 'archive' } },
+        staticData: { nav: { label: 'Backups', permission: 'backup.*', icon: 'archive', group: 'Management' } },
         validateSearch: parsePageSearch,
         beforeLoad: requireServerPermission('backup.*'),
         loaderDeps: ({ search }) => ({ page: search.page ?? 1 }),
@@ -415,7 +432,7 @@ const serverChildren = [
     createRoute({
         getParentRoute: () => serverRoute,
         path: 'network',
-        staticData: { nav: { label: 'Network', permission: 'allocation.*', icon: 'network' } },
+        staticData: { nav: { label: 'Network', permission: 'allocation.*', icon: 'network', group: 'Management' } },
         beforeLoad: requireServerPermission('allocation.*'),
         loader: async ({ context }) => {
             await context.queryClient.ensureQueryData({
@@ -428,7 +445,7 @@ const serverChildren = [
     createRoute({
         getParentRoute: () => serverRoute,
         path: 'startup',
-        staticData: { nav: { label: 'Startup', permission: 'startup.*', icon: 'rocket' } },
+        staticData: { nav: { label: 'Startup', permission: 'startup.*', icon: 'rocket', group: 'Management' } },
         beforeLoad: requireServerPermission('startup.*'),
         loader: async ({ context }) => {
             await context.queryClient.ensureQueryData({
@@ -441,14 +458,16 @@ const serverChildren = [
     createRoute({
         getParentRoute: () => serverRoute,
         path: 'settings',
-        staticData: { nav: { label: 'Settings', permission: ['settings.*', 'file.sftp'], icon: 'settings' } },
+        staticData: {
+            nav: { label: 'Settings', permission: ['settings.*', 'file.sftp'], icon: 'settings', group: 'General' },
+        },
         beforeLoad: requireServerPermission(['settings.*', 'file.sftp']),
         component: pageRoute('page.server.settings', ['settings.*', 'file.sftp']),
     }),
     createRoute({
         getParentRoute: () => serverRoute,
         path: 'activity',
-        staticData: { nav: { label: 'Activity', permission: 'activity.*', icon: 'history' } },
+        staticData: { nav: { label: 'Activity', permission: 'activity.*', icon: 'history', group: 'General' } },
         validateSearch: parseActivitySearch,
         beforeLoad: requireServerPermission('activity.*'),
         loaderDeps: ({ search }) => ({ page: search.page ?? 1, event: search.event, user: search.user }),

@@ -1,6 +1,7 @@
 /** @vitest-environment jsdom */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import http from '@/api/http';
 import { serverResourceUsageQueryOptions, type ServerPowerState } from '@/api/account/servers/queries';
 import type { SdkServerResources } from '@/sdk/server';
 import { publishAreaNav } from '@/router/nav';
@@ -37,6 +38,7 @@ beforeAll(() => {
 });
 
 afterEach(() => {
+    vi.restoreAllMocks();
     cleanup();
     host?.dispose();
     host = undefined;
@@ -116,6 +118,7 @@ describe('layout.app', () => {
     });
 
     it('offers a scheme switcher only when the theme has more than one scheme', async () => {
+        vi.spyOn(http, 'put').mockResolvedValue({ data: {} } as never);
         await renderLayout('layout.app', { fixtures: { 'layout.app': 'user' } });
         expect(screen.queryByRole('button', { name: 'Color scheme' })).not.toBeInTheDocument();
         cleanup();
@@ -129,10 +132,11 @@ describe('layout.app', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Color scheme' }));
         fireEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Light' }));
 
-        expect(setScheme).toHaveBeenCalledWith('light');
+        await waitFor(() => expect(setScheme).toHaveBeenCalledWith('light'));
     });
 
     it('switches the scheme of the live page without a reload', async () => {
+        vi.spyOn(http, 'put').mockResolvedValue({ data: {} } as never);
         (window as Window & { SiteConfiguration?: unknown }).SiteConfiguration = {
             theme: { scheme: 'dark', schemes: ['dark', 'light'] },
         };
@@ -142,9 +146,9 @@ describe('layout.app', () => {
         fireEvent.click(await screen.findByRole('button', { name: 'Color scheme' }));
         fireEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Light' }));
 
-        expect(document.documentElement).toHaveClass('light');
+        await waitFor(() => expect(document.documentElement).toHaveClass('light'));
         expect(document.documentElement).not.toHaveClass('dark');
-        expect(document.cookie).toContain('pterodactyl_scheme=light');
+        expect(document.cookie).toContain('ibis_appearance=light');
     });
 });
 

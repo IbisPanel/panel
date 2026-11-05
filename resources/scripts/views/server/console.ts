@@ -26,6 +26,10 @@ export type { ServerGraphPoint, ServerNetworkPoint, ServerRunState, ServerStatMe
 export interface ServerConsoleModel {
     readonly name: string;
     readonly description: string | null;
+    readonly state: ServerRunState | null;
+    readonly address: string | null;
+    readonly uptime: number;
+    readonly region: Server['attributes']['region'];
     /** Why most actions are unavailable right now, shown above the console. */
     readonly notice: 'maintenance' | 'installing' | 'transferring' | null;
     /** The server as the API returns it, which the console slots receive. */
@@ -147,18 +151,32 @@ function consoleNotice({ attributes }: Server): ServerConsoleModel['notice'] {
     return attributes.is_transferring ? 'transferring' : null;
 }
 
+function primaryAddress({ attributes }: Server): string | null {
+    const allocation = relationshipData(attributes.relationships?.allocations).find(
+        (candidate) => candidate.attributes.is_default
+    )?.attributes;
+
+    return allocation ? `${allocation.ip_alias || ip(allocation.ip)}:${allocation.port}` : null;
+}
+
 function useServerConsoleModel(): ServerConsoleModel {
     const server = useLoadedServer();
+    const state = useServerStatus();
+    const uptime = useServerStats().uptime;
 
     return useMemo(
         () => ({
             name: server.attributes.name,
             description: server.attributes.description,
+            state,
+            address: primaryAddress(server),
+            uptime,
+            region: server.attributes.region,
             notice: consoleNotice(server),
             server,
             features: featureViews(server.attributes.egg_features ?? []),
         }),
-        [server]
+        [server, state, uptime]
     );
 }
 
@@ -187,14 +205,6 @@ function useServerPowerModel(): ServerPowerModel {
             server,
         };
     }, [server, state, connected, instance, start, stop, restart]);
-}
-
-function primaryAddress({ attributes }: Server): string | null {
-    const allocation = relationshipData(attributes.relationships?.allocations).find(
-        (candidate) => candidate.attributes.is_default
-    )?.attributes;
-
-    return allocation ? `${allocation.ip_alias || ip(allocation.ip)}:${allocation.port}` : null;
 }
 
 function useServerStatsModel(): ServerStatsModel {
@@ -333,6 +343,10 @@ implementViews({
             default: () => ({
                 name: 'Survival',
                 description: 'A vanilla world.',
+                state: 'running',
+                address: '203.0.113.10:25565',
+                uptime: 93_784_000,
+                region: { country_code: 'IN', name: 'Local WSL', label: 'WSL Development' },
                 notice: null,
                 server: fixtureServer(),
                 features: [],
@@ -340,6 +354,10 @@ implementViews({
             installing: () => ({
                 name: 'Survival',
                 description: null,
+                state: 'starting',
+                address: '203.0.113.10:25565',
+                uptime: 0,
+                region: null,
                 notice: 'installing',
                 server: fixtureServer('installing'),
                 features: [],
@@ -347,6 +365,10 @@ implementViews({
             maintenance: () => ({
                 name: 'Survival',
                 description: null,
+                state: 'offline',
+                address: '203.0.113.10:25565',
+                uptime: 0,
+                region: null,
                 notice: 'maintenance',
                 server: fixtureServer(),
                 features: [],
