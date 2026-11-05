@@ -40,19 +40,20 @@ export default function Stats({ model, className }: ViewProps<'server.stats'>) {
                 tone={tone(disk)}
             />
             <Stat
+                className='ibis-network-stat'
                 icon={ArrowDownUp}
-                label='Network transferred'
+                label='Network'
                 value={
                     offline ? (
                         'Offline'
                     ) : (
-                        <span className='text-base'>
+                        <span className='ibis-network-values text-sm'>
                             ↓ {bytesToString(model.network.rx)} <span className='text-muted-foreground'>/</span> ↑{' '}
                             {bytesToString(model.network.tx)}
                         </span>
                     )
                 }
-                limit={offline ? undefined : 'Inbound / outbound totals'}
+                limit={offline ? undefined : 'Traffic totals'}
                 unavailable={offline}
             />
         </div>

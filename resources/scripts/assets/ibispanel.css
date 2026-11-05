@@ -10,16 +10,18 @@
 }
 
 .dark {
-    --theme-color: #031426;
-    --background: #031426;
-    --card: #0d2940;
-    --popover: #17364c;
+    --theme-color: #061326;
+    --background: #061326;
+    --card: #10243d;
+    --popover: #193450;
+    --foreground: #edf6fd;
+    --muted-foreground: #a8bdd2;
     --primary: #00e5ec;
     --primary-foreground: #031426;
     --accent: #00e5ec;
     --accent-foreground: #031426;
     --ring: #00e5ec;
-    --border: #315064;
+    --border: #294663;
 }
 
 .light {
@@ -35,6 +37,9 @@
     --border: #b8cdd3;
     --secondary: #deebee;
     --secondary-foreground: #112c3b;
+    --terminal-background: #0b1928;
+    --terminal-foreground: #e1ebf5;
+    --terminal-ansi-black: #8ca5b7;
 }
 
 .dark {
@@ -312,6 +317,21 @@ body[data-ibis-glass='on'] .ibis-server-row {
     width: min(100%, 1600px);
     min-height: calc(100dvh - 56px);
     margin-inline: auto;
+    background: radial-gradient(
+        ellipse at 45% -15%,
+        color-mix(in srgb, var(--primary) 5%, transparent),
+        transparent 55%
+    );
+}
+.ibis-app-topbar {
+    position: relative;
+    z-index: 1;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--card) 70%, var(--background));
+    box-shadow: 0 7px 24px rgb(0 0 0 / 0.08);
+}
+.ibis-header-context {
+    color: var(--foreground);
 }
 .ibis-app-sidebar {
     flex: 0 0 240px;
@@ -319,7 +339,11 @@ body[data-ibis-glass='on'] .ibis-server-row {
     flex-direction: column;
     min-width: 0;
     border-right: 1px solid var(--border);
-    background: color-mix(in srgb, var(--card) 60%, var(--background));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--card) 70%, var(--background)), var(--background) 55%);
+}
+.ibis-app-sidebar > div:first-child {
+    min-height: 68px;
+    border-bottom: 1px solid var(--border);
 }
 .ibis-sidebar-scroll {
     display: flex;
@@ -333,7 +357,7 @@ body[data-ibis-glass='on'] .ibis-server-row {
 }
 .ibis-side-heading {
     padding: 0.65rem 0.75rem 0.4rem;
-    color: var(--muted-foreground);
+    color: color-mix(in srgb, var(--primary) 50%, var(--muted-foreground));
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -352,15 +376,71 @@ body[data-ibis-glass='on'] .ibis-server-row {
 }
 .ibis-side-link:hover,
 .ibis-side-link[data-status='active'] {
-    background: var(--popover);
+    background: color-mix(in srgb, var(--popover) 86%, var(--primary));
     color: var(--foreground);
 }
 .ibis-side-link[data-status='active'] {
     box-shadow: inset 3px 0 var(--ibis-accent);
+    border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
+    text-shadow: 0 0 12px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+.ibis-side-link:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
 }
 .ibis-console-identity,
 .ibis-console-panel {
-    box-shadow: 0 10px 28px rgb(0 0 0 / 0.08);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.14);
+}
+.ibis-console-identity {
+    background: linear-gradient(
+        110deg,
+        color-mix(in srgb, var(--card) 92%, var(--primary)),
+        var(--card) 56%,
+        color-mix(in srgb, var(--card) 95%, var(--background))
+    );
+    border-color: color-mix(in srgb, var(--border) 76%, var(--primary));
+}
+.ibis-console-status[data-state='running'] {
+    border-color: color-mix(in srgb, var(--success) 50%, transparent);
+    background: color-mix(in srgb, var(--success) 15%, transparent);
+    color: var(--success);
+}
+.ibis-console-status:not([data-state='running']) {
+    border-color: var(--border);
+    background: color-mix(in srgb, var(--background) 45%, transparent);
+    color: var(--muted-foreground);
+}
+.ibis-console-metrics > div {
+    min-height: 100px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--card) 92%, var(--primary)), var(--card) 70%);
+    box-shadow: 0 10px 26px rgb(0 0 0 / 0.12);
+}
+.ibis-console-metrics > div > div:nth-child(2) {
+    border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--border));
+    background: color-mix(in srgb, var(--popover) 62%, var(--background));
+}
+.ibis-network-stat [data-part='value'] {
+    height: auto;
+    overflow: visible;
+    white-space: normal;
+    line-height: 1.3;
+}
+.ibis-network-values {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.ibis-console-title {
+    background: color-mix(in srgb, var(--popover) 45%, var(--card));
+}
+.light .ibis-console-panel input.bg-terminal {
+    color: var(--terminal-foreground);
+}
+.light .ibis-console-panel input.bg-terminal::placeholder {
+    color: #9ab1c5;
 }
 .ibis-console-body {
     display: grid;
@@ -370,6 +450,13 @@ body[data-ibis-glass='on'] .ibis-server-row {
 }
 .ibis-console-graphs {
     grid-template-columns: minmax(0, 1fr);
+}
+.ibis-console-graphs > div {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    box-shadow: 0 8px 22px rgb(0 0 0 / 0.1);
 }
 @media (min-width: 700px) and (max-width: 1199px) {
     .ibis-console-graphs {
@@ -447,11 +534,27 @@ body[data-ibis-glass='on'] .ibis-server-row {
     }
 }
 @media (max-width: 600px) {
+    .ibis-console-metrics.grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ibis-console-metrics > div {
+        min-width: 0;
+        min-height: 104px;
+        padding: 0.75rem;
+    }
+    .ibis-console-metrics [data-part='value'] {
+        font-size: 1rem;
+    }
     .ibis-preview-sidebar {
         flex-basis: 72px;
     }
     .ibis-preview-sidebar strong {
         display: none;
+    }
+}
+@media (max-width: 359px) {
+    .ibis-console-metrics.grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 .ibis-appearance-preview span[style*='background'] {
@@ -486,8 +589,7 @@ body[data-ibis-glass='on'] .ibis-server-row {
 }
 
 /* Apply the OLED palette after the classic dark tokens so it takes precedence. */
-html.dark[data-ibis-mode='oled'],
-html.dark[data-ibis-mode='system'] {
+html.dark[data-ibis-mode='oled'] {
     --theme-color: #080b10;
     --background: #080b10;
     --card: #121922;

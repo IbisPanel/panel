@@ -158,17 +158,28 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
         }
     }, [data]);
     useEffect(() => {
-        const urls = Object.fromEntries(
-            Object.entries(pendingImages)
-                .filter((entry): entry is [string, File] => entry[1] instanceof File)
-                .map(([key, file]) => [key, URL.createObjectURL(file)])
-        );
+        const readers: FileReader[] = [];
 
-        setPendingUrls(urls);
+        setPendingUrls({});
+        for (const [key, file] of Object.entries(pendingImages)) {
+            if (!(file instanceof File)) {
+                continue;
+            }
+
+            const reader = new FileReader();
+
+            reader.addEventListener('load', () => {
+                setPendingUrls((current) => ({ ...current, [key]: reader.result as string }));
+            });
+            reader.readAsDataURL(file);
+            readers.push(reader);
+        }
 
         return () => {
-            for (const url of Object.values(urls)) {
-                URL.revokeObjectURL(url);
+            for (const reader of readers) {
+                if (reader.readyState === FileReader.LOADING) {
+                    reader.abort();
+                }
             }
         };
     }, [pendingImages]);
@@ -179,11 +190,18 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
             return;
         }
 
-        const url = URL.createObjectURL(targetFile);
+        const reader = new FileReader();
 
-        setTargetFileUrl(url);
+        reader.addEventListener('load', () => {
+            setTargetFileUrl(reader.result as string);
+        });
+        reader.readAsDataURL(targetFile);
 
-        return () => URL.revokeObjectURL(url);
+        return () => {
+            if (reader.readyState === FileReader.LOADING) {
+                reader.abort();
+            }
+        };
     }, [targetFile]);
     useEffect(() => {
         if (!previewExpanded) {

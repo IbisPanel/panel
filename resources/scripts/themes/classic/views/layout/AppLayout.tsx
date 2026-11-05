@@ -112,7 +112,7 @@ function NavigationBar({
     const navLogo = model.scheme === 'light' ? appearance.assets?.nav_logo_light : appearance.assets?.nav_logo;
 
     return (
-        <div className='w-full bg-background shadow-md overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden'>
+        <div className='ibis-app-topbar w-full overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden'>
             <SpinnerOverlay visible={model.signingOut} />
             <div className='mx-auto flex h-14 w-full max-w-panel items-center'>
                 {leftMode && (
@@ -141,8 +141,17 @@ function NavigationBar({
                     </div>
                 )}
                 {leftMode && (
-                    <div className='min-w-0 flex-1 truncate px-4 text-sm text-muted-foreground'>
-                        {model.area.kind === 'server' ? `Servers / ${model.area.name}` : 'Your servers'}
+                    <div className='min-w-0 flex-1 px-4'>
+                        {model.area.kind === 'server' ? (
+                            <span
+                                className='ibis-header-context block max-w-md truncate text-sm font-medium'
+                                title={model.area.name}
+                            >
+                                {model.area.name}
+                            </span>
+                        ) : (
+                            <span className='ibis-header-context text-sm font-medium'>Your servers</span>
+                        )}
                     </div>
                 )}
                 <div className={`flex h-full items-center justify-center ${leftMode ? 'ml-auto' : 'shrink-0'}`}>
@@ -229,7 +238,7 @@ function sidebarLogo(model: AppLayoutModel): string | null | undefined {
 export default function AppLayout({ model, className, children }: ViewProps<'layout.app'>) {
     const leftMode = panelAppearance().navigation_position === 'left' && model.area.kind !== 'admin';
     const [mobileOpen, setMobileOpen] = useState(false);
-    const [collapsedSetting, setCollapsed] = usePersistedState('ibis:sidebar-collapsed', false);
+    const [collapsedSetting, setCollapsed] = usePersistedState('ibis:sidebar-collapsed-e5', false);
     const collapsed = collapsedSetting ?? false;
     const areaNav = activeAreaNavigation(model);
     const navLogo = sidebarLogo(model);

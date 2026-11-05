@@ -20,7 +20,7 @@ export default function ConsolePage({ model, className }: ViewProps<'page.server
                 </Alert>
             )}
             <Slot name='server.console.before' data={model.server} />
-            <div className='ibis-console-identity mb-4 flex flex-wrap items-center gap-4 rounded-lg border border-border bg-card p-4 sm:p-5'>
+            <div className='ibis-console-identity mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card p-3 sm:gap-4 sm:p-4'>
                 <div className='flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary'>
                     <Server size={22} aria-hidden />
                 </div>
@@ -30,7 +30,8 @@ export default function ConsolePage({ model, className }: ViewProps<'page.server
                             {model.name}
                         </h1>
                         <span
-                            className='rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground'
+                            className='ibis-console-status rounded-full border px-2 py-0.5 text-xs'
+                            data-state={model.state ?? 'connecting'}
                             role='status'
                         >
                             {status}
@@ -74,7 +75,7 @@ export default function ConsolePage({ model, className }: ViewProps<'page.server
             <View name='server.stats' className='mb-4' />
             <div className='ibis-console-body mb-4'>
                 <div className='ibis-console-panel min-w-0 overflow-hidden rounded-lg border border-border bg-card'>
-                    <div className='border-b border-border px-4 py-3 text-sm font-semibold text-foreground'>
+                    <div className='ibis-console-title border-b border-border px-4 py-2.5 text-sm font-semibold text-foreground'>
                         Live console
                     </div>
                     <View name='server.terminal' />

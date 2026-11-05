@@ -86,6 +86,20 @@ describe('classic layouts', () => {
 });
 
 describe('layout.app', () => {
+    it('starts with labeled server navigation and a compact server title in left mode', async () => {
+        (window as Window & { SiteConfiguration?: unknown }).SiteConfiguration = {
+            appearance: { navigation_position: 'left' },
+        };
+        window.localStorage.removeItem('ibis:sidebar-collapsed-e5');
+        await renderLayout('layout.app', { fixtures: { 'layout.app': 'serverArea' } }, '/server/a1b2c3d4');
+
+        expect(screen.getByRole('complementary', { name: 'Panel navigation' })).not.toHaveClass('is-collapsed');
+        expect(screen.getByRole('navigation', { name: 'Area navigation' })).toHaveTextContent('Console');
+        expect(screen.getByRole('button', { name: 'Collapse sidebar' })).toBeInTheDocument();
+        expect(document.querySelector('.ibis-header-context')).toHaveTextContent('Survival');
+        expect(screen.queryByText('Servers / Survival')).not.toBeInTheDocument();
+    });
+
     it('renders the navigation from its model and the routed page inside main', async () => {
         const signOut = vi.fn();
 
