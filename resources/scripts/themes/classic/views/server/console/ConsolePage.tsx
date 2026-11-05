@@ -29,7 +29,7 @@ export default function ConsolePage({ model, className }: ViewProps<'page.server
                 {banner && (
                     <img className='ibis-console-identity-banner' src={banner} alt='' aria-hidden decoding='async' />
                 )}
-                <div className='ibis-workload-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-primary/10'>
+                <div className='ibis-workload-icon flex h-16 w-16 shrink-0 items-center justify-center'>
                     <WorkloadIcon src={model.server.attributes.icon_url} />
                 </div>
                 <div className='min-w-0 flex-1'>

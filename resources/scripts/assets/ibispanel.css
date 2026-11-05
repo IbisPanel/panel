@@ -746,7 +746,7 @@ body[data-ibis-glass='on'] .ibis-server-row {
 }
 .ibis-workload-icon {
     overflow: hidden;
-    background: #0b3042;
+    border-radius: 11px;
 }
 .ibis-workload-icon img {
     width: 100%;
@@ -754,9 +754,19 @@ body[data-ibis-glass='on'] .ibis-server-row {
     object-fit: contain;
 }
 .ibis-workload-card-icon {
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+}
+.ibis-server-card-icon {
+    width: 3.75rem;
+    height: 3.75rem;
+    min-width: 3.75rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 11px;
+    background: transparent;
+    padding: 0;
 }
 .ibis-server-row[data-appearance-layout='banner'] .ibis-server-card-icon,
 .ibis-server-row[data-appearance-layout='premium'] .ibis-server-card-icon {
