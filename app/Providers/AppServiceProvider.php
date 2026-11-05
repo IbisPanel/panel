@@ -10,10 +10,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Queue\Events\Looping;
 use Illuminate\Routing\Route as IlluminateRoute;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
@@ -61,6 +63,14 @@ class AppServiceProvider extends ServiceProvider
         Route::model('database', Database::class);
 
         $this->configureRateLimiting();
+
+        // Only the dedicated content worker advertises availability. A standard
+        // worker must never make content installs appear processable.
+        Queue::looping(function (Looping $event): void {
+            if ($event->connectionName === 'redis_minecraft_content' && $event->queue === 'minecraft-content') {
+                Cache::put('ibis:minecraft-content:worker', now()->timestamp, now()->addSeconds(15));
+            }
+        });
 
         // Surface lazy loads, discarded fills, and missing-attribute reads as
         // exceptions everywhere except production, where a missed spot should log a

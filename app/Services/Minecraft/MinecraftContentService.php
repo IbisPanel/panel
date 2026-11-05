@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Pterodactyl\Services\Minecraft;
 
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Pterodactyl\Contracts\Files\CreatesDirectories;
 use Pterodactyl\Contracts\Files\DeletesFiles;
 use Pterodactyl\Contracts\Files\ListsDirectories;
@@ -104,8 +107,15 @@ final readonly class MinecraftContentService
 
         $directory = $type === 'plugin' ? '/plugins' : '/mods';
 
-        return DB::table('minecraft_managed_content')->where('server_id', $server->id)->where('type', $type)->orderBy('created_at')->get()->map(function ($row) use ($server, $directory, $profile): array {
+        $workerAvailable = Cache::has('ibis:minecraft-content:worker');
+
+        return DB::table('minecraft_managed_content')->where('server_id', $server->id)->where('type', $type)->orderBy('created_at')->get()->map(function ($row) use ($server, $directory, $profile, $workerAvailable): array {
             $record = (array) $row;
+            $record['updated_at'] = Carbon::parse($row->updated_at, 'UTC')->toIso8601String();
+            $stalled = $this->stalled($row);
+            $record['display_state'] = $stalled ? 'stalled' : ($row->state === 'queued' && ! $workerAvailable ? 'worker_unavailable' : $row->state);
+            $record['worker_available'] = $workerAvailable;
+            $record['can_retry'] = $stalled || $row->state === 'failed';
             $record['file_status'] = null;
             $record['update_available'] = null;
             $record['latest_version_id'] = null;
@@ -138,36 +148,60 @@ final readonly class MinecraftContentService
 
     public function queueInstall(Server $server, string $type, string $projectId, string $versionId): array
     {
+        $lookup = fn () => DB::table('minecraft_managed_content')->where('server_id', $server->id)->where('type', $type)->where('provider', 'modrinth')->where('project_id', $projectId);
+        $pending = $lookup()->first();
+        if ($pending !== null && in_array($pending->state, ['queued', 'downloading', 'verifying', 'installing'], true)
+            && ! $this->stalled($pending) && $pending->requested_version_id === $versionId) {
+            return (array) $pending;
+        }
+
         $release = $this->release($server, $type, $projectId, $versionId);
         $this->assertStopped($server);
         $this->assertDependencies($server, $release['dependencies']);
         $filename = 'ibis-modrinth-'.$projectId.'-'.$versionId.'.jar';
-        $existing = DB::table('minecraft_managed_content')->where('server_id', $server->id)->where('type', $type)->where('provider', 'modrinth')->where('project_id', $projectId)->first();
-        abort_if($existing !== null && $existing->state !== 'installed' && $existing->state !== 'failed', 409, 'A content operation is already in progress.');
-        abort_if($existing !== null && $existing->version_id === $versionId && $existing->state === 'installed', 409, 'This release is already installed.');
+        $operationId = (string) Str::uuid();
+        $result = DB::transaction(function () use ($lookup, $server, $type, $projectId, $versionId, $filename, $operationId): array {
+            $existing = $lookup()->lockForUpdate()->first();
+            abort_if($existing !== null && in_array($existing->state, ['queued', 'downloading', 'verifying', 'installing'], true)
+                && ! $this->stalled($existing), 409, 'A content operation is already in progress.');
+            abort_if($existing !== null && $existing->version_id === $versionId && $existing->state === 'installed', 409, 'This release is already installed.');
 
-        $values = [
-            'server_id' => $server->id, 'type' => $type, 'provider' => 'modrinth', 'project_id' => $projectId,
-            'version_id' => $existing?->version_id ?? $versionId,
-            'filename' => $existing?->filename ?? $filename,
-            'sha512' => $existing?->sha512,
-            'state' => 'queued', 'error' => null, 'updated_at' => now(),
-        ];
-        if ($existing === null) {
-            $id = DB::table('minecraft_managed_content')->insertGetId([...$values, 'created_at' => now()]);
-        } else {
-            DB::table('minecraft_managed_content')->where('id', $existing->id)->update($values);
-            $id = $existing->id;
+            $values = [
+                'server_id' => $server->id, 'type' => $type, 'provider' => 'modrinth', 'project_id' => $projectId,
+                'version_id' => $existing?->version_id ?? $versionId,
+                'requested_version_id' => $versionId, 'operation_id' => $operationId,
+                'filename' => $existing?->filename ?? $filename,
+                'sha512' => $existing?->sha512,
+                'state' => 'queued', 'error' => null, 'updated_at' => now(),
+            ];
+            if ($existing === null) {
+                $id = DB::table('minecraft_managed_content')->insertGetId([...$values, 'created_at' => now()]);
+            } else {
+                DB::table('minecraft_managed_content')->where('id', $existing->id)->update($values);
+                $id = $existing->id;
+            }
+
+            return ['id' => $id, 'operation_id' => $operationId];
+        });
+        try {
+            \Pterodactyl\Jobs\MinecraftContentInstallJob::dispatch($result['id'], $versionId, $result['operation_id']);
+        } catch (Throwable $e) {
+            DB::table('minecraft_managed_content')->where('id', $result['id'])->where('operation_id', $result['operation_id'])
+                ->update(['state' => 'failed', 'error' => 'The content queue is unavailable. Retry when its worker is ready.', 'updated_at' => now()]);
+            throw new HttpException(503, 'The content queue is unavailable. Retry shortly.', $e);
         }
-        \Pterodactyl\Jobs\MinecraftContentInstallJob::dispatch($id, $versionId);
 
-        return (array) DB::table('minecraft_managed_content')->find($id);
+        return (array) DB::table('minecraft_managed_content')->find($result['id']);
     }
 
-    public function perform(int $id, string $versionId): void
+    public function perform(int $id, string $versionId, string $operationId): void
     {
         $row = DB::table('minecraft_managed_content')->find($id);
-        if ($row === null || $row->state !== 'queued') {
+        if ($row === null || $row->state !== 'queued' || $row->operation_id !== $operationId || $row->requested_version_id !== $versionId) {
+            return;
+        }
+        if (DB::table('minecraft_managed_content')->where('id', $id)->where('operation_id', $operationId)->where('state', 'queued')
+            ->update(['state' => 'downloading', 'updated_at' => now()]) !== 1) {
             return;
         }
         $server = Server::query()->with(['egg.tags', 'node', 'allocation'])->findOrFail($row->server_id);
@@ -182,7 +216,6 @@ final readonly class MinecraftContentService
         $contentHash = null;
 
         try {
-            DB::table('minecraft_managed_content')->where('id', $id)->update(['state' => 'downloading', 'updated_at' => now()]);
             $release = $this->release($server, $row->type, $row->project_id, $versionId);
             $this->assertStopped($server);
             $this->assertDependencies($server, $release['dependencies']);
@@ -194,10 +227,11 @@ final readonly class MinecraftContentService
                 $this->assertManagedFile($server, $directory, $row->filename, $row->sha512);
                 $this->assertVacant($server, $directory, $backup);
             }
-            DB::table('minecraft_managed_content')->where('id', $id)->update(['state' => 'installing', 'updated_at' => now()]);
             $this->writer->write($server, $directory.'/'.$temporary, $content);
             $wroteTemporary = true;
+            DB::table('minecraft_managed_content')->where('id', $id)->where('operation_id', $operationId)->update(['state' => 'verifying', 'updated_at' => now()]);
             abort_unless(hash_equals($contentHash, hash('sha512', $this->reader->read($server, $directory.'/'.$temporary, ModrinthArtifact::MAX_BYTES + 1))), 502, 'Wings did not retain the expected artifact bytes.');
+            DB::table('minecraft_managed_content')->where('id', $id)->where('operation_id', $operationId)->update(['state' => 'installing', 'updated_at' => now()]);
             $this->assertStopped($server);
             $this->assertVacant($server, $directory, $filename);
             if ($row->sha512 !== null && $row->filename !== $filename) {
@@ -209,9 +243,9 @@ final readonly class MinecraftContentService
             $this->renamer->rename($server, $directory, [['from' => $temporary, 'to' => $filename]]);
             $wroteTemporary = false;
             $wroteTarget = true;
-            DB::table('minecraft_managed_content')->where('id', $id)->update([
+            DB::table('minecraft_managed_content')->where('id', $id)->where('operation_id', $operationId)->update([
                 'version_id' => $versionId, 'filename' => $filename,
-                'sha512' => $contentHash, 'state' => 'installed', 'error' => null, 'updated_at' => now(),
+                'sha512' => $contentHash, 'state' => 'installed', 'error' => null, 'requested_version_id' => null, 'updated_at' => now(),
             ]);
             $committed = true;
             if ($backedUpPrevious) {
@@ -246,8 +280,8 @@ final readonly class MinecraftContentService
                 } catch (Throwable) {
                 }
             }
-            DB::table('minecraft_managed_content')->where('id', $id)->update([
-                'state' => 'failed', 'error' => mb_substr($e->getMessage(), 0, 500), 'updated_at' => now(),
+            DB::table('minecraft_managed_content')->where('id', $id)->where('operation_id', $operationId)->update([
+                'state' => 'failed', 'error' => $this->failureReason($e), 'updated_at' => now(),
             ]);
         }
     }
@@ -262,6 +296,19 @@ final readonly class MinecraftContentService
         $this->assertManagedFile($server, $directory, $row->filename, $row->sha512);
         $this->deleter->delete($server, $directory, [$row->filename]);
         DB::table('minecraft_managed_content')->where('id', $id)->delete();
+    }
+
+    private function stalled(object $row): bool
+    {
+        return in_array($row->state, ['queued', 'downloading', 'verifying', 'installing'], true)
+            && Carbon::parse($row->updated_at, 'UTC')->lt(now()->subMinutes(5));
+    }
+
+    private function failureReason(Throwable $error): string
+    {
+        return $error instanceof HttpException && in_array($error->getStatusCode(), [409, 422, 502, 503], true)
+            ? mb_substr($error->getMessage(), 0, 300)
+            : 'The installation failed. Check Wings connectivity and the release, then retry.';
     }
 
     private function assertProject(array $project, string $id, string $type): void

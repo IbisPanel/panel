@@ -71,6 +71,16 @@ return [
             'block_for' => null,
             'after_commit' => false,
         ],
+
+        // Opt-in worker only. Never include the standard queue in its --queue argument.
+        'redis_minecraft_content' => [
+            'driver' => 'redis',
+            'connection' => env('REDIS_QUEUE_CONNECTION', 'default'),
+            'queue' => 'minecraft-content',
+            'retry_after' => 240, // Longer than the content job's 180-second timeout.
+            'block_for' => 1,
+            'after_commit' => true,
+        ],
     ],
 
     /*

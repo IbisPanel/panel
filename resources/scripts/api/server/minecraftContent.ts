@@ -28,7 +28,19 @@ export interface ManagedContent {
     project_id: string;
     version_id: string;
     filename: string;
-    state: 'queued' | 'downloading' | 'installing' | 'installed' | 'failed';
+    state: 'queued' | 'downloading' | 'verifying' | 'installing' | 'installed' | 'failed';
+    display_state:
+        | 'queued'
+        | 'worker_unavailable'
+        | 'stalled'
+        | 'downloading'
+        | 'verifying'
+        | 'installing'
+        | 'installed'
+        | 'failed';
+    worker_available: boolean;
+    can_retry: boolean;
+    updated_at: string;
     sha512: string | null;
     file_status: 'verified' | 'missing_or_changed' | null;
     error: string | null;

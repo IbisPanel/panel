@@ -69,7 +69,7 @@ export default function ContentManagerPage({ type }: { type: ContentType }) {
         enabled: !!uuid && canRead,
         retry: false,
         refetchInterval: (query) =>
-            query.state.data?.some((item) => ['queued', 'downloading', 'installing'].includes(item.state))
+            query.state.data?.some((item) => ['queued', 'downloading', 'verifying', 'installing'].includes(item.state))
                 ? 2000
                 : false,
     });

@@ -58,7 +58,11 @@ function actionLabel(managed: ManagedContent | undefined): string {
         return 'Install';
     }
 
-    if (['queued', 'downloading', 'installing'].includes(managed.state)) {
+    if (managed.can_retry) {
+        return 'Retry';
+    }
+
+    if (['queued', 'downloading', 'verifying', 'installing'].includes(managed.state)) {
         return 'Installing…';
     }
 
@@ -67,6 +71,30 @@ function actionLabel(managed: ManagedContent | undefined): string {
     }
 
     return managed.update_available ? 'Update' : 'Installed';
+}
+
+function managedActionLabel(item: ManagedContent): string {
+    if (item.can_retry) {
+        return 'Review retry';
+    }
+
+    if (item.update_available) {
+        return 'Update';
+    }
+
+    return 'View releases';
+}
+
+function releaseActionLabel(item: ManagedContent | undefined): string {
+    if (item?.can_retry) {
+        return 'Retry installation';
+    }
+
+    if (item) {
+        return 'Update managed jar';
+    }
+
+    return 'Install jar';
 }
 
 export function CatalogPanel({
@@ -132,7 +160,9 @@ export function CatalogPanel({
                             {(() => {
                                 const managed = installed.find((item) => item.project_id === hit.id);
                                 const inProgress =
-                                    managed && ['queued', 'downloading', 'installing'].includes(managed.state);
+                                    managed &&
+                                    !managed.can_retry &&
+                                    ['queued', 'downloading', 'verifying', 'installing'].includes(managed.state);
 
                                 return (
                                     <Button
@@ -208,8 +238,25 @@ export function ManagedPanel({
                         <div className='min-w-0'>
                             <strong className='block break-all'>{item.filename}</strong>
                             <span className='text-xs text-muted-foreground'>
-                                Modrinth {item.project_id} · {item.state}
+                                Modrinth {item.project_id} ·{' '}
+                                {item.display_state === 'worker_unavailable'
+                                    ? 'Queued (content worker unavailable)'
+                                    : item.display_state}
+                                {' · Updated '}
+                                {new Date(item.updated_at).toLocaleString()}
                             </span>
+                            {item.display_state === 'stalled' && (
+                                <p role='alert' className='text-xs text-warning'>
+                                    This install stopped updating. Review the release and retry while the server is
+                                    stopped.
+                                </p>
+                            )}
+                            {item.display_state === 'worker_unavailable' && (
+                                <p role='status' className='text-xs text-warning'>
+                                    The dedicated content worker is offline. An operator must start it before this
+                                    install can run.
+                                </p>
+                            )}
                             {item.file_status === 'missing_or_changed' && (
                                 <p role='alert' className='text-xs text-warning'>
                                     The tracked jar is missing or changed; updates and removal are blocked until it is
@@ -227,7 +274,7 @@ export function ManagedPanel({
                         </div>
                         <div className='flex gap-2'>
                             <Button isSecondary onClick={(event) => onProject(item.project_id, event.currentTarget)}>
-                                {item.update_available ? 'Update' : 'View releases'}
+                                {managedActionLabel(item)}
                             </Button>
                             {['installed', 'failed'].includes(item.state) &&
                                 item.sha512 &&
@@ -316,7 +363,7 @@ function ReleaseReview({
                         </span>
                     </label>
                     <Button disabled={blocked} isLoading={busy} onClick={onInstall}>
-                        {installed ? 'Update managed jar' : 'Install jar'}
+                        {releaseActionLabel(installed)}
                     </Button>
                     <p className='text-xs text-muted-foreground'>
                         The server must be stopped. IbisPanel verifies the download and existing managed file before

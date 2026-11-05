@@ -5,14 +5,17 @@ declare(strict_types=1);
 namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\MinecraftContentTest;
 
 use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Pterodactyl\Enum\Permissions;
+use Pterodactyl\Jobs\MinecraftContentInstallJob;
 use Pterodactyl\Models\Tag;
 use Pterodactyl\Services\Minecraft\MinecraftContentService;
 use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 use Pterodactyl\Tests\Support\Fakes\FakeDaemonFile;
+use RuntimeException;
 
 uses(ClientApiIntegrationTestCase::class);
 
@@ -124,7 +127,7 @@ test('required dependencies must exist as intact managed jars before an install 
             'dependencies' => [['dependency_type' => 'required', 'project_id' => 'AbCd1234', 'version_id' => null]],
         ]),
         '*/api/servers/*/files/list-directory*' => Http::response([]),
-        '*/api/servers/*' => Http::response(['data' => ['state' => 'offline']]),
+        '*/api/servers/*' => Http::response(['state' => 'offline']),
     ]);
     $service = $this->app->make(MinecraftContentService::class);
 
@@ -141,4 +144,53 @@ test('required dependencies must exist as intact managed jars before an install 
         ->toThrow(\Symfony\Component\HttpKernel\Exception\HttpException::class);
     expect(DB::table('minecraft_managed_content')->where('project_id', 'P7dR8mSH')->exists())->toBeFalse();
     Queue::assertNothingPushed();
+});
+
+test('a stale legacy install can be reviewed and retried on the isolated queue without running old jobs', function (): void {
+    [$user, $server] = $this->generateTestAccount([
+        Permissions::FileRead->value, Permissions::FileCreate->value,
+        Permissions::FileUpdate->value, Permissions::FileDelete->value,
+    ]);
+    withMinecraftProfile($server, 'paper');
+    Cache::forget('ibis:minecraft-content:worker');
+    Queue::fake();
+    $id = DB::table('minecraft_managed_content')->insertGetId([
+        'server_id' => $server->id, 'type' => 'plugin', 'provider' => 'modrinth',
+        'project_id' => 'P1OZGk5p', 'version_id' => 'h2Bniign',
+        'filename' => 'ibis-modrinth-P1OZGk5p-h2Bniign.jar',
+        'state' => 'queued', 'created_at' => now(), 'updated_at' => now(),
+    ]);
+    $url = $this->link($server, '/minecraft-content/plugin');
+    $this->actingAs($user)->getJson($url.'/installed')->assertOk()
+        ->assertJsonPath('data.0.display_state', 'worker_unavailable')->assertJsonPath('data.0.can_retry', false);
+    DB::table('minecraft_managed_content')->where('id', $id)->update(['updated_at' => now()->subMinutes(10)]);
+    $this->actingAs($user)->getJson($url.'/installed')->assertOk()
+        ->assertJsonPath('data.0.display_state', 'stalled')->assertJsonPath('data.0.can_retry', true);
+
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.modrinth.com/v2/project/P1OZGk5p' => Http::response(['id' => 'P1OZGk5p', 'project_type' => 'mod', 'server_side' => 'required']),
+        'api.modrinth.com/v2/version/h2Bniign' => Http::response([
+            'project_id' => 'P1OZGk5p', 'loaders' => ['paper'], 'game_versions' => ['1.21.11'], 'version_type' => 'release',
+            'files' => [['primary' => true, 'filename' => 'safe.jar', 'hashes' => ['sha512' => str_repeat('a', 128)]]],
+            'dependencies' => [],
+        ]),
+        '*/api/servers/*' => Http::response(['state' => 'offline']),
+    ]);
+    $this->actingAs($user)->postJson($url.'/install', ['project_id' => 'P1OZGk5p', 'version_id' => 'h2Bniign'])
+        ->assertAccepted()->assertJsonPath('installation.state', 'queued');
+    $row = DB::table('minecraft_managed_content')->find($id);
+    expect($row->operation_id)->not->toBeNull();
+    Queue::assertPushed(MinecraftContentInstallJob::class, fn (MinecraftContentInstallJob $job): bool => $job->connection === 'redis_minecraft_content' && $job->queue === 'minecraft-content'
+        && $job->operationId === $row->operation_id);
+    $this->actingAs($user)->postJson($url.'/install', ['project_id' => 'P1OZGk5p', 'version_id' => 'h2Bniign'])
+        ->assertAccepted()->assertJsonPath('installation.id', $id);
+    Queue::assertPushed(MinecraftContentInstallJob::class, 1);
+
+    (new MinecraftContentInstallJob($id, 'h2Bniign'))->handle($this->app->make(MinecraftContentService::class));
+    expect(DB::table('minecraft_managed_content')->find($id)->state)->toBe('queued');
+    (new MinecraftContentInstallJob($id, 'h2Bniign', $row->operation_id))->failed(new RuntimeException('private exception detail'));
+    $failed = DB::table('minecraft_managed_content')->find($id);
+    expect($failed->state)->toBe('failed');
+    expect($failed->error)->not->toContain('private exception detail');
 });
