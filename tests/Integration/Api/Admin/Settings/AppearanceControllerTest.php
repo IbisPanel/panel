@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Settings\AppearanceControllerTest;
 
-use Illuminate\Http\UploadedFile;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Pterodactyl\Models\Server;
+use Pterodactyl\Models\Tag;
 use Pterodactyl\Services\Appearance\AppearanceSettings;
 use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
@@ -55,6 +56,23 @@ test('server banners override egg and global banners and can be disabled', funct
     $this->assertSame(Storage::disk('public')->url($appearance->get('global_banner')), $appearance->bannerFor($server));
     $appearance->put('banners_enabled', '0');
     $this->assertNull($appearance->bannerFor($server));
+});
+
+test('built-in banners use egg workload tags and a neutral fallback', function (): void {
+    $server = Server::factory()->withRelationships()->create(['owner_id' => $this->getAdminUser()->id]);
+    $appearance = app(AppearanceSettings::class);
+    $server->egg->tags()->detach();
+    $server->egg->unsetRelation('tags');
+
+    $this->assertSame('/brand/banners/generic-server.webp', $appearance->bannerFor($server));
+
+    foreach (['minecraft', 'hytale', 'fivem', 'discord-bot', 'nodejs', 'web-app', 'python-app'] as $workload) {
+        $tag = Tag::findOrCreateFromSlugs([$workload])->first();
+        $server->egg->tags()->sync([$tag->id]);
+        $server->egg->unsetRelation('tags');
+        $this->assertSame('/brand/banners/'.$workload.'.webp', $appearance->bannerFor($server));
+        $this->assertFileExists(public_path('brand/banners/'.$workload.'.webp'));
+    }
 });
 
 test('non administrators cannot change appearance or upload images', function (): void {

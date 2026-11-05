@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
-import { Cpu, HardDrive, MemoryStick, Server } from 'lucide-react';
+import { Cpu, HardDrive, ImageUp, MemoryStick, Server } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { ListRow, PanelLink, Stat } from '@/sdk';
@@ -92,6 +92,44 @@ const inputClass =
     'w-full rounded-md border border-border bg-background px-3 py-2 text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 const secondaryButton = 'rounded-md border border-border px-3 py-2 text-sm hover:bg-popover disabled:opacity-50';
 
+function ImageChooser({
+    label,
+    filename,
+    disabled,
+    onSelect,
+}: {
+    label: string;
+    filename: string | null;
+    disabled: boolean;
+    onSelect: (file: File | null) => void;
+}) {
+    return (
+        <label className='flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-md border border-border bg-background px-3 py-2 text-sm focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50'>
+            <ImageUp size={18} className='shrink-0 text-primary' aria-hidden />
+            <span className='min-w-0'>
+                <span className='block font-medium text-foreground'>Choose image</span>
+                <span
+                    className='block truncate text-xs text-muted-foreground'
+                    title={filename ?? 'PNG, JPEG or WebP · up to 4 MB'}
+                >
+                    {filename ?? 'PNG, JPEG or WebP · up to 4 MB'}
+                </span>
+            </span>
+            <input
+                type='file'
+                accept='image/png,image/jpeg,image/webp'
+                aria-label={label}
+                disabled={disabled}
+                className='sr-only'
+                onChange={(event: ChangeEvent<HTMLInputElement>) => {
+                    onSelect(event.target.files?.[0] ?? null);
+                    event.target.value = '';
+                }}
+            />
+        </label>
+    );
+}
+
 // The editor coordinates independent image and scalar settings sections.
 // oxlint-disable-next-line eslint/complexity
 export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) {
@@ -104,6 +142,7 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
     const [targetType, setTargetType] = useState<'egg_banner' | 'server_banner'>('egg_banner');
     const [targetId, setTargetId] = useState('');
     const [targetFile, setTargetFile] = useState<File | null>(null);
+    const [targetFileUrl, setTargetFileUrl] = useState<string | null>(null);
     const [pendingImages, setPendingImages] = useState<Record<string, File | null>>({});
     const [pendingUrls, setPendingUrls] = useState<Record<string, string>>({});
     const [previewPage, setPreviewPage] = useState<'dashboard' | 'console' | 'admin' | 'login'>('dashboard');
@@ -133,6 +172,19 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
             }
         };
     }, [pendingImages]);
+    useEffect(() => {
+        if (!targetFile) {
+            setTargetFileUrl(null);
+
+            return;
+        }
+
+        const url = URL.createObjectURL(targetFile);
+
+        setTargetFileUrl(url);
+
+        return () => URL.revokeObjectURL(url);
+    }, [targetFile]);
     useEffect(() => {
         if (!previewExpanded) {
             return;
@@ -248,21 +300,14 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                 )}
             </div>
             <div className='flex flex-wrap gap-2'>
-                <input
-                    type='file'
-                    accept='image/png,image/jpeg,image/webp'
-                    aria-label={`Upload ${assetLabels[slot]}`}
+                <ImageChooser
+                    label={`Upload ${assetLabels[slot]}`}
                     disabled={busy}
-                    className='max-w-full text-xs'
-                    onChange={(event: ChangeEvent<HTMLInputElement>) => {
-                        const file = event.target.files?.[0];
-
-                        if (file) {
-                            upload(slot, file);
-                        }
-
-                        event.target.value = '';
-                    }}
+                    filename={
+                        pendingImages[`${slot}:`]?.name ??
+                        (pendingImages[`${slot}:`] === null ? 'Reset to default on save' : null)
+                    }
+                    onSelect={(file) => file && upload(slot, file)}
                 />
                 <button type='button' className={secondaryButton} disabled={busy} onClick={() => clear(slot)}>
                     Reset
@@ -306,7 +351,7 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
     }[previewPage];
 
     return (
-        <div className='grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(360px,0.92fr)]'>
+        <div className='grid items-start gap-7 xl:grid-cols-[minmax(0,1.05fr)_minmax(440px,1fr)]'>
             <fieldset disabled={readOnly} className='min-w-0 space-y-7 text-foreground'>
                 <div className='flex flex-wrap gap-2' aria-label='Appearance editor sections'>
                     {(['appearance', 'branding', 'banners'] as const).map((section) => (
@@ -573,7 +618,7 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                         PNG, JPEG or WebP. Maximum 4 MB and 3200 × 1800 pixels. Login and navigation assets are
                         independent.
                     </p>
-                    <div className='mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3'>
+                    <div className='mt-5 grid gap-4 sm:grid-cols-2'>
                         {(Object.keys(assetLabels) as Slot[]).map((slot) => imageInput(slot, data.assets[slot]))}
                     </div>
                 </section>
@@ -589,7 +634,10 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                             <select
                                 className={`${inputClass} mt-2`}
                                 value={targetType}
-                                onChange={(event) => setTargetType(event.target.value as typeof targetType)}
+                                onChange={(event) => {
+                                    setTargetType(event.target.value as typeof targetType);
+                                    setTargetFile(null);
+                                }}
                             >
                                 <option value='egg_banner'>Egg default</option>
                                 <option value='server_banner'>Individual server</option>
@@ -602,24 +650,26 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                                 type='number'
                                 min='1'
                                 value={targetId}
-                                onChange={(event) => setTargetId(event.target.value)}
+                                onChange={(event) => {
+                                    setTargetId(event.target.value);
+                                    setTargetFile(null);
+                                }}
                             />
                         </label>
                     </div>
-                    {targetUrl && (
+                    {(targetFileUrl || targetUrl) && (
                         <img
-                            src={targetUrl}
+                            src={targetFileUrl || targetUrl || undefined}
                             alt='Current banner preview'
                             className='mt-4 h-32 w-full rounded-md object-cover'
                         />
                     )}
                     <div className='mt-4 flex flex-wrap gap-3'>
-                        <input
-                            type='file'
-                            accept='image/png,image/jpeg,image/webp'
-                            aria-label='Egg or server banner image'
+                        <ImageChooser
+                            label='Egg or server banner image'
+                            filename={targetFile?.name ?? null}
                             disabled={busy}
-                            onChange={(event) => setTargetFile(event.target.files?.[0] ?? null)}
+                            onSelect={setTargetFile}
                         />
                         <button
                             type='button'
@@ -627,7 +677,12 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                             disabled={
                                 busy || !targetFile || !Number.isInteger(Number(targetId)) || Number(targetId) < 1
                             }
-                            onClick={() => targetFile && upload(targetType, targetFile, Number(targetId))}
+                            onClick={() => {
+                                if (targetFile) {
+                                    upload(targetType, targetFile, Number(targetId));
+                                    setTargetFile(null);
+                                }
+                            }}
                         >
                             Stage banner
                         </button>

@@ -119,7 +119,21 @@ class AppearanceSettings
             }
         }
 
-        return null;
+        // Egg tags are administrator-managed workload metadata, unlike a server's display name.
+        // Keep custom server, Egg and global images above these optional shipped defaults.
+        $tags = $server->egg?->tagSlugs() ?? [];
+        $workload = match (true) {
+            in_array('minecraft', $tags, true) => 'minecraft',
+            in_array('hytale', $tags, true) => 'hytale',
+            in_array('fivem', $tags, true) => 'fivem',
+            count(array_intersect($tags, ['discord-bot', 'discordjs', 'discord-js'])) > 0 => 'discord-bot',
+            count(array_intersect($tags, ['nodejs', 'node-js'])) > 0 => 'nodejs',
+            count(array_intersect($tags, ['web-app', 'website'])) > 0 => 'web-app',
+            count(array_intersect($tags, ['python-app', 'python'])) > 0 => 'python-app',
+            default => 'generic-server',
+        };
+
+        return '/brand/banners/'.$workload.'.webp';
     }
 
     public function manifestIcon(): array

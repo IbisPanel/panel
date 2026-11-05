@@ -46,12 +46,18 @@ function ServerRow({
             className={cn('ibis-server-row grid grid-cols-12 gap-4', className)}
             data-appearance-layout={layout}
         >
-            {layout === 'banner' && (
-                <div
-                    className='ibis-server-banner col-span-12'
-                    style={banner ? { backgroundImage: `url("${banner}")` } : undefined}
-                    aria-hidden
-                />
+            {banner && (
+                <div className='ibis-server-banner col-span-12' data-layout={layout} aria-hidden>
+                    <img
+                        src={banner}
+                        alt=''
+                        loading='lazy'
+                        decoding='async'
+                        onError={(event) => {
+                            event.currentTarget.hidden = true;
+                        }}
+                    />
+                </div>
             )}
             <Slot name='dashboard.serverRow.before' data={server} />
             <div className='col-span-12'>

@@ -17,7 +17,15 @@ Updated: 2026-11-05. This file tracks implementation and validation so an interr
 - Stage 1 commit: `257299b45773ef89ae3c98a7da84ef09f379fbb9`, synchronized exactly to Windows and WSL.
 - Stage 2: network graph now calculates bytes/second from real Wings cumulative counters and monotonic elapsed time; first reports, counter resets, and invalid intervals have no fabricated rate. Memory history uses bytes and the same admin-selected display formatter as the stat tiles. Offline/collecting graphs show explicit empty states. The top bar has a compact server breadcrumb, and General includes Dashboard.
 - Stage 2 checks: 37 focused graph/console/layout tests, TypeScript, lint, build, and authenticated 1440/1024/390 screenshots passed. The screenshots show real Paper CPU and memory history, and near-zero network throughput while idle. A short network tick label was then applied and its focused lint/tests passed; final integrated build remains for Stage 3.
-- Stage 3: Admin Appearance and upload control polish, then original workload banners through the existing banner system.
+- Stage 3: Admin Appearance now uses a wider two-column editor and preview, with an accessible styled native image picker. Choosing an image shows its filename and unsaved preview; Reset clears that draft. Existing server, Egg, global and brand upload paths remain in use. The supplied original workload illustrations are bundled as optimized WebP files under `public/brand/banners/` (eight assets, about 530 KB total). The existing banner service keeps server > Egg > global priority and selects a built-in fallback from trusted Egg tags, with neutral art for unknown workloads. Server cards render the image in compact, premium and banner layouts with a gradient and a missing-image fallback.
+- Stage 3 checks: six focused PHP integration tests passed (55 assertions), including permissions, upload validation, banner precedence and all seven known workload tag mappings plus neutral fallback. Frontend TypeScript, full lint, SDK check, production build and 40 focused console/navigation/layout/chart tests passed. Authenticated browser captures at 1440, 768 and 390 px show real Paper and Fabric cards using the Minecraft art. The live Appearance screen was inspected at desktop and mobile widths; OLED, Light, Legacy, and System previews rendered, including System under a light OS preference. A local unsaved file selection showed its filename and preview, then Reset removed the draft. Browser captures are private under `references/phase-e4/visual/`. No appearance setting, server workload, EULA or queued job was changed during these checks.
+- Stage 3 is the commit containing this status update; its SHA is reported in the final Phase E.4 handoff.
+
+## Acceptance limits
+
+- Only Minecraft servers are present locally, so the other bundled banner categories were validated by integration tests and artwork review, not as real running server cards.
+- The Appearance preview uses clearly labeled sample content. We verified draft and reset behavior visually; a live save of each mode, upload and navigation combination was not exercised to avoid altering the administrator's active settings.
+- Frontend layout tests emit a TanStack Query test-harness warning about the mocked site-settings query; all 40 tests passed.
 
 ## Guardrails
 
