@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { Cpu, HardDrive, MemoryStick, Server } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { ListRow, PanelLink, Stat } from '@/sdk';
 import http, { httpErrorToHuman, httpValidationErrors } from '@/api/http';
 import { useNavigationBlocker } from '@/plugins/useNavigationBlocker';
 
@@ -106,6 +108,7 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
     const [pendingUrls, setPendingUrls] = useState<Record<string, string>>({});
     const [previewPage, setPreviewPage] = useState<'dashboard' | 'console' | 'admin' | 'login'>('dashboard');
     const [previewViewport, setPreviewViewport] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
+    const [previewExpanded, setPreviewExpanded] = useState(false);
     const [editorSection, setEditorSection] = useState<'appearance' | 'branding' | 'banners'>('appearance');
     const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
     const saved = useRef(false);
@@ -130,6 +133,21 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
             }
         };
     }, [pendingImages]);
+    useEffect(() => {
+        if (!previewExpanded) {
+            return;
+        }
+
+        const close = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setPreviewExpanded(false);
+            }
+        };
+
+        window.addEventListener('keydown', close);
+
+        return () => window.removeEventListener('keydown', close);
+    }, [previewExpanded]);
     const dirty =
         !!draft &&
         !!data &&
@@ -279,7 +297,7 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
         previewMode = window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'oled';
     }
 
-    const previewWidth = { desktop: undefined, tablet: 768, mobile: 390 }[previewViewport];
+    const previewWidth = { desktop: previewExpanded ? 1000 : undefined, tablet: 768, mobile: 390 }[previewViewport];
     const previewTitle = {
         dashboard: 'Dashboard',
         console: 'Server console',
@@ -309,7 +327,12 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                 >
                     <h2 className='text-xl font-semibold'>Identity and theme</h2>
                     <p className='mt-1 text-sm text-muted-foreground'>
-                        Changes are stored by the panel and appear after saving, without rebuilding assets.
+                        Changes are stored by the panel and appear after saving, without rebuilding assets. Theme
+                        packages are managed separately in{' '}
+                        <PanelLink destination={{ to: '/panel/themes' }} className='text-primary underline'>
+                            Themes
+                        </PanelLink>
+                        .
                     </p>
                     <div className='mt-5 grid gap-5 md:grid-cols-2'>
                         <label className='block text-sm'>
@@ -695,9 +718,29 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                     </button>
                 </div>
             </fieldset>
-            <aside className='min-w-0 xl:sticky xl:top-5' aria-label='Live appearance preview'>
+            {previewExpanded && (
+                <button
+                    type='button'
+                    className='fixed inset-0 z-[59] cursor-default bg-foreground/70'
+                    aria-label='Close full preview'
+                    onClick={() => setPreviewExpanded(false)}
+                />
+            )}
+            <aside
+                className={`min-w-0 xl:sticky xl:top-5 ${previewExpanded ? 'fixed inset-[3vh] z-[60] overflow-auto rounded-xl border border-border bg-background p-5 shadow-2xl xl:top-[3vh]' : ''}`}
+                aria-label='Live appearance preview'
+                role={previewExpanded ? 'dialog' : undefined}
+                aria-modal={previewExpanded || undefined}
+            >
                 <div className='mb-3 flex flex-wrap items-center gap-2'>
                     <h2 className='mr-auto text-lg font-semibold'>Live preview</h2>
+                    <button
+                        type='button'
+                        className={secondaryButton}
+                        onClick={() => setPreviewExpanded((value) => !value)}
+                    >
+                        {previewExpanded ? 'Close full preview' : 'Open full preview'}
+                    </button>
                     {dirty && (
                         <span role='status' className='text-xs text-warning'>
                             Unsaved changes
@@ -734,6 +777,7 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                     <div
                         className='ibis-appearance-preview w-full overflow-hidden border border-border shadow-lg transition-[width] duration-200'
                         data-preview-mode={previewMode}
+                        data-preview-viewport={previewViewport}
                         data-preview-glass={draft.glass ? 'on' : 'off'}
                         style={{
                             maxWidth: previewWidth,
@@ -775,9 +819,10 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                                 <div className='space-y-3 p-4'>
                                     <h3 className='text-lg font-semibold'>{previewTitle}</h3>
                                     {previewPage === 'dashboard' && (
-                                        <div
+                                        <ListRow
                                             className='ibis-preview-card'
                                             data-card-layout={draft.card_layout}
+                                            status='success'
                                             style={
                                                 draft.banners_enabled && previewBanner && draft.card_layout === 'banner'
                                                     ? {
@@ -786,11 +831,19 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                                                     : undefined
                                             }
                                         >
-                                            <strong>Example server</strong>
+                                            <div className='flex items-start gap-2'>
+                                                <ListRow.Icon>
+                                                    <Server size={18} />
+                                                </ListRow.Icon>
+                                                <div>
+                                                    <ListRow.Title>Example server</ListRow.Title>
+                                                    <ListRow.Description>Ready for players</ListRow.Description>
+                                                </div>
+                                            </div>
                                             <span>Online</span>
                                             <small>India · Local WSL</small>
                                             <small>CPU · Memory · Disk</small>
-                                        </div>
+                                        </ListRow>
                                     )}
                                     {previewPage === 'console' && (
                                         <>
@@ -800,10 +853,28 @@ export default function AppearanceSettings({ readOnly }: { readOnly: boolean }) 
                                                 Ready for commands
                                             </div>
                                             <div className='ibis-preview-metrics'>
-                                                <span>CPU</span>
-                                                <span>Memory</span>
-                                                <span>Disk</span>
-                                                <span>Region</span>
+                                                <Stat
+                                                    variant='tile'
+                                                    label='CPU'
+                                                    value='12 %'
+                                                    limit='of 100 %'
+                                                    icon={Cpu}
+                                                />
+                                                <Stat
+                                                    variant='tile'
+                                                    label='Memory'
+                                                    value='512 MiB'
+                                                    limit='of 2 GiB'
+                                                    icon={MemoryStick}
+                                                />
+                                                <Stat
+                                                    variant='tile'
+                                                    label='Disk'
+                                                    value='240 MiB'
+                                                    limit='of 4 GiB'
+                                                    icon={HardDrive}
+                                                />
+                                                <Stat variant='tile' label='Region' value='India' limit='Local WSL' />
                                             </div>
                                         </>
                                     )}

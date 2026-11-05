@@ -22,6 +22,7 @@ import { Alert } from '@/components/elements/alert';
 import { Dialog } from '@/components/elements/dialog';
 import { ServerError } from '@/components/elements/ScreenBlock';
 import { cn } from '@/lib/cn';
+import { PanelLink } from '@/sdk';
 import ThemeSettingsDialog from './ThemeSettingsDialog';
 
 const actionClass = 'h-8 px-2.5 text-sm';
@@ -149,6 +150,12 @@ function ThemeToolbar({ meta }: { meta?: AdminThemesMeta }) {
     return (
         <ListToolbar>
             <div className='flex flex-wrap items-center gap-2'>
+                <PanelLink
+                    destination={{ to: '/panel/settings/appearance' }}
+                    className='inline-flex h-9 items-center rounded-md border border-border px-3 text-sm text-foreground no-underline hover:bg-popover'
+                >
+                    Appearance editor
+                </PanelLink>
                 {meta?.preview && (
                     <NewButton
                         icon={EyeOff}
