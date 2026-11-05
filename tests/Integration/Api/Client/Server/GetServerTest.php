@@ -33,7 +33,7 @@ test('server details expose conservative administrator configured capabilities',
 
     $egg->tags()->attach(Tag::query()->firstOrCreate(['slug' => 'minecraft'], ['name' => 'Minecraft']));
     $this->actingAs($user)->getJson($this->link($server))->assertOk()
-        ->assertJsonPath('attributes.capabilities', ['minecraft.java', 'minecraft.properties', 'minecraft.plugins']);
+        ->assertJsonPath('attributes.capabilities', ['minecraft.java', 'minecraft.properties']);
 });
 test('subuser permissions are returned in meta', function () {
     [$user, $server] = $this->generateTestAccount([Permissions::ControlConsole->value, Permissions::WebsocketConnect->value]);

@@ -264,6 +264,14 @@ body[data-ibis-glass='on'] .ibis-server-row {
     margin-left: 0.3rem;
     font-size: 0.72rem;
 }
+.ibis-server-row[data-appearance-layout='banner'] .ibis-server-card-metrics [data-part='label'],
+.ibis-server-row[data-appearance-layout='premium'] .ibis-server-card-metrics [data-part='label'],
+.ibis-server-row[data-appearance-layout='banner'] .ibis-server-card-metrics [data-part='value'],
+.ibis-server-row[data-appearance-layout='premium'] .ibis-server-card-metrics [data-part='value'],
+.ibis-server-row[data-appearance-layout='banner'] .ibis-server-card-metrics [data-part='glyph'],
+.ibis-server-row[data-appearance-layout='premium'] .ibis-server-card-metrics [data-part='glyph'] {
+    color: #f0f8ff;
+}
 .ibis-server-row[data-appearance-layout='banner'] [data-part='status'],
 .ibis-server-row[data-appearance-layout='premium'] [data-part='status'] {
     display: none;
