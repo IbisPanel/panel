@@ -24,16 +24,18 @@ function statusLabel(state: ViewProps<'dashboard.serverCard.identity'>['model'][
 
 export default function ServerCardIdentity({ model, server, className }: ViewProps<'dashboard.serverCard.identity'>) {
     return (
-        <div className={cn('flex items-center col-span-12 sm:col-span-5 lg:col-span-6', className)}>
-            <ListRow.Icon className='mr-4'>
+        <div className={cn('ibis-server-card-identity flex min-w-0 items-center', className)}>
+            <ListRow.Icon className='ibis-server-card-icon mr-4'>
                 <ServerIcon size='1em' className='inline-block' />
             </ListRow.Icon>
-            <div>
+            <div className='ibis-server-card-name min-w-0'>
                 <ListRow.Title className='ibis-server-title'>{model.name}</ListRow.Title>
                 {!!model.description && (
                     <ListRow.Description className='ibis-server-description'>{model.description}</ListRow.Description>
                 )}
-                <span className='ibis-server-status'>{statusLabel(model.state)}</span>
+                <span className='ibis-server-status' role='status'>
+                    {statusLabel(model.state)}
+                </span>
                 {server.attributes.region && (
                     <p className='text-xs text-muted-foreground'>
                         <CountryFlag code={server.attributes.region.country_code} />{' '}

@@ -27,6 +27,7 @@ export interface ServerConsoleModel {
     readonly name: string;
     readonly description: string | null;
     readonly state: ServerRunState | null;
+    readonly connected: boolean;
     readonly address: string | null;
     readonly uptime: number;
     readonly region: Server['attributes']['region'];
@@ -162,6 +163,7 @@ function primaryAddress({ attributes }: Server): string | null {
 function useServerConsoleModel(): ServerConsoleModel {
     const server = useLoadedServer();
     const state = useServerStatus();
+    const connected = useSocketConnected();
     const uptime = useServerStats().uptime;
 
     return useMemo(
@@ -169,6 +171,7 @@ function useServerConsoleModel(): ServerConsoleModel {
             name: server.attributes.name,
             description: server.attributes.description,
             state,
+            connected,
             address: primaryAddress(server),
             uptime,
             region: server.attributes.region,
@@ -176,7 +179,7 @@ function useServerConsoleModel(): ServerConsoleModel {
             server,
             features: featureViews(server.attributes.egg_features ?? []),
         }),
-        [server, state, uptime]
+        [server, state, connected, uptime]
     );
 }
 
@@ -344,6 +347,7 @@ implementViews({
                 name: 'Survival',
                 description: 'A vanilla world.',
                 state: 'running',
+                connected: true,
                 address: '203.0.113.10:25565',
                 uptime: 93_784_000,
                 region: { country_code: 'IN', name: 'Local WSL', label: 'WSL Development' },
@@ -355,6 +359,7 @@ implementViews({
                 name: 'Survival',
                 description: null,
                 state: 'starting',
+                connected: true,
                 address: '203.0.113.10:25565',
                 uptime: 0,
                 region: null,
@@ -366,6 +371,7 @@ implementViews({
                 name: 'Survival',
                 description: null,
                 state: 'offline',
+                connected: false,
                 address: '203.0.113.10:25565',
                 uptime: 0,
                 region: null,

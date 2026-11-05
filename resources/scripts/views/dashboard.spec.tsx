@@ -92,6 +92,10 @@ it('renders the classic server list from a fixture, with a link and power state 
     const survival = await screen.findByRole('link', { name: 'Survival' });
 
     expect(survival).toHaveAttribute('href', '/server/a1b2c3d4');
+    expect(document.querySelectorAll('.ibis-server-grid > .ibis-server-row')).toHaveLength(3);
+    expect(survival.querySelector('.ibis-server-card-address')).toBeInTheDocument();
+    expect(survival.querySelector('.ibis-server-card-metrics')).toBeInTheDocument();
+    expect(survival.querySelector('.ibis-server-status')).toHaveTextContent('Online');
     expect(survival).toHaveAttribute('data-status', 'success');
     expect(survival.querySelector('[data-part="status"]')).toHaveClass('bg-success');
     expect(screen.getByRole('link', { name: 'Creative' }).querySelector('[data-part="status"]')).toHaveClass(

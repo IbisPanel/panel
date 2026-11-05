@@ -96,7 +96,8 @@ describe('layout.app', () => {
         expect(screen.getByRole('complementary', { name: 'Panel navigation' })).not.toHaveClass('is-collapsed');
         expect(screen.getByRole('navigation', { name: 'Area navigation' })).toHaveTextContent('Console');
         expect(screen.getByRole('button', { name: 'Collapse sidebar' })).toBeInTheDocument();
-        expect(document.querySelector('.ibis-header-context')).toHaveTextContent('Survival');
+        expect(document.querySelector('.ibis-header-context')).not.toBeInTheDocument();
+        expect(screen.queryByText('Your servers')).not.toBeInTheDocument();
         expect(screen.queryByText('Servers / Survival')).not.toBeInTheDocument();
     });
 

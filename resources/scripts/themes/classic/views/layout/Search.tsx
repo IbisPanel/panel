@@ -100,6 +100,7 @@ export default function Search({ model, className }: ViewProps<'app.search'>) {
                     onClick={model.show}
                 >
                     <Icon icon={SearchIcon} />
+                    <span className='ibis-search-label'>Search servers or pages…</span>
                 </button>
             </Tooltip>
         </>

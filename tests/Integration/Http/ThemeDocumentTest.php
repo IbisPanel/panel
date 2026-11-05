@@ -79,7 +79,7 @@ function themePayload(TestResponse $response): array
 
 test('guests get the classic theme with the panel stylesheet and a zoomable viewport', function (): void {
     $response = $this->get('/auth/login')->assertOk()
-        ->assertSee('<html lang="en" class="dark" data-theme="classic" >', false)
+        ->assertSee('<html lang="en" class="dark" data-theme="classic" data-ibis-mode="legacy" >', false)
         ->assertSee('<style id="theme-settings"></style>', false)
         ->assertSee('href="/assets/stylesheet.test.css"', false)
         ->assertSee('<meta content="width=device-width, initial-scale=1" name="viewport">', false)
@@ -91,7 +91,7 @@ test('guests get the classic theme with the panel stylesheet and a zoomable view
         'chain' => [],
         'settings' => [],
         'scheme' => 'dark',
-        'schemes' => ['dark'],
+        'schemes' => ['dark', 'light'],
         'safeMode' => false,
         'preview' => false,
     ]);
@@ -106,7 +106,7 @@ test('the active theme renders its settings, stylesheet and entry before any scr
     app(ExtensionRepository::class)->settings('aurora')->setMany(['theme.accent' => '#112233', 'theme.navigation' => 'top', 'theme.compact' => true]);
 
     $response = $this->actingAs(User::factory()->create())->get('/')->assertOk()
-        ->assertSee('class="dark" data-theme="aurora" data-aurora-nav="top" data-density="true" >', false)
+        ->assertSee('class="dark" data-theme="aurora" data-aurora-nav="top" data-density="true" data-ibis-mode="legacy" >', false)
         ->assertSee('<style id="theme-settings">:root:root{--accent:#112233;--radius:0.75rem;}</style>', false)
         ->assertSee('<link rel="stylesheet" href="/assets/extensions/aurora/theme.css?v=100">', false)
         ->assertSee('<link rel="modulepreload" href="/assets/extensions/aurora/client.js?v=100">', false);
@@ -178,7 +178,7 @@ test('the scheme follows the preference cookie when the theme supports it', func
     'light' => ['light', ['dark', 'light'], 'light', false],
     'system' => ['system', ['dark', 'light'], 'dark', true],
     'unsupported scheme' => ['light', ['dark'], 'dark', false],
-    'unknown value' => ['sepia', ['light', 'dark'], 'light', false],
+    'unknown value falls back to provider default' => ['sepia', ['light', 'dark'], 'dark', false],
     'system with one scheme' => ['system', ['light'], 'light', false],
 ]);
 

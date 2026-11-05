@@ -75,7 +75,7 @@ function MetricsContent({ state }: { state: ServerCardState }) {
                     value={value}
                     limit={`of ${limit}`}
                     tone={tone(metric)}
-                    className='flex-1 ml-4 hidden sm:flex'
+                    className='ibis-server-card-metric min-w-0'
                 />
             ))}
         </>
@@ -84,7 +84,7 @@ function MetricsContent({ state }: { state: ServerCardState }) {
 
 export default function ServerCardMetrics({ model, className }: ViewProps<'dashboard.serverCard.metrics'>) {
     return (
-        <div className={cn('hidden col-span-7 lg:col-span-4 sm:flex items-baseline justify-center', className)}>
+        <div className={cn('ibis-server-card-metrics min-w-0', className)}>
             <MetricsContent state={model.state} />
         </div>
     );

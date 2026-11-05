@@ -13,7 +13,7 @@ const NETWORK_SERIES: ChartSeries[] = [
 
 function EmptyGraph({ live }: { live: boolean }) {
     return (
-        <div className='flex h-[132px] items-center justify-center text-center text-xs text-muted-foreground'>
+        <div className='flex h-[96px] items-center justify-center text-center text-xs text-muted-foreground'>
             {live ? 'Collecting live telemetry…' : 'No live telemetry while offline'}
         </div>
     );
@@ -35,7 +35,7 @@ export default function Graphs({ model, className }: ViewProps<'server.graphs'>)
                         windowMs={windowMs}
                         suggestedMax={model.cpu.limit}
                         tickFormatter={(value) => `${value.toFixed(2)}%`}
-                        height={132}
+                        height={96}
                     />
                 )}
             </ChartCard>
@@ -50,7 +50,7 @@ export default function Graphs({ model, className }: ViewProps<'server.graphs'>)
                         windowMs={windowMs}
                         suggestedMax={model.memory.limit}
                         tickFormatter={bytesToString}
-                        height={132}
+                        height={96}
                     />
                 )}
             </ChartCard>
@@ -78,7 +78,7 @@ export default function Graphs({ model, className }: ViewProps<'server.graphs'>)
                         tickFormatter={(value) =>
                             value < 1024 ? `${Math.round(value)} B/s` : `${bytesToString(value)}/s`
                         }
-                        height={132}
+                        height={96}
                     />
                 )}
             </ChartCard>

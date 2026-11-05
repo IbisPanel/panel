@@ -1,6 +1,7 @@
-import { Clock3, Copy, Globe2, Server } from 'lucide-react';
+import { Clock3, Copy, Globe2, HardDrive, Server, Wifi } from 'lucide-react';
 import { Alert, CopyOnClick, countryName, CountryFlag, ServerContentBlock } from '@/sdk';
 import { Slot, View, type ServerConsoleModel, type ViewProps } from '@/sdk/theme';
+import { panelAppearance } from '../../appearance';
 
 const notices = {
     maintenance: 'The node of this server is currently under maintenance and all actions are unavailable.',
@@ -8,9 +9,12 @@ const notices = {
     transferring: 'This server is currently being transferred to another node and all actions are unavailable.',
 } satisfies Record<NonNullable<ServerConsoleModel['notice']>, string>;
 
+// oxlint-disable-next-line eslint/complexity -- The console composes capability-dependent live details.
 export default function ConsolePage({ model, className }: ViewProps<'page.server.console'>) {
     const status = model.state === null ? 'Connecting' : model.state.charAt(0).toUpperCase() + model.state.slice(1);
     const uptimeMinutes = Math.floor(model.uptime / 60_000);
+    const banner = model.server.attributes.banner_url;
+    const storageUnit = panelAppearance().storage_unit === 'binary' ? 'Binary (MiB/GiB)' : 'Decimal (MB/GB)';
 
     return (
         <ServerContentBlock className={className}>
@@ -21,6 +25,9 @@ export default function ConsolePage({ model, className }: ViewProps<'page.server
             )}
             <Slot name='server.console.before' data={model.server} />
             <div className='ibis-console-identity mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card p-3 sm:gap-4 sm:p-4'>
+                {banner && (
+                    <img className='ibis-console-identity-banner' src={banner} alt='' aria-hidden loading='lazy' />
+                )}
                 <div className='flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary'>
                     <Server size={22} aria-hidden />
                 </div>
@@ -76,12 +83,61 @@ export default function ConsolePage({ model, className }: ViewProps<'page.server
             <div className='ibis-console-body mb-4'>
                 <div className='ibis-console-panel min-w-0 overflow-hidden rounded-lg border border-border bg-card'>
                     <div className='ibis-console-title border-b border-border px-4 py-2.5 text-sm font-semibold text-foreground'>
-                        Live console
+                        <span className='inline-flex items-center gap-2'>
+                            <Server size={15} aria-hidden /> Console
+                        </span>
+                        <span className='ibis-console-connection' data-connected={model.connected} role='status'>
+                            <span aria-hidden /> {model.connected ? 'Connected' : 'Disconnected'}
+                        </span>
                     </div>
                     <View name='server.terminal' />
                 </div>
-                <View name='server.graphs' />
+                <section
+                    className='ibis-server-info rounded-lg border border-border bg-card'
+                    aria-label='Server Information'
+                >
+                    <h2 className='border-b border-border px-4 py-3 text-sm font-semibold'>Server Information</h2>
+                    <dl>
+                        <div>
+                            <dt>
+                                <Wifi size={17} aria-hidden /> Address
+                            </dt>
+                            <dd>{model.address ?? 'No allocation'}</dd>
+                        </div>
+                        <div>
+                            <dt>
+                                <Clock3 size={17} aria-hidden /> Uptime
+                            </dt>
+                            <dd>
+                                {model.state === 'running'
+                                    ? `${Math.floor(uptimeMinutes / 60)}h ${uptimeMinutes % 60}m`
+                                    : 'Not running'}
+                            </dd>
+                        </div>
+                        {model.region && (
+                            <div>
+                                <dt>
+                                    <Globe2 size={17} aria-hidden /> Region
+                                </dt>
+                                <dd>
+                                    <CountryFlag code={model.region.country_code} />{' '}
+                                    {model.region.country_code
+                                        ? countryName(model.region.country_code)
+                                        : model.region.name}
+                                    {model.region.name && ` · ${model.region.name}`}
+                                </dd>
+                            </div>
+                        )}
+                        <div>
+                            <dt>
+                                <HardDrive size={17} aria-hidden /> Storage unit
+                            </dt>
+                            <dd>{storageUnit}</dd>
+                        </div>
+                    </dl>
+                </section>
             </div>
+            <View name='server.graphs' className='mb-4' />
             <Slot name='server.console.after' data={model.server} />
             {model.features.map((name) => (
                 <View key={name} name={name} />

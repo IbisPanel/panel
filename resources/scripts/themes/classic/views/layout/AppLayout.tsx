@@ -99,13 +99,16 @@ function SchemeMenu({
     );
 }
 
+// oxlint-disable-next-line eslint/complexity -- The shared header adapts to server, admin and top-navigation modes.
 function NavigationBar({
     model,
     leftMode,
+    showMobileMenu,
     toggleMenu,
 }: {
     model: AppLayoutModel;
     leftMode: boolean;
+    showMobileMenu: boolean;
     toggleMenu: () => void;
 }) {
     const appearance = panelAppearance();
@@ -115,7 +118,7 @@ function NavigationBar({
         <div className='ibis-app-topbar w-full overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden'>
             <SpinnerOverlay visible={model.signingOut} />
             <div className='mx-auto flex h-14 w-full max-w-panel items-center'>
-                {leftMode && (
+                {leftMode && showMobileMenu && (
                     <button
                         type='button'
                         className='ml-3 rounded-md p-2 lg:hidden'
@@ -141,22 +144,33 @@ function NavigationBar({
                     </div>
                 )}
                 {leftMode && (
-                    <div className='min-w-0 flex-1 px-4'>
-                        {model.area.kind === 'server' ? (
-                            <span
-                                className='ibis-header-context block max-w-md truncate text-sm font-medium'
-                                title={model.area.name}
-                            >
-                                {model.area.name}
-                            </span>
-                        ) : (
-                            <span className='ibis-header-context text-sm font-medium'>Your servers</span>
-                        )}
+                    <div id='logo' className='ibis-mobile-brand min-w-0 flex-1 lg:hidden'>
+                        <PanelLink
+                            destination={{ to: '/' }}
+                            className='flex items-center gap-2 truncate no-underline text-foreground'
+                        >
+                            <img
+                                src={navLogo ?? '/brand/ibis-icon-192.png'}
+                                alt=''
+                                className='h-7 w-7 shrink-0 object-contain'
+                            />
+                            <span className='truncate font-header font-semibold'>{model.brand.name}</span>
+                        </PanelLink>
+                    </div>
+                )}
+                {leftMode && (
+                    <div className='ibis-header-search-wrap hidden min-w-0 flex-1 lg:flex'>
+                        <View name='app.search' className='ibis-header-search' />
                     </div>
                 )}
                 <div className={`flex h-full items-center justify-center ${leftMode ? 'ml-auto' : 'shrink-0'}`}>
                     <Slot name='nav.items.before' />
-                    <View name='app.search' className={navItemClass} />
+                    {!leftMode && <View name='app.search' className={navItemClass} />}
+                    {leftMode && (
+                        <div className='lg:hidden'>
+                            <View name='app.search' className={navItemClass} />
+                        </div>
+                    )}
                     {!leftMode &&
                         model.links.map((link) => (
                             <Tooltip key={link.id} placement='bottom' content={link.label}>
@@ -171,6 +185,20 @@ function NavigationBar({
                             </Tooltip>
                         ))}
                     {model.setScheme && <SchemeMenu model={model} setScheme={model.setScheme} />}
+                    {leftMode &&
+                        model.links
+                            .filter((link) => link.id === 'account')
+                            .map((link) => (
+                                <Tooltip key={link.id} placement='bottom' content={link.label}>
+                                    <PanelLink
+                                        destination={link.destination}
+                                        className={navItemClass}
+                                        aria-label={link.label}
+                                    >
+                                        <LinkIcon link={link} user={model.user} />
+                                    </PanelLink>
+                                </Tooltip>
+                            ))}
                     <Tooltip placement='bottom' content='Sign Out'>
                         <button type='button' aria-label='Sign Out' onClick={model.signOut} className={navItemClass}>
                             <Icon icon={LogOut} />
@@ -235,8 +263,10 @@ function sidebarLogo(model: AppLayoutModel): string | null | undefined {
     return model.scheme === 'light' ? assets?.nav_logo_light : assets?.nav_logo;
 }
 
+// oxlint-disable-next-line eslint/complexity -- The existing shell preserves responsive and permission-aware navigation.
 export default function AppLayout({ model, className, children }: ViewProps<'layout.app'>) {
     const leftMode = panelAppearance().navigation_position === 'left' && model.area.kind !== 'admin';
+    const adminSidebarMode = panelAppearance().navigation_position === 'left' && model.area.kind === 'admin';
     const [mobileOpen, setMobileOpen] = useState(false);
     const [collapsedSetting, setCollapsed] = usePersistedState('ibis:sidebar-collapsed-e5', false);
     const collapsed = collapsedSetting ?? false;
@@ -260,8 +290,15 @@ export default function AppLayout({ model, className, children }: ViewProps<'lay
     }, [mobileOpen]);
 
     return (
-        <div className={className}>
-            <NavigationBar model={model} leftMode={leftMode} toggleMenu={() => setMobileOpen((open) => !open)} />
+        <div
+            className={`${className ?? ''} ${leftMode ? 'ibis-app-frame' : ''} ${adminSidebarMode ? 'ibis-admin-frame' : ''}`}
+        >
+            <NavigationBar
+                model={model}
+                leftMode={leftMode || adminSidebarMode}
+                showMobileMenu={!adminSidebarMode}
+                toggleMenu={() => setMobileOpen((open) => !open)}
+            />
             {leftMode ? (
                 <div className='ibis-app-with-sidebar'>
                     {mobileOpen && (

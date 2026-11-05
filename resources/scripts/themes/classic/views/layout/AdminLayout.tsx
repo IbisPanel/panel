@@ -20,7 +20,7 @@ import {
     Users,
     type LucideIcon,
 } from 'lucide-react';
-import { cn, Icon, NavigationLabel, usePanelLocation } from '@/sdk';
+import { cn, Icon, NavigationLabel, PanelLink, usePanelLocation } from '@/sdk';
 import {
     Main,
     Navigation,
@@ -31,6 +31,7 @@ import {
     type NavItem,
     type ViewProps,
 } from '@/sdk/theme';
+import { panelAppearance, panelName } from '../appearance';
 
 // The panel's own items render these directly, so they never wait for the icon catalog.
 const icons = new Map<string, LucideIcon>([
@@ -81,11 +82,28 @@ function AdminSidebar({ nav }: { nav: NavigationModel }) {
     const [open, setOpen] = useState(false);
     const { pathname } = usePanelLocation();
     const current = useActiveNavItem(nav.items);
+    const appearance = panelAppearance();
 
     useEffect(() => setOpen(false), [pathname]);
 
     return (
         <div className={cn('ibis-admin-sidebar w-full shrink-0 px-4 pt-4', 'lg:w-sidebar lg:px-0 lg:pt-0')}>
+            <PanelLink
+                destination={{ to: '/' }}
+                className='ibis-admin-brand hidden items-center gap-2 px-3 no-underline text-foreground lg:flex'
+            >
+                <img
+                    src={appearance.assets?.nav_logo ?? '/brand/ibis-icon-192.png'}
+                    alt=''
+                    className='ibis-admin-brand-dark h-8 w-8 object-contain'
+                />
+                <img
+                    src={appearance.assets?.nav_logo_light ?? appearance.assets?.nav_logo ?? '/brand/ibis-icon-192.png'}
+                    alt=''
+                    className='ibis-admin-brand-light h-8 w-8 object-contain'
+                />
+                <strong className='truncate font-header text-base'>{panelName()}</strong>
+            </PanelLink>
             <button
                 type='button'
                 onClick={() => setOpen((value) => !value)}

@@ -43,11 +43,11 @@ function ServerRow({
             destination={{ to: '/server/$id', params: { id: item.identifier } }}
             aria-label={item.name}
             status={status(item)}
-            className={cn('ibis-server-row grid grid-cols-12 gap-4', className)}
+            className={cn('ibis-server-row', className)}
             data-appearance-layout={layout}
         >
             {banner && (
-                <div className='ibis-server-banner col-span-12' data-layout={layout} aria-hidden>
+                <div className='ibis-server-banner' data-layout={layout} aria-hidden>
                     <img
                         src={banner}
                         alt=''
@@ -60,7 +60,7 @@ function ServerRow({
                 </div>
             )}
             <Slot name='dashboard.serverRow.before' data={server} />
-            <div className='col-span-12'>
+            <div className='ibis-server-card-body'>
                 <View name='dashboard.serverCard' server={server} />
             </div>
             <Slot name='dashboard.serverRow.metrics.after' data={server} />
@@ -135,14 +135,11 @@ export default function ServerList({ model, className }: ViewProps<'dashboard.se
                 >
                     {({ items }) =>
                         items.length > 0 ? (
-                            items.map((item, index) => (
-                                <ServerRow
-                                    key={item.uuid}
-                                    item={item}
-                                    layout={layout}
-                                    className={index > 0 ? 'mt-2' : undefined}
-                                />
-                            ))
+                            <div className='ibis-server-grid' data-layout={layout}>
+                                {items.map((item) => (
+                                    <ServerRow key={item.uuid} item={item} layout={layout} />
+                                ))}
+                            </div>
                         ) : (
                             <NoServers model={model} />
                         )

@@ -9,6 +9,7 @@ export interface ServerConsoleModel {
     readonly name: string;
     readonly description: string | null;
     readonly state: ServerRunState | null;
+    readonly connected: boolean;
     readonly address: string | null;
     readonly uptime: number;
     readonly region: Server['attributes']['region'];
