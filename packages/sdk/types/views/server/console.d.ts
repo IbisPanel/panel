@@ -2,6 +2,8 @@
 import { type ComponentType } from 'react';
 import type { Server } from "../../api/server/types.js";
 import { type ServerGraphPoint, type ServerNetworkPoint } from "../../components/server/console/chart.js";
+import type { ConsoleLogFilter } from "../../components/server/console/ConsoleLogBuffer.js";
+import type { ConsoleStatus } from "../../components/server/console/consoleStatus.js";
 import { type ServerRunState, type ServerStatMetric } from "./state.js";
 import { type ServerFeatureView } from "./features.js";
 export type { ServerGraphPoint, ServerNetworkPoint, ServerRunState, ServerStatMetric };
@@ -51,6 +53,23 @@ export interface ServerTerminalModel {
     readonly scrolledUp: boolean;
     readonly scrollToBottom: () => void;
     readonly command: ServerConsoleCommand;
+    readonly connected: boolean;
+    readonly status: ConsoleStatus;
+    readonly logs: {
+        readonly filter: ConsoleLogFilter;
+        readonly search: string;
+        readonly counts: {
+            readonly all: number;
+            readonly warning: number;
+            readonly error: number;
+        };
+        readonly visible: number;
+        readonly text: string;
+        readonly setFilter: (filter: ConsoleLogFilter) => void;
+        readonly setSearch: (search: string) => void;
+        /** Clears only this viewer's buffered output, never server files or Wings history. */
+        readonly clear: () => void;
+    };
 }
 export interface ServerPowerModel {
     readonly state: ServerRunState | null;
@@ -94,6 +113,13 @@ export interface ServerStatsModel {
     readonly network: {
         readonly rx: number;
         readonly tx: number;
+    };
+    /** Bounded real Wings history shared with the detailed graphs. */
+    readonly history: {
+        readonly cpu: readonly ServerGraphPoint[];
+        readonly memory: readonly ServerGraphPoint[];
+        readonly disk: readonly ServerGraphPoint[];
+        readonly network: readonly ServerNetworkPoint[];
     };
     readonly region: Server['attributes']['region'];
 }

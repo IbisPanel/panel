@@ -1,4 +1,13 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentType, type RefObject } from 'react';
+import {
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+    useSyncExternalStore,
+    type ComponentType,
+    type RefObject,
+} from 'react';
 import type { Terminal } from 'ghostty-web';
 import { useCurrentServerIdentifier } from '@/api/server/queries';
 import { SocketRequest } from '@/components/server/events';
@@ -6,9 +15,11 @@ import { cn } from '@/lib/cn';
 import type { Websocket } from '@/plugins/Websocket';
 import { usePermissions } from '@/plugins/usePermissions';
 import { usePersistedState } from '@/plugins/usePersistedState';
-import { useSocketConnected, useSocketInstance } from '@/state/server';
+import { useServerStatus, useSocketConnected, useSocketInstance } from '@/state/server';
 import type { ServerConsoleCommand, ServerTerminalModel, TerminalCanvasProps } from '@/views/server/console';
 import ConsoleScrollbar from './ConsoleScrollbar';
+import { ConsoleLogBuffer, type ConsoleLogFilter, type ConsoleLogLevel } from './ConsoleLogBuffer';
+import { consoleStatus } from './consoleStatus';
 import type { TerminalScrollStore } from './TerminalScrollStore';
 import { useConsoleSocketLogs } from './useConsoleSocketLogs';
 import { useTerminal } from './useTerminal';
@@ -35,7 +46,12 @@ function createTerminalCanvas({ ref, scroll, terminal }: TerminalSession): Compo
 }
 
 /** The command line: its value, the history it steps through, and sending. */
-function useConsoleCommand(serverId: string, socket: Websocket | null, connected: boolean): ServerConsoleCommand {
+function useConsoleCommand(
+    serverId: string,
+    socket: Websocket | null,
+    connected: boolean,
+    running: boolean
+): ServerConsoleCommand {
     const [allowed] = usePermissions(['control.console']);
     const [stored, setHistory] = usePersistedState<string[]>(`${serverId}:command_history`, []);
     const [value, setValue] = useState('');
@@ -50,24 +66,27 @@ function useConsoleCommand(serverId: string, socket: Websocket | null, connected
 
         return {
             allowed,
-            disabled: !socket || !connected,
+            disabled: !socket || !connected || !running,
             value,
             history,
             setValue,
             previous: () => step(Math.min(index.current + 1, history.length - 1)),
             next: () => step(Math.max(index.current - 1, -1)),
             submit: () => {
-                if (!value.length) {
+                if (!value.trim() || !allowed || !connected || !running || !socket) {
+                    return;
+                }
+
+                if (!socket.send(SocketRequest.SEND_COMMAND, value)) {
                     return;
                 }
 
                 setHistory((previous) => [value, ...(previous ?? [])].slice(0, HISTORY_LENGTH));
                 index.current = -1;
-                socket?.send(SocketRequest.SEND_COMMAND, value);
                 setValue('');
             },
         };
-    }, [allowed, socket, connected, value, history, setHistory]);
+    }, [allowed, socket, connected, running, value, history, setHistory]);
 }
 
 /** The server's console: a terminal fed by the websocket, and the command line. */
@@ -76,24 +95,103 @@ export function useServerTerminal(): ServerTerminalModel {
     // Smooth scrolling can settle a fraction of a line above the bottom, which still counts as at the bottom.
     const scrolledUp = useSyncExternalStore(scroll.subscribe, () => scroll.getSnapshot().viewportY > 0.5);
     const connected = useSocketConnected();
+    const processState = useServerStatus();
     const instance = useSocketInstance();
-    const command = useConsoleCommand(useCurrentServerIdentifier() ?? '', instance, connected);
-    const [Terminal] = useState(() => createTerminalCanvas({ ref, scroll, terminal }));
-
-    useConsoleSocketLogs({ connected, instance, terminal, terminalReady });
-
-    return useMemo(
-        () => ({
-            Terminal,
-            loading: !terminalError && (!connected || !terminalReady),
-            failed: !!terminalError,
-            retry,
-            scrolledUp,
-            scrollToBottom: () => terminal.current?.scrollToBottom(),
-            command,
-        }),
-        [Terminal, terminalError, connected, terminalReady, retry, scrolledUp, terminal, command]
+    const command = useConsoleCommand(
+        useCurrentServerIdentifier() ?? '',
+        instance,
+        connected,
+        processState === 'running'
     );
+    const [Terminal] = useState(() => createTerminalCanvas({ ref, scroll, terminal }));
+    const [buffer] = useState(() => new ConsoleLogBuffer());
+    const [filter, setFilterState] = useState<ConsoleLogFilter>('all');
+    const [search, setSearchState] = useState('');
+    const [, setRevision] = useState(0);
+    const view = useRef({ filter, search });
+
+    const redraw = useCallback(() => {
+        const term = terminal.current;
+
+        if (!term) {
+            return;
+        }
+
+        term.clear();
+        for (const entry of buffer.visible(view.current.filter, view.current.search)) {
+            term.writeln(entry.raw);
+        }
+    }, [buffer, terminal]);
+
+    const onLine = useCallback(
+        (line: string, level?: ConsoleLogLevel) => {
+            const entries = buffer.append(line, level);
+
+            for (const entry of entries) {
+                if (
+                    (view.current.filter === 'all' || entry.level === view.current.filter) &&
+                    (!view.current.search ||
+                        entry.plain.toLocaleLowerCase().includes(view.current.search.toLocaleLowerCase()))
+                ) {
+                    terminal.current?.writeln(entry.raw);
+                }
+            }
+
+            setRevision((current) => current + 1);
+        },
+        [buffer, terminal]
+    );
+
+    const onReset = useCallback(() => {
+        buffer.clear();
+        terminal.current?.clear();
+        setRevision((current) => current + 1);
+    }, [buffer, terminal]);
+
+    const setFilter = useCallback(
+        (next: ConsoleLogFilter) => {
+            view.current.filter = next;
+            setFilterState(next);
+            redraw();
+        },
+        [redraw]
+    );
+
+    const setSearch = useCallback(
+        (next: string) => {
+            view.current.search = next;
+            setSearchState(next);
+            redraw();
+        },
+        [redraw]
+    );
+
+    useConsoleSocketLogs({ connected, instance, terminal, terminalReady, onLine, onReset });
+
+    const visible = buffer.visible(filter, search);
+    const logs = {
+        filter,
+        search,
+        counts: buffer.counts(),
+        visible: visible.length,
+        text: visible.map((entry) => entry.plain).join('\n'),
+        setFilter,
+        setSearch,
+        clear: onReset,
+    };
+
+    return {
+        Terminal,
+        loading: !terminalError && !terminalReady,
+        failed: !!terminalError,
+        retry,
+        scrolledUp,
+        scrollToBottom: () => terminal.current?.scrollToBottom(),
+        command,
+        connected,
+        status: consoleStatus(processState, connected),
+        logs,
+    };
 }
 
 /** A terminal showing fixed output, for fixtures. */

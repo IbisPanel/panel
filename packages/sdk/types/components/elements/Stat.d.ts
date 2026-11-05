@@ -14,6 +14,8 @@ export interface StatProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'c
     icon?: LucideIcon;
     /** The percent of the limit in use, drawn as a meter; null draws the empty track. */
     meter?: number | null;
+    /** Compact real history supplied by the caller; absent for ordinary stats. */
+    trend?: React.ReactNode;
     /** The colour of the value's state, such as an alarm's (`danger` above 90% of a limit). */
     tone?: UiTone;
     variant?: StatVariant;

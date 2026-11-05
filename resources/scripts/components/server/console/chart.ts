@@ -15,6 +15,8 @@ export interface ServerGraphs {
     readonly cpu: readonly ServerGraphPoint[];
     /** Memory in MiB. */
     readonly memory: readonly ServerGraphPoint[];
+    /** Disk bytes reported by Wings. */
+    readonly disk: readonly ServerGraphPoint[];
     /** Bytes per second received and sent; null until a valid previous sample exists. */
     readonly network: readonly ServerNetworkPoint[];
 }

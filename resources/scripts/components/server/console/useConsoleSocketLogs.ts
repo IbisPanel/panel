@@ -3,6 +3,7 @@ import type { Terminal } from 'ghostty-web';
 import { SocketEvent, SocketRequest } from '@/components/server/events';
 import { normalizeTransferStatus } from '@/components/server/transfer';
 import type { Websocket } from '@/plugins/Websocket';
+import type { ConsoleLogLevel } from './ConsoleLogBuffer';
 
 const TERMINAL_PRELUDE = '\u001b[1m\u001b[33mcontainer@pterodactyl~ \u001b[0m';
 
@@ -23,13 +24,17 @@ export const useConsoleSocketLogs = ({
     instance,
     terminal,
     terminalReady,
+    onLine,
+    onReset,
 }: {
     connected: boolean;
     instance: Websocket | null;
     terminal: RefObject<Terminal | null>;
     terminalReady: boolean;
+    onLine?: (line: string, level?: ConsoleLogLevel) => void;
+    onReset?: () => void;
 }) => {
-    const transferLines = useRef<string[]>([]);
+    const transferLines = useRef<{ line: string; level?: ConsoleLogLevel }[]>([]);
 
     // react-doctor-disable-next-line react-doctor/effect-needs-cleanup
     useEffect(() => {
@@ -39,43 +44,46 @@ export const useConsoleSocketLogs = ({
             return;
         }
 
-        const writeTransferLine = (line: string) => {
+        const write = (line: string, level?: ConsoleLogLevel) => (onLine ? onLine(line, level) : term.writeln(line));
+        const clear = () => (onReset ? onReset() : term.clear());
+
+        const writeTransferLine = (line: string, level?: ConsoleLogLevel) => {
             const lines = transferLines.current;
 
-            lines.push(line);
+            lines.push({ line, level });
             if (lines.length > MAX_RETAINED_TRANSFER_LINES) {
                 lines.splice(0, lines.length - MAX_RETAINED_TRANSFER_LINES);
             }
 
-            term.writeln(line);
+            write(line, level);
         };
 
         const handleTransferStatus = (status: string) => {
             if (normalizeTransferStatus(status) === 'failed') {
-                writeTransferLine(`${TERMINAL_PRELUDE}Transfer has failed.\u001b[0m`);
+                writeTransferLine(`${TERMINAL_PRELUDE}Transfer has failed.\u001b[0m`, 'error');
             }
         };
 
         const handleDaemonErrorOutput = (line: string) =>
-            term.writeln(`${TERMINAL_PRELUDE}\u001b[1m\u001b[41m${formatLine(line)}`);
+            write(`${TERMINAL_PRELUDE}\u001b[1m\u001b[41m${formatLine(line)}`, 'error');
 
         const handlePowerChangeEvent = (state: string) =>
-            term.writeln(`${TERMINAL_PRELUDE}Server marked as ${state}...\u001b[0m`);
+            write(`${TERMINAL_PRELUDE}Server marked as ${state}...\u001b[0m`);
 
         const listeners = [
             [SocketEvent.STATUS, handlePowerChangeEvent],
-            [SocketEvent.CONSOLE_OUTPUT, (line: string) => term.writeln(formatLine(line))],
-            [SocketEvent.INSTALL_OUTPUT, (line: string) => term.writeln(formatLine(line))],
+            [SocketEvent.CONSOLE_OUTPUT, (line: string) => write(formatLine(line))],
+            [SocketEvent.INSTALL_OUTPUT, (line: string) => write(formatLine(line))],
             [SocketEvent.TRANSFER_LOGS, (line: string) => writeTransferLine(formatLine(line))],
             [SocketEvent.TRANSFER_STATUS, handleTransferStatus],
-            [SocketEvent.DAEMON_MESSAGE, (line: string) => term.writeln(formatLine(line, true))],
+            [SocketEvent.DAEMON_MESSAGE, (line: string) => write(formatLine(line, true))],
             [SocketEvent.DAEMON_ERROR, handleDaemonErrorOutput],
         ] satisfies readonly (readonly [SocketEvent, (line: string) => void])[];
 
         const requestHistory = () => {
-            term.clear();
-            for (const line of transferLines.current) {
-                term.writeln(line);
+            clear();
+            for (const { line, level } of transferLines.current) {
+                write(line, level);
             }
 
             instance.send(SocketRequest.SEND_LOGS);
@@ -108,5 +116,5 @@ export const useConsoleSocketLogs = ({
 
             instance.removeListener(THROTTLED_EVENT, handleThrottled);
         };
-    }, [connected, instance, terminal, terminalReady]);
+    }, [connected, instance, terminal, terminalReady, onLine, onReset]);
 };

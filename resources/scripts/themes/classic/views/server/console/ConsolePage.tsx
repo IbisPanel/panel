@@ -82,14 +82,6 @@ export default function ConsolePage({ model, className }: ViewProps<'page.server
             <View name='server.stats' className='mb-4' />
             <div className='ibis-console-body mb-4'>
                 <div className='ibis-console-panel min-w-0 overflow-hidden rounded-lg border border-border bg-card'>
-                    <div className='ibis-console-title border-b border-border px-4 py-2.5 text-sm font-semibold text-foreground'>
-                        <span className='inline-flex items-center gap-2'>
-                            <Server size={15} aria-hidden /> Console
-                        </span>
-                        <span className='ibis-console-connection' data-connected={model.connected} role='status'>
-                            <span aria-hidden /> {model.connected ? 'Connected' : 'Disconnected'}
-                        </span>
-                    </div>
                     <View name='server.terminal' />
                 </div>
                 <section
@@ -137,7 +129,10 @@ export default function ConsolePage({ model, className }: ViewProps<'page.server
                     </dl>
                 </section>
             </div>
-            <View name='server.graphs' className='mb-4' />
+            <details className='ibis-telemetry-details mb-4 rounded-lg border border-border bg-card p-3'>
+                <summary className='cursor-pointer text-sm font-semibold'>Detailed telemetry</summary>
+                <View name='server.graphs' className='mt-3' />
+            </details>
             <Slot name='server.console.after' data={model.server} />
             {model.features.map((name) => (
                 <View key={name} name={name} />

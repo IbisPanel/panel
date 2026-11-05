@@ -2,6 +2,8 @@ import { useMemo, type ComponentType } from 'react';
 import type { Server } from '@/api/server/types';
 import { relationshipData } from '@/api/relationships';
 import { CHART_WINDOW_MS, type ServerGraphPoint, type ServerNetworkPoint } from '@/components/server/console/chart';
+import type { ConsoleLogFilter } from '@/components/server/console/ConsoleLogBuffer';
+import type { ConsoleStatus } from '@/components/server/console/consoleStatus';
 import type { PowerAction } from '@/components/server/console/types';
 import { createSampleTerminal, useServerTerminal } from '@/components/server/console/useServerTerminal';
 import { SocketRequest } from '@/components/server/events';
@@ -70,6 +72,19 @@ export interface ServerTerminalModel {
     readonly scrolledUp: boolean;
     readonly scrollToBottom: () => void;
     readonly command: ServerConsoleCommand;
+    readonly connected: boolean;
+    readonly status: ConsoleStatus;
+    readonly logs: {
+        readonly filter: ConsoleLogFilter;
+        readonly search: string;
+        readonly counts: { readonly all: number; readonly warning: number; readonly error: number };
+        readonly visible: number;
+        readonly text: string;
+        readonly setFilter: (filter: ConsoleLogFilter) => void;
+        readonly setSearch: (search: string) => void;
+        /** Clears only this viewer's buffered output, never server files or Wings history. */
+        readonly clear: () => void;
+    };
 }
 
 export interface ServerPowerModel {
@@ -109,6 +124,13 @@ export interface ServerStatsModel {
     readonly disk: ServerStatMetric;
     /** Bytes received and sent since the server started. */
     readonly network: { readonly rx: number; readonly tx: number };
+    /** Bounded real Wings history shared with the detailed graphs. */
+    readonly history: {
+        readonly cpu: readonly ServerGraphPoint[];
+        readonly memory: readonly ServerGraphPoint[];
+        readonly disk: readonly ServerGraphPoint[];
+        readonly network: readonly ServerNetworkPoint[];
+    };
     readonly region: Server['attributes']['region'];
 }
 
@@ -214,6 +236,7 @@ function useServerStatsModel(): ServerStatsModel {
     const server = useLoadedServer();
     const state = useServerStatus();
     const stats = useServerStats();
+    const history = useServerGraphs();
 
     return useMemo(() => {
         const { limits } = server.attributes;
@@ -226,9 +249,10 @@ function useServerStatsModel(): ServerStatsModel {
             memory: metric(stats.memory, mbToBytes(limits.memory)),
             disk: metric(stats.disk, mbToBytes(limits.disk)),
             network: { rx: stats.rx, tx: stats.tx },
+            history,
             region: server.attributes.region,
         };
-    }, [server, state, stats]);
+    }, [server, state, stats, history]);
 }
 
 function useServerGraphsModel(): ServerGraphsModel {
@@ -282,6 +306,18 @@ const terminalFixture = (options: Partial<ServerTerminalModel> = {}): ServerTerm
     scrolledUp: false,
     scrollToBottom: noop,
     command: command(),
+    connected: true,
+    status: { label: 'Connected', tone: 'success' },
+    logs: {
+        filter: 'all',
+        search: '',
+        counts: { all: 0, warning: 0, error: 0 },
+        visible: 0,
+        text: '',
+        setFilter: noop,
+        setSearch: noop,
+        clear: noop,
+    },
     ...options,
 });
 
@@ -314,6 +350,7 @@ const statsFixture = (state: ServerRunState | null, options: Partial<ServerStats
     memory: metric(state === 'running' ? 1.4 * GiB : 0, 2 * GiB),
     disk: metric(3.2 * GiB, 10 * GiB),
     network: state === 'running' ? { rx: 48_234_112, tx: 9_812_004 } : { rx: 0, tx: 0 },
+    history: { cpu: [], memory: [], disk: [], network: [] },
     region: { country_code: 'IN', name: 'Local WSL', label: 'WSL Development' },
     ...options,
 });

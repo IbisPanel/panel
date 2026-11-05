@@ -729,13 +729,45 @@ body[data-ibis-glass='on'] .ibis-server-row {
     color: var(--muted-foreground);
 }
 .ibis-console-metrics > div {
-    min-height: 100px;
-    border: 1px solid var(--border);
+    --ibis-metric-color: var(--primary);
+    min-height: 132px;
+    border: 1px solid color-mix(in srgb, var(--ibis-metric-color) 38%, var(--border));
     border-radius: var(--radius-lg);
     background: linear-gradient(145deg, color-mix(in srgb, var(--card) 92%, var(--primary)), var(--card) 70%);
     box-shadow:
         var(--ibis-surface-shadow),
         0 0 0 1px var(--ibis-edge-glow);
+}
+.ibis-console-metrics > div:nth-child(2) {
+    --ibis-metric-color: #a85cf0;
+}
+.ibis-console-metrics > div:nth-child(3) {
+    --ibis-metric-color: #16d7b5;
+}
+.ibis-console-metrics > div:nth-child(4) {
+    --ibis-metric-color: #4d87ff;
+}
+.ibis-console-metrics [data-part='value'] {
+    font-variant-numeric: tabular-nums;
+}
+.ibis-stat-trend {
+    width: 100%;
+    height: 29px;
+    margin-top: 0.2rem;
+    color: var(--ibis-metric-color);
+}
+.ibis-sparkline {
+    display: block;
+    width: 100%;
+    height: 28px;
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ibis-metric-color) 42%, transparent));
+}
+.ibis-sparkline-empty {
+    display: block;
+    padding-top: 0.4rem;
+    color: var(--muted-foreground);
+    font-size: 0.68rem;
+    font-weight: 400;
 }
 .ibis-console-metrics > div > div:nth-child(2) {
     border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--border));
@@ -759,6 +791,52 @@ body[data-ibis-glass='on'] .ibis-server-row {
     gap: 0.75rem;
     background: color-mix(in srgb, var(--popover) 45%, var(--card));
 }
+.ibis-console-filter,
+.ibis-console-tool {
+    border: 1px solid color-mix(in srgb, var(--border) 78%, var(--primary));
+    background: color-mix(in srgb, var(--background) 50%, transparent);
+    color: var(--muted-foreground);
+    transition:
+        border-color 120ms ease,
+        color 120ms ease,
+        background 120ms ease;
+}
+.ibis-console-filter:hover,
+.ibis-console-tool:hover,
+.ibis-console-filter[aria-pressed='true'] {
+    border-color: color-mix(in srgb, var(--primary) 60%, var(--border));
+    background: color-mix(in srgb, var(--primary) 13%, var(--card));
+    color: var(--foreground);
+}
+.ibis-console-filter:focus-visible,
+.ibis-console-tool:focus-visible,
+.ibis-console-send:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+.ibis-console-tool {
+    display: inline-flex;
+    width: 1.9rem;
+    height: 1.9rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.35rem;
+}
+.ibis-console-tool:disabled {
+    opacity: 0.45;
+}
+.ibis-console-command {
+    box-shadow: inset 0 1px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.ibis-console-terminal:fullscreen {
+    height: 100dvh;
+    background: var(--card);
+}
+.ibis-console-terminal:fullscreen .caret-transparent {
+    height: auto;
+    min-height: 0;
+    flex: 1;
+}
 .ibis-console-connection {
     display: inline-flex;
     align-items: center;
@@ -776,9 +854,17 @@ body[data-ibis-glass='on'] .ibis-server-row {
     border-radius: 50%;
     background: currentColor;
 }
-.ibis-console-connection[data-connected='false'] {
+.ibis-console-connection[data-tone='neutral'] {
     background: var(--muted);
     color: var(--muted-foreground);
+}
+.ibis-console-connection[data-tone='warning'] {
+    background: color-mix(in srgb, var(--warning) 14%, transparent);
+    color: var(--warning);
+}
+.ibis-console-connection[data-tone='danger'] {
+    background: color-mix(in srgb, var(--destructive) 14%, transparent);
+    color: var(--destructive);
 }
 .ibis-server-info {
     min-width: 0;

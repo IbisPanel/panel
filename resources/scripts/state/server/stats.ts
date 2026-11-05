@@ -24,7 +24,7 @@ export interface ServerStatsStore {
 }
 
 export const emptyStatsSample: ServerStatsSample = { cpu: 0, memory: 0, disk: 0, rx: 0, tx: 0, uptime: 0 };
-export const emptyGraphs: ServerGraphs = { cpu: [], memory: [], network: [] };
+export const emptyGraphs: ServerGraphs = { cpu: [], memory: [], disk: [], network: [] };
 
 /** Counter resets and the first report have no rate until a valid next sample arrives. */
 export const bytesPerSecond = (total: number, previous: number, elapsedMs: number): number | null =>
@@ -49,6 +49,7 @@ export const createStats = (set: ServerSet): ServerStatsStore => ({
                 graphs: {
                     cpu: appendChartPoint(stats.graphs.cpu, { t, value: chartValue(payload.cpu_absolute) }),
                     memory: appendChartPoint(stats.graphs.memory, { t, value: chartValue(payload.memory_bytes) }),
+                    disk: appendChartPoint(stats.graphs.disk, { t, value: chartValue(payload.disk_bytes) }),
                     network: appendChartPoint(stats.graphs.network, {
                         t,
                         tx: bytesPerSecond(payload.network.tx_bytes, stats.totals.tx, t - (stats.totals.t ?? t)),

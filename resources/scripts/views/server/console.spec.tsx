@@ -171,6 +171,34 @@ describe('server.stats', () => {
             clearThemeLayers();
         }
     });
+
+    it('passes real bounded Wings samples to each compact resource chart', async () => {
+        let model: ServerStatsModel | undefined;
+
+        registerViewLayer('test-stat-history', 'theme', {
+            'server.stats': (props: { model: ServerStatsModel }) => {
+                model = props.model;
+
+                return null;
+            },
+        });
+
+        try {
+            await renderServer(<View name='server.stats' />);
+            await status('running');
+            await stats({ cpu: 10, disk: 128 * 1024 ** 2 });
+            await stats({ cpu: 20, disk: 256 * 1024 ** 2 });
+
+            expect(model?.history.cpu.map((point) => point.value)).toEqual([10, 20]);
+            expect(model?.history.disk.map((point) => point.value)).toEqual([128 * 1024 ** 2, 256 * 1024 ** 2]);
+            expect(model?.history.network).toHaveLength(2);
+
+            await status('offline');
+            expect(model?.history.disk).toEqual([]);
+        } finally {
+            clearThemeLayers();
+        }
+    });
 });
 
 describe('server.graphs', () => {
@@ -216,6 +244,7 @@ describe('server.terminal', () => {
     it('sends commands and steps through their history', async () => {
         vi.spyOn(console, 'error').mockImplementation(() => {});
         await renderServer(<View name='server.terminal' />);
+        await status('running');
         const input = screen.getByRole('textbox', { name: 'Console command input.' });
 
         fireEvent.change(input, { target: { value: 'say hello' } });
@@ -238,6 +267,49 @@ describe('server.terminal', () => {
         await renderServer(<View name='server.terminal' />, { owner: false, permissions: ['control.start'] });
 
         expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+    });
+
+    it('does not dispatch blank commands or lose a command rejected by the socket', async () => {
+        await renderServer(<View name='server.terminal' />);
+        await status('running');
+        const input = screen.getByRole('textbox', { name: 'Console command input.' });
+        const button = screen.getByRole('button', { name: 'Send console command' });
+
+        send.mockClear();
+        fireEvent.change(input, { target: { value: '   ' } });
+        expect(button).toBeDisabled();
+        fireEvent.keyDown(input, { key: 'Enter' });
+        expect(send).not.toHaveBeenCalledWith('send command', expect.anything());
+
+        fireEvent.change(input, { target: { value: 'list' } });
+        send.mockReturnValueOnce(false);
+        fireEvent.click(button);
+        expect(input).toHaveValue('list');
+        fireEvent.click(button);
+        expect(send).toHaveBeenCalledTimes(2);
+        expect(input).toHaveValue('');
+    });
+
+    it('keeps commands disabled while offline even when Wings is connected', async () => {
+        await renderServer(<View name='server.terminal' />);
+        await status('offline');
+        const input = screen.getByRole('textbox', { name: 'Console command input.' });
+
+        expect(screen.getByRole('status')).toHaveTextContent('Offline');
+        expect(input).toBeDisabled();
+        send.mockClear();
+        fireEvent.keyDown(input, { key: 'Enter' });
+        expect(send).not.toHaveBeenCalledWith('send command', expect.anything());
+
+        await status('starting');
+        expect(screen.getByRole('status')).toHaveTextContent('Starting');
+        expect(input).toBeDisabled();
+        await status('running');
+        expect(screen.getByRole('status')).toHaveTextContent('Connected');
+        expect(input).toBeEnabled();
+        act(() => host!.setConnected(false));
+        expect(screen.getByRole('status')).toHaveTextContent('Disconnected');
+        expect(input).toBeDisabled();
     });
 });
 

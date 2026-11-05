@@ -16,6 +16,8 @@ export interface StatProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'c
     icon?: LucideIcon;
     /** The percent of the limit in use, drawn as a meter; null draws the empty track. */
     meter?: number | null;
+    /** Compact real history supplied by the caller; absent for ordinary stats. */
+    trend?: React.ReactNode;
     /** The colour of the value's state, such as an alarm's (`danger` above 90% of a limit). */
     tone?: UiTone;
     variant?: StatVariant;
@@ -30,6 +32,7 @@ function CoreStat({
     limit,
     icon: Icon,
     meter,
+    trend,
     tone = 'neutral',
     variant = 'tile',
     unavailable = false,
@@ -50,6 +53,7 @@ function CoreStat({
                 <p {...ui('label')}>{label}</p>
                 <p {...ui('value')}>{value}</p>
                 {limit !== undefined && <span {...ui('limit')}>{limit}</span>}
+                {trend && <div className='ibis-stat-trend basis-full'>{trend}</div>}
                 {meter !== undefined && <ProgressBar value={meter} tone={tone} label={label} />}
             </div>
         </div>
