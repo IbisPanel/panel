@@ -18,7 +18,7 @@ export interface ServerGraphs {
     readonly cpu: readonly ServerGraphPoint[];
     /** Memory in MiB. */
     readonly memory: readonly ServerGraphPoint[];
-    /** Bytes received and sent since the previous sample. */
+    /** Bytes per second received and sent; null until a valid previous sample exists. */
     readonly network: readonly ServerNetworkPoint[];
 }
 /** A sample value as the graphs plot it. */

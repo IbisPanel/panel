@@ -140,6 +140,11 @@ function NavigationBar({
                         </PanelLink>
                     </div>
                 )}
+                {leftMode && (
+                    <div className='min-w-0 flex-1 truncate px-4 text-sm text-muted-foreground'>
+                        {model.area.kind === 'server' ? `Servers / ${model.area.name}` : 'Your servers'}
+                    </div>
+                )}
                 <div className={`flex h-full items-center justify-center ${leftMode ? 'ml-auto' : 'shrink-0'}`}>
                     <Slot name='nav.items.before' />
                     <View name='app.search' className={navItemClass} />
@@ -188,7 +193,7 @@ function AreaNavigation({ nav, close }: { nav: NavigationModel; close: () => voi
         <nav aria-label='Area navigation' className='flex flex-col gap-1 p-2'>
             {order.map((group) => (
                 <div key={group} className='ibis-side-group'>
-                    <h2 className='ibis-side-heading'>{group}</h2>
+                    {group !== 'General' && <h2 className='ibis-side-heading'>{group}</h2>}
                     <Navigation items={groups[group]}>
                         {(item, state) => (
                             <NavigationLink
@@ -288,6 +293,7 @@ export default function AppLayout({ model, className, children }: ViewProps<'lay
                         </div>
                         <div className='ibis-sidebar-scroll'>
                             <nav aria-label='Main navigation' className='flex flex-col gap-1 p-2'>
+                                <h2 className='ibis-side-heading'>General</h2>
                                 {model.links
                                     .filter((link) => link.id === 'dashboard')
                                     .map((link) => (

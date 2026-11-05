@@ -11,40 +11,51 @@ const NETWORK_SERIES: ChartSeries[] = [
     { dataKey: 'rx', color: YELLOW },
 ];
 
+function EmptyGraph({ live }: { live: boolean }) {
+    return (
+        <div className='flex h-[132px] items-center justify-center text-center text-xs text-muted-foreground'>
+            {live ? 'Collecting live telemetry…' : 'No live telemetry while offline'}
+        </div>
+    );
+}
+
 export default function Graphs({ model, className }: ViewProps<'server.graphs'>) {
     const { live, windowMs } = model;
 
     return (
-        <div
-            className={cn(
-                'ibis-console-graphs grid min-w-0 gap-3',
-                className
-            )}
-        >
+        <div className={cn('ibis-console-graphs grid min-w-0 gap-3', className)}>
             <ChartCard title='CPU Load'>
-                <AreaChart
-                    data={model.cpu.points}
-                    series={VALUE_SERIES}
-                    live={live}
-                    windowMs={windowMs}
-                    suggestedMax={model.cpu.limit}
-                    tickFormatter={(value) => `${value.toFixed(2)}%`}
-                    height={132}
-                />
+                {model.cpu.points.length < 2 ? (
+                    <EmptyGraph live={live} />
+                ) : (
+                    <AreaChart
+                        data={model.cpu.points}
+                        series={VALUE_SERIES}
+                        live={live}
+                        windowMs={windowMs}
+                        suggestedMax={model.cpu.limit}
+                        tickFormatter={(value) => `${value.toFixed(2)}%`}
+                        height={132}
+                    />
+                )}
             </ChartCard>
             <ChartCard title='Memory'>
-                <AreaChart
-                    data={model.memory.points}
-                    series={VALUE_SERIES}
-                    live={live}
-                    windowMs={windowMs}
-                    suggestedMax={model.memory.limit}
-                    tickFormatter={(value) => `${value}MiB`}
-                    height={132}
-                />
+                {model.memory.points.length < 2 ? (
+                    <EmptyGraph live={live} />
+                ) : (
+                    <AreaChart
+                        data={model.memory.points}
+                        series={VALUE_SERIES}
+                        live={live}
+                        windowMs={windowMs}
+                        suggestedMax={model.memory.limit}
+                        tickFormatter={bytesToString}
+                        height={132}
+                    />
+                )}
             </ChartCard>
             <ChartCard
-                title='Network'
+                title='Network throughput'
                 legend={
                     <>
                         <Tooltip arrow content='Inbound'>
@@ -56,14 +67,20 @@ export default function Graphs({ model, className }: ViewProps<'server.graphs'>)
                     </>
                 }
             >
-                <AreaChart
-                    data={model.network.points}
-                    series={NETWORK_SERIES}
-                    live={live}
-                    windowMs={windowMs}
-                    tickFormatter={bytesToString}
-                    height={132}
-                />
+                {model.network.points.length < 2 ? (
+                    <EmptyGraph live={live} />
+                ) : (
+                    <AreaChart
+                        data={model.network.points}
+                        series={NETWORK_SERIES}
+                        live={live}
+                        windowMs={windowMs}
+                        tickFormatter={(value) =>
+                            value < 1024 ? `${Math.round(value)} B/s` : `${bytesToString(value)}/s`
+                        }
+                        height={132}
+                    />
+                )}
             </ChartCard>
         </div>
     );

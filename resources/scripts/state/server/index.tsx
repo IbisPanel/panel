@@ -69,7 +69,7 @@ const createServerStore = () =>
                     ...state.stats,
                     current: emptyStatsSample,
                     graphs: emptyGraphs,
-                    totals: { tx: -1, rx: -1 },
+                    totals: { tx: -1, rx: -1, t: null },
                 },
             }));
         },

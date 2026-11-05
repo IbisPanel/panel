@@ -119,9 +119,9 @@ export interface ServerGraphsModel {
     readonly windowMs: number;
     /** CPU load in percent; `limit` is 0 when unlimited. */
     readonly cpu: { readonly points: readonly ServerGraphPoint[]; readonly limit: number };
-    /** Memory in MiB; `limit` is 0 when unlimited. */
+    /** Memory in bytes; `limit` is 0 when unlimited. */
     readonly memory: { readonly points: readonly ServerGraphPoint[]; readonly limit: number };
-    /** Bytes received and sent between samples. */
+    /** Bytes per second received and sent between valid samples. */
     readonly network: { readonly points: readonly ServerNetworkPoint[] };
 }
 
@@ -238,7 +238,7 @@ function useServerGraphsModel(): ServerGraphsModel {
             live: state === 'starting' || state === 'running' || state === 'stopping',
             windowMs: CHART_WINDOW_MS,
             cpu: { points: graphs.cpu, limit: cpu },
-            memory: { points: graphs.memory, limit: memory },
+            memory: { points: graphs.memory, limit: mbToBytes(memory) },
             network: { points: graphs.network },
         }),
         [state, graphs, cpu, memory]

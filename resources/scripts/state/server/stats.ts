@@ -17,8 +17,8 @@ export interface ServerStatsStore {
     current: ServerStatsSample;
     /** Rolling samples for the graphs, `t` being a performance.now() timestamp. */
     graphs: ServerGraphs;
-    /** Network totals of the previous report, which traffic per sample is measured from; -1 before one. */
-    totals: { tx: number; rx: number };
+    /** Network counters and monotonic timestamp from the previous report. */
+    totals: { tx: number; rx: number; t: number | null };
     push: (payload: ServerStatsPayload, t: number) => void;
     clearGraphs: () => void;
 }
@@ -26,12 +26,14 @@ export interface ServerStatsStore {
 export const emptyStatsSample: ServerStatsSample = { cpu: 0, memory: 0, disk: 0, rx: 0, tx: 0, uptime: 0 };
 export const emptyGraphs: ServerGraphs = { cpu: [], memory: [], network: [] };
 
-const delta = (total: number, previous: number) => (previous < 0 ? 0 : Math.max(0, total - previous));
+/** Counter resets and the first report have no rate until a valid next sample arrives. */
+export const bytesPerSecond = (total: number, previous: number, elapsedMs: number): number | null =>
+    previous < 0 || total < previous || elapsedMs <= 0 ? null : chartValue(((total - previous) * 1000) / elapsedMs);
 
 export const createStats = (set: ServerSet): ServerStatsStore => ({
     current: emptyStatsSample,
     graphs: emptyGraphs,
-    totals: { tx: -1, rx: -1 },
+    totals: { tx: -1, rx: -1, t: null },
     push: (payload, t) =>
         set(({ stats }) => ({
             stats: {
@@ -46,18 +48,16 @@ export const createStats = (set: ServerSet): ServerStatsStore => ({
                 },
                 graphs: {
                     cpu: appendChartPoint(stats.graphs.cpu, { t, value: chartValue(payload.cpu_absolute) }),
-                    memory: appendChartPoint(stats.graphs.memory, {
-                        t,
-                        value: chartValue(Math.floor(payload.memory_bytes / 1024 / 1024)),
-                    }),
+                    memory: appendChartPoint(stats.graphs.memory, { t, value: chartValue(payload.memory_bytes) }),
                     network: appendChartPoint(stats.graphs.network, {
                         t,
-                        tx: chartValue(delta(payload.network.tx_bytes, stats.totals.tx)),
-                        rx: chartValue(delta(payload.network.rx_bytes, stats.totals.rx)),
+                        tx: bytesPerSecond(payload.network.tx_bytes, stats.totals.tx, t - (stats.totals.t ?? t)),
+                        rx: bytesPerSecond(payload.network.rx_bytes, stats.totals.rx, t - (stats.totals.t ?? t)),
                     }),
                 },
-                totals: { tx: payload.network.tx_bytes, rx: payload.network.rx_bytes },
+                totals: { tx: payload.network.tx_bytes, rx: payload.network.rx_bytes, t },
             },
         })),
-    clearGraphs: () => set(({ stats }) => ({ stats: { ...stats, graphs: emptyGraphs } })),
+    clearGraphs: () =>
+        set(({ stats }) => ({ stats: { ...stats, graphs: emptyGraphs, totals: { tx: -1, rx: -1, t: null } } })),
 });

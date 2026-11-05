@@ -174,6 +174,13 @@ describe('server.stats', () => {
 });
 
 describe('server.graphs', () => {
+    it('shows an honest empty state before live samples arrive', async () => {
+        await renderServer(<View name='server.graphs' />);
+        await status('offline');
+
+        expect(screen.getAllByText('No live telemetry while offline')).toHaveLength(3);
+    });
+
     it('collects samples while the server runs and clears them when it stops', async () => {
         let model: ServerGraphsModel | undefined;
 
@@ -193,7 +200,7 @@ describe('server.graphs', () => {
 
             expect(model?.live).toBe(true);
             expect(model?.cpu.points.map((point) => point.value)).toEqual([10, 20]);
-            expect(model?.memory.limit).toBe(1024);
+            expect(model?.memory.limit).toBe(1024 * 1024 * 1024);
             expect(model?.network.points.at(-1)).toMatchObject({ rx: 0, tx: 0 });
 
             await status('offline');

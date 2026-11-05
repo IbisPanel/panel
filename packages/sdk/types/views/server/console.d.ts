@@ -107,12 +107,12 @@ export interface ServerGraphsModel {
         readonly points: readonly ServerGraphPoint[];
         readonly limit: number;
     };
-    /** Memory in MiB; `limit` is 0 when unlimited. */
+    /** Memory in bytes; `limit` is 0 when unlimited. */
     readonly memory: {
         readonly points: readonly ServerGraphPoint[];
         readonly limit: number;
     };
-    /** Bytes received and sent between samples. */
+    /** Bytes per second received and sent between valid samples. */
     readonly network: {
         readonly points: readonly ServerNetworkPoint[];
     };
