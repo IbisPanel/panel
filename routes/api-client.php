@@ -21,7 +21,6 @@ use Pterodactyl\Http\Controllers\Api\Client\Servers\LogController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\MinecraftContentController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\MinecraftContentProfileController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\MinecraftPropertiesController;
-use Pterodactyl\Http\Controllers\Api\Client\Servers\MinecraftSoftwareController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\NetworkAllocationController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\PowerController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\ResourceUtilizationController;
@@ -111,9 +110,6 @@ Route::group([
     Route::get('/minecraft-profile', [MinecraftContentProfileController::class, 'show']);
     Route::put('/minecraft-profile', [MinecraftContentProfileController::class, 'update']);
     Route::delete('/minecraft-profile', [MinecraftContentProfileController::class, 'destroy']);
-    Route::get('/minecraft-software', [MinecraftSoftwareController::class, 'index']);
-    Route::post('/minecraft-software/plan', [MinecraftSoftwareController::class, 'plan']);
-    Route::get('/minecraft-software/paper/{version}/builds', [MinecraftSoftwareController::class, 'builds']);
     Route::prefix('/minecraft-content/{type}')->where(['type' => 'plugin|mod'])->group(function (): void {
         Route::get('/catalog', [MinecraftContentController::class, 'search']);
         Route::get('/projects/{project}', [MinecraftContentController::class, 'versions']);
