@@ -3,6 +3,7 @@ import { Slot, type ViewProps } from '@/sdk/theme';
 import Breadcrumbs from './Breadcrumbs';
 import { NewDirectoryButton } from './FileDialogs';
 import { UploadButton, UploadStatus } from './Uploads';
+import { ImportFromGitButton } from './ImportFromGit';
 
 const managerActionsClass = [
     'grid grid-cols-2 sm:grid-cols-3 w-full gap-4 mb-4',
@@ -29,6 +30,7 @@ export default function FileManagerToolbar({ model, className }: ViewProps<'serv
                     <div className={managerActionsClass}>
                         <UploadStatus model={model} />
                         <NewDirectoryButton model={model} />
+                        <ImportFromGitButton model={model} />
                         {model.permissions.update && <UploadButton model={model} />}
                         <PanelLink destination={model.newFileDestination}>
                             <NewButton>New file</NewButton>

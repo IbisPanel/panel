@@ -17,6 +17,7 @@ use Pterodactyl\Http\Controllers\Api\Client\Servers\CommandController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\DatabaseController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\FileController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\FileUploadController;
+use Pterodactyl\Http\Controllers\Api\Client\Servers\GitRepositoryController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\LogController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\MinecraftContentController;
 use Pterodactyl\Http\Controllers\Api\Client\Servers\MinecraftContentProfileController;
@@ -135,6 +136,8 @@ Route::group([
     });
 
     Route::group(['prefix' => '/files'], function (): void {
+        Route::post('/git/inspect', [GitRepositoryController::class, 'inspect']);
+        Route::post('/git/import', [GitRepositoryController::class, 'import']);
         Route::get('/list', [FileController::class, 'directory']);
         Route::get('/contents', [FileController::class, 'contents']);
         Route::get('/download', [FileController::class, 'download']);
