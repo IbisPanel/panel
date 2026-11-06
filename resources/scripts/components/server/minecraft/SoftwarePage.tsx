@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import http, { httpErrorToHuman } from '@/api/http';
 import { useCurrentServer } from '@/api/server/queries';
 import ServerContentBlock from '@/components/elements/ServerContentBlock';
+import { Dialog } from '@/components/elements/dialog';
 
 interface Version {
     version: string;
@@ -24,6 +25,14 @@ interface Build {
     channel: string;
     sha256: string | null;
 }
+interface Plan {
+    current: Catalog['installed'];
+    target: { software: string; version: string; build: number | null; channel: string };
+    artifact: { kind: string; checksum: string | null; status: string };
+    checks: { area: string; status: string; detail: string; count?: number | null }[];
+    readiness: string;
+    message: string;
+}
 
 // The page coordinates catalog search, selected releases, and build details.
 // eslint-disable-next-line complexity
@@ -33,6 +42,10 @@ export default function SoftwarePage() {
     const [search, setSearch] = useState('');
     const [category, setCategory] = useState('all');
     const [selected, setSelected] = useState<{ software: string; version: string } | null>(null);
+    const [build, setBuild] = useState<number | null>(null);
+    const [plan, setPlan] = useState<Plan | null>(null);
+    const [reviewError, setReviewError] = useState<string | null>(null);
+    const [reviewing, setReviewing] = useState(false);
     const catalog = useQuery({
         queryKey: ['minecraft-software', uuid],
         queryFn: async () => (await http.get<Catalog>(`/api/client/servers/${uuid}/minecraft-software`)).data,
@@ -55,6 +68,26 @@ export default function SoftwarePage() {
             (item) =>
                 (category === 'all' || item.category === category) && item.id.includes(search.trim().toLowerCase())
         ) ?? [];
+    const review = async () => {
+        if (!selected || reviewing) {
+            return;
+        }
+
+        setReviewing(true);
+        setReviewError(null);
+        try {
+            const response = await http.post<Plan>(`/api/client/servers/${uuid}/minecraft-software/plan`, {
+                ...selected,
+                build: selected.software === 'paper' ? build : null,
+            });
+
+            setPlan(response.data);
+        } catch (error) {
+            setReviewError(httpErrorToHuman(error));
+        } finally {
+            setReviewing(false);
+        }
+    };
 
     return (
         <ServerContentBlock title='Software'>
@@ -62,7 +95,7 @@ export default function SoftwarePage() {
                 <div>
                     <h1 className='text-2xl font-semibold'>Minecraft Software</h1>
                     <p className='text-sm text-muted-foreground'>
-                        Publisher release catalog and current administrator-verified profile.
+                        Publisher release catalog and current administrator-attested profile.
                     </p>
                 </div>
                 {catalog.isLoading && <p role='status'>Loading published releases…</p>}
@@ -116,9 +149,15 @@ export default function SoftwarePage() {
                                         aria-label={`${item.id} version`}
                                         className='mt-3 w-full rounded-md border border-border bg-background p-2'
                                         value={selected?.software === item.id ? selected.version : ''}
-                                        onChange={(event) =>
-                                            setSelected({ software: item.id, version: event.target.value })
-                                        }
+                                        onChange={(event) => {
+                                            setSelected(
+                                                event.target.value
+                                                    ? { software: item.id, version: event.target.value }
+                                                    : null
+                                            );
+                                            setBuild(null);
+                                            setPlan(null);
+                                        }}
                                     >
                                         <option value=''>Select a version</option>
                                         {item.versions.map((version) => (
@@ -127,6 +166,16 @@ export default function SoftwarePage() {
                                             </option>
                                         ))}
                                     </select>
+                                    {selected?.software === item.id && item.id !== 'paper' && (
+                                        <button
+                                            type='button'
+                                            className='mt-3 rounded-md border border-primary px-3 py-2 text-sm text-primary'
+                                            disabled={reviewing}
+                                            onClick={() => void review()}
+                                        >
+                                            Review Change
+                                        </button>
+                                    )}
                                     <p className='mt-3 text-xs text-muted-foreground'>
                                         Install and switch are unavailable until a verified backup and rollback workflow
                                         is ready.
@@ -151,8 +200,82 @@ export default function SoftwarePage() {
                                         </li>
                                     ))}
                                 </ul>
+                                <select
+                                    aria-label='Paper build'
+                                    className='mt-3 w-full rounded-md border border-border bg-background p-2'
+                                    value={build ?? ''}
+                                    onChange={(event) =>
+                                        setBuild(event.target.value ? Number(event.target.value) : null)
+                                    }
+                                >
+                                    <option value=''>Select a build</option>
+                                    {builds.data?.map((entry) => (
+                                        <option key={entry.build} value={entry.build}>
+                                            Build {entry.build} · {entry.channel}
+                                        </option>
+                                    ))}
+                                </select>
+                                <button
+                                    type='button'
+                                    className='mt-3 rounded-md border border-primary px-3 py-2 text-sm text-primary disabled:opacity-50'
+                                    disabled={!build || reviewing}
+                                    onClick={() => void review()}
+                                >
+                                    Review Change
+                                </button>
                             </section>
                         )}
+                        {reviewError && (
+                            <p role='alert' className='text-sm text-destructive'>
+                                {reviewError}
+                            </p>
+                        )}
+                        <Dialog open={plan !== null} title='Software change review' onClose={() => setPlan(null)}>
+                            {plan && (
+                                <div className='space-y-4 text-sm'>
+                                    <p className='rounded-md border border-border bg-card p-3 font-semibold'>
+                                        Readiness: {plan.readiness.toUpperCase()}
+                                    </p>
+                                    <div className='grid gap-3 sm:grid-cols-2'>
+                                        <p>
+                                            Current:{' '}
+                                            {plan.current
+                                                ? `${plan.current.software} · ${plan.current.minecraft_version} (administrator attested)`
+                                                : 'No verified installed version'}
+                                        </p>
+                                        <p>
+                                            Target: {plan.target.software} · {plan.target.version}
+                                            {plan.target.build ? ` · build ${plan.target.build}` : ''} ·{' '}
+                                            {plan.target.channel}
+                                        </p>
+                                    </div>
+                                    <p>
+                                        Artifact: {plan.artifact.kind} · checksum {plan.artifact.status}
+                                    </p>
+                                    <ul className='max-h-80 space-y-2 overflow-y-auto'>
+                                        {plan.checks.map((check) => (
+                                            <li
+                                                key={`${check.area}-${check.detail}`}
+                                                className='rounded-md border border-border p-3'
+                                            >
+                                                <strong className='capitalize'>
+                                                    {check.area.replaceAll('_', ' ')} · {check.status}
+                                                </strong>
+                                                <p className='mt-1 text-muted-foreground'>{check.detail}</p>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    <p className='font-semibold'>{plan.message}</p>
+                                    <button
+                                        type='button'
+                                        className='rounded-md border border-border px-3 py-2'
+                                        onClick={() => setPlan(null)}
+                                    >
+                                        Close review
+                                    </button>
+                                </div>
+                            )}
+                        </Dialog>
                     </>
                 )}
             </div>

@@ -112,6 +112,7 @@ Route::group([
     Route::put('/minecraft-profile', [MinecraftContentProfileController::class, 'update']);
     Route::delete('/minecraft-profile', [MinecraftContentProfileController::class, 'destroy']);
     Route::get('/minecraft-software', [MinecraftSoftwareController::class, 'index']);
+    Route::post('/minecraft-software/plan', [MinecraftSoftwareController::class, 'plan']);
     Route::get('/minecraft-software/paper/{version}/builds', [MinecraftSoftwareController::class, 'builds']);
     Route::prefix('/minecraft-content/{type}')->where(['type' => 'plugin|mod'])->group(function (): void {
         Route::get('/catalog', [MinecraftContentController::class, 'search']);
