@@ -53,7 +53,7 @@ class ExtensionController extends AdminApiController
         'name' => 'Example Extension',
         'version' => '1.0.0',
         'description' => 'Example extension',
-        'author' => 'Pterodactyl',
+        'author' => 'IbisPanel',
         'provider' => 'ExampleExtension\\Provider',
         'icon' => 'puzzle',
         'icon_url' => null,

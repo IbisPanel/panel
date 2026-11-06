@@ -16,12 +16,12 @@ use InvalidArgumentException;
 use Pterodactyl\Services\FilesystemChanges;
 use Symfony\Component\Console\Helper\ProgressBar;
 
-#[Description('Downloads a new archive for Pterodactyl from GitHub and then executes the normal upgrade commands.')]
+#[Description('Downloads an upstream panel archive unless --url is supplied; review compatibility before upgrading IbisPanel.')]
 #[Signature('p:upgrade
         {--user= : The user that PHP runs under. All files will be owned by this user.}
         {--group= : The group that PHP runs under. All files will be owned by this group.}
         {--url= : The specific archive to download.}
-        {--release= : A specific Pterodactyl version to download from GitHub. Leave blank to use latest.}
+        {--release= : A specific upstream Pterodactyl release to download from GitHub. Leave blank to use latest.}
         {--skip-download : If set no archive will be downloaded.}')]
 class UpgradeCommand extends Command
 {
@@ -29,7 +29,7 @@ class UpgradeCommand extends Command
 
     /**
      * Executes an upgrade command which will run through all of our standard
-     * commands for Pterodactyl and enable users to basically just download
+     * commands for the panel and enable users to basically just download
      * the archive and execute this and be done.
      *
      * This places the application in maintenance mode as well while the commands
@@ -41,6 +41,7 @@ class UpgradeCommand extends Command
     {
         $skipDownload = $this->option('skip-download');
         if (! $skipDownload) {
+            $this->output->warning('The default download source is upstream Pterodactyl, not an IbisPanel release. An upstream archive may replace IbisPanel changes. Supply a verified IbisPanel archive with --url or use --skip-download.');
             $this->output->warning('This command does not verify the integrity of downloaded assets. Please ensure that you trust the download source before continuing. If you do not wish to download an archive, please indicate that using the --skip-download flag, or answering "no" to the question below.');
             $this->output->comment('Download Source (set with --url=):');
             $this->line($this->getUrl());
@@ -125,7 +126,7 @@ class UpgradeCommand extends Command
         $this->withProgress($bar, fn () => $this->runArtisan('up'));
 
         $this->newLine(2);
-        $this->info('Panel has been successfully upgraded. Please ensure you also update any Wings instances: https://pterodactyl.io/docs/v2/wings/upgrading');
+        $this->info('IbisPanel has been successfully upgraded. Please ensure any Wings instances are compatible with this release.');
 
         return self::SUCCESS;
     }

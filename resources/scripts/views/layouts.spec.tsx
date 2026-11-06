@@ -127,7 +127,7 @@ describe('layout.app', () => {
     it('shows the official ibis icon beside the configured panel name', async () => {
         await renderLayout('layout.app', { fixtures: { 'layout.app': 'logo' } });
 
-        const home = await screen.findByRole('link', { name: 'Pterodactyl' });
+        const home = await screen.findByRole('link', { name: 'IbisPanel' });
 
         expect(home.querySelector('img')).toHaveAttribute('src', '/brand/ibis-icon-192.png');
     });

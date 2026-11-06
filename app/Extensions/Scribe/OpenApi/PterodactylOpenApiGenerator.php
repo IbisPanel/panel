@@ -2398,7 +2398,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
                     'type' => 'object',
                     'required' => ['app:name', 'pterodactyl:auth:2fa_required', 'app:locale'],
                     'properties' => [
-                        'app:name' => ['type' => 'string', 'example' => 'Pterodactyl'],
+                        'app:name' => ['type' => 'string', 'example' => 'IbisPanel'],
                         'pterodactyl:auth:2fa_required' => ['type' => 'integer', 'enum' => [0, 1, 2], 'example' => 0],
                         'app:locale' => ['type' => 'string', 'example' => 'en'],
                     ],
@@ -2428,7 +2428,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
                         'mail:mailers:smtp:username' => ['type' => 'string', 'nullable' => true, 'example' => 'panel@example.com'],
                         'mail:mailers:smtp:password' => ['type' => 'string', 'example' => ''],
                         'mail:from:address' => ['type' => 'string', 'example' => 'panel@example.com'],
-                        'mail:from:name' => ['type' => 'string', 'nullable' => true, 'example' => 'Pterodactyl'],
+                        'mail:from:name' => ['type' => 'string', 'nullable' => true, 'example' => 'IbisPanel'],
                     ],
                 ],
                 'advanced' => [

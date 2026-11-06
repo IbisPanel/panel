@@ -53,7 +53,7 @@ class ThemeController extends AdminApiController
             'name' => 'Aurora',
             'version' => '1.0.0',
             'description' => 'A softer panel with a top navigation bar.',
-            'author' => 'Pterodactyl',
+            'author' => 'IbisPanel',
             'icon' => 'palette',
             'icon_url' => null,
             'builtin' => false,

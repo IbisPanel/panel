@@ -25,10 +25,10 @@ final readonly class EggCatalogEntry
         try {
             $data = json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
         } catch (JsonException $jsonException) {
-            throw new HttpException(502, 'Pterodactyl returned an invalid egg catalog. Please try again later.', $jsonException);
+            throw new HttpException(502, 'The upstream egg catalog returned invalid data. Please try again later.', $jsonException);
         }
 
-        throw_unless(is_array($data) && array_is_list($data), HttpException::class, 502, 'Pterodactyl returned an invalid egg catalog. Please try again later.');
+        throw_unless(is_array($data) && array_is_list($data), HttpException::class, 502, 'The upstream egg catalog returned invalid data. Please try again later.');
 
         $entries = [];
         foreach ($data as $value) {
@@ -38,7 +38,7 @@ final readonly class EggCatalogEntry
             }
         }
 
-        throw_if($data !== [] && $entries === [], HttpException::class, 502, 'Pterodactyl returned an invalid egg catalog. Please try again later.');
+        throw_if($data !== [] && $entries === [], HttpException::class, 502, 'The upstream egg catalog returned invalid data. Please try again later.');
 
         return $entries;
     }

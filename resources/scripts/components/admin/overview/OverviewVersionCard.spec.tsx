@@ -20,19 +20,19 @@ describe('OverviewVersionCard', () => {
     it('renders the current version as a success alert', () => {
         render(<OverviewVersionCard version={version} />);
 
-        expect(screen.getByRole('alert')).toHaveTextContent('Your panel is up-to-date.');
+        expect(screen.getByRole('alert')).toHaveTextContent('Current IbisPanel build');
         expect(screen.getByRole('alert')).toHaveTextContent('You are running version canary.');
     });
 
     it('renders an available update as a warning alert', () => {
         render(<OverviewVersionCard version={{ ...version, is_latest: false }} />);
 
-        expect(screen.getByRole('alert')).toHaveTextContent('A panel update is available.');
+        expect(screen.getByRole('alert')).toHaveTextContent('Upstream base release available for review');
         expect(screen.getByRole('link', { name: '1.12.0' })).toHaveAttribute(
             'href',
             'https://github.com/pterodactyl/panel/releases/v1.12.0'
         );
-        expect(screen.getByRole('link', { name: 'update guide' })).toHaveAttribute(
+        expect(screen.getByRole('link', { name: 'release guidance' })).toHaveAttribute(
             'href',
             'https://pterodactyl.io/docs/v2/panel/updating'
         );

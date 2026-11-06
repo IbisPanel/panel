@@ -10,7 +10,7 @@ use Illuminate\Console\Command;
 use Pterodactyl\Services\Telemetry\TelemetryCollectionService;
 use Symfony\Component\VarDumper\VarDumper;
 
-#[Description('Displays all the data that would be sent to the Pterodactyl Telemetry Service if telemetry collection is enabled.')]
+#[Description('Displays the data that would be sent to the configured upstream telemetry service if enabled.')]
 #[Signature('p:telemetry')]
 class TelemetryCommand extends Command
 {

@@ -274,7 +274,7 @@ function useServerGraphsModel(): ServerGraphsModel {
 
 const noop = () => {};
 
-const PRELUDE = '\u001b[1m\u001b[33mcontainer@pterodactyl~ \u001b[0m';
+const PRELUDE = '\u001b[1m\u001b[33mcontainer@ibispanel~ \u001b[0m';
 
 const RunningTerminal = createSampleTerminal([
     `${PRELUDE}Server marked as starting...`,

@@ -22,7 +22,7 @@ return [
     |
     | Each panel installation is assigned a unique UUID to identify the
     | author of custom services, and make upgrades easier by identifying
-    | standard Pterodactyl shipped services.
+    | standard panel services.
     */
 
     'service' => [
@@ -185,7 +185,7 @@ return [
     | Telemetry Settings
     |--------------------------------------------------------------------------
     |
-    | This section controls the telemetry sent by Pterodactyl.
+    | This section controls the upstream telemetry integration.
     */
 
     'telemetry' => [

@@ -5,7 +5,7 @@ export default function OverviewVersionCard({ version }: { version: AdminVersion
     return (
         <Alert
             type={version.is_latest ? 'success' : 'warning'}
-            title={version.is_latest ? 'Your panel is up-to-date.' : 'A panel update is available.'}
+            title={version.is_latest ? 'Current IbisPanel build' : 'Upstream base release available for review'}
             className='mb-6'
         >
             {version.is_latest ? (
@@ -14,8 +14,8 @@ export default function OverviewVersionCard({ version }: { version: AdminVersion
                 </>
             ) : (
                 <>
-                    You are running version <code className='font-mono'>{version.current}</code>; the latest available
-                    is{' '}
+                    You are running IbisPanel build <code className='font-mono'>{version.current}</code>. The upstream
+                    base reports version{' '}
                     <a
                         href={`https://github.com/pterodactyl/panel/releases/v${version.latest}`}
                         target='_blank'
@@ -24,16 +24,16 @@ export default function OverviewVersionCard({ version }: { version: AdminVersion
                     >
                         {version.latest}
                     </a>
-                    . Follow the{' '}
+                    . Review the upstream{' '}
                     <a
                         href='https://pterodactyl.io/docs/v2/panel/updating'
                         target='_blank'
                         rel='noreferrer'
                         className='underline transition-colors hover:text-accent'
                     >
-                        update guide
+                        release guidance
                     </a>{' '}
-                    to upgrade.
+                    before planning an IbisPanel update. Do not install upstream archives over this derivative.
                 </>
             )}
         </Alert>
