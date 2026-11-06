@@ -306,6 +306,28 @@ const serverChildren = [
     }),
     createRoute({
         getParentRoute: () => serverRoute,
+        path: 'software',
+        staticData: {
+            nav: {
+                label: 'Software',
+                permission: 'file.read',
+                capability: 'minecraft.java',
+                icon: 'package',
+                group: 'Minecraft',
+            },
+        },
+        beforeLoad: async ({ context, params }) => {
+            requireServerPermission('file.read')({ context });
+            const server = await context.queryClient.ensureQueryData(serverQueryOptions(params.id));
+
+            if (!hasServerCapability(server, 'minecraft.java')) {
+                throw new RouteAccessDenied();
+            }
+        },
+        component: componentRoute(() => import('@/components/server/minecraft/SoftwarePage')),
+    }),
+    createRoute({
+        getParentRoute: () => serverRoute,
         path: 'plugins',
         staticData: {
             nav: {

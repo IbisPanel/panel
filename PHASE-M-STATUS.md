@@ -1,0 +1,12 @@
+# Phase M status
+
+Updated: 2026-11-06. Current milestone: M1, Minecraft Software & Version Manager.
+
+- Starting Windows and WSL HEAD: `fff759c5e465cb9309bd34e4455fdb666b85fa9b`; both trees were clean at start.
+- Existing reusable services: administrator-attested `MinecraftContentProfile`, capability-aware navigation, Minecraft properties and Modrinth content APIs, dedicated content queue, server-file API.
+- Existing local showcase is a stopped Node.js server, not a disposable Minecraft server. No server, world, EULA, queue, or database has been changed for Phase M.
+- M1 implementation and validation are in progress. `SoftwareCatalog` fetches cached read-only Mojang, PaperMC and Fabric version metadata and Paper build channels/hashes. A Minecraft-only Software page now shows the administrator-attested installation profile, searchable publisher versions and Paper build details. The client endpoint requires file-read permission and Minecraft Java capability. Installation is explicitly unavailable: no executable has been downloaded or installed. This commit checkpoints the catalog/UI slice only. M1 is not complete; the preview/switching wizard, runtime verification, Java compatibility, backup and rollback remain. M2–M5 have not started.
+- Official sources checked: PaperMC Downloads Service v3 requires a descriptive User-Agent and discourages automatic unstable updates; Fabric Meta v2 exposes game/loader metadata. Source URLs and compatibility must be validated before installation actions.
+- Validation this turn: 5 focused PHP tests passed (15 assertions), TypeScript passed, lint/formatting passed with zero warnings and errors, production build passed. No browser acceptance yet because there is currently no Minecraft server record to show the capability-aware Software route; the sole showcase server is a stopped Node.js server.
+- Checkpointed files: this status, the catalog service and test, the Software controller and integration test, `routes/api-client.php`, `resources/scripts/components/server/minecraft/SoftwarePage.tsx`, and `resources/scripts/router/routeTree.ts`.
+- Exact next missing implementation step: add a read-only, permission-checked transition plan that inspects the selected release, actual installed artifacts, Java runtime, existing plugins/mods and world downgrade risks. Follow it with the locked, backup-gated Wings/Egg installation transaction, artifact verification and rollback. Use disposable fixtures for switch tests and a verified Minecraft test server for browser acceptance before calling M1 complete.
