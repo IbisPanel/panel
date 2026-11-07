@@ -88,6 +88,12 @@ This task fixed the status root cause: the Egg's original readiness marker match
 
 The current Next.js `NoFallbackError` was reproduced only for the deliberately nonexistent route: valid routes did not increase its count, while each 404 did. This isolates the observed message to the application's/Next.js missing-route path in this local trial; it is not suppressed or claimed resolved upstream.
 
+### Shutdown recheck — 2026-11-07
+
+The owner subsequently reported that STOP sometimes left the site accessible. A fresh reproduction with server 995 found Wings `running`, a single `next-server` process as container PID 1, and Windows HTTP 200 before STOP. STOP through the Panel's existing power service moved Wings to `offline`, left the Docker container `exited` with PID 0, released the private allocation, and made a fresh uncached Windows request fail to connect (curl HTTP 000). Two additional controlled start/stop cycles repeated Running/200 then Offline/connection failure without a port conflict. A subsequent restart changed the container process PID from 5525 to 5731, with the old PID absent, one listener, Wings `running` and Windows HTTP 200. The live Console's status logic is still driven by Wings state and socket connection.
+
+These observations do **not** reproduce a persistent listener after STOP. They verify the current direct-process Egg configuration on this one server, not every Node workload or a browser-cache scenario. No runtime source or Egg was changed for this recheck. If the owner sees the site after a future STOP, capture the exact time, URL, Wings state, fresh `curl --noproxy '*' -H 'Cache-Control: no-cache'` result, container ID/PID and port owner before changing shutdown code. A browser-rendered cached page is not proof of a live server; conversely, a fresh HTTP 200 after STOP would be a real unresolved fault.
+
 ## Minecraft and application-hosting limits
 
 Properties, plugin/mod UI, Modrinth discovery, bounded content jobs and capability checks exist. A dedicated worker is opt-in, and E.5 documented stale legacy queue entries and old notification failures; they were not replayed. The earlier Fabric artifact test covered one offline server, not a complete cross-version matrix. Datapacks/modpacks, version switching, player management, startup presets and icon-management flow are not complete. Software switching depends on exact installed-version evidence, compatibility planning, backups and rollback; the prior read-only M1 code was withdrawn.
