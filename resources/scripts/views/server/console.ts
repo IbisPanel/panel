@@ -20,6 +20,7 @@ import { createTestServer } from '../fixtures';
 import { implementViews } from '../registry';
 import { useLoadedServer } from './loadedServer';
 import { statMetric as metric, type ServerRunState, type ServerStatMetric } from './state';
+import { websiteAddress, type WebsiteAddress } from './websiteUrl';
 // The console page places the feature prompts, so they are implemented with it.
 import { featureViews, type ServerFeatureView } from './features';
 
@@ -31,6 +32,7 @@ export interface ServerConsoleModel {
     readonly state: ServerRunState | null;
     readonly connected: boolean;
     readonly address: string | null;
+    readonly website: WebsiteAddress | null;
     readonly uptime: number;
     readonly region: Server['attributes']['region'];
     /** Why most actions are unavailable right now, shown above the console. */
@@ -195,6 +197,7 @@ function useServerConsoleModel(): ServerConsoleModel {
             state,
             connected,
             address: primaryAddress(server),
+            website: websiteAddress(server),
             uptime,
             region: server.attributes.region,
             notice: consoleNotice(server),
@@ -386,6 +389,7 @@ implementViews({
                 state: 'running',
                 connected: true,
                 address: '203.0.113.10:25565',
+                website: null,
                 uptime: 93_784_000,
                 region: { country_code: 'IN', name: 'Local WSL', label: 'WSL Development' },
                 notice: null,
@@ -398,6 +402,7 @@ implementViews({
                 state: 'starting',
                 connected: true,
                 address: '203.0.113.10:25565',
+                website: null,
                 uptime: 0,
                 region: null,
                 notice: 'installing',
@@ -410,6 +415,7 @@ implementViews({
                 state: 'offline',
                 connected: false,
                 address: '203.0.113.10:25565',
+                website: null,
                 uptime: 0,
                 region: null,
                 notice: 'maintenance',

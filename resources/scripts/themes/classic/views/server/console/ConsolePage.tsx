@@ -1,4 +1,4 @@
-import { Clock3, Copy, Globe2, HardDrive, Wifi } from 'lucide-react';
+import { Clock3, Copy, ExternalLink, Globe2, HardDrive, Wifi } from 'lucide-react';
 import { Alert, CopyOnClick, countryName, CountryFlag, ServerContentBlock } from '@/sdk';
 import { Slot, View, type ServerConsoleModel, type ViewProps } from '@/sdk/theme';
 import { panelAppearance } from '../../appearance';
@@ -76,7 +76,29 @@ export default function ConsolePage({ model, className }: ViewProps<'page.server
                         )}
                     </div>
                 </div>
-                <div className='w-full sm:w-auto'>
+                <div className='flex w-full flex-wrap items-center gap-2 sm:w-auto'>
+                    {model.website && (
+                        <div className='flex flex-wrap items-center gap-2 text-xs'>
+                            <span className='text-muted-foreground'>{model.website.label}</span>
+                            <a
+                                className='inline-flex items-center gap-1 rounded-md border border-border bg-background px-3 py-2 font-semibold text-foreground hover:border-primary hover:text-primary'
+                                href={model.website.url}
+                                target='_blank'
+                                rel='noopener noreferrer'
+                            >
+                                <ExternalLink size={14} aria-hidden /> Open Website
+                            </a>
+                            <CopyOnClick text={model.website.url}>
+                                <button
+                                    type='button'
+                                    className='rounded-md border border-border bg-background px-3 py-2 text-foreground'
+                                    aria-label='Copy website URL'
+                                >
+                                    <Copy size={14} aria-hidden />
+                                </button>
+                            </CopyOnClick>
+                        </div>
+                    )}
                     <View name='server.power' />
                 </div>
             </div>

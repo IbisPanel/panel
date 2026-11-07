@@ -5,6 +5,7 @@ import { type ServerGraphPoint, type ServerNetworkPoint } from "../../components
 import type { ConsoleLogFilter } from "../../components/server/console/ConsoleLogBuffer.js";
 import type { ConsoleStatus } from "../../components/server/console/consoleStatus.js";
 import { type ServerRunState, type ServerStatMetric } from "./state.js";
+import { type WebsiteAddress } from "./websiteUrl.js";
 import { type ServerFeatureView } from "./features.js";
 export type { ServerGraphPoint, ServerNetworkPoint, ServerRunState, ServerStatMetric };
 export interface ServerConsoleModel {
@@ -13,6 +14,7 @@ export interface ServerConsoleModel {
     readonly state: ServerRunState | null;
     readonly connected: boolean;
     readonly address: string | null;
+    readonly website: WebsiteAddress | null;
     readonly uptime: number;
     readonly region: Server['attributes']['region'];
     /** Why most actions are unavailable right now, shown above the console. */
