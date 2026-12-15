@@ -128,9 +128,9 @@ class AppSettingsCommand extends Command
 
         $this->output->comment('Telemetry uses the configured upstream endpoint. Review its destination and data before enabling collection.');
         if (($this->option('telemetry')) !== null) {
-            $this->variables['PTERODACTYL_TELEMETRY_ENABLED'] = $this->option('telemetry') === 'true' ? 'true' : 'false';
+            $this->variables['IBISPANEL_TELEMETRY_ENABLED'] = $this->option('telemetry') === 'true' ? 'true' : 'false';
         } else {
-            $this->variables['PTERODACTYL_TELEMETRY_ENABLED'] = $this->confirm(
+            $this->variables['IBISPANEL_TELEMETRY_ENABLED'] = $this->confirm(
                 'Enable sending anonymous telemetry data?',
                 config()->boolean('ibispanel.telemetry.enabled', true)
             ) ? 'true' : 'false';

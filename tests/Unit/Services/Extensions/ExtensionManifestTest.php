@@ -88,7 +88,8 @@ test('rejects autoload namespaces the panel or its Composer packages already loa
 })->with([
     'the panel namespace' => ['IbisPanel\\', 'IbisPanel\\", which'],
     'inside the panel namespace' => ['IbisPanel\\Extensions\\Billing\\', 'IbisPanel\\", which'],
-    'the panel namespace in another case' => ['pterodactyl\\Models\\', 'IbisPanel\\", which'],
+    'the panel namespace in another case' => ['ibispanel\\Models\\', 'IbisPanel\\", which'],
+    'the legacy panel namespace remains reserved' => ['pterodactyl\\Models\\', 'Pterodactyl\\", which'],
     'inside the framework' => ['Illuminate\\Support\\', 'Illuminate\\", which'],
     'a framework vendor' => ['Laravel\\Billing\\', 'Laravel\\", which'],
     'symfony' => ['Symfony\\Component\\Console\\', 'Symfony\\", which'],

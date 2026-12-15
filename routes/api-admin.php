@@ -434,14 +434,14 @@ Route::prefix('/tags')->name('api.admin.tags')->group(function (): void {
 Route::prefix('/settings')->name('api.admin.settings')->group(function (): void {
     Route::get('/', [SettingsController::class, 'index']);
     Route::put('/general', GeneralController::class)->name('.general');
-    Route::get('/loader', [LoaderController::class, 'show']);
-    Route::post('/loader', [LoaderController::class, 'store']);
-    Route::delete('/loader', [LoaderController::class, 'destroy']);
-    Route::get('/appearance', [AppearanceController::class, 'show']);
-    Route::put('/appearance', [AppearanceController::class, 'update']);
-    Route::post('/appearance/reset', [AppearanceController::class, 'reset']);
-    Route::post('/appearance/image', [AppearanceController::class, 'upload']);
-    Route::delete('/appearance/image', [AppearanceController::class, 'clear']);
+    Route::get('/loader', [LoaderController::class, 'show'])->name('.loader');
+    Route::post('/loader', [LoaderController::class, 'store'])->name('.loader.store');
+    Route::delete('/loader', [LoaderController::class, 'destroy'])->name('.loader.destroy');
+    Route::get('/appearance', [AppearanceController::class, 'show'])->name('.appearance');
+    Route::put('/appearance', [AppearanceController::class, 'update'])->name('.appearance.update');
+    Route::post('/appearance/reset', [AppearanceController::class, 'reset'])->name('.appearance.reset');
+    Route::post('/appearance/image', [AppearanceController::class, 'upload'])->name('.appearance.image');
+    Route::delete('/appearance/image', [AppearanceController::class, 'clear'])->name('.appearance.image.clear');
     Route::put('/mail', MailController::class)->name('.mail');
     Route::post('/mail/test', TestMailController::class)->name('.mail.test');
     Route::put('/advanced', AdvancedController::class)->name('.advanced');

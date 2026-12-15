@@ -2,6 +2,8 @@
 
 IbisPanel is an independently maintained open-source panel for managing hosted servers. It uses a Pterodactyl 2.0 foundation and a compatible Wings daemon. The panel retains upstream architecture, API and storage contracts where changing them would break existing installations.
 
+See [the identity transition](IDENTITY-TRANSITION.md) before updating an existing development or hosting installation.
+
 The administrator can configure the provider's company name, branding, appearance and server workloads. IbisPanel's default product name is **IbisPanel**; the configured provider name takes precedence where appropriate.
 
 ## Development

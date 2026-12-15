@@ -1,8 +1,8 @@
 # IbisPanel: Panel foundation
 
-IbisPanel is independent hosting management software, not a hosting provider. This repository preserves Pterodactyl Panel `v2.0.0-beta.2` as its Phase 0 foundation. The inherited README, identifiers, UI, authentication, authorization, APIs, schema migrations, extensions, themes and server behavior are unchanged.
+IbisPanel is independently maintained hosting management software. The project began from Pterodactyl Panel v2.0.0-beta.2. First-party PHP code now uses the IbisPanel namespace, and new frontend extensions use the IbisPanel SDK.
 
-The imported application was written by Pterodactyl's authors and contributors. See `LICENSE.md`, `NOTICE`, and `UPSTREAM.md`. The existing IbisPanel MIT `LICENSE` is retained separately. Phase 0 IbisPanel work consists of source integration, provenance and documentation, not a rewritten application.
+The imported application was written by Pterodactyl's authors and contributors. See the retained LICENSE.md, NOTICE and UPSTREAM.md. The original integration is recorded in the Phase 0 report.
 
 Development uses the inherited Laravel/React/Vite architecture and Composer/npm locks. PHP `^8.3`, Composer 2 and Node >=22.12 are declared; use the upstream CI matrix and check resolved platform requirements. See [development setup](https://github.com/IbisPanel/docs/blob/main/development-setup.md), [architecture](https://github.com/IbisPanel/docs/blob/main/architecture.md) and [contribution guidance](https://github.com/IbisPanel/docs/blob/main/CONTRIBUTING.md). Keep the original `CONTRIBUTING.md` for upstream conventions.
 

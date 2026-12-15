@@ -78,8 +78,9 @@ function currentScheme(): ThemeScheme {
 /** The stored preference; a scheme the theme does not offer was replaced by its default when the page loaded. */
 function currentPreference(): ThemeSchemePreference {
     if (preference === undefined) {
-        const stored = /(?:^|;\s*)ibispanel_scheme=(\w+)/.exec(document.cookie)?.[1]
-            ?? /(?:^|;\s*)pterodactyl_scheme=(\w+)/.exec(document.cookie)?.[1];
+        const stored =
+            /(?:^|;\s*)ibispanel_scheme=(\w+)/.exec(document.cookie)?.[1] ??
+            /(?:^|;\s*)pterodactyl_scheme=(\w+)/.exec(document.cookie)?.[1];
         const offered = getBootstrapTheme().schemes.find((candidate) => candidate === stored);
 
         preference = stored === 'system' ? 'system' : (offered ?? currentScheme());
