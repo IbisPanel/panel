@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace IbisPanel\Actions\Backups;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Backups\DeletesBackups;
-use Pterodactyl\Contracts\Backups\InitiatesBackups;
-use Pterodactyl\Exceptions\Service\Backup\TooManyBackupsException;
-use Pterodactyl\Extensions\Backups\BackupManager;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Backups\DeletesBackups;
+use IbisPanel\Contracts\Backups\InitiatesBackups;
+use IbisPanel\Exceptions\Service\Backup\TooManyBackupsException;
+use IbisPanel\Extensions\Backups\BackupManager;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\Server;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Throwable;

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Remote;
+namespace IbisPanel\Http\Controllers\Api\Remote;
 
-use Pterodactyl\Contracts\Activity\IngestsActivityLogs;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Http\Requests\Api\Remote\ActivityEventRequest;
+use IbisPanel\Contracts\Activity\IngestsActivityLogs;
+use IbisPanel\Http\Controllers\Controller;
+use IbisPanel\Http\Requests\Api\Remote\ActivityEventRequest;
 
 class ActivityProcessingController extends Controller
 {

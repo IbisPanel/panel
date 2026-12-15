@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\Middleware\LanguageMiddlewareTest;
+namespace IbisPanel\Tests\Pest\Unit\Http\Middleware\LanguageMiddlewareTest;
 
-use Pterodactyl\Http\Middleware\LanguageMiddleware;
-use Pterodactyl\Models\User;
+use IbisPanel\Http\Middleware\LanguageMiddleware;
+use IbisPanel\Models\User;
 
-uses(\Pterodactyl\Tests\Unit\Http\Middleware\MiddlewareTestCase::class);
+uses(\IbisPanel\Tests\Unit\Http\Middleware\MiddlewareTestCase::class);
 test('language is set for guest', function () {
     $this->setRequestUserModel(null);
     getMiddleware()->handle($this->request, $this->getClosureAssertions());

@@ -11,9 +11,9 @@ export declare function updateLanguagePreference(language: string): void;
 export declare function updateCurrentUser(updates: Partial<SdkUser>): void;
 export declare function useCurrentServer<TData = SdkServer>(select?: (server: SdkServer) => TData): TData | undefined;
 export declare function useCurrentServerPermissions(): string[];
-/** Identity helper giving extension entrypoints full typing: `export default definePterodactylExtension({...})`. */
-export declare function definePterodactylExtension(definition: ExtensionDefinition): ExtensionDefinition;
-/** Like definePterodactylExtension, with `config` decoded by `parseConfig` and typed screen ids. */
+/** Identity helper giving extension entrypoints full typing: `export default defineIbisPanelExtension({...})`. */
+export declare function defineIbisPanelExtension(definition: ExtensionDefinition): ExtensionDefinition;
+/** Like defineIbisPanelExtension, with `config` decoded by `parseConfig` and typed screen ids. */
 export declare function defineConfiguredExtension<TConfig extends ExtensionConfig, TScreenId extends string = string>(parseConfig: (config: ExtensionConfig) => TConfig, definition: {
     setup(context: ConfiguredExtensionContext<TConfig, TScreenId>): void;
 }): ExtensionDefinition;

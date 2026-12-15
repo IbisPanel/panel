@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Daemon;
+namespace IbisPanel\Services\Daemon;
 
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Arr;
 use Lcobucci\JWT\UnencryptedToken;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
 
 final readonly class ServerClient
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Servers;
+namespace IbisPanel\Http\Requests\Api\Application\Servers;
 
-use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use IbisPanel\Http\Requests\Api\Application\ApplicationApiRequest;
+use IbisPanel\Services\Acl\Api\AdminAcl;
 
 class GetExternalServerRequest extends ApplicationApiRequest
 {

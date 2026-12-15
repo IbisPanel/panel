@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Servers\Databases;
+namespace IbisPanel\Http\Requests\Api\Application\Servers\Databases;
 
 use Illuminate\Database\Query\Builder;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Support\DatabaseName;
+use IbisPanel\Http\Requests\Api\Application\ApplicationApiRequest;
+use IbisPanel\Models\Server;
+use IbisPanel\Services\Acl\Api\AdminAcl;
+use IbisPanel\Support\DatabaseName;
 
 class StoreServerDatabaseRequest extends ApplicationApiRequest
 {

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Databases;
+namespace IbisPanel\Http\Requests\Api\Client\Servers\Databases;
 
 use Illuminate\Database\Query\Builder;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Actions\Databases\DeployServerDatabase;
-use Pterodactyl\Contracts\Http\ClientPermissionsRequest;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Support\DatabaseName;
+use IbisPanel\Actions\Databases\DeployServerDatabase;
+use IbisPanel\Contracts\Http\ClientPermissionsRequest;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
+use IbisPanel\Models\Server;
+use IbisPanel\Support\DatabaseName;
 
 class StoreDatabaseRequest extends ClientApiRequest implements ClientPermissionsRequest
 {

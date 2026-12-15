@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Eggs\Variables;
+namespace IbisPanel\Http\Requests\Api\Admin\Eggs\Variables;
 
-use Pterodactyl\Actions\Eggs\Variables\CreateEggVariable;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
+use IbisPanel\Actions\Eggs\Variables\CreateEggVariable;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\EggVariable;
 
 class UpdateVariableRequest extends StoreVariableRequest
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Mounts;
+namespace IbisPanel\Contracts\Mounts;
 
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
+use IbisPanel\Models\Mount;
+use IbisPanel\Models\Node;
 
 interface DetachesNodesFromMounts
 {

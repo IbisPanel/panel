@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Allocations;
+namespace IbisPanel\Contracts\Allocations;
 
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Server;
 
 interface SetsPrimaryAllocations
 {

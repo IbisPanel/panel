@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Traits\Integration;
+namespace IbisPanel\Tests\Traits\Integration;
 
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Models\User;
 use Ramsey\Uuid\Uuid;
 
 trait CreatesTestModels

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Allocations;
+namespace IbisPanel\Actions\Allocations;
 
-use Pterodactyl\Contracts\Allocations\UpdatesAllocations;
-use Pterodactyl\Models\Allocation;
+use IbisPanel\Contracts\Allocations\UpdatesAllocations;
+use IbisPanel\Models\Allocation;
 
 final class UpdateAllocation implements UpdatesAllocations
 {

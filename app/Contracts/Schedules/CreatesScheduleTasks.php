@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Schedules;
+namespace IbisPanel\Contracts\Schedules;
 
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Exceptions\Service\ServiceLimitExceededException;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
+use IbisPanel\Exceptions\Http\HttpForbiddenException;
+use IbisPanel\Exceptions\Service\ServiceLimitExceededException;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Task;
 use Throwable;
 
 interface CreatesScheduleTasks

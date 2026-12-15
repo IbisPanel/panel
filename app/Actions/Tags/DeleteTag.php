@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Tags;
+namespace IbisPanel\Actions\Tags;
 
-use Pterodactyl\Contracts\Tags\DeletesTags;
-use Pterodactyl\Enum\EggSpecificTags;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Tag;
+use IbisPanel\Contracts\Tags\DeletesTags;
+use IbisPanel\Enum\EggSpecificTags;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Models\Tag;
 
 final readonly class DeleteTag implements DeletesTags
 {

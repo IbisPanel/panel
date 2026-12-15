@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Tags;
+namespace IbisPanel\Http\Controllers\Api\Admin\Tags;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -11,25 +11,25 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Tags\CreatesTags;
-use Pterodactyl\Contracts\Tags\DeletesTags;
-use Pterodactyl\Contracts\Tags\SyncsTags;
-use Pterodactyl\Contracts\Tags\UpdatesTags;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Tags\DeleteTagRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Tags\GetTagRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Tags\GetTagsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Tags\StoreTagRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Tags\SyncTagsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Tags\UpdateTagRequest;
-use Pterodactyl\Http\Resources\Api\Admin\TagResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Tag;
+use IbisPanel\Contracts\Tags\CreatesTags;
+use IbisPanel\Contracts\Tags\DeletesTags;
+use IbisPanel\Contracts\Tags\SyncsTags;
+use IbisPanel\Contracts\Tags\UpdatesTags;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Tags\DeleteTagRequest;
+use IbisPanel\Http\Requests\Api\Admin\Tags\GetTagRequest;
+use IbisPanel\Http\Requests\Api\Admin\Tags\GetTagsRequest;
+use IbisPanel\Http\Requests\Api\Admin\Tags\StoreTagRequest;
+use IbisPanel\Http\Requests\Api\Admin\Tags\SyncTagsRequest;
+use IbisPanel\Http\Requests\Api\Admin\Tags\UpdateTagRequest;
+use IbisPanel\Http\Resources\Api\Admin\TagResource;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Tag;
 use Spatie\QueryBuilder\QueryBuilder;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]

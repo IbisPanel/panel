@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Providers;
+namespace IbisPanel\Providers;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -25,28 +25,28 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Knuckles\Scribe\Scribe;
-use Pterodactyl\Enum\ResourceLimit;
-use Pterodactyl\Extensions\Illuminate\Auth\Passwords\PasswordBrokerManager;
-use Pterodactyl\Extensions\Scribe\Support\PathParameterNames;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Models\User;
-use Pterodactyl\Models\UserSSHKey;
-use Pterodactyl\Services\Appearance\AppearanceSettings;
-use Pterodactyl\Services\Daemon\DaemonManager;
-use Pterodactyl\Services\Servers\EnvironmentService;
+use IbisPanel\Enum\ResourceLimit;
+use IbisPanel\Extensions\Illuminate\Auth\Passwords\PasswordBrokerManager;
+use IbisPanel\Extensions\Scribe\Support\PathParameterNames;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\EggVariable;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Mount;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Tag;
+use IbisPanel\Models\Task;
+use IbisPanel\Models\User;
+use IbisPanel\Models\UserSSHKey;
+use IbisPanel\Services\Appearance\AppearanceSettings;
+use IbisPanel\Services\Daemon\DaemonManager;
+use IbisPanel\Services\Servers\EnvironmentService;
 use ReflectionFunctionAbstract;
 
 class AppServiceProvider extends ServiceProvider
@@ -141,7 +141,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Only load the settings service provider if the environment
         // is configured to allow it.
-        if (! config('pterodactyl.load_environment_only', false) && ! $this->app->environment('testing')) {
+        if (! config('ibispanel.load_environment_only', false) && ! $this->app->environment('testing')) {
             $this->app->register(SettingsServiceProvider::class);
         }
     }

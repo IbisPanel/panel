@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Servers;
+namespace IbisPanel\Http\Requests\Api\Admin\Servers;
 
-use Pterodactyl\Actions\Servers\UpdateServerDetails;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Models\Server;
+use IbisPanel\Actions\Servers\UpdateServerDetails;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
+use IbisPanel\Models\Server;
 
 class UpdateServerDetailsRequest extends ServerWriteRequest
 {

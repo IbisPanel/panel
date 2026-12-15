@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Nodes\UpdateNodeTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Nodes\UpdateNodeTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Nodes\UpdatesNodes;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonConfiguration;
+use IbisPanel\Contracts\Nodes\UpdatesNodes;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonConfiguration;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

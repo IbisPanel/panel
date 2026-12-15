@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Servers\ServerMountControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Servers\ServerMountControllerTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Models\Mount;
+use IbisPanel\Models\Server;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Mount endpoints that must reject non-administrators. */

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Subusers;
+namespace IbisPanel\Contracts\Subusers;
 
-use Pterodactyl\Exceptions\Service\Subuser\ServerSubuserExistsException;
-use Pterodactyl\Exceptions\Service\Subuser\UserIsServerOwnerException;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
+use IbisPanel\Exceptions\Service\Subuser\ServerSubuserExistsException;
+use IbisPanel\Exceptions\Service\Subuser\UserIsServerOwnerException;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Subuser;
 use Throwable;
 
 interface CreatesSubusers

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Minecraft\ModrinthArtifactTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Minecraft\ModrinthArtifactTest;
 
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Services\Minecraft\ModrinthArtifact;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Services\Minecraft\ModrinthArtifact;
+use IbisPanel\Tests\TestCase;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 uses(TestCase::class);

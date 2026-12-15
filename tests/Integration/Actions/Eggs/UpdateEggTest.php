@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Eggs\UpdateEggTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Eggs\UpdateEggTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Eggs\UpdatesEggs;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Eggs\UpdatesEggs;
+use IbisPanel\Models\Egg;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

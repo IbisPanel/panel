@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Themes;
+namespace IbisPanel\Contracts\Themes;
 
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 
 interface ActivatesThemes
 {

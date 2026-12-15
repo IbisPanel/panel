@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Helpers\SoftwareVersionServiceTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Helpers\SoftwareVersionServiceTest;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
@@ -10,8 +10,8 @@ use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Cache\ArrayStore;
 use Illuminate\Cache\Repository;
-use Pterodactyl\Services\Helpers\SoftwareVersionService;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Services\Helpers\SoftwareVersionService;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 test('normalizes version service response fields', function () {

@@ -7,19 +7,19 @@ import {
     createTestFileDetails,
     createTestFileEditor,
     type RenderedView,
-} from '@pterodactyl/sdk/testing';
+} from '@ibispanel/sdk/testing';
 import { useState, type ReactNode } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { ExtensionSetupContext, SubuserPermissionsSlotData } from '@pterodactyl/sdk';
+import type { ExtensionSetupContext, SubuserPermissionsSlotData } from '@ibispanel/sdk';
 import ConsoleGreeting from './ConsoleGreeting';
 import HelloWorldCard from './HelloWorldCard';
 import SubuserPresets from './SubuserPresets';
 import extension from './index';
 
-import { createExtensionTestHost, createTestServer, type ExtensionTestHost } from '@pterodactyl/sdk/testing';
-import { SocketEvent, toast, type SdkServer } from '@pterodactyl/sdk';
+import { createExtensionTestHost, createTestServer, type ExtensionTestHost } from '@ibispanel/sdk/testing';
+import { SocketEvent, toast, type SdkServer } from '@ibispanel/sdk';
 
 let host: ExtensionTestHost | undefined;
 let rendered: RenderedView | undefined;

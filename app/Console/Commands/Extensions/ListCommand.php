@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Extensions;
+namespace IbisPanel\Console\Commands\Extensions;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionRepository;
 
 #[Description('List every installed extension and its state.')]
 #[Signature('p:extension:list')]

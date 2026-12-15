@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Schedules\CreateScheduleTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Schedules\CreateScheduleTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Schedules\CreatesSchedules;
-use Pterodactyl\Contracts\Schedules\CreatesScheduleTasks;
-use Pterodactyl\Contracts\Schedules\DeletesSchedules;
-use Pterodactyl\Contracts\Schedules\DeletesScheduleTasks;
-use Pterodactyl\Contracts\Schedules\UpdatesSchedules;
-use Pterodactyl\Contracts\Schedules\UpdatesScheduleTasks;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Schedules\CreatesSchedules;
+use IbisPanel\Contracts\Schedules\CreatesScheduleTasks;
+use IbisPanel\Contracts\Schedules\DeletesSchedules;
+use IbisPanel\Contracts\Schedules\DeletesScheduleTasks;
+use IbisPanel\Contracts\Schedules\UpdatesSchedules;
+use IbisPanel\Contracts\Schedules\UpdatesScheduleTasks;
+use IbisPanel\Exceptions\Http\HttpForbiddenException;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\Resources\Api\Includes\IncludeSetTest;
+namespace IbisPanel\Tests\Pest\Unit\Http\Resources\Api\Includes\IncludeSetTest;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Http\Resources\Api\Includes\IncludeSet;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Http\Resources\Api\Includes\IncludeSet;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 

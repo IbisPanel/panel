@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Eggs\EggShareControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Eggs\EggShareControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Contracts\Eggs\ExportsEggs;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Contracts\Eggs\ExportsEggs;
+use IbisPanel\Models\Egg;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 error when accessed by a user that is not a root administrator. */

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Remote\Servers;
+namespace IbisPanel\Http\Controllers\Api\Remote\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Pterodactyl\Contracts\Nodes\ResetsServerStates;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Http\Requests\Api\Remote\RemoteRequestNode;
-use Pterodactyl\Http\Resources\Wings\ServerConfigurationCollection;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Eggs\EggConfigurationService;
-use Pterodactyl\Services\Servers\ServerConfigurationStructureService;
+use IbisPanel\Contracts\Nodes\ResetsServerStates;
+use IbisPanel\Exceptions\Http\HttpForbiddenException;
+use IbisPanel\Http\Controllers\Controller;
+use IbisPanel\Http\Requests\Api\Remote\RemoteRequestNode;
+use IbisPanel\Http\Resources\Wings\ServerConfigurationCollection;
+use IbisPanel\Models\Server;
+use IbisPanel\Services\Eggs\EggConfigurationService;
+use IbisPanel\Services\Servers\ServerConfigurationStructureService;
 use Throwable;
 
 class ServerDetailsController extends Controller

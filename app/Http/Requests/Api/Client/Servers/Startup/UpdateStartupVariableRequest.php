@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Startup;
+namespace IbisPanel\Http\Requests\Api\Client\Servers\Startup;
 
 use Illuminate\Support\Str;
-use Pterodactyl\Contracts\Http\ClientPermissionsRequest;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Http\ClientPermissionsRequest;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
+use IbisPanel\Models\EggVariable;
+use IbisPanel\Models\Server;
 
 class UpdateStartupVariableRequest extends ClientApiRequest implements ClientPermissionsRequest
 {

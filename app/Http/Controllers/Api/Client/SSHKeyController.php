@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client;
+namespace IbisPanel\Http\Controllers\Api\Client;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Users\CreatesSshKeys;
-use Pterodactyl\Contracts\Users\DeletesSshKeys;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Requests\Api\Client\Account\DeleteSSHKeyRequest;
-use Pterodactyl\Http\Requests\Api\Client\Account\StoreSSHKeyRequest;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Client\UserSSHKeyResource;
-use Pterodactyl\Models\UserSSHKey;
+use IbisPanel\Contracts\Users\CreatesSshKeys;
+use IbisPanel\Contracts\Users\DeletesSshKeys;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Requests\Api\Client\Account\DeleteSSHKeyRequest;
+use IbisPanel\Http\Requests\Api\Client\Account\StoreSSHKeyRequest;
+use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Client\UserSSHKeyResource;
+use IbisPanel\Models\UserSSHKey;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Account SSH Keys', 'Manage SSH public keys for the authenticated user.')]

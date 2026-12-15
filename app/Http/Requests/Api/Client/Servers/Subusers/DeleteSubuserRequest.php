@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Subusers;
+namespace IbisPanel\Http\Requests\Api\Client\Servers\Subusers;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Exceptions\Http\HttpForbiddenException;
 
 class DeleteSubuserRequest extends SubuserRequest
 {

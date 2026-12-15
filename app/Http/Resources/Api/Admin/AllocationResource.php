@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Admin;
+namespace IbisPanel\Http\Resources\Api\Admin;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Http\Resources\Api\NullResource;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
+use IbisPanel\Http\Resources\Api\ApiResource;
+use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
+use IbisPanel\Http\Resources\Api\NullResource;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
 
 /**
  * @extends AdminResource<Allocation>

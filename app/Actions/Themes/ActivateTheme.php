@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Themes;
+namespace IbisPanel\Actions\Themes;
 
-use Pterodactyl\Contracts\Themes\ActivatesThemes;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Themes\ThemeRepository;
+use IbisPanel\Contracts\Themes\ActivatesThemes;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Services\Themes\ThemeRepository;
 
 final readonly class ActivateTheme implements ActivatesThemes
 {

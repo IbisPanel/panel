@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Servers\UpdateServerDetailsTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Servers\UpdateServerDetailsTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Servers\UpdatesServerDetails;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Servers\UpdatesServerDetails;
+use IbisPanel\Jobs\RevokeSftpAccessJob;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

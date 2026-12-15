@@ -1,5 +1,5 @@
 {
-    "name": "pterodactyl/panel",
+    "name": "ibispanel/panel",
     "description": "The free, open-source game management panel. Supporting Minecraft, Spigot, BungeeCord, and SRCDS servers.",
     "license": "MIT",
     "authors": [
@@ -62,15 +62,16 @@
         "roave/security-advisories": "dev-latest"
     },
     "autoload": {
+        "files": ["bootstrap/legacy-class-names.php"],
         "psr-4": {
-            "Pterodactyl\\": "app/",
+            "IbisPanel\\": "app/",
             "Database\\Factories\\": "database/Factories/",
             "Database\\Seeders\\": "database/Seeders/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Pterodactyl\\Tests\\": "tests/"
+            "IbisPanel\\Tests\\": "tests/"
         }
     },
     "scripts": {

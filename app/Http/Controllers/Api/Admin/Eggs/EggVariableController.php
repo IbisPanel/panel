@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Eggs;
+namespace IbisPanel\Http\Controllers\Api\Admin\Eggs;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
@@ -12,20 +12,20 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Eggs\CreatesEggVariables;
-use Pterodactyl\Contracts\Eggs\DeletesEggVariables;
-use Pterodactyl\Contracts\Eggs\UpdatesEggVariables;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\Variables\DeleteVariableRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\Variables\GetVariablesRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\Variables\StoreVariableRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\Variables\UpdateVariableRequest;
-use Pterodactyl\Http\Resources\Api\Admin\EggVariableResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
+use IbisPanel\Contracts\Eggs\CreatesEggVariables;
+use IbisPanel\Contracts\Eggs\DeletesEggVariables;
+use IbisPanel\Contracts\Eggs\UpdatesEggVariables;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Eggs\Variables\DeleteVariableRequest;
+use IbisPanel\Http\Requests\Api\Admin\Eggs\Variables\GetVariablesRequest;
+use IbisPanel\Http\Requests\Api\Admin\Eggs\Variables\StoreVariableRequest;
+use IbisPanel\Http\Requests\Api\Admin\Eggs\Variables\UpdateVariableRequest;
+use IbisPanel\Http\Resources\Api\Admin\EggVariableResource;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\EggVariable;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Egg Variables', 'Create and manage startup variables for an egg.')]

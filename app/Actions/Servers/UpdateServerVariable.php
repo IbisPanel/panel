@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
-use Pterodactyl\Contracts\Servers\UpdatesServerVariable;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerVariable;
+use IbisPanel\Contracts\Servers\UpdatesServerVariable;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\EggVariable;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\ServerVariable;
 
 final readonly class UpdateServerVariable implements UpdatesServerVariable
 {

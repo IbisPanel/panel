@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Servers;
+namespace IbisPanel\Http\Controllers\Api\Admin\Servers;
 
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
@@ -12,18 +12,18 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Databases\CreatesDatabases;
-use Pterodactyl\Contracts\Databases\DeletesDatabases;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\Databases\GetDatabasesRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\Databases\ServerDatabaseWriteRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\Databases\StoreDatabaseRequest;
-use Pterodactyl\Http\Resources\Api\Admin\ServerDatabaseResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Databases\CreatesDatabases;
+use IbisPanel\Contracts\Databases\DeletesDatabases;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Servers\Databases\GetDatabasesRequest;
+use IbisPanel\Http\Requests\Api\Admin\Servers\Databases\ServerDatabaseWriteRequest;
+use IbisPanel\Http\Requests\Api\Admin\Servers\Databases\StoreDatabaseRequest;
+use IbisPanel\Http\Resources\Api\Admin\ServerDatabaseResource;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\Server;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]

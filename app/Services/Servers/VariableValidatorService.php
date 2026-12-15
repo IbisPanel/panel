@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Servers;
+namespace IbisPanel\Services\Servers;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Data\ValidatedEggVariable;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\User;
+use IbisPanel\Data\ValidatedEggVariable;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\EggVariable;
+use IbisPanel\Models\User;
 
 class VariableValidatorService
 {

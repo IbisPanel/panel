@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Admin;
+namespace IbisPanel\Http\Resources\Api\Admin;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Support\JsonEmptyObject;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\EggVariable;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Tag;
+use IbisPanel\Support\JsonEmptyObject;
 
 /**
  * @extends AdminResource<Egg>

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Locations;
+namespace IbisPanel\Actions\Locations;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Locations\CreatesLocations;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use IbisPanel\Contracts\Locations\CreatesLocations;
+use IbisPanel\Models\Location;
+use IbisPanel\Services\Extensions\ExtensionFields;
+use IbisPanel\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class CreateLocation implements CreatesLocations
 {

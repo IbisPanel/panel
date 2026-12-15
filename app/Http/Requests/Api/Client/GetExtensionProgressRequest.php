@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client;
+namespace IbisPanel\Http\Requests\Api\Client;
 
 class GetExtensionProgressRequest extends ClientApiRequest
 {

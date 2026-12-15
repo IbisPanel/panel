@@ -17,28 +17,28 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\TokenMismatchException;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Console\Kernel;
-use Pterodactyl\Console\Scheduler;
-use Pterodactyl\Exceptions\ApiErrorResponse;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Http\Middleware\Activity\TrackAPIKey;
-use Pterodactyl\Http\Middleware\Api\Admin\AuthenticateAdmin;
-use Pterodactyl\Http\Middleware\Api\Application\AuthenticateApplicationUser;
-use Pterodactyl\Http\Middleware\Api\AuthenticateIPAccess;
-use Pterodactyl\Http\Middleware\Api\Client\RequireClientApiKey;
-use Pterodactyl\Http\Middleware\Api\Client\SubstituteClientBindings;
-use Pterodactyl\Http\Middleware\Api\Daemon\DaemonAuthenticate;
-use Pterodactyl\Http\Middleware\Api\IsValidJson;
-use Pterodactyl\Http\Middleware\EnsureStatefulRequests;
-use Pterodactyl\Http\Middleware\LanguageMiddleware;
-use Pterodactyl\Http\Middleware\MaintenanceMiddleware;
-use Pterodactyl\Http\Middleware\RedirectIfAuthenticated;
-use Pterodactyl\Http\Middleware\RememberThemeFlags;
-use Pterodactyl\Http\Middleware\RequireTwoFactorAuthentication;
-use Pterodactyl\Http\Middleware\SetSecurityHeaders;
-use Pterodactyl\Http\Middleware\VerifyReCaptcha;
-use Pterodactyl\Services\Themes\ThemeResolver;
+use IbisPanel\Console\Kernel;
+use IbisPanel\Console\Scheduler;
+use IbisPanel\Exceptions\ApiErrorResponse;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Http\Middleware\Activity\TrackAPIKey;
+use IbisPanel\Http\Middleware\Api\Admin\AuthenticateAdmin;
+use IbisPanel\Http\Middleware\Api\Application\AuthenticateApplicationUser;
+use IbisPanel\Http\Middleware\Api\AuthenticateIPAccess;
+use IbisPanel\Http\Middleware\Api\Client\RequireClientApiKey;
+use IbisPanel\Http\Middleware\Api\Client\SubstituteClientBindings;
+use IbisPanel\Http\Middleware\Api\Daemon\DaemonAuthenticate;
+use IbisPanel\Http\Middleware\Api\IsValidJson;
+use IbisPanel\Http\Middleware\EnsureStatefulRequests;
+use IbisPanel\Http\Middleware\LanguageMiddleware;
+use IbisPanel\Http\Middleware\MaintenanceMiddleware;
+use IbisPanel\Http\Middleware\RedirectIfAuthenticated;
+use IbisPanel\Http\Middleware\RememberThemeFlags;
+use IbisPanel\Http\Middleware\RequireTwoFactorAuthentication;
+use IbisPanel\Http\Middleware\SetSecurityHeaders;
+use IbisPanel\Http\Middleware\VerifyReCaptcha;
+use IbisPanel\Services\Themes\ThemeResolver;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 $app = Application::configure(basePath: $_ENV['APP_BASE_PATH'] ?? dirname(__DIR__))
@@ -93,7 +93,7 @@ $app = Application::configure(basePath: $_ENV['APP_BASE_PATH'] ?? dirname(__DIR_
         $middleware->web(append: [LanguageMiddleware::class, RememberThemeFlags::class]);
 
         // Written by the SPA, so it is never encrypted.
-        $middleware->encryptCookies(except: [ThemeResolver::SCHEME_COOKIE]);
+        $middleware->encryptCookies(except: [ThemeResolver::SCHEME_COOKIE, ThemeResolver::LEGACY_SCHEME_COOKIE]);
 
         $middleware->group('api', [
             EnsureStatefulRequests::class,

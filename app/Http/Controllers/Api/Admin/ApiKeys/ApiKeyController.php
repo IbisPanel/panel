@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\ApiKeys;
+namespace IbisPanel\Http\Controllers\Api\Admin\ApiKeys;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -12,19 +12,19 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Api\CreatesApiKeys;
-use Pterodactyl\Contracts\Api\DeletesApiKeys;
-use Pterodactyl\Contracts\Api\UpdatesApiKeys;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\ApiKeys\DeleteApiKeyRequest;
-use Pterodactyl\Http\Requests\Api\Admin\ApiKeys\GetApiKeysRequest;
-use Pterodactyl\Http\Requests\Api\Admin\ApiKeys\StoreApiKeyRequest;
-use Pterodactyl\Http\Requests\Api\Admin\ApiKeys\UpdateApiKeyRequest;
-use Pterodactyl\Http\Resources\Api\Admin\ApiKeyResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\ApiKey;
+use IbisPanel\Contracts\Api\CreatesApiKeys;
+use IbisPanel\Contracts\Api\DeletesApiKeys;
+use IbisPanel\Contracts\Api\UpdatesApiKeys;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\ApiKeys\DeleteApiKeyRequest;
+use IbisPanel\Http\Requests\Api\Admin\ApiKeys\GetApiKeysRequest;
+use IbisPanel\Http\Requests\Api\Admin\ApiKeys\StoreApiKeyRequest;
+use IbisPanel\Http\Requests\Api\Admin\ApiKeys\UpdateApiKeyRequest;
+use IbisPanel\Http\Resources\Api\Admin\ApiKeyResource;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Models\ApiKey;
 use Spatie\QueryBuilder\QueryBuilder;
 use UnexpectedValueException;
 

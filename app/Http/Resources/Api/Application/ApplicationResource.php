@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Application;
+namespace IbisPanel\Http\Resources\Api\Application;
 
 use Illuminate\Database\Eloquent\Model;
-use Pterodactyl\Data\ServerState;
-use Pterodactyl\Exceptions\Resource\InvalidResourceLevelException;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use IbisPanel\Data\ServerState;
+use IbisPanel\Exceptions\Resource\InvalidResourceLevelException;
+use IbisPanel\Http\Resources\Api\ApiResource;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Services\Acl\Api\AdminAcl;
 
 /**
  * @template TResource of Model|ServerState|array<mixed>

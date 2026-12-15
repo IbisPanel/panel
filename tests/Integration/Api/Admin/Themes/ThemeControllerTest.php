@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Themes\ThemeControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Themes\ThemeControllerTest;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\ExtensionSetting;
-use Pterodactyl\Models\Setting;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Themes\ThemeRepository;
-use Pterodactyl\Services\Themes\ThemeResolver;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Models\Extension;
+use IbisPanel\Models\ExtensionSetting;
+use IbisPanel\Models\Setting;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Themes\ThemeRepository;
+use IbisPanel\Services\Themes\ThemeResolver;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 
@@ -57,7 +57,7 @@ function writeTheme(string $id, array $settings = [], bool $enabled = true): voi
         ]), JSON_THROW_ON_ERROR));
         Extension::query()->create(['identifier' => $id, 'version' => '1.0.0', 'enabled' => $enabled]);
         $this->app->make(ExtensionRepository::class)->flushDiscovery();
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 /** @return array<string, array<string, mixed>> setting attributes keyed by setting name */

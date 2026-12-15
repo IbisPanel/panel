@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Eggs;
+namespace IbisPanel\Contracts\Eggs;
 
-use Pterodactyl\Exceptions\Service\Egg\HasChildrenException;
-use Pterodactyl\Exceptions\Service\HasActiveServersException;
-use Pterodactyl\Models\Egg;
+use IbisPanel\Exceptions\Service\Egg\HasChildrenException;
+use IbisPanel\Exceptions\Service\HasActiveServersException;
+use IbisPanel\Models\Egg;
 
 interface DeletesEggs
 {

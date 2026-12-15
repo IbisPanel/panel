@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Integration;
+namespace IbisPanel\Tests\Integration;
 
 use Illuminate\Http\Response;
 use Illuminate\Testing\Assert as PHPUnit;
 use Illuminate\Testing\TestResponse as IlluminateTestResponse;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Exceptions\DisplayException;
+use IbisPanel\Exceptions\DisplayException;
 
 class TestResponse extends IlluminateTestResponse
 {

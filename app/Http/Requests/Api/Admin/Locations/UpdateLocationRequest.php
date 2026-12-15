@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Locations;
+namespace IbisPanel\Http\Requests\Api\Admin\Locations;
 
-use Pterodactyl\Actions\Locations\CreateLocation;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Location;
+use IbisPanel\Actions\Locations\CreateLocation;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Location;
 
 class UpdateLocationRequest extends StoreLocationRequest
 {

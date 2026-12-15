@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models\Objects;
+namespace IbisPanel\Models\Objects;
 
 class DeploymentObject
 {

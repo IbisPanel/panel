@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace IbisPanel\Actions\Backups;
 
 use Carbon\CarbonImmutable;
 use LogicException;
-use Pterodactyl\Contracts\Backups\GeneratesBackupDownloadLinks;
-use Pterodactyl\Enum\JwtScope;
-use Pterodactyl\Extensions\Backups\BackupManager;
-use Pterodactyl\Extensions\Filesystem\S3Filesystem;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Nodes\NodeJwt;
+use IbisPanel\Contracts\Backups\GeneratesBackupDownloadLinks;
+use IbisPanel\Enum\JwtScope;
+use IbisPanel\Extensions\Backups\BackupManager;
+use IbisPanel\Extensions\Filesystem\S3Filesystem;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Nodes\NodeJwt;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 final readonly class GenerateBackupDownloadLink implements GeneratesBackupDownloadLinks

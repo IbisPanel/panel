@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client;
+namespace IbisPanel\Http\Controllers\Api\Client;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Api\CreatesAccountApiKeys;
-use Pterodactyl\Contracts\Api\DeletesApiKeys;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Requests\Api\Client\Account\StoreApiKeyRequest;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Client\ApiKeyResource;
-use Pterodactyl\Models\ApiKey;
+use IbisPanel\Contracts\Api\CreatesAccountApiKeys;
+use IbisPanel\Contracts\Api\DeletesApiKeys;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Requests\Api\Client\Account\StoreApiKeyRequest;
+use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Client\ApiKeyResource;
+use IbisPanel\Models\ApiKey;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Account API Keys', 'Manage client API keys for the authenticated user.')]

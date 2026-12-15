@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Servers\ServerControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Servers\ServerControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Testing\Assert;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 when accessed by a non-root administrator. */

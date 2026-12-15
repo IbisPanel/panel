@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Schedule\ExecuteScheduleTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Schedule\ExecuteScheduleTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Bus;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Jobs\Schedule\RunTaskJob;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Jobs\Schedule\RunTaskJob;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Task;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('permissionsDataProvider', function () {

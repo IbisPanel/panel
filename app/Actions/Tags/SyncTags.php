@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Tags;
+namespace IbisPanel\Actions\Tags;
 
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
@@ -11,11 +11,11 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Tags\SyncsTags;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Rules\TagSlug;
+use IbisPanel\Contracts\Tags\SyncsTags;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Tag;
+use IbisPanel\Rules\TagSlug;
 
 final readonly class SyncTags implements SyncsTags
 {

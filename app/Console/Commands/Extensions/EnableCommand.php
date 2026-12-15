@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Extensions;
+namespace IbisPanel\Console\Commands\Extensions;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Pterodactyl\Contracts\Extensions\SetsExtensionEnabled;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Contracts\Extensions\SetsExtensionEnabled;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 
 #[Description('Enable an installed extension, publishing its assets and running its migrations.')]
 #[Signature('p:extension:enable {id : The extension identifier.}')]

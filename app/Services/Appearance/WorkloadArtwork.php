@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Appearance;
+namespace IbisPanel\Services\Appearance;
 
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Server;
 
 /** Resolves visual workload categories from administrator-managed Egg metadata. */
 final class WorkloadArtwork

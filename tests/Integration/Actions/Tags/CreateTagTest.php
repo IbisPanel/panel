@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Tags\CreateTagTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Tags\CreateTagTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Tags\CreatesTags;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Tags\CreatesTags;
+use IbisPanel\Models\Tag;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

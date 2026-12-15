@@ -3,21 +3,21 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
-use Pterodactyl\Http\Controllers\Api\Application\Eggs\EggController;
-use Pterodactyl\Http\Controllers\Api\Application\Locations\LocationController;
-use Pterodactyl\Http\Controllers\Api\Application\Nodes\AllocationController;
-use Pterodactyl\Http\Controllers\Api\Application\Nodes\NodeConfigurationController;
-use Pterodactyl\Http\Controllers\Api\Application\Nodes\NodeController;
-use Pterodactyl\Http\Controllers\Api\Application\Nodes\NodeDeploymentController;
-use Pterodactyl\Http\Controllers\Api\Application\Servers\DatabaseController;
-use Pterodactyl\Http\Controllers\Api\Application\Servers\ExternalServerController;
-use Pterodactyl\Http\Controllers\Api\Application\Servers\ServerController;
-use Pterodactyl\Http\Controllers\Api\Application\Servers\ServerDetailsController;
-use Pterodactyl\Http\Controllers\Api\Application\Servers\ServerManagementController;
-use Pterodactyl\Http\Controllers\Api\Application\Servers\StartupController;
-use Pterodactyl\Http\Controllers\Api\Application\Tags\TagController;
-use Pterodactyl\Http\Controllers\Api\Application\Users\ExternalUserController;
-use Pterodactyl\Http\Controllers\Api\Application\Users\UserController;
+use IbisPanel\Http\Controllers\Api\Application\Eggs\EggController;
+use IbisPanel\Http\Controllers\Api\Application\Locations\LocationController;
+use IbisPanel\Http\Controllers\Api\Application\Nodes\AllocationController;
+use IbisPanel\Http\Controllers\Api\Application\Nodes\NodeConfigurationController;
+use IbisPanel\Http\Controllers\Api\Application\Nodes\NodeController;
+use IbisPanel\Http\Controllers\Api\Application\Nodes\NodeDeploymentController;
+use IbisPanel\Http\Controllers\Api\Application\Servers\DatabaseController;
+use IbisPanel\Http\Controllers\Api\Application\Servers\ExternalServerController;
+use IbisPanel\Http\Controllers\Api\Application\Servers\ServerController;
+use IbisPanel\Http\Controllers\Api\Application\Servers\ServerDetailsController;
+use IbisPanel\Http\Controllers\Api\Application\Servers\ServerManagementController;
+use IbisPanel\Http\Controllers\Api\Application\Servers\StartupController;
+use IbisPanel\Http\Controllers\Api\Application\Tags\TagController;
+use IbisPanel\Http\Controllers\Api\Application\Users\ExternalUserController;
+use IbisPanel\Http\Controllers\Api\Application\Users\UserController;
 
 /*
 |--------------------------------------------------------------------------

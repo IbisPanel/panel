@@ -174,7 +174,7 @@ for name in 'First live name' 'Second live name'; do
 require '/app/vendor/autoload.php';
 $app = require '/app/bootstrap/app.php';
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
-Pterodactyl\Models\Setting::put('settings::app:name', getenv('SMOKE_NAME'));
+IbisPanel\Models\Setting::put('settings::app:name', getenv('SMOKE_NAME'));
 PHP
   docker exec "$dynamic" curl -fsS http://127.0.0.1/auth/login | grep -q "$name"
 done
@@ -186,7 +186,7 @@ JSON
 docker exec -i "$dynamic" /bin/ash -c 'cat > /app/extensions/cache-probe/src/Provider.php' <<'PHP'
 <?php
 namespace CacheProbe;
-class Provider extends \Pterodactyl\Extensions\ExtensionProvider
+class Provider extends \IbisPanel\Extensions\ExtensionProvider
 {
     public function boot(): void
     {
@@ -201,7 +201,7 @@ for enabled in true false true; do
 require '/app/vendor/autoload.php';
 $app = require '/app/bootstrap/app.php';
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
-$app->make(Pterodactyl\Contracts\Extensions\SetsExtensionEnabled::class)
+$app->make(IbisPanel\Contracts\Extensions\SetsExtensionEnabled::class)
     ->setEnabled('cache-probe', getenv('SMOKE_ENABLED') === 'true');
 PHP
   if [ "$enabled" = true ]; then

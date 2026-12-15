@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application\Locations;
+namespace IbisPanel\Http\Controllers\Api\Application\Locations;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -11,21 +11,21 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Locations\CreatesLocations;
-use Pterodactyl\Contracts\Locations\DeletesLocations;
-use Pterodactyl\Contracts\Locations\UpdatesLocations;
-use Pterodactyl\Exceptions\Service\Location\HasActiveNodesException;
-use Pterodactyl\Extensions\Scribe\Attributes\ExtensionFieldsParam;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
-use Pterodactyl\Http\Requests\Api\Application\Locations\DeleteLocationRequest;
-use Pterodactyl\Http\Requests\Api\Application\Locations\GetLocationRequest;
-use Pterodactyl\Http\Requests\Api\Application\Locations\GetLocationsRequest;
-use Pterodactyl\Http\Requests\Api\Application\Locations\StoreLocationRequest;
-use Pterodactyl\Http\Requests\Api\Application\Locations\UpdateLocationRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Application\LocationResource;
-use Pterodactyl\Models\Location;
+use IbisPanel\Contracts\Locations\CreatesLocations;
+use IbisPanel\Contracts\Locations\DeletesLocations;
+use IbisPanel\Contracts\Locations\UpdatesLocations;
+use IbisPanel\Exceptions\Service\Location\HasActiveNodesException;
+use IbisPanel\Extensions\Scribe\Attributes\ExtensionFieldsParam;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Controllers\Api\Application\ApplicationApiController;
+use IbisPanel\Http\Requests\Api\Application\Locations\DeleteLocationRequest;
+use IbisPanel\Http\Requests\Api\Application\Locations\GetLocationRequest;
+use IbisPanel\Http\Requests\Api\Application\Locations\GetLocationsRequest;
+use IbisPanel\Http\Requests\Api\Application\Locations\StoreLocationRequest;
+use IbisPanel\Http\Requests\Api\Application\Locations\UpdateLocationRequest;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Application\LocationResource;
+use IbisPanel\Models\Location;
 use Spatie\QueryBuilder\QueryBuilder;
 
 #[Group('Application API', 'Root administrator endpoints for managing panel resources using application API tokens.')]

@@ -7,7 +7,7 @@ import {
     useCurrentUser,
     useServerPermission,
     useServerWebsocketEvent,
-} from '@pterodactyl/sdk';
+} from '@ibispanel/sdk';
 
 export default function HelloWorldCard({ serverName }: { serverName: string }) {
     const user = useCurrentUser();

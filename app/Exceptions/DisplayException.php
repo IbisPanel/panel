@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions;
+namespace IbisPanel\Exceptions;
 
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 

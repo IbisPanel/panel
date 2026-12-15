@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\User;
+namespace IbisPanel\Events\User;
 
 use Illuminate\Foundation\Events\Dispatchable;
-use Pterodactyl\Models\User;
+use IbisPanel\Models\User;
 
 final readonly class PasswordChanged
 {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Locations;
+namespace IbisPanel\Actions\Locations;
 
-use Pterodactyl\Contracts\Locations\DeletesLocations;
-use Pterodactyl\Exceptions\Service\Location\HasActiveNodesException;
-use Pterodactyl\Models\Location;
+use IbisPanel\Contracts\Locations\DeletesLocations;
+use IbisPanel\Exceptions\Service\Location\HasActiveNodesException;
+use IbisPanel\Models\Location;
 
 final class DeleteLocation implements DeletesLocations
 {

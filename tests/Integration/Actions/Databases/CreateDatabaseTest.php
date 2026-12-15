@@ -2,34 +2,34 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Databases\CreateDatabaseTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Databases\CreateDatabaseTest;
 
 use BadMethodCallException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Databases\CreatesDatabases;
-use Pterodactyl\Exceptions\Repository\DuplicateDatabaseNameException;
-use Pterodactyl\Exceptions\Service\Database\DatabaseClientFeatureNotEnabledException;
-use Pterodactyl\Exceptions\Service\Database\TooManyDatabasesException;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Support\DatabaseName;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
-use Pterodactyl\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
+use IbisPanel\Contracts\Databases\CreatesDatabases;
+use IbisPanel\Exceptions\Repository\DuplicateDatabaseNameException;
+use IbisPanel\Exceptions\Service\Database\DatabaseClientFeatureNotEnabledException;
+use IbisPanel\Exceptions\Service\Database\TooManyDatabasesException;
+use IbisPanel\Extensions\DynamicDatabaseConnection;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Services\Databases\DatabaseHostGateway;
+use IbisPanel\Support\DatabaseName;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use IbisPanel\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 /**
  * Setup tests.
  */
 beforeEach(function (): void {
-    config()->set('pterodactyl.client_features.databases.enabled', true);
+    config()->set('ibispanel.client_features.databases.enabled', true);
     $this->app->instance(DatabaseHostGateway::class, $this->fake = new FakeDatabaseHostGateway());
 });
 dataset('invalidDataDataProvider', fn (): array => [[[]], [['database' => '']], [['database' => 'something']], [['database' => 's_something']], [['database' => 's12s_something']], [['database' => 's12something']]]);
@@ -39,7 +39,7 @@ test('unique database name is generated correctly', function (): void {
     expect(DatabaseName::generateUnique(str_repeat('a', 100), 123))->toBe('s123_'.str_repeat('a', 43));
 });
 test('exception is thrown if client databases are not enabled', function (): void {
-    config()->set('pterodactyl.client_features.databases.enabled', false);
+    config()->set('ibispanel.client_features.databases.enabled', false);
     $this->expectException(DatabaseClientFeatureNotEnabledException::class);
     $server = $this->createServerModel();
     getService()->create($server, []);
@@ -203,5 +203,5 @@ test('a database given no connection limit takes the column default, and one giv
 });
 function getService(): CreatesDatabases
 {
-    return (fn () => $this->app->make(CreatesDatabases::class))->call(pterodactylTestCase());
+    return (fn () => $this->app->make(CreatesDatabases::class))->call(ibisPanelTestCase());
 }

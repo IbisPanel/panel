@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Eggs\Variables;
+namespace IbisPanel\Http\Requests\Api\Admin\Eggs\Variables;
 
-use Pterodactyl\Actions\Eggs\Variables\CreateEggVariable;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
-use Pterodactyl\Models\Egg;
+use IbisPanel\Actions\Eggs\Variables\CreateEggVariable;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
+use IbisPanel\Models\Egg;
 
 class StoreVariableRequest extends AdminApiRequest
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Attributes;
+namespace IbisPanel\Extensions\Attributes;
 
 use Attribute;
 

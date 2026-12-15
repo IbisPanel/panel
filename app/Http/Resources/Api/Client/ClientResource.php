@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Client;
+namespace IbisPanel\Http\Resources\Api\Client;
 
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
-use Pterodactyl\Data\ServerState;
-use Pterodactyl\Exceptions\Resource\InvalidResourceLevelException;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use IbisPanel\Data\ServerState;
+use IbisPanel\Exceptions\Resource\InvalidResourceLevelException;
+use IbisPanel\Http\Resources\Api\ApiResource;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
 use UnexpectedValueException;
 
 /**

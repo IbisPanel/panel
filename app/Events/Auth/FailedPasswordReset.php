@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\Auth;
+namespace IbisPanel\Events\Auth;
 
 use Illuminate\Queue\SerializesModels;
-use Pterodactyl\Events\Event;
+use IbisPanel\Events\Event;
 
 class FailedPasswordReset extends Event
 {

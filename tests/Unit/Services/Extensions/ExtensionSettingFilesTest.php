@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionSettingFilesTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionSettingFilesTest;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Actions\Extensions\ReplaceExtensionSettingFile;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingValueGuard;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Actions\Extensions\ReplaceExtensionSettingFile;
+use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettingFiles;
+use IbisPanel\Services\Extensions\ExtensionSettings;
+use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettingValueGuard;
+use IbisPanel\Tests\TestCase;
 use UnexpectedValueException;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(TestCase::class);
 
@@ -199,5 +199,5 @@ function settings(): ExtensionSettings
         {
             unset($this->values[$key]);
         }
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }

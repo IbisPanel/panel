@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware\Api;
+namespace IbisPanel\Http\Middleware\Api;
 
 use Closure;
 use Illuminate\Http\Request;
@@ -13,8 +13,8 @@ use IPTools\IP;
 use IPTools\Range;
 use Laravel\Sanctum\Contracts\HasAbilities;
 use Laravel\Sanctum\TransientToken;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Concerns\ResolvesRequestContext;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Concerns\ResolvesRequestContext;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 

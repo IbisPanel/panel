@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Servers\UpdatesServerBuild;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Servers\UpdatesServerBuild;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Server;
 
 final readonly class UpdateServerBuild implements UpdatesServerBuild
 {

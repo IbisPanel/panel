@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Allocations;
+namespace IbisPanel\Contracts\Allocations;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Server;
 
 interface UnassignsAllocations
 {

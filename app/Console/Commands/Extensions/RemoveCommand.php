@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Extensions;
+namespace IbisPanel\Console\Commands\Extensions;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Pterodactyl\Contracts\Extensions\RemovesExtensions;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Contracts\Extensions\RemovesExtensions;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 
 #[Description("Remove an extension's files, published assets, and install record.")]
 #[Signature('p:extension:remove {id : The extension identifier.}')]

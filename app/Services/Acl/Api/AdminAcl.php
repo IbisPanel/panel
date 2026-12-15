@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Acl\Api;
+namespace IbisPanel\Services\Acl\Api;
 
-use Pterodactyl\Models\ApiKey;
+use IbisPanel\Models\ApiKey;
 use ReflectionClass;
 use ReflectionException;
 

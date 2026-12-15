@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Remote\ActivityProcessingControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Remote\ActivityProcessingControllerTest;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Models\ActivityLog;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(IntegrationTestCase::class);
 uses(DatabaseTransactions::class);
@@ -78,5 +78,5 @@ function setAuthorization(Node $node): void
 {
     (function () use ($node) {
         $this->withHeader('Authorization', 'Bearer '.$node->daemon_token_id.'.'.decrypt($node->daemon_token));
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace IbisPanel\Actions\Users;
 
-use Pterodactyl\Contracts\Users\DeletesUsers;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\User;
+use IbisPanel\Contracts\Users\DeletesUsers;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Models\User;
 
 final class DeleteUser implements DeletesUsers
 {

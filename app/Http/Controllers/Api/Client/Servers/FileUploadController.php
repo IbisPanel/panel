@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client\Servers;
+namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
@@ -10,12 +10,12 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Enum\JwtScope;
-use Pterodactyl\Http\Controllers\Api\Client\ClientApiController;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Files\UploadFileRequest;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Nodes\NodeJwt;
+use IbisPanel\Enum\JwtScope;
+use IbisPanel\Http\Controllers\Api\Client\ClientApiController;
+use IbisPanel\Http\Requests\Api\Client\Servers\Files\UploadFileRequest;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Nodes\NodeJwt;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Server Files', 'Browse, read, mutate, archive, and transfer server files through Wings.')]

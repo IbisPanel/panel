@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace IbisPanel\Models;
 
 use Database\Factories\AllocationFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Pterodactyl\Models\Builders\AllocationBuilder;
-use Pterodactyl\Models\Traits\HasHashid;
+use IbisPanel\Models\Builders\AllocationBuilder;
+use IbisPanel\Models\Traits\HasHashid;
 
 /**
  * @property-read Node $node

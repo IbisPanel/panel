@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'vitest';
-import { Alert, Button, Card, Stat } from '@pterodactyl/sdk';
-import { renderWithTheme, type RenderedView } from '@pterodactyl/sdk/testing';
+import { Alert, Button, Card, Stat } from '@ibispanel/sdk';
+import { renderWithTheme, type RenderedView } from '@ibispanel/sdk/testing';
 import theme from './theme';
 
 const themes = [theme];

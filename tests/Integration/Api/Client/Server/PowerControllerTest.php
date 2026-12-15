@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\PowerControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\PowerControllerTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Permission;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonPower;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Permission;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonPower;
 
 uses(ClientApiIntegrationTestCase::class);
 /**

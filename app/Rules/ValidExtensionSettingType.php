@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Rules;
+namespace IbisPanel\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Translation\PotentiallyTranslatedString;
-use Pterodactyl\Services\Extensions\ExtensionSettingValueGuard;
+use IbisPanel\Services\Extensions\ExtensionSettingValueGuard;
 use UnexpectedValueException;
 
 /**

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Database\LegacyMigrationHistoryGuardTest;
+namespace IbisPanel\Tests\Pest\Integration\Database\LegacyMigrationHistoryGuardTest;
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 use RuntimeException;
 
 uses(IntegrationTestCase::class);

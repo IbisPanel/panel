@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Mounts;
+namespace IbisPanel\Http\Requests\Api\Admin\Mounts;
 
-use Pterodactyl\Actions\Mounts\CreateMount;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Mount;
+use IbisPanel\Actions\Mounts\CreateMount;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Mount;
 
 class UpdateMountRequest extends StoreMountRequest
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\Middleware\Api\Application\AuthenticateUserTest;
+namespace IbisPanel\Tests\Pest\Unit\Http\Middleware\Api\Application\AuthenticateUserTest;
 
-use Pterodactyl\Http\Middleware\Api\Application\AuthenticateApplicationUser;
-use Pterodactyl\Tests\Unit\Http\Middleware\MiddlewareTestCase;
+use IbisPanel\Http\Middleware\Api\Application\AuthenticateApplicationUser;
+use IbisPanel\Tests\Unit\Http\Middleware\MiddlewareTestCase;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 uses(MiddlewareTestCase::class);

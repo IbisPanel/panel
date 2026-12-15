@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Eggs;
+namespace IbisPanel\Services\Eggs;
 
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Data\EggCatalogEntry;
+use IbisPanel\Data\EggCatalogEntry;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class EggCatalogService

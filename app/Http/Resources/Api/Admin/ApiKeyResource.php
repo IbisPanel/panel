@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Admin;
+namespace IbisPanel\Http\Resources\Api\Admin;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Services\Acl\Api\AdminAcl;
 use UnexpectedValueException;
 
 /**

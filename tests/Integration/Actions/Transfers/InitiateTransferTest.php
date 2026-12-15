@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Transfers\InitiateTransferTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Transfers\InitiateTransferTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Transfers\InitiatesTransfers;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonTransfer;
+use IbisPanel\Contracts\Transfers\InitiatesTransfers;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonTransfer;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

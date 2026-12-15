@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionSettingFieldTypesTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionSettingFieldTypesTest;
 
 use Illuminate\Support\Facades\Validator;
 use InvalidArgumentException;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettingFiles;
+use IbisPanel\Services\Extensions\ExtensionSettings;
+use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
+use IbisPanel\Tests\TestCase;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(TestCase::class);
 
@@ -301,5 +301,5 @@ function settings(array $initial = []): ExtensionSettings
         {
             unset($this->values[$key]);
         }
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }

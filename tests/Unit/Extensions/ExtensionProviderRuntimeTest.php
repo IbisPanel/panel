@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Extensions\ExtensionProviderRuntimeTest;
+namespace IbisPanel\Tests\Pest\Unit\Extensions\ExtensionProviderRuntimeTest;
 
 use Closure;
 use Illuminate\Console\Scheduling\Schedule;
@@ -17,31 +17,31 @@ use Illuminate\Support\Facades\Route;
 use InvalidArgumentException;
 use Mockery;
 use Mockery\MockInterface;
-use Pterodactyl\Actions\Extensions\InstallExtension;
-use Pterodactyl\Actions\Extensions\RemoveExtension;
-use Pterodactyl\Actions\Extensions\ReplaceExtensionSettingFile;
-use Pterodactyl\Actions\Extensions\SetExtensionEnabled;
-use Pterodactyl\Actions\Extensions\UpdateExtensionSettings;
-use Pterodactyl\Actions\Themes\ActivateTheme;
-use Pterodactyl\Contracts\Extensions\InstallsExtensions;
-use Pterodactyl\Contracts\Extensions\RemovesExtensions;
-use Pterodactyl\Contracts\Extensions\ReplacesExtensionSettingFiles;
-use Pterodactyl\Contracts\Extensions\SetsExtensionEnabled;
-use Pterodactyl\Contracts\Extensions\UpdatesExtensionSettings;
-use Pterodactyl\Contracts\Servers\DeletesServers;
-use Pterodactyl\Contracts\Themes\ActivatesThemes;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Extensions\ExtensionProvider;
-use Pterodactyl\Http\Middleware\EnsureExtensionIsAvailable;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Extensions\ExtensionActionDecorators;
-use Pterodactyl\Services\Extensions\ExtensionConsoleRegistry;
-use Pterodactyl\Services\Extensions\ExtensionHeadTags;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Helpers\AssetHashService;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Actions\Extensions\InstallExtension;
+use IbisPanel\Actions\Extensions\RemoveExtension;
+use IbisPanel\Actions\Extensions\ReplaceExtensionSettingFile;
+use IbisPanel\Actions\Extensions\SetExtensionEnabled;
+use IbisPanel\Actions\Extensions\UpdateExtensionSettings;
+use IbisPanel\Actions\Themes\ActivateTheme;
+use IbisPanel\Contracts\Extensions\InstallsExtensions;
+use IbisPanel\Contracts\Extensions\RemovesExtensions;
+use IbisPanel\Contracts\Extensions\ReplacesExtensionSettingFiles;
+use IbisPanel\Contracts\Extensions\SetsExtensionEnabled;
+use IbisPanel\Contracts\Extensions\UpdatesExtensionSettings;
+use IbisPanel\Contracts\Servers\DeletesServers;
+use IbisPanel\Contracts\Themes\ActivatesThemes;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Extensions\ExtensionProvider;
+use IbisPanel\Http\Middleware\EnsureExtensionIsAvailable;
+use IbisPanel\Models\Server;
+use IbisPanel\Services\Extensions\ExtensionActionDecorators;
+use IbisPanel\Services\Extensions\ExtensionConsoleRegistry;
+use IbisPanel\Services\Extensions\ExtensionHeadTags;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionManifestValidator;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Helpers\AssetHashService;
+use IbisPanel\Tests\TestCase;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -49,7 +49,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Throwable;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(TestCase::class);
 
@@ -164,9 +164,9 @@ test('only bound panel contracts can be wrapped', function (string $contract): v
     'a concrete action' => [CoreDeleter::class],
     'a framework contract' => [\Illuminate\Contracts\Cache\Repository::class],
     'a missing interface' => [DeletesServers::class.'Missing'],
-    'an unbound panel interface' => [\Pterodactyl\Contracts\Models\Identifiable::class],
-    'a shared panel service' => [\Pterodactyl\Contracts\Extensions\HashidsInterface::class],
-    'an interface outside the contracts namespace' => [\Pterodactyl\Services\Extensions\Contracts\ManagesExtensionSettings::class],
+    'an unbound panel interface' => [\IbisPanel\Contracts\Models\Identifiable::class],
+    'a shared panel service' => [\IbisPanel\Contracts\Extensions\HashidsInterface::class],
+    'an interface outside the contracts namespace' => [\IbisPanel\Services\Extensions\Contracts\ManagesExtensionSettings::class],
 ]);
 
 test('the actions that manage extensions and themes cannot be wrapped and keep resolving to core', function (string $contract, string $implementation): void {
@@ -417,7 +417,7 @@ function extensions(string ...$identifiers): void
         });
         $this->app->instance(ExtensionRepository::class, $repository);
         $this->app->instance('extension-test.repository', true);
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 /** @param array<string, mixed> $manifest */
@@ -469,7 +469,7 @@ function provider(string $identifier, array $manifest = []): ExtensionProvider
                 $this->registerPermissions($description, $keys);
             }
         };
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 function writeRouteFile(string $filename, string $uri, string $name): string
@@ -485,7 +485,7 @@ function writeRouteFile(string $filename, string $uri, string $name): string
         PHP);
 
         return $path;
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 /** A route file that scopes its parameter through Route::pattern() and Route::bind(). */
@@ -504,7 +504,7 @@ function writeBindingRouteFile(): string
         PHP);
 
         return $path;
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 final class CoreDeleter implements DeletesServers

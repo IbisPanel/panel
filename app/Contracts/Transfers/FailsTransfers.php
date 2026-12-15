@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Transfers;
+namespace IbisPanel\Contracts\Transfers;
 
-use Pterodactyl\Models\ServerTransfer;
+use IbisPanel\Models\ServerTransfer;
 use Throwable;
 
 interface FailsTransfers

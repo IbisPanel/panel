@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Nodes;
+namespace IbisPanel\Http\Requests\Api\Application\Nodes;
 
-use Pterodactyl\Models\Node;
+use IbisPanel\Models\Node;
 
 class UpdateNodeRequest extends StoreNodeRequest
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Extensions;
+namespace IbisPanel\Http\Controllers\Api\Admin\Extensions;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -11,29 +11,29 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Extensions\InstallsExtensions;
-use Pterodactyl\Contracts\Extensions\RemovesExtensions;
-use Pterodactyl\Contracts\Extensions\ReplacesExtensionSettingFiles;
-use Pterodactyl\Contracts\Extensions\SetsExtensionEnabled;
-use Pterodactyl\Contracts\Extensions\UpdatesExtensionSettings;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Extensions\DeleteExtensionRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Extensions\GetExtensionFormsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Extensions\GetExtensionsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Extensions\InstallExtensionRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Extensions\UpdateExtensionRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Extensions\UpdateExtensionSettingsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Extensions\UploadExtensionSettingFileRequest;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingsRegistry;
-use Pterodactyl\Support\JsonEmptyObject;
+use IbisPanel\Contracts\Extensions\InstallsExtensions;
+use IbisPanel\Contracts\Extensions\RemovesExtensions;
+use IbisPanel\Contracts\Extensions\ReplacesExtensionSettingFiles;
+use IbisPanel\Contracts\Extensions\SetsExtensionEnabled;
+use IbisPanel\Contracts\Extensions\UpdatesExtensionSettings;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Extensions\DeleteExtensionRequest;
+use IbisPanel\Http\Requests\Api\Admin\Extensions\GetExtensionFormsRequest;
+use IbisPanel\Http\Requests\Api\Admin\Extensions\GetExtensionsRequest;
+use IbisPanel\Http\Requests\Api\Admin\Extensions\InstallExtensionRequest;
+use IbisPanel\Http\Requests\Api\Admin\Extensions\UpdateExtensionRequest;
+use IbisPanel\Http\Requests\Api\Admin\Extensions\UpdateExtensionSettingsRequest;
+use IbisPanel\Http\Requests\Api\Admin\Extensions\UploadExtensionSettingFileRequest;
+use IbisPanel\Models\Extension;
+use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
+use IbisPanel\Services\Extensions\ExtensionFields;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettingsRegistry;
+use IbisPanel\Support\JsonEmptyObject;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Extensions', 'Install, inspect, enable, disable, and remove panel extensions.')]

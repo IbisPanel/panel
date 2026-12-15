@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Tags;
+namespace IbisPanel\Http\Requests\Api\Admin\Tags;
 
-use Pterodactyl\Actions\Tags\SyncTags;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
+use IbisPanel\Actions\Tags\SyncTags;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
 
 /**
  * Replace the full set of tags on an egg or a node.

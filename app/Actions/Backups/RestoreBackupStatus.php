@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace IbisPanel\Actions\Backups;
 
-use Pterodactyl\Contracts\Backups\RestoresBackupStatuses;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Node;
+use IbisPanel\Contracts\Backups\RestoresBackupStatuses;
+use IbisPanel\Exceptions\Http\HttpForbiddenException;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\Node;
 
 final class RestoreBackupStatus implements RestoresBackupStatuses
 {

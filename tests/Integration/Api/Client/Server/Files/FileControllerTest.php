@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Files\FileControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Files\FileControllerTest;
 
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Events\ActivityLogged;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonFile;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Events\ActivityLogged;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonFile;
 
 uses(ClientApiIntegrationTestCase::class);
 const FILE_CONTROLLER_FILE_OBJECT = ['name' => 'test.txt', 'mode' => '-rw-r--r--', 'mode_bits' => '0644', 'size' => 100, 'file' => true, 'symlink' => false, 'mime' => 'text/plain', 'created' => '2024-01-01T00:00:00Z', 'modified' => '2024-01-01T00:00:00Z'];

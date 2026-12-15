@@ -7,8 +7,8 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\User;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Models\User;
 
 /**
  * @extends Factory<ApiKey>

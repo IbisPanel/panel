@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware\Api\Client\Server;
+namespace IbisPanel\Http\Middleware\Api\Client\Server;
 
 use Closure;
 use Illuminate\Http\Request;
-use Pterodactyl\Exceptions\Http\Server\ServerStateConflictException;
-use Pterodactyl\Http\Concerns\ResolvesRequestContext;
-use Pterodactyl\Models\Server;
+use IbisPanel\Exceptions\Http\Server\ServerStateConflictException;
+use IbisPanel\Http\Concerns\ResolvesRequestContext;
+use IbisPanel\Models\Server;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 

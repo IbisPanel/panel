@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Users\CreateSshKeyTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Users\CreateSshKeyTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Users\CreatesSshKeys;
-use Pterodactyl\Models\User;
-use Pterodactyl\Models\UserSSHKey;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Users\CreatesSshKeys;
+use IbisPanel\Models\User;
+use IbisPanel\Models\UserSSHKey;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

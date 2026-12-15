@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Rules;
+namespace IbisPanel\Rules;
 
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Pterodactyl\Models\EggVariable;
+use IbisPanel\Models\EggVariable;
 
 class UnreservedEnvironmentVariable implements ValidationRule
 {

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\Middleware\Api\Daemon\DaemonAuthenticateTest;
+namespace IbisPanel\Tests\Pest\Integration\Http\Middleware\Api\Daemon\DaemonAuthenticateTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Http\Middleware\Api\Daemon\DaemonAuthenticate;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Assertions\MiddlewareAttributeAssertionsTrait;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Traits\Http\MocksMiddlewareClosure;
-use Pterodactyl\Tests\Traits\Http\RequestMockHelpers;
+use IbisPanel\Http\Middleware\Api\Daemon\DaemonAuthenticate;
+use IbisPanel\Models\Node;
+use IbisPanel\Tests\Assertions\MiddlewareAttributeAssertionsTrait;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Traits\Http\MocksMiddlewareClosure;
+use IbisPanel\Tests\Traits\Http\RequestMockHelpers;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\HttpException;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Nodes;
+namespace IbisPanel\Http\Controllers\Api\Admin\Nodes;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -12,20 +12,20 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Allocations\CreatesAllocations;
-use Pterodactyl\Contracts\Allocations\DeletesAllocations;
-use Pterodactyl\Contracts\Allocations\UpdatesAllocations;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\Allocations\DeleteAllocationRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\Allocations\GetAllocationsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\Allocations\StoreAllocationRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\Allocations\UpdateAllocationRequest;
-use Pterodactyl\Http\Resources\Api\Admin\AllocationResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
+use IbisPanel\Contracts\Allocations\CreatesAllocations;
+use IbisPanel\Contracts\Allocations\DeletesAllocations;
+use IbisPanel\Contracts\Allocations\UpdatesAllocations;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Nodes\Allocations\DeleteAllocationRequest;
+use IbisPanel\Http\Requests\Api\Admin\Nodes\Allocations\GetAllocationsRequest;
+use IbisPanel\Http\Requests\Api\Admin\Nodes\Allocations\StoreAllocationRequest;
+use IbisPanel\Http\Requests\Api\Admin\Nodes\Allocations\UpdateAllocationRequest;
+use IbisPanel\Http\Resources\Api\Admin\AllocationResource;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Node;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\Extensions;
+namespace IbisPanel\Events\Extensions;
 
-use Pterodactyl\Events\Event;
+use IbisPanel\Events\Event;
 use Throwable;
 
 class ExtensionLoadFailed extends Event

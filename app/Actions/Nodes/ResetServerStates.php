@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Nodes;
+namespace IbisPanel\Actions\Nodes;
 
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Nodes\ResetsServerStates;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Nodes\ResetsServerStates;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
 
 final readonly class ResetServerStates implements ResetsServerStates
 {

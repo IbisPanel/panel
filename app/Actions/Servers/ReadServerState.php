@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
 use Illuminate\Support\Facades\Cache;
-use Pterodactyl\Contracts\Servers\ReadsServerState;
-use Pterodactyl\Data\ServerState;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Servers\ReadsServerState;
+use IbisPanel\Data\ServerState;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Server;
 
 final readonly class ReadServerState implements ReadsServerState
 {

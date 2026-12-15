@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Settings\AppearanceControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Settings\AppearanceControllerTest;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Services\Appearance\AppearanceSettings;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Tag;
+use IbisPanel\Services\Appearance\AppearanceSettings;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 
@@ -103,7 +103,7 @@ test('workload artwork honors specific uploads, category defaults and generic fa
 
 test('workload imagery follows Egg tags and capabilities rather than server names', function (): void {
     $server = Server::factory()->withRelationships()->create(['owner_id' => $this->getAdminUser()->id, 'name' => 'An unrelated name']);
-    $artwork = app(\Pterodactyl\Services\Appearance\WorkloadArtwork::class);
+    $artwork = app(\IbisPanel\Services\Appearance\WorkloadArtwork::class);
     foreach ([
         'minecraft' => 'minecraft',
         'discord-bot' => 'discord-bot',
@@ -139,7 +139,7 @@ test('appearance choice respects the provider default, legacy cookie and allowed
     $appearance = app(AppearanceSettings::class);
     $request = fn (array $cookies = []) => Request::create('/', 'GET', [], $cookies);
     $this->assertSame('legacy', $appearance->mode($request()));
-    $this->assertSame('light', $appearance->mode($request(['pterodactyl_scheme' => 'light'])));
+    $this->assertSame('light', $appearance->mode($request(['ibispanel_scheme' => 'light'])));
     $this->assertSame('oled', $appearance->mode($request(['ibis_appearance' => 'oled'])));
     $appearance->put('available_modes', 'system,light,legacy');
     $this->assertSame('legacy', $appearance->mode($request(['ibis_appearance' => 'oled'])));

@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react';
-import { Button, Spinner } from '@pterodactyl/sdk';
-import type { ServerConsoleCommand, ViewProps } from '@pterodactyl/sdk/theme';
+import { Button, Spinner } from '@ibispanel/sdk';
+import type { ServerConsoleCommand, ViewProps } from '@ibispanel/sdk/theme';
 
 function onKey(command: ServerConsoleCommand, event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === 'Enter') {

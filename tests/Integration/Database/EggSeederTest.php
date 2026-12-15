@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Database\EggSeederTest;
+namespace IbisPanel\Tests\Pest\Integration\Database\EggSeederTest;
 
 use Database\Seeders\EggSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Eggs\UpdatesEggsFromImports;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Eggs\UpdatesEggsFromImports;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Tag;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Client;
+namespace IbisPanel\Http\Resources\Api\Client;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Models\ApiKey;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
+use IbisPanel\Models\ApiKey;
 
 /**
  * @extends ClientResource<ApiKey>

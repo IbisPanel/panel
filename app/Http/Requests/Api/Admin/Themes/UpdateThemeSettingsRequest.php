@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Themes;
+namespace IbisPanel\Http\Requests\Api\Admin\Themes;
 
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Rules\ValidExtensionSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingValueGuard;
+use IbisPanel\Rules\ValidExtensionSettings;
+use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettingValueGuard;
 
 class UpdateThemeSettingsRequest extends UpdateThemeRequest
 {

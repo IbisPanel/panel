@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs\Scripts;
+namespace IbisPanel\Actions\Eggs\Scripts;
 
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Eggs\UpdatesEggInstallScripts;
-use Pterodactyl\Exceptions\Service\Egg\InvalidCopyFromException;
-use Pterodactyl\Models\Egg;
+use IbisPanel\Contracts\Eggs\UpdatesEggInstallScripts;
+use IbisPanel\Exceptions\Service\Egg\InvalidCopyFromException;
+use IbisPanel\Models\Egg;
 
 final class UpdateInstallScript implements UpdatesEggInstallScripts
 {

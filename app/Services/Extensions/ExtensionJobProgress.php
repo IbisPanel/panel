@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace IbisPanel\Services\Extensions;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
-use Pterodactyl\Data\Extensions\ExtensionJobSnapshot;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use IbisPanel\Data\Extensions\ExtensionJobSnapshot;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
 use UnexpectedValueException;
 
 /** Shared snapshots survive reconnects and worker boundaries for the configured retention period. */

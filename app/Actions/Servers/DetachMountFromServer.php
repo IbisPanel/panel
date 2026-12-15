@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
-use Pterodactyl\Contracts\Servers\DetachesMountsFromServers;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\MountServer;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Servers\DetachesMountsFromServers;
+use IbisPanel\Models\Mount;
+use IbisPanel\Models\MountServer;
+use IbisPanel\Models\Server;
 
 final readonly class DetachMountFromServer implements DetachesMountsFromServers
 {

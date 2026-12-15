@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace IbisPanel\Services\Extensions;
 
 use Carbon\CarbonImmutable;
 use GuzzleHttp\Exception\TransferException;
@@ -19,7 +19,7 @@ use Lcobucci\JWT\UnencryptedToken;
 use Lcobucci\JWT\Validation\Constraint\SignedWith;
 use Lcobucci\JWT\Validation\Validator;
 use Psr\Http\Message\ResponseInterface;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use Throwable;
 use UnexpectedValueException;
 

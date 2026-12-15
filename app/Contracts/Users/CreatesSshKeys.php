@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Users;
+namespace IbisPanel\Contracts\Users;
 
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Models\User;
-use Pterodactyl\Models\UserSSHKey;
+use IbisPanel\Models\User;
+use IbisPanel\Models\UserSSHKey;
 
 interface CreatesSshKeys
 {

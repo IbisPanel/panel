@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Minecraft;
+namespace IbisPanel\Services\Minecraft;
 
 use Closure;
 use Illuminate\Http\Client\ConnectionException;

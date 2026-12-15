@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Servers;
+namespace IbisPanel\Contracts\Servers;
 
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Server;
 use Throwable;
 
 interface ChangesServerEgg

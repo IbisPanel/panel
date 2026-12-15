@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Eggs;
+namespace IbisPanel\Http\Controllers\Api\Admin\Eggs;
 
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Eggs\UpdatesEggInstallScripts;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\GetEggScriptRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\UpdateEggScriptRequest;
-use Pterodactyl\Http\Resources\Api\Admin\EggResource;
-use Pterodactyl\Models\Egg;
+use IbisPanel\Contracts\Eggs\UpdatesEggInstallScripts;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Eggs\GetEggScriptRequest;
+use IbisPanel\Http\Requests\Api\Admin\Eggs\UpdateEggScriptRequest;
+use IbisPanel\Http\Resources\Api\Admin\EggResource;
+use IbisPanel\Models\Egg;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Egg Scripts', 'Inspect and update egg install scripts.')]

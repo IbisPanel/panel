@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\ActivityLogTranslationTest;
+namespace IbisPanel\Tests\Pest\Unit\ActivityLogTranslationTest;
 
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Tests\TestCase;
 use Symfony\Component\Finder\Finder;
 
 uses(TestCase::class);

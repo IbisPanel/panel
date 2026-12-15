@@ -6,8 +6,8 @@ namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\User;
+use IbisPanel\Models\ActivityLog;
+use IbisPanel\Models\User;
 
 /**
  * @extends Factory<ActivityLog>

@@ -2,6 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events;
+namespace IbisPanel\Events;
 
 abstract class Event {}

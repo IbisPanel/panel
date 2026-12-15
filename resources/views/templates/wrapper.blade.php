@@ -37,7 +37,7 @@
         @section('user-data')
             @if(!is_null(Auth::user()))
                 <script>
-                    window.PterodactylUser = @json(Auth::user()->toVueObject());
+                    window.IbisPanelUser = @json(Auth::user()->toVueObject());
                 </script>
             @endif
             @if(!empty($siteConfiguration))

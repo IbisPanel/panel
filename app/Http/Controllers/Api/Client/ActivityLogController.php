@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client;
+namespace IbisPanel\Http\Controllers\Api\Client;
 
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Requests\Api\Client\GetActivityLogsRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Client\ActivityLogResource;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Support\ActivityLogFilters;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Requests\Api\Client\GetActivityLogsRequest;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Client\ActivityLogResource;
+use IbisPanel\Models\ActivityLog;
+use IbisPanel\Support\ActivityLogFilters;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 

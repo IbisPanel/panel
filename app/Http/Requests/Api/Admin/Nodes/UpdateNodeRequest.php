@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Nodes;
+namespace IbisPanel\Http\Requests\Api\Admin\Nodes;
 
 use Closure;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Node;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Node;
 
 class UpdateNodeRequest extends StoreNodeRequest
 {

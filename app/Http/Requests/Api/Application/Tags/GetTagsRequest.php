@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Tags;
+namespace IbisPanel\Http\Requests\Api\Application\Tags;
 
-use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use IbisPanel\Http\Requests\Api\Application\ApplicationApiRequest;
+use IbisPanel\Services\Acl\Api\AdminAcl;
 
 class GetTagsRequest extends ApplicationApiRequest
 {

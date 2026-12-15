@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Themes;
+namespace IbisPanel\Console\Commands\Themes;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Pterodactyl\Services\Themes\ThemeRepository;
+use IbisPanel\Services\Themes\ThemeRepository;
 
 #[Description('Make the built-in classic theme active again.')]
 #[Signature('p:theme:reset')]

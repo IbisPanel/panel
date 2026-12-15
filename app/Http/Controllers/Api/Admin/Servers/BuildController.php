@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Servers;
+namespace IbisPanel\Http\Controllers\Api\Admin\Servers;
 
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Servers\UpdatesServerBuild;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Servers\UpdateServerBuildConfigurationRequest;
-use Pterodactyl\Http\Resources\Api\Admin\ServerResource;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Servers\UpdatesServerBuild;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Servers\UpdateServerBuildConfigurationRequest;
+use IbisPanel\Http\Resources\Api\Admin\ServerResource;
+use IbisPanel\Models\Server;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Servers', 'Create, update, retrieve, and operate servers.')]

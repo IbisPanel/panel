@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Users;
+namespace IbisPanel\Contracts\Users;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\User;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Models\User;
 
 interface DeletesUsers
 {

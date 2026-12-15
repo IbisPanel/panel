@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace IbisPanel\Services\Extensions;
 
 use Closure;
 use Illuminate\Contracts\Validation\Rule as RuleContract;

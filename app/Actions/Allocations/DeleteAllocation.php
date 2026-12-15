@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Allocations;
+namespace IbisPanel\Actions\Allocations;
 
-use Pterodactyl\Contracts\Allocations\DeletesAllocations;
-use Pterodactyl\Exceptions\Service\Allocation\ServerUsingAllocationException;
-use Pterodactyl\Models\Allocation;
+use IbisPanel\Contracts\Allocations\DeletesAllocations;
+use IbisPanel\Exceptions\Service\Allocation\ServerUsingAllocationException;
+use IbisPanel\Models\Allocation;
 
 final class DeleteAllocation implements DeletesAllocations
 {

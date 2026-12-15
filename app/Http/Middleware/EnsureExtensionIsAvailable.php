@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware;
+namespace IbisPanel\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Extensions\ExtensionRepository;
 use Symfony\Component\HttpFoundation\Response;
 
 final readonly class EnsureExtensionIsAvailable

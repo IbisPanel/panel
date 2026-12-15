@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Servers;
+namespace IbisPanel\Http\Requests\Api\Admin\Servers;
 
 use Closure;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Actions\Transfers\InitiateTransfer;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Concerns\ValidatesNodeAcceptsEgg;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Validation\Concerns\ValidatesArrayExistence;
+use IbisPanel\Actions\Transfers\InitiateTransfer;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Concerns\ValidatesNodeAcceptsEgg;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Validation\Concerns\ValidatesArrayExistence;
 
 class TransferServerRequest extends ServerWriteRequest
 {

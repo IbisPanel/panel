@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Allocations\CreateAllocationsTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Allocations\CreateAllocationsTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Allocations\CreatesAllocations;
-use Pterodactyl\Exceptions\Service\Allocation\InvalidPortMappingException;
-use Pterodactyl\Exceptions\Service\Allocation\PortOutOfRangeException;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Allocations\CreatesAllocations;
+use IbisPanel\Exceptions\Service\Allocation\InvalidPortMappingException;
+use IbisPanel\Exceptions\Service\Allocation\PortOutOfRangeException;
+use IbisPanel\Models\Node;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\VersionControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\VersionControllerTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Services\Helpers\SoftwareVersionService;
-use Pterodactyl\Tests\Support\Fakes\FakeSoftwareVersionService;
+use IbisPanel\Services\Helpers\SoftwareVersionService;
+use IbisPanel\Tests\Support\Fakes\FakeSoftwareVersionService;
 
-uses(\Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase::class);
+uses(\IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase::class);
 test('get version', function () {
     $this->app->instance(SoftwareVersionService::class, new FakeSoftwareVersionService(
         panel: '1.0.0',

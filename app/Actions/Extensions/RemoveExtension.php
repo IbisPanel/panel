@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Extensions;
+namespace IbisPanel\Actions\Extensions;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Contracts\Extensions\RemovesExtensions;
-use Pterodactyl\Events\Extensions\ExtensionRemoved;
-use Pterodactyl\Events\Extensions\ExtensionRemoving;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\ExtensionSetting;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionCompatibility;
-use Pterodactyl\Services\Extensions\ExtensionDirectories;
-use Pterodactyl\Services\Extensions\ExtensionLock;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionRuntimeRefresher;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
-use Pterodactyl\Services\FilesystemChanges;
-use Pterodactyl\Services\Themes\ThemeRepository;
+use IbisPanel\Contracts\Extensions\RemovesExtensions;
+use IbisPanel\Events\Extensions\ExtensionRemoved;
+use IbisPanel\Events\Extensions\ExtensionRemoving;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Models\Extension;
+use IbisPanel\Models\ExtensionSetting;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
+use IbisPanel\Services\Extensions\ExtensionCompatibility;
+use IbisPanel\Services\Extensions\ExtensionDirectories;
+use IbisPanel\Services\Extensions\ExtensionLock;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionPermissionRegistry;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Extensions\ExtensionRuntimeRefresher;
+use IbisPanel\Services\Extensions\ExtensionSettingFiles;
+use IbisPanel\Services\FilesystemChanges;
+use IbisPanel\Services\Themes\ThemeRepository;
 
 final readonly class RemoveExtension implements RemovesExtensions
 {

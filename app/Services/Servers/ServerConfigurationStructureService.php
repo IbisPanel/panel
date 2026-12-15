@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Servers;
+namespace IbisPanel\Services\Servers;
 
 use Illuminate\Database\Eloquent\Collection;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Mount;
+use IbisPanel\Models\Server;
 use UnexpectedValueException;
 
 class ServerConfigurationStructureService

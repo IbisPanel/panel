@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Remote\RemoteServersApiTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Remote\RemoteServersApiTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerVariable;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\ServerVariable;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(IntegrationTestCase::class);
 uses(DatabaseTransactions::class);
@@ -137,7 +137,7 @@ function actingAsNode(Node $node): IntegrationTestCase
 {
     return (function () use ($node) {
         return $this->withHeader('Authorization', "Bearer {$node->daemon_token_id}.".$node->getDecryptedKey());
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 test('reporting a failed backup restore records a namespaced server event', function () {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Remote;
+namespace IbisPanel\Http\Requests\Api\Remote;
 
-use Pterodactyl\Actions\Backups\CompleteBackup;
-use Pterodactyl\Http\Requests\Api\ApiRequest;
+use IbisPanel\Actions\Backups\CompleteBackup;
+use IbisPanel\Http\Requests\Api\ApiRequest;
 
 class ReportBackupCompleteRequest extends ApiRequest
 {

@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Fixtures\AdminApiFixturesTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Fixtures\AdminApiFixturesTest;
 
 use Closure;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Contracts\Eggs\ExportsEggs;
-use Pterodactyl\Extensions\Fields;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionFieldRegistry;
-use Pterodactyl\Services\Extensions\ExtensionRegistration;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
-use Pterodactyl\Tests\Integration\Api\Fixtures\ApiFixtureWorld as World;
+use IbisPanel\Contracts\Eggs\ExportsEggs;
+use IbisPanel\Extensions\Fields;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Extension;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Mount;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Extensions\ExtensionFieldRegistry;
+use IbisPanel\Services\Extensions\ExtensionRegistration;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Tests\Integration\Api\Fixtures\ApiFixtureWorld as World;
 
 uses(AdminApiIntegrationTestCase::class);
 

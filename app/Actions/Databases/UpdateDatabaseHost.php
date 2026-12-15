@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Databases;
+namespace IbisPanel\Actions\Databases;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Databases\UpdatesDatabaseHosts;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use IbisPanel\Contracts\Databases\UpdatesDatabaseHosts;
+use IbisPanel\Extensions\DynamicDatabaseConnection;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Services\Extensions\ExtensionFields;
+use IbisPanel\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class UpdateDatabaseHost implements UpdatesDatabaseHosts
 {

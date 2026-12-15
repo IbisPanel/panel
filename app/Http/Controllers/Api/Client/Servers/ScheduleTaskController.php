@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client\Servers;
+namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -10,18 +10,18 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Schedules\CreatesScheduleTasks;
-use Pterodactyl\Contracts\Schedules\DeletesScheduleTasks;
-use Pterodactyl\Contracts\Schedules\UpdatesScheduleTasks;
-use Pterodactyl\Exceptions\Service\ServiceLimitExceededException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Client\ClientApiController;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Schedules\DeleteTaskRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Schedules\StoreTaskRequest;
-use Pterodactyl\Http\Resources\Api\Client\TaskResource;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Task;
+use IbisPanel\Contracts\Schedules\CreatesScheduleTasks;
+use IbisPanel\Contracts\Schedules\DeletesScheduleTasks;
+use IbisPanel\Contracts\Schedules\UpdatesScheduleTasks;
+use IbisPanel\Exceptions\Service\ServiceLimitExceededException;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Controllers\Api\Client\ClientApiController;
+use IbisPanel\Http\Requests\Api\Client\Servers\Schedules\DeleteTaskRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Schedules\StoreTaskRequest;
+use IbisPanel\Http\Resources\Api\Client\TaskResource;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Task;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Server Schedules', 'Create, update, execute, delete, and manage scheduled server tasks.')]

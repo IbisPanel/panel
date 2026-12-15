@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Backup\BackupAuthorizationTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Backup\BackupAuthorizationTest;
 
 use Carbon\CarbonImmutable;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonBackup;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonBackup;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('methodDataProvider', function () {

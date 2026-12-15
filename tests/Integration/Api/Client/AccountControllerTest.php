@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\AccountControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\AccountControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Appearance\AppearanceSettings;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Jobs\RevokeSftpAccessJob;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Appearance\AppearanceSettings;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 

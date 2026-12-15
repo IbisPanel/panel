@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application\Servers;
+namespace IbisPanel\Http\Controllers\Api\Application\Servers;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -13,21 +13,21 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Servers\CreatesServers;
-use Pterodactyl\Contracts\Servers\DeletesServers;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Service\Deployment\NoViableAllocationException;
-use Pterodactyl\Exceptions\Service\Deployment\NoViableNodeException;
-use Pterodactyl\Extensions\Scribe\Attributes\ExtensionFieldsParam;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
-use Pterodactyl\Http\Requests\Api\Application\Servers\GetServerRequest;
-use Pterodactyl\Http\Requests\Api\Application\Servers\GetServersRequest;
-use Pterodactyl\Http\Requests\Api\Application\Servers\ServerWriteRequest;
-use Pterodactyl\Http\Requests\Api\Application\Servers\StoreServerRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Application\ServerResource;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Servers\CreatesServers;
+use IbisPanel\Contracts\Servers\DeletesServers;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Exceptions\Service\Deployment\NoViableAllocationException;
+use IbisPanel\Exceptions\Service\Deployment\NoViableNodeException;
+use IbisPanel\Extensions\Scribe\Attributes\ExtensionFieldsParam;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Controllers\Api\Application\ApplicationApiController;
+use IbisPanel\Http\Requests\Api\Application\Servers\GetServerRequest;
+use IbisPanel\Http\Requests\Api\Application\Servers\GetServersRequest;
+use IbisPanel\Http\Requests\Api\Application\Servers\ServerWriteRequest;
+use IbisPanel\Http\Requests\Api\Application\Servers\StoreServerRequest;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Application\ServerResource;
+use IbisPanel\Models\Server;
 use Spatie\QueryBuilder\QueryBuilder;
 use Throwable;
 

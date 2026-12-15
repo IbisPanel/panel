@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Minecraft;
+namespace IbisPanel\Services\Minecraft;
 
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Pterodactyl\Contracts\Files\CreatesDirectories;
-use Pterodactyl\Contracts\Files\DeletesFiles;
-use Pterodactyl\Contracts\Files\ListsDirectories;
-use Pterodactyl\Contracts\Files\ReadsFileContents;
-use Pterodactyl\Contracts\Files\RenamesFiles;
-use Pterodactyl\Contracts\Files\WritesFileContents;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Servers\MinecraftContentProfile;
-use Pterodactyl\Services\Servers\ServerCapabilities;
+use IbisPanel\Contracts\Files\CreatesDirectories;
+use IbisPanel\Contracts\Files\DeletesFiles;
+use IbisPanel\Contracts\Files\ListsDirectories;
+use IbisPanel\Contracts\Files\ReadsFileContents;
+use IbisPanel\Contracts\Files\RenamesFiles;
+use IbisPanel\Contracts\Files\WritesFileContents;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Server;
+use IbisPanel\Services\Servers\MinecraftContentProfile;
+use IbisPanel\Services\Servers\ServerCapabilities;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Throwable;
 
@@ -184,7 +184,7 @@ final readonly class MinecraftContentService
             return ['id' => $id, 'operation_id' => $operationId];
         });
         try {
-            \Pterodactyl\Jobs\MinecraftContentInstallJob::dispatch($result['id'], $versionId, $result['operation_id']);
+            \IbisPanel\Jobs\MinecraftContentInstallJob::dispatch($result['id'], $versionId, $result['operation_id']);
         } catch (Throwable $e) {
             DB::table('minecraft_managed_content')->where('id', $result['id'])->where('operation_id', $result['operation_id'])
                 ->update(['state' => 'failed', 'error' => 'The content queue is unavailable. Retry when its worker is ready.', 'updated_at' => now()]);

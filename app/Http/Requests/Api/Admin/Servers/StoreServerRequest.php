@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Servers;
+namespace IbisPanel\Http\Requests\Api\Admin\Servers;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Actions\Servers\CreateServer;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
-use Pterodactyl\Http\Requests\Concerns\FiltersDeployTags;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Http\Requests\Concerns\ValidatesNodeAcceptsEgg;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Objects\DeploymentObject;
-use Pterodactyl\Models\Server;
+use IbisPanel\Actions\Servers\CreateServer;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
+use IbisPanel\Http\Requests\Concerns\FiltersDeployTags;
+use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
+use IbisPanel\Http\Requests\Concerns\ValidatesNodeAcceptsEgg;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Objects\DeploymentObject;
+use IbisPanel\Models\Server;
 
 class StoreServerRequest extends AdminApiRequest
 {

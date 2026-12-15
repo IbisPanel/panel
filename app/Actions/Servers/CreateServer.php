@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -11,26 +11,26 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ValidatedInput;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Actions\Allocations\CreateAllocations;
-use Pterodactyl\Contracts\Servers\CreatesServers;
-use Pterodactyl\Contracts\Servers\DeletesServers;
-use Pterodactyl\Data\ValidatedEggVariable;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Exceptions\Service\Deployment\NoViableAllocationException;
-use Pterodactyl\Exceptions\Service\Deployment\NoViableNodeException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Objects\DeploymentObject;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerVariable;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
-use Pterodactyl\Services\Servers\VariableValidatorService;
+use IbisPanel\Actions\Allocations\CreateAllocations;
+use IbisPanel\Contracts\Servers\CreatesServers;
+use IbisPanel\Contracts\Servers\DeletesServers;
+use IbisPanel\Data\ValidatedEggVariable;
+use IbisPanel\Events\Server\OperationCompleted;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Exceptions\Service\Deployment\NoViableAllocationException;
+use IbisPanel\Exceptions\Service\Deployment\NoViableNodeException;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Objects\DeploymentObject;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\ServerVariable;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Extensions\ExtensionFields;
+use IbisPanel\Services\Extensions\ValidatedExtensionValues;
+use IbisPanel\Services\Servers\VariableValidatorService;
 use Ramsey\Uuid\Uuid;
 use UnexpectedValueException;
 

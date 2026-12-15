@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Users;
+namespace IbisPanel\Http\Requests\Api\Admin\Users;
 
-use Pterodactyl\Actions\Users\CreateUser;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\User;
+use IbisPanel\Actions\Users\CreateUser;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\User;
 
 class UpdateUserRequest extends StoreUserRequest
 {

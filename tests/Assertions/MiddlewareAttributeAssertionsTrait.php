@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Assertions;
+namespace IbisPanel\Tests\Assertions;
 
 use PHPUnit\Framework\Assert;
 

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Servers\ServerInstallControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Servers\ServerInstallControllerTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Models\Server;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 test('toggle installed server marks installing', function () {

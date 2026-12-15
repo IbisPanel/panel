@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Telemetry;
+namespace IbisPanel\Services\Telemetry;
 
 use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use PDO;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Setting;
-use Pterodactyl\Models\User;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Mount;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Setting;
+use IbisPanel\Models\User;
 use Ramsey\Uuid\Uuid;
 
 class TelemetryCollectionService

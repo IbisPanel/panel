@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client\Servers;
+namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Servers\UpdatesServerVariable;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Client\ClientApiController;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Startup\GetStartupRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Startup\UpdateStartupVariableRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Client\EggVariableResource;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Servers\UpdatesServerVariable;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Controllers\Api\Client\ClientApiController;
+use IbisPanel\Http\Requests\Api\Client\Servers\Startup\GetStartupRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Startup\UpdateStartupVariableRequest;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Client\EggVariableResource;
+use IbisPanel\Models\EggVariable;
+use IbisPanel\Models\Server;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use UnexpectedValueException;
 

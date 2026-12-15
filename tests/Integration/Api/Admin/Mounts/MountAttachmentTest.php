@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Mounts\MountAttachmentTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Mounts\MountAttachmentTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Mount;
+use IbisPanel\Models\Node;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 when accessed by a non-root-admin user. */

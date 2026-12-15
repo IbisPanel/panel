@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Files\GitHubRepositoryImporterTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Files\GitHubRepositoryImporterTest;
 
 use Mockery;
-use Pterodactyl\Contracts\Files\CreatesDirectories;
-use Pterodactyl\Contracts\Files\DeletesFiles;
-use Pterodactyl\Contracts\Files\ListsDirectories;
-use Pterodactyl\Contracts\Files\WritesFileContents;
-use Pterodactyl\Services\Files\GitHubRepositoryImporter;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Contracts\Files\CreatesDirectories;
+use IbisPanel\Contracts\Files\DeletesFiles;
+use IbisPanel\Contracts\Files\ListsDirectories;
+use IbisPanel\Contracts\Files\WritesFileContents;
+use IbisPanel\Services\Files\GitHubRepositoryImporter;
+use IbisPanel\Tests\TestCase;
 use ReflectionMethod;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use ZipArchive;

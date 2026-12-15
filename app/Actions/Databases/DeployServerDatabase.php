@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Databases;
+namespace IbisPanel\Actions\Databases;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Databases\CreatesDatabases;
-use Pterodactyl\Contracts\Databases\DeploysServerDatabases;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Service\Database\NoSuitableDatabaseHostException;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Support\DatabaseName;
+use IbisPanel\Contracts\Databases\CreatesDatabases;
+use IbisPanel\Contracts\Databases\DeploysServerDatabases;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Exceptions\Service\Database\NoSuitableDatabaseHostException;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Models\Server;
+use IbisPanel\Support\DatabaseName;
 
 final readonly class DeployServerDatabase implements DeploysServerDatabases
 {
@@ -47,7 +47,7 @@ final readonly class DeployServerDatabase implements DeploysServerDatabases
             throw_if($hosts->isEmpty(), NoSuitableDatabaseHostException::class);
 
             $nodeHosts = $hosts->where('node_id', $server->node_id)->toBase();
-            throw_if($nodeHosts->isEmpty() && ! config('pterodactyl.client_features.databases.allow_random'), NoSuitableDatabaseHostException::class);
+            throw_if($nodeHosts->isEmpty() && ! config('ibispanel.client_features.databases.allow_random'), NoSuitableDatabaseHostException::class);
 
             // A database given no connection limit gets none.
             return $this->createDatabase->create($server, [

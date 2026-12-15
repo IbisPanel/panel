@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\Server;
+namespace IbisPanel\Events\Server;
 
 use Illuminate\Contracts\Events\ShouldDispatchAfterCommit;
-use Pterodactyl\Events\Event;
+use IbisPanel\Events\Event;
 
 /**
  * Immutable operation result; listeners never depend on a model surviving in the queue.

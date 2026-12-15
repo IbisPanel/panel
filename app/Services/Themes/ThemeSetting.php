@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Themes;
+namespace IbisPanel\Services\Themes;
 
 use Closure;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
-use Pterodactyl\Services\Extensions\ExtensionSettingValueGuard;
+use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettingFiles;
+use IbisPanel\Services\Extensions\ExtensionSettingValueGuard;
 
 /**
  * One entry of a theme's `theme.settings`. Values are validated and stored as an extension

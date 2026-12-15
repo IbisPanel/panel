@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Console\Commands\User\MakeUserCommandTest;
+namespace IbisPanel\Tests\Pest\Integration\Console\Commands\User\MakeUserCommandTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 beforeEach(function (): void {

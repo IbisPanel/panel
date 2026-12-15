@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application\Servers;
+namespace IbisPanel\Http\Controllers\Api\Application\Servers;
 
 use Illuminate\Http\Response;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Servers\ReinstallsServers;
-use Pterodactyl\Contracts\Servers\TogglesServerSuspension;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
-use Pterodactyl\Http\Requests\Api\Application\Servers\ServerWriteRequest;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Servers\ReinstallsServers;
+use IbisPanel\Contracts\Servers\TogglesServerSuspension;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Http\Controllers\Api\Application\ApplicationApiController;
+use IbisPanel\Http\Requests\Api\Application\Servers\ServerWriteRequest;
+use IbisPanel\Models\Server;
 use Throwable;
 
 #[Group('Application API', 'Root administrator endpoints for managing panel resources using application API tokens.')]

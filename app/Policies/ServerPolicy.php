@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Policies;
+namespace IbisPanel\Policies;
 
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
 
 class ServerPolicy
 {

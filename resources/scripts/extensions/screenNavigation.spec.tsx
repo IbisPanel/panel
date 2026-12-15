@@ -32,11 +32,11 @@ beforeAll(async () => {
 beforeEach(() => {
     vi.resetModules();
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    (window as Window & { PterodactylUser?: unknown }).PterodactylUser = user;
+    (window as Window & { IbisPanelUser?: unknown }).IbisPanelUser = user;
 });
 afterEach(() => {
     cleanup();
-    delete (window as Window & { PterodactylUser?: unknown }).PterodactylUser;
+    delete (window as Window & { IbisPanelUser?: unknown }).IbisPanelUser;
 });
 
 async function mountPanel(entries: SiteExtensionEntry[], options: { server?: SdkServer; path?: string } = {}) {

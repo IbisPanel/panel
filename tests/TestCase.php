@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests;
+namespace IbisPanel\Tests;
 
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Sleep;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
-use Pterodactyl\Tests\Support\OpenApiSpecValidator;
+use IbisPanel\Tests\Support\OpenApiSpecValidator;
 
 abstract class TestCase extends BaseTestCase
 {

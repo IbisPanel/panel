@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Servers;
+namespace IbisPanel\Http\Requests\Api\Admin\Servers;
 
 use Closure;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Actions\Servers\UpdateServerStartup;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Concerns\ValidatesNodeAcceptsEgg;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use IbisPanel\Actions\Servers\UpdateServerStartup;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Concerns\ValidatesNodeAcceptsEgg;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
 
 class UpdateServerStartupRequest extends ServerWriteRequest
 {

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Nodes;
+namespace IbisPanel\Http\Requests\Api\Admin\Nodes;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Actions\Nodes\CreateNode;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Rules\Fqdn;
+use IbisPanel\Actions\Nodes\CreateNode;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
+use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
+use IbisPanel\Models\Node;
+use IbisPanel\Rules\Fqdn;
 
 class StoreNodeRequest extends AdminApiRequest
 {

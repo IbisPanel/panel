@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Schedules;
+namespace IbisPanel\Actions\Schedules;
 
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Schedules\DeletesScheduleTasks;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
+use IbisPanel\Contracts\Schedules\DeletesScheduleTasks;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Task;
 
 final readonly class DeleteScheduleTask implements DeletesScheduleTasks
 {

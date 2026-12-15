@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Admin;
+namespace IbisPanel\Http\Resources\Api\Admin;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Models\Mount;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
+use IbisPanel\Models\Mount;
 
 /**
  * @extends AdminResource<Mount>

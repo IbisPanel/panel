@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Listeners;
+namespace IbisPanel\Listeners;
 
 use Illuminate\Contracts\Events\Dispatcher;
-use Pterodactyl\Events\Auth\ProvidedAuthenticationToken;
-use Pterodactyl\Extensions\Illuminate\Events\Contracts\SubscribesToEvents;
-use Pterodactyl\Facades\Activity;
+use IbisPanel\Events\Auth\ProvidedAuthenticationToken;
+use IbisPanel\Extensions\Illuminate\Events\Contracts\SubscribesToEvents;
+use IbisPanel\Facades\Activity;
 
 class TwoFactorListener implements SubscribesToEvents
 {

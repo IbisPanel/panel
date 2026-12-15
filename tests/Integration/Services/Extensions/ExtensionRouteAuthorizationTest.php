@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Extensions\ExtensionRouteAuthorizationTest;
+namespace IbisPanel\Tests\Pest\Integration\Services\Extensions\ExtensionRouteAuthorizationTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Extensions\ExtensionProvider;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Services\Extensions\ExtensionProviderLoader;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Extensions\ExtensionProvider;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Models\Extension;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Acl\Api\AdminAcl;
+use IbisPanel\Services\Extensions\ExtensionProviderLoader;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 
@@ -47,7 +47,7 @@ beforeEach(function (): void {
     <?php
 
     use Illuminate\Support\Facades\Route;
-    use Pterodactyl\Models\Server;
+    use IbisPanel\Models\Server;
 
     Route::get('/status', fn (): string => 'ready');
     Route::get('/servers/{server}/status', fn (Server $server): string => $server->uuid);

@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
-use Pterodactyl\Http\Controllers\Base\ExtensionFileController;
-use Pterodactyl\Http\Controllers\Base\IndexController;
-use Pterodactyl\Http\Controllers\Base\LocaleController;
-use Pterodactyl\Http\Middleware\RequireTwoFactorAuthentication;
-use Pterodactyl\Services\Appearance\AppearanceSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
+use IbisPanel\Http\Controllers\Base\ExtensionFileController;
+use IbisPanel\Http\Controllers\Base\IndexController;
+use IbisPanel\Http\Controllers\Base\LocaleController;
+use IbisPanel\Http\Middleware\RequireTwoFactorAuthentication;
+use IbisPanel\Services\Appearance\AppearanceSettings;
+use IbisPanel\Services\Extensions\ExtensionSettingFiles;
 
 Route::get('/appearance/manifest.webmanifest', function (AppearanceSettings $appearance) {
     return response()->json([

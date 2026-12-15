@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Console\Commands\Server\BulkPowerActionCommandTest;
+namespace IbisPanel\Tests\Pest\Integration\Console\Commands\Server\BulkPowerActionCommandTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonPower;
+use IbisPanel\Models\Server;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonPower;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

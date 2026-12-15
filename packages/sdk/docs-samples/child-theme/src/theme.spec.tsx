@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, expect, test } from 'vitest';
-import { Button } from '@pterodactyl/sdk';
-import { preloadTheme, renderView, renderWithTheme, type RenderedView } from '@pterodactyl/sdk/testing';
+import { Button } from '@ibispanel/sdk';
+import { preloadTheme, renderView, renderWithTheme, type RenderedView } from '@ibispanel/sdk/testing';
 import aurora from 'aurora/dist/client.js';
 import theme from './theme';
 

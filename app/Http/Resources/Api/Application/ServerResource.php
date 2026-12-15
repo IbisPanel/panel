@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Application;
+namespace IbisPanel\Http\Resources\Api\Application;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Http\Resources\Api\NullResource;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerTransfer;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Services\Servers\EnvironmentService;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
+use IbisPanel\Http\Resources\Api\ApiResource;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
+use IbisPanel\Http\Resources\Api\NullResource;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\ServerTransfer;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Acl\Api\AdminAcl;
+use IbisPanel\Services\Servers\EnvironmentService;
 use UnexpectedValueException;
 
 /**

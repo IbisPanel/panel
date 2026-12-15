@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace IbisPanel\Models;
 
 use Database\Factories\TaskFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Attributes\Touches;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Traits\HasHashid;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Traits\HasHashid;
 
 /**
  * @property-read Schedule $schedule

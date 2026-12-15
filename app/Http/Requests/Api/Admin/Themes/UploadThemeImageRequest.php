@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Themes;
+namespace IbisPanel\Http\Requests\Api\Admin\Themes;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
+use IbisPanel\Services\Extensions\ExtensionSettingFiles;
 use UnexpectedValueException;
 
 class UploadThemeImageRequest extends UpdateThemeRequest

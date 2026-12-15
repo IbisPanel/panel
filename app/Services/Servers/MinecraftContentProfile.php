@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Servers;
+namespace IbisPanel\Services\Servers;
 
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Server;
 
 /** An administrator's explicit, per-server attestation of the installed Java distribution. */
 final class MinecraftContentProfile

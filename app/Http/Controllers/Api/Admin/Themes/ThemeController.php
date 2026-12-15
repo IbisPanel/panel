@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Themes;
+namespace IbisPanel\Http\Controllers\Api\Admin\Themes;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -13,26 +13,26 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Extensions\ReplacesExtensionSettingFiles;
-use Pterodactyl\Contracts\Extensions\UpdatesExtensionSettings;
-use Pterodactyl\Contracts\Themes\ActivatesThemes;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Themes\GetThemesRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Themes\UpdateThemeRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Themes\UpdateThemeSettingsRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Themes\UploadThemeImageRequest;
-use Pterodactyl\Http\Resources\Api\Admin\ThemeResource;
-use Pterodactyl\Http\Resources\Api\Admin\ThemeSettingResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Themes\ThemeRepository;
-use Pterodactyl\Services\Themes\ThemeResolver;
-use Pterodactyl\Services\Themes\ThemeSetting;
+use IbisPanel\Contracts\Extensions\ReplacesExtensionSettingFiles;
+use IbisPanel\Contracts\Extensions\UpdatesExtensionSettings;
+use IbisPanel\Contracts\Themes\ActivatesThemes;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Themes\GetThemesRequest;
+use IbisPanel\Http\Requests\Api\Admin\Themes\UpdateThemeRequest;
+use IbisPanel\Http\Requests\Api\Admin\Themes\UpdateThemeSettingsRequest;
+use IbisPanel\Http\Requests\Api\Admin\Themes\UploadThemeImageRequest;
+use IbisPanel\Http\Resources\Api\Admin\ThemeResource;
+use IbisPanel\Http\Resources\Api\Admin\ThemeSettingResource;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Themes\ThemeRepository;
+use IbisPanel\Services\Themes\ThemeResolver;
+use IbisPanel\Services\Themes\ThemeSetting;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Themes', 'Activate, preview and configure the theme the panel renders with.')]

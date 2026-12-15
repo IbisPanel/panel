@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application;
+namespace IbisPanel\Http\Requests\Api\Application;
 
 use Laravel\Sanctum\TransientToken;
-use Pterodactyl\Exceptions\PterodactylException;
-use Pterodactyl\Http\Requests\Api\ApiRequest;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use IbisPanel\Exceptions\IbisPanelException;
+use IbisPanel\Http\Requests\Api\ApiRequest;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Services\Acl\Api\AdminAcl;
 
 abstract class ApplicationApiRequest extends ApiRequest
 {
@@ -28,14 +28,14 @@ abstract class ApplicationApiRequest extends ApiRequest
      * Determine if the current user is authorized to perform
      * the requested action against the API.
      *
-     * @throws PterodactylException
+     * @throws IbisPanelException
      */
     public function authorize(): bool
     {
-        throw_if(($this->resource) === null, PterodactylException::class, 'An ACL resource must be defined on API requests.');
+        throw_if(($this->resource) === null, IbisPanelException::class, 'An ACL resource must be defined on API requests.');
 
         $user = $this->user();
-        throw_if($user === null, PterodactylException::class, 'Application API requests require an authenticated user.');
+        throw_if($user === null, IbisPanelException::class, 'Application API requests require an authenticated user.');
 
         $token = $user->currentAccessToken();
         if ($token === null || $token instanceof TransientToken) {

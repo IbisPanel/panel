@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Pterodactyl\Models\User;
+use IbisPanel\Models\User;
 
 return [
     /*

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Servers;
+namespace IbisPanel\Services\Servers;
 
 use InvalidArgumentException;
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Server;
 
 class EnvironmentService
 {
@@ -79,7 +79,7 @@ class EnvironmentService
     private function configuredEnvironmentVariables(): array
     {
         $variables = [];
-        foreach (config()->array('pterodactyl.environment_variables', []) as $key => $source) {
+        foreach (config()->array('ibispanel.environment_variables', []) as $key => $source) {
             throw_if(! is_string($key) || (! is_string($source) && ! is_callable($source)), InvalidArgumentException::class, 'Each configured server environment variable must map a string key to an attribute path or callable.');
 
             $variables[$key] = $source;

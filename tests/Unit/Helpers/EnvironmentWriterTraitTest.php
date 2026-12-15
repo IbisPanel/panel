@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Helpers\EnvironmentWriterTraitTest;
+namespace IbisPanel\Tests\Pest\Unit\Helpers\EnvironmentWriterTraitTest;
 
-use Pterodactyl\Tests\TestCase;
-use Pterodactyl\Traits\Commands\EnvironmentWriterTrait;
+use IbisPanel\Tests\TestCase;
+use IbisPanel\Traits\Commands\EnvironmentWriterTrait;
 
 uses(TestCase::class);
 dataset('variableDataProvider', function () {

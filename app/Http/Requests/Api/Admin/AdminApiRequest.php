@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin;
+namespace IbisPanel\Http\Requests\Api\Admin;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\ApiRequest;
-use Pterodactyl\Models\User;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\ApiRequest;
+use IbisPanel\Models\User;
 
 /**
  * @method User user($guard = null)

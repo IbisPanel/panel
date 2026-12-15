@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Eggs;
+namespace IbisPanel\Contracts\Eggs;
 
-use Pterodactyl\Exceptions\Service\Egg\InvalidCopyFromException;
-use Pterodactyl\Models\Egg;
+use IbisPanel\Exceptions\Service\Egg\InvalidCopyFromException;
+use IbisPanel\Models\Egg;
 
 interface UpdatesEggInstallScripts
 {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Tags;
+namespace IbisPanel\Services\Tags;
 
 use Illuminate\Database\ConnectionInterface;
-use Pterodactyl\Enum\EggSpecificTags;
-use Pterodactyl\Rules\TagSlug;
+use IbisPanel\Enum\EggSpecificTags;
+use IbisPanel\Rules\TagSlug;
 use UnexpectedValueException;
 
 /**

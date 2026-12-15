@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Client;
+namespace IbisPanel\Http\Resources\Api\Client;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Facades\Hashids;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Http\Resources\Api\NullResource;
-use Pterodactyl\Models\Database;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
+use IbisPanel\Facades\Hashids;
+use IbisPanel\Http\Resources\Api\ApiResource;
+use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
+use IbisPanel\Http\Resources\Api\NullResource;
+use IbisPanel\Models\Database;
 
 /**
  * @extends ClientResource<Database>

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Extensions;
+namespace IbisPanel\Http\Requests\Api\Admin\Extensions;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
 use UnexpectedValueException;
 
 class InstallExtensionRequest extends AdminApiRequest

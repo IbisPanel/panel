@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Overrides;
+namespace IbisPanel\Console\Commands\Overrides;
 
 use Illuminate\Foundation\Console\UpCommand as BaseUpCommand;
-use Pterodactyl\Console\RequiresDatabaseMigrations;
+use IbisPanel\Console\RequiresDatabaseMigrations;
 
 class UpCommand extends BaseUpCommand
 {

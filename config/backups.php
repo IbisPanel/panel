@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Pterodactyl\Models\Backup;
+use IbisPanel\Models\Backup;
 
 return [
     // The backup driver to use for this Panel instance. All client generated server backups

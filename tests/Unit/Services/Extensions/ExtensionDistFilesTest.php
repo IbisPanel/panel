@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionDistFilesTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionDistFilesTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionDistFiles;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionStylesheetInspector;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
+use IbisPanel\Services\Extensions\ExtensionDistFiles;
+use IbisPanel\Services\Extensions\ExtensionManifestValidator;
+use IbisPanel\Services\Extensions\ExtensionStylesheetInspector;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 

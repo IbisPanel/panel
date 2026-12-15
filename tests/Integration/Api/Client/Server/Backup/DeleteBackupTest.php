@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Backup\DeleteBackupTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Backup\DeleteBackupTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Events\ActivityLogged;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonBackup;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Events\ActivityLogged;
+use IbisPanel\Models\Backup;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonBackup;
 
 uses(ClientApiIntegrationTestCase::class);
 beforeEach(function () {

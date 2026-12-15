@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\Extensions\ExtensionFieldsTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Application\Extensions\ExtensionFieldsTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Extensions\Attributes\ApplicationApi;
-use Pterodactyl\Extensions\Fields;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionFieldRegistry;
-use Pterodactyl\Services\Extensions\ExtensionRegistration;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use IbisPanel\Extensions\Attributes\ApplicationApi;
+use IbisPanel\Extensions\Fields;
+use IbisPanel\Models\Extension;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Extensions\ExtensionFieldRegistry;
+use IbisPanel\Services\Extensions\ExtensionRegistration;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
 
 uses(ApplicationApiIntegrationTestCase::class);
 

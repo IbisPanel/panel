@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Unit\Http\Middleware;
+namespace IbisPanel\Tests\Unit\Http\Middleware;
 
-use Pterodactyl\Tests\Assertions\MiddlewareAttributeAssertionsTrait;
-use Pterodactyl\Tests\TestCase;
-use Pterodactyl\Tests\Traits\Http\MocksMiddlewareClosure;
-use Pterodactyl\Tests\Traits\Http\RequestMockHelpers;
+use IbisPanel\Tests\Assertions\MiddlewareAttributeAssertionsTrait;
+use IbisPanel\Tests\TestCase;
+use IbisPanel\Tests\Traits\Http\MocksMiddlewareClosure;
+use IbisPanel\Tests\Traits\Http\RequestMockHelpers;
 
 abstract class MiddlewareTestCase extends TestCase
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Extensions;
+namespace IbisPanel\Contracts\Extensions;
 
 interface RemovesExtensions
 {

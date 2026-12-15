@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Files\FileActivityTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Files\FileActivityTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Contracts\Files\DeletesFiles;
-use Pterodactyl\Contracts\Files\WritesFileContents;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonFile;
+use IbisPanel\Contracts\Files\DeletesFiles;
+use IbisPanel\Contracts\Files\WritesFileContents;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonFile;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

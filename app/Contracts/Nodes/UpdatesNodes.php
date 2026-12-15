@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Nodes;
+namespace IbisPanel\Contracts\Nodes;
 
-use Pterodactyl\Exceptions\Service\Node\ConfigurationNotPersistedException;
-use Pterodactyl\Models\Node;
+use IbisPanel\Exceptions\Service\Node\ConfigurationNotPersistedException;
+use IbisPanel\Models\Node;
 use Throwable;
 
 interface UpdatesNodes

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Nodes;
+namespace IbisPanel\Http\Requests\Api\Application\Nodes;
 
 use Closure;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Http\Requests\Concerns\FiltersDeployTags;
+use IbisPanel\Http\Requests\Concerns\FiltersDeployTags;
 
 class GetDeployableNodesRequest extends GetNodesRequest
 {

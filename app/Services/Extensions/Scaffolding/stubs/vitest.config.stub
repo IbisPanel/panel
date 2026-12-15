@@ -1,8 +1,8 @@
 import { defineConfig } from 'vitest/config';
-import { pterodactylTestAliases, pterodactylTestSetup, pterodactylTestDirectory } from '@pterodactyl/sdk/vitest';
+import { ibisPanelTestAliases, ibisPanelTestSetup, ibisPanelTestDirectory } from '@ibispanel/sdk/vitest';
 
 export default defineConfig({
-    server: { fs: { allow: [process.cwd(), pterodactylTestDirectory] } },
-    resolve: { alias: pterodactylTestAliases() },
-    test: { environment: 'jsdom', setupFiles: [pterodactylTestSetup] },
+    server: { fs: { allow: [process.cwd(), ibisPanelTestDirectory] } },
+    resolve: { alias: ibisPanelTestAliases() },
+    test: { environment: 'jsdom', setupFiles: [ibisPanelTestSetup] },
 });

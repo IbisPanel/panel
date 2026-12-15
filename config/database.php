@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Str;
-use Pterodactyl\Helpers\Time;
+use IbisPanel\Helpers\Time;
 
 return [
     /*

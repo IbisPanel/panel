@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Servers;
+namespace IbisPanel\Contracts\Servers;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Server;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Models\Server;
 use Throwable;
 
 interface UpdatesServerBuild

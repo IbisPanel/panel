@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Remote;
+namespace IbisPanel\Http\Requests\Api\Remote;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Models\Node;
+use IbisPanel\Models\Node;
 use UnexpectedValueException;
 
 final class RemoteRequestNode

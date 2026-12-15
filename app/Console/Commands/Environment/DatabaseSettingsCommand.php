@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Environment;
+namespace IbisPanel\Console\Commands\Environment;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
@@ -10,8 +10,8 @@ use Illuminate\Console\Command;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\DB;
 use PDOException;
-use Pterodactyl\Exceptions\PterodactylException;
-use Pterodactyl\Traits\Commands\EnvironmentWriterTrait;
+use IbisPanel\Exceptions\IbisPanelException;
+use IbisPanel\Traits\Commands\EnvironmentWriterTrait;
 
 #[Description('Configure database settings for the Panel.')]
 #[Signature('p:environment:database
@@ -38,7 +38,7 @@ class DatabaseSettingsCommand extends Command
     /**
      * Handle command execution.
      *
-     * @throws PterodactylException
+     * @throws IbisPanelException
      */
     public function handle(): int
     {
@@ -81,7 +81,7 @@ class DatabaseSettingsCommand extends Command
             $this->output->error('Your connection credentials have NOT been saved. You will need to provide valid connection information before proceeding.');
 
             if ($this->confirm('Go back and try again?')) {
-                DB::disconnect('_pterodactyl_command_test');
+                DB::disconnect('_ibispanel_command_test');
 
                 return $this->handle();
             }
@@ -101,7 +101,7 @@ class DatabaseSettingsCommand extends Command
      */
     private function testMySQLConnection(): void
     {
-        config()->set('database.connections._pterodactyl_command_test', [
+        config()->set('database.connections._ibispanel_command_test', [
             'driver' => 'mysql',
             'host' => $this->variables['DB_HOST'],
             'port' => $this->variables['DB_PORT'],
@@ -113,6 +113,6 @@ class DatabaseSettingsCommand extends Command
             'strict' => true,
         ]);
 
-        DB::connection('_pterodactyl_command_test')->getPdo();
+        DB::connection('_ibispanel_command_test')->getPdo();
     }
 }

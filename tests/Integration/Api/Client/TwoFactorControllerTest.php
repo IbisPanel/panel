@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\TwoFactorControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\TwoFactorControllerTest;
 
 use Carbon\Carbon;
 use Illuminate\Http\Response;
 use PHPUnit\Framework\ExpectationFailedException;
 use PragmaRX\Google2FA\Google2FA;
-use Pterodactyl\Models\RecoveryToken;
-use Pterodactyl\Models\User;
+use IbisPanel\Models\RecoveryToken;
+use IbisPanel\Models\User;
 
-uses(\Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase::class);
+uses(\IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase::class);
 test('two factor image data is returned', function () {
     /** @var User $user */
     $user = User::factory()->create(['use_totp' => false]);

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Users\UpdateUserTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Users\UpdateUserTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Users\UpdatesUserEmails;
-use Pterodactyl\Contracts\Users\UpdatesUserPasswords;
-use Pterodactyl\Contracts\Users\UpdatesUsers;
-use Pterodactyl\Events\User\PasswordChanged;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Users\UpdatesUserEmails;
+use IbisPanel\Contracts\Users\UpdatesUserPasswords;
+use IbisPanel\Contracts\Users\UpdatesUsers;
+use IbisPanel\Events\User\PasswordChanged;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

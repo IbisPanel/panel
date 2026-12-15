@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Servers\CreateServerTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Servers\CreateServerTest;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -11,22 +11,22 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Servers\CreatesServers;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Objects\DeploymentObject;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Support\JsonEmptyObject;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
+use IbisPanel\Contracts\Servers\CreatesServers;
+use IbisPanel\Events\Server\OperationCompleted;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Objects\DeploymentObject;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Support\JsonEmptyObject;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
 use UnexpectedValueException;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 uses(WithFaker::class);
@@ -293,5 +293,5 @@ function getService(): CreatesServers
 {
     return (function () {
         return $this->app->make(CreatesServers::class);
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }

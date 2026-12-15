@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Observers;
+namespace IbisPanel\Observers;
 
-use Pterodactyl\Events\Subuser\Created;
-use Pterodactyl\Events\Subuser\Creating;
-use Pterodactyl\Events\Subuser\Deleted;
-use Pterodactyl\Events\Subuser\Deleting;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Notifications\AddedToServer;
-use Pterodactyl\Notifications\RemovedFromServer;
+use IbisPanel\Events\Subuser\Created;
+use IbisPanel\Events\Subuser\Creating;
+use IbisPanel\Events\Subuser\Deleted;
+use IbisPanel\Events\Subuser\Deleting;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Notifications\AddedToServer;
+use IbisPanel\Notifications\RemovedFromServer;
 
 class SubuserObserver
 {

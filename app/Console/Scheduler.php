@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console;
+namespace IbisPanel\Console;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Database\Console\PruneCommand;
 use Illuminate\Database\QueryException;
-use Pterodactyl\Console\Commands\Maintenance\CleanServiceBackupFilesCommand;
-use Pterodactyl\Console\Commands\Maintenance\PruneOrphanedBackupsCommand;
-use Pterodactyl\Console\Commands\Schedule\ProcessRunnableCommand;
-use Pterodactyl\Contracts\Telemetry\SendsTelemetry;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\Setting;
+use IbisPanel\Console\Commands\Maintenance\CleanServiceBackupFilesCommand;
+use IbisPanel\Console\Commands\Maintenance\PruneOrphanedBackupsCommand;
+use IbisPanel\Console\Commands\Schedule\ProcessRunnableCommand;
+use IbisPanel\Contracts\Telemetry\SendsTelemetry;
+use IbisPanel\Models\ActivityLog;
+use IbisPanel\Models\Setting;
 use Ramsey\Uuid\Uuid;
 
 final class Scheduler
@@ -35,7 +35,7 @@ final class Scheduler
             $schedule->command(PruneCommand::class, ['--model' => [ActivityLog::class]])->daily()->withoutOverlapping();
         }
 
-        if (config('pterodactyl.telemetry.enabled')) {
+        if (config('ibispanel.telemetry.enabled')) {
             $this->scheduleTelemetry($schedule);
         }
     }

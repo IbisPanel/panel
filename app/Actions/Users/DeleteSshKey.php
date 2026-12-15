@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace IbisPanel\Actions\Users;
 
-use Pterodactyl\Contracts\Users\DeletesSshKeys;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\UserSSHKey;
+use IbisPanel\Contracts\Users\DeletesSshKeys;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\UserSSHKey;
 
 final readonly class DeleteSshKey implements DeletesSshKeys
 {

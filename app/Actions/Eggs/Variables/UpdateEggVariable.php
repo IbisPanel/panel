@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs\Variables;
+namespace IbisPanel\Actions\Eggs\Variables;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Eggs\UpdatesEggVariables;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
+use IbisPanel\Contracts\Eggs\UpdatesEggVariables;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\EggVariable;
 
 final class UpdateEggVariable implements UpdatesEggVariables
 {

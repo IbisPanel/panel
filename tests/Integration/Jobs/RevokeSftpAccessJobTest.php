@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Jobs\RevokeSftpAccessJobTest;
+namespace IbisPanel\Tests\Pest\Integration\Jobs\RevokeSftpAccessJobTest;
 
 use Illuminate\Http\Client\ConnectionException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonRevocation;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Jobs\RevokeSftpAccessJob;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonRevocation;
 use Throwable;
 
 uses(IntegrationTestCase::class);

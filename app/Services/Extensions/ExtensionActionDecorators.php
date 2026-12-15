@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace IbisPanel\Services\Extensions;
 
 use Closure;
 use Illuminate\Contracts\Foundation\Application;
@@ -31,15 +31,15 @@ use UnexpectedValueException;
  */
 final class ExtensionActionDecorators
 {
-    public const string CONTRACT_NAMESPACE = 'Pterodactyl\\Contracts\\';
+    public const string CONTRACT_NAMESPACE = 'IbisPanel\\Contracts\\';
 
     /**
      * Contracts that manage extension and theme packages. A wrapper could veto its own
      * extension's disabling or removal, or change other packages as they are installed.
      */
     public const array PROTECTED_NAMESPACES = [
-        'Pterodactyl\\Contracts\\Extensions\\',
-        'Pterodactyl\\Contracts\\Themes\\',
+        'IbisPanel\\Contracts\\Extensions\\',
+        'IbisPanel\\Contracts\\Themes\\',
     ];
 
     /** @var array<string, list<array{identifier: string, decorator: Closure, registration: ExtensionRegistration}>> */

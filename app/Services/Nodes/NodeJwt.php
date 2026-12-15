@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Nodes;
+namespace IbisPanel\Services\Nodes;
 
 use Carbon\CarbonImmutable;
 use DateTimeImmutable;
@@ -12,10 +12,10 @@ use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Hmac\Sha256;
 use Lcobucci\JWT\Signer\Key\InMemory;
 use Lcobucci\JWT\UnencryptedToken;
-use Pterodactyl\Enum\JwtScope;
-use Pterodactyl\Extensions\Lcobucci\JWT\Encoding\TimestampDates;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\User;
+use IbisPanel\Enum\JwtScope;
+use IbisPanel\Extensions\Lcobucci\JWT\Encoding\TimestampDates;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\User;
 
 final readonly class NodeJwt
 {

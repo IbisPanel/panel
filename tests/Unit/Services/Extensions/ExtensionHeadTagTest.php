@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionHeadTagTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionHeadTagTest;
 
 use InvalidArgumentException;
-use Pterodactyl\Services\Extensions\ExtensionHeadTag;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Services\Extensions\ExtensionHeadTag;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 

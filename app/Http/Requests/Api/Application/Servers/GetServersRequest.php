@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Servers;
+namespace IbisPanel\Http\Requests\Api\Application\Servers;
 
 class GetServersRequest extends GetServerRequest
 {

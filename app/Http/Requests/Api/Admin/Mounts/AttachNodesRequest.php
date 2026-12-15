@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Mounts;
+namespace IbisPanel\Http\Requests\Api\Admin\Mounts;
 
 use Closure;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Actions\Mounts\AttachNodesToMount;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Validation\Concerns\ValidatesArrayExistence;
+use IbisPanel\Actions\Mounts\AttachNodesToMount;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
+use IbisPanel\Models\Node;
+use IbisPanel\Validation\Concerns\ValidatesArrayExistence;
 
 class AttachNodesRequest extends AdminApiRequest
 {

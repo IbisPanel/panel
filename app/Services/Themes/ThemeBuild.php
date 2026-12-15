@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Themes;
+namespace IbisPanel\Services\Themes;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionManifest;
 
 /**
  * The `dist/theme.json` defineThemeConfig writes beside a theme's build.

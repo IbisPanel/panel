@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Themes;
+namespace IbisPanel\Services\Themes;
 
 use Illuminate\Support\Collection;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Models\Setting;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Models\Setting;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionManifestValidator;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
 
 /**
  * Installed themes, the active one, and the chain of parents each is built on.

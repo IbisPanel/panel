@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware;
+namespace IbisPanel\Http\Middleware;
 
 use Closure;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Appearance\AppearanceSettings;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Appearance\AppearanceSettings;
 use Symfony\Component\HttpFoundation\Response;
 
 class LanguageMiddleware

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Schedule\CreateServerScheduleTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Schedule\CreateServerScheduleTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('permissionsDataProvider', fn (): array => [[[]], [[Permissions::ScheduleCreate->value]]]);

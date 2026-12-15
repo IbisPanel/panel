@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Tags;
+namespace IbisPanel\Http\Requests\Api\Admin\Tags;
 
-use Pterodactyl\Enum\Permissions;
+use IbisPanel\Enum\Permissions;
 
 class GetTagRequest extends GetTagsRequest
 {

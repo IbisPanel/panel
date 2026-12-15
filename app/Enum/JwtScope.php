@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Enum;
+namespace IbisPanel\Enum;
 
 enum JwtScope: string
 {

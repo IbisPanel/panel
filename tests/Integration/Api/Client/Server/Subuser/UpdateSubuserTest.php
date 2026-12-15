@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Subuser\UpdateSubuserTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Subuser\UpdateSubuserTest;
 
 use Illuminate\Support\Facades\Bus;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Jobs\RevokeSftpAccessJob;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 test('correct permissions are required for updating', function () {

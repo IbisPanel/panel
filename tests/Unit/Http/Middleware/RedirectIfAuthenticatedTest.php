@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\Middleware\RedirectIfAuthenticatedTest;
+namespace IbisPanel\Tests\Pest\Unit\Http\Middleware\RedirectIfAuthenticatedTest;
 
 use Illuminate\Http\RedirectResponse;
-use Pterodactyl\Http\Middleware\RedirectIfAuthenticated;
-use Pterodactyl\Models\User;
+use IbisPanel\Http\Middleware\RedirectIfAuthenticated;
+use IbisPanel\Models\User;
 
-uses(\Pterodactyl\Tests\Unit\Http\Middleware\MiddlewareTestCase::class);
+uses(\IbisPanel\Tests\Unit\Http\Middleware\MiddlewareTestCase::class);
 test('authenticated user is redirected', function () {
     $this->be(User::factory()->make());
     $response = getMiddleware()->handle($this->request, $this->getClosureAssertions());

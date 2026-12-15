@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client\Servers;
+namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
@@ -14,10 +14,10 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Http\Controllers\Api\Client\ClientApiController;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Servers\MinecraftContentProfile;
-use Pterodactyl\Services\Servers\ServerCapabilities;
+use IbisPanel\Http\Controllers\Api\Client\ClientApiController;
+use IbisPanel\Models\Server;
+use IbisPanel\Services\Servers\MinecraftContentProfile;
+use IbisPanel\Services\Servers\ServerCapabilities;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Minecraft Content', 'Discover and manage compatible Modrinth server jars.')]

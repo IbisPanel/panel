@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Mounts;
+namespace IbisPanel\Actions\Mounts;
 
-use Pterodactyl\Contracts\Mounts\DetachesNodesFromMounts;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
+use IbisPanel\Contracts\Mounts\DetachesNodesFromMounts;
+use IbisPanel\Models\Mount;
+use IbisPanel\Models\Node;
 
 final readonly class DetachNodeFromMount implements DetachesNodesFromMounts
 {

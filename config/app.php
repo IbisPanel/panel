@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Facade;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\LogBatch;
-use Pterodactyl\Facades\LogTarget;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Facades\LogBatch;
+use IbisPanel\Facades\LogTarget;
 
 return [
     /*

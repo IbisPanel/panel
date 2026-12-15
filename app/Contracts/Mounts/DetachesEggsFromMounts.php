@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Mounts;
+namespace IbisPanel\Contracts\Mounts;
 
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Mount;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Mount;
 
 interface DetachesEggsFromMounts
 {

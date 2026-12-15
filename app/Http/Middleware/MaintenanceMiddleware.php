@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware;
+namespace IbisPanel\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
 use InvalidArgumentException;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
 use Symfony\Component\HttpFoundation\Response;
 
 class MaintenanceMiddleware

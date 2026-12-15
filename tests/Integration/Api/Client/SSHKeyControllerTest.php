@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\SSHKeyControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\SSHKeyControllerTest;
 
 use ArrayObject;
 use phpseclib3\Crypt\EC;
-use Pterodactyl\Contracts\Api\DeletesApiKeys;
-use Pterodactyl\Contracts\Users\CreatesSshKeys;
-use Pterodactyl\Contracts\Users\DeletesSshKeys;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\User;
-use Pterodactyl\Models\UserSSHKey;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Contracts\Api\DeletesApiKeys;
+use IbisPanel\Contracts\Users\CreatesSshKeys;
+use IbisPanel\Contracts\Users\DeletesSshKeys;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Models\User;
+use IbisPanel\Models\UserSSHKey;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 test('ssh keys are returned', function (): void {

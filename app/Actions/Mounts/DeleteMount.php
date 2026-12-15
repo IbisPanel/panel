@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Mounts;
+namespace IbisPanel\Actions\Mounts;
 
-use Pterodactyl\Contracts\Mounts\DeletesMounts;
-use Pterodactyl\Models\Mount;
+use IbisPanel\Contracts\Mounts\DeletesMounts;
+use IbisPanel\Models\Mount;
 
 final readonly class DeleteMount implements DeletesMounts
 {

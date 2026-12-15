@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models\Traits;
+namespace IbisPanel\Models\Traits;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Pterodactyl\Facades\Hashids;
+use IbisPanel\Facades\Hashids;
 
 trait HasHashid
 {

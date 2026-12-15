@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Extensions\ServerOperationEventTest;
+namespace IbisPanel\Tests\Pest\Integration\Services\Extensions\ServerOperationEventTest;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Events\Server\OperationCompleted;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class);
 

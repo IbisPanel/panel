@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace IbisPanel\Services\Extensions;
 
 use Closure;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use Throwable;
 
 class ExtensionAssetPublisher

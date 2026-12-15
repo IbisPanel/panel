@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Schedules;
+namespace IbisPanel\Contracts\Schedules;
 
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Task;
 use Throwable;
 
 interface DeletesScheduleTasks

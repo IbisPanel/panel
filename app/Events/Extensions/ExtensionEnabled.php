@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\Extensions;
+namespace IbisPanel\Events\Extensions;
 
-use Pterodactyl\Events\Event;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
+use IbisPanel\Events\Event;
+use IbisPanel\Services\Extensions\ExtensionManifest;
 
 class ExtensionEnabled extends Event
 {

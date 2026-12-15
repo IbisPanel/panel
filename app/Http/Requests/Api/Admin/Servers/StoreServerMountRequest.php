@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Servers;
+namespace IbisPanel\Http\Requests\Api\Admin\Servers;
 
-use Pterodactyl\Enum\Permissions;
+use IbisPanel\Enum\Permissions;
 
 class StoreServerMountRequest extends ServerWriteRequest
 {

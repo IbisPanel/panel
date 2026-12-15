@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Http\Base;
+namespace IbisPanel\Exceptions\Http\Base;
 
-use Pterodactyl\Exceptions\DisplayException;
+use IbisPanel\Exceptions\DisplayException;
 
 class InvalidPasswordProvidedException extends DisplayException {}

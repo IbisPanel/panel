@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\ApiKeyControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\ApiKeyControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Events\ActivityLogged;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Events\ActivityLogged;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 /**

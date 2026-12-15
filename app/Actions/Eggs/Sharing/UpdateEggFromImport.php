@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs\Sharing;
+namespace IbisPanel\Actions\Eggs\Sharing;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Eggs\UpdatesEggsFromImports;
-use Pterodactyl\Data\EggImportData;
-use Pterodactyl\Data\EggImportVariable;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Tag;
+use IbisPanel\Contracts\Eggs\UpdatesEggsFromImports;
+use IbisPanel\Data\EggImportData;
+use IbisPanel\Data\EggImportVariable;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\EggVariable;
+use IbisPanel\Models\Tag;
 
 final readonly class UpdateEggFromImport implements UpdatesEggsFromImports
 {

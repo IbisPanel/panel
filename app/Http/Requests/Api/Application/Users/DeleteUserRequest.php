@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Users;
+namespace IbisPanel\Http\Requests\Api\Application\Users;
 
-use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use IbisPanel\Http\Requests\Api\Application\ApplicationApiRequest;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Acl\Api\AdminAcl;
 
 class DeleteUserRequest extends ApplicationApiRequest
 {

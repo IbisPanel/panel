@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Eggs;
+namespace IbisPanel\Contracts\Eggs;
 
-use Pterodactyl\Models\EggVariable;
+use IbisPanel\Models\EggVariable;
 
 interface DeletesEggVariables
 {

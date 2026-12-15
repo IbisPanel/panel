@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Providers;
+namespace IbisPanel\Providers;
 
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
 use Illuminate\Contracts\Encryption\DecryptException;
@@ -11,7 +11,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\ServiceProvider;
 use Psr\Log\LoggerInterface as Log;
-use Pterodactyl\Models\Setting;
+use IbisPanel\Models\Setting;
 
 class SettingsServiceProvider extends ServiceProvider
 {
@@ -91,7 +91,12 @@ class SettingsServiceProvider extends ServiceProvider
         }
 
         foreach ($this->keys as $key) {
-            $default = $config->get(str_replace(':', '.', $key));
+            // The settings table and Admin API keep their existing persisted keys.
+            $configKey = str_replace(':', '.', $key);
+            if (str_starts_with($configKey, 'pterodactyl.')) {
+                $configKey = 'ibispanel.'.substr($configKey, strlen('pterodactyl.'));
+            }
+            $default = $config->get($configKey);
             $value = Arr::get($values, 'settings::'.$key, $default);
             if (in_array($key, self::$encrypted, true) && is_string($value)) {
                 try {
@@ -118,7 +123,7 @@ class SettingsServiceProvider extends ServiceProvider
                     $value = null;
             }
 
-            $config->set(str_replace(':', '.', $key), $this->cast($value, $default));
+            $config->set($configKey, $this->cast($value, $default));
         }
     }
 

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Subusers\CreateSubuserTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Subusers\CreateSubuserTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Subusers\CreatesSubusers;
-use Pterodactyl\Exceptions\Service\Subuser\ServerSubuserExistsException;
-use Pterodactyl\Exceptions\Service\Subuser\UserIsServerOwnerException;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Subusers\CreatesSubusers;
+use IbisPanel\Exceptions\Service\Subuser\ServerSubuserExistsException;
+use IbisPanel\Exceptions\Service\Subuser\UserIsServerOwnerException;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Extensions\ExtensionPermissionRegistry;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

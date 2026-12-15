@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Databases;
+namespace IbisPanel\Contracts\Databases;
 
 use Exception;
-use Pterodactyl\Models\Database;
+use IbisPanel\Models\Database;
 
 interface DeletesDatabases
 {

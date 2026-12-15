@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Servers;
+namespace IbisPanel\Http\Requests\Api\Application\Servers;
 
-use Pterodactyl\Actions\Servers\UpdateServerStartup;
-use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use IbisPanel\Actions\Servers\UpdateServerStartup;
+use IbisPanel\Http\Requests\Api\Application\ApplicationApiRequest;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Acl\Api\AdminAcl;
 
 class UpdateServerStartupRequest extends ApplicationApiRequest
 {

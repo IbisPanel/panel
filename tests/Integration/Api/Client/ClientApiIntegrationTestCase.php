@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Integration\Api\Client;
+namespace IbisPanel\Tests\Integration\Api\Client;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use InvalidArgumentException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Integration\TestResponse;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Task;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Integration\TestResponse;
 
 abstract class ClientApiIntegrationTestCase extends IntegrationTestCase
 {

@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Servers;
+namespace IbisPanel\Http\Requests\Api\Application\Servers;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Actions\Servers\CreateServer;
-use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
-use Pterodactyl\Http\Requests\Concerns\FiltersDeployTags;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Models\Objects\DeploymentObject;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use IbisPanel\Actions\Servers\CreateServer;
+use IbisPanel\Http\Requests\Api\Application\ApplicationApiRequest;
+use IbisPanel\Http\Requests\Concerns\FiltersDeployTags;
+use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
+use IbisPanel\Models\Objects\DeploymentObject;
+use IbisPanel\Models\Server;
+use IbisPanel\Services\Acl\Api\AdminAcl;
 
 class StoreServerRequest extends ApplicationApiRequest
 {

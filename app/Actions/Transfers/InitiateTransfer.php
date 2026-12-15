@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Transfers;
+namespace IbisPanel\Actions\Transfers;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
@@ -10,17 +10,17 @@ use Illuminate\Support\Facades\Validator as ValidatorFactory;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Contracts\Transfers\FailsTransfers;
-use Pterodactyl\Contracts\Transfers\InitiatesTransfers;
-use Pterodactyl\Enum\JwtScope;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerTransfer;
-use Pterodactyl\Services\Nodes\NodeJwt;
-use Pterodactyl\Validation\Concerns\ValidatesArrayExistence;
+use IbisPanel\Contracts\Transfers\FailsTransfers;
+use IbisPanel\Contracts\Transfers\InitiatesTransfers;
+use IbisPanel\Enum\JwtScope;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\ServerTransfer;
+use IbisPanel\Services\Nodes\NodeJwt;
+use IbisPanel\Validation\Concerns\ValidatesArrayExistence;
 use Throwable;
 
 final readonly class InitiateTransfer implements InitiatesTransfers

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Observers;
+namespace IbisPanel\Observers;
 
-use Pterodactyl\Events\User\Created;
-use Pterodactyl\Events\User\Creating;
-use Pterodactyl\Events\User\Deleted;
-use Pterodactyl\Events\User\Deleting;
-use Pterodactyl\Models\User;
+use IbisPanel\Events\User\Created;
+use IbisPanel\Events\User\Creating;
+use IbisPanel\Events\User\Deleted;
+use IbisPanel\Events\User\Deleting;
+use IbisPanel\Models\User;
 
 class UserObserver
 {

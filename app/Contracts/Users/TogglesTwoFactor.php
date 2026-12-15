@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Users;
+namespace IbisPanel\Contracts\Users;
 
 use PragmaRX\Google2FA\Exceptions\IncompatibleWithGoogleAuthenticatorException;
 use PragmaRX\Google2FA\Exceptions\InvalidCharactersException;
 use PragmaRX\Google2FA\Exceptions\SecretKeyTooShortException;
-use Pterodactyl\Exceptions\Service\User\TwoFactorAuthenticationTokenInvalid;
-use Pterodactyl\Models\User;
+use IbisPanel\Exceptions\Service\User\TwoFactorAuthenticationTokenInvalid;
+use IbisPanel\Models\User;
 use Throwable;
 
 interface TogglesTwoFactor

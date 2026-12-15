@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Resource;
+namespace IbisPanel\Exceptions\Resource;
 
-use Pterodactyl\Exceptions\PterodactylException;
+use IbisPanel\Exceptions\IbisPanelException;
 
-class InvalidResourceLevelException extends PterodactylException {}
+class InvalidResourceLevelException extends IbisPanelException {}

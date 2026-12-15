@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Subusers;
+namespace IbisPanel\Contracts\Subusers;
 
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Subuser;
 use Throwable;
 
 interface DeletesSubusers

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Databases;
+namespace IbisPanel\Services\Databases;
 
 use Illuminate\Support\Facades\DB;
 

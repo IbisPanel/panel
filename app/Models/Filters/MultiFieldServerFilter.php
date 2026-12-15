@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models\Filters;
+namespace IbisPanel\Models\Filters;
 
 use BadMethodCallException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Server;
 use Spatie\QueryBuilder\Filters\Filter;
 
 /**

@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Extensions;
+namespace IbisPanel\Console\Commands\Extensions;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionCompatibility;
-use Pterodactyl\Services\Extensions\ExtensionComposerInspector;
-use Pterodactyl\Services\Extensions\ExtensionIconCatalog;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Themes\ThemeRepository;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
+use IbisPanel\Services\Extensions\ExtensionCompatibility;
+use IbisPanel\Services\Extensions\ExtensionComposerInspector;
+use IbisPanel\Services\Extensions\ExtensionIconCatalog;
+use IbisPanel\Services\Extensions\ExtensionManifestValidator;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Themes\ThemeRepository;
 
 #[Description('Check an extension or theme manifest, compatibility, and built frontend before installation.')]
 #[Signature('p:extension:doctor {path : Path to an unpacked extension package.}')]

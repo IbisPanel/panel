@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Console\GenerateKeyWithoutAppKeyTest;
+namespace IbisPanel\Tests\Pest\Unit\Console\GenerateKeyWithoutAppKeyTest;
 
 use Illuminate\Support\Facades\Process;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 

@@ -1,7 +1,7 @@
 import './styles.css';
-import { definePterodactylExtension } from '@pterodactyl/sdk';
+import { defineIbisPanelExtension } from '@ibispanel/sdk';
 
-export default definePterodactylExtension({
+export default defineIbisPanelExtension({
     setup({ screens }) {
         screens.register('main', () => import('./screens/ServerScreen'));
         // Declare paths, navigation, and permissions in extension.json ui.screens.

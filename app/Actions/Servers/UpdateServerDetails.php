@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
 use Illuminate\Foundation\Bus\PendingDispatch;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Servers\UpdatesServerDetails;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use IbisPanel\Contracts\Servers\UpdatesServerDetails;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Jobs\RevokeSftpAccessJob;
+use IbisPanel\Models\Server;
+use IbisPanel\Services\Extensions\ExtensionFields;
+use IbisPanel\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class UpdateServerDetails implements UpdatesServerDetails
 {

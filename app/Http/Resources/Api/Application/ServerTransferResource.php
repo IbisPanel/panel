@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Application;
+namespace IbisPanel\Http\Resources\Api\Application;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Models\ServerTransfer;
+use IbisPanel\Models\ServerTransfer;
 
 /**
  * @extends ApplicationResource<ServerTransfer>

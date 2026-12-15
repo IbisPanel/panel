@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\WingsJsonResponseTest;
+namespace IbisPanel\Tests\Pest\Unit\WingsJsonResponseTest;
 
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Tests\TestCase;
 use Throwable;
 
 uses(TestCase::class);

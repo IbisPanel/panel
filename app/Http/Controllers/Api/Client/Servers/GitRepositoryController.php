@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client\Servers;
+namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Client\ClientApiController;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Files\ImportGitRepositoryRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Files\InspectGitRepositoryRequest;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Files\GitHubRepositoryImporter;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Controllers\Api\Client\ClientApiController;
+use IbisPanel\Http\Requests\Api\Client\Servers\Files\ImportGitRepositoryRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Files\InspectGitRepositoryRequest;
+use IbisPanel\Models\Server;
+use IbisPanel\Services\Files\GitHubRepositoryImporter;
 
 #[Group('Client API')]
 #[Subgroup('Server Files')]

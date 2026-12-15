@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Admin;
+namespace IbisPanel\Http\Resources\Api\Admin;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
-use Pterodactyl\Services\Themes\ThemeSetting;
+use IbisPanel\Services\Extensions\ExtensionSettingFiles;
+use IbisPanel\Services\Themes\ThemeSetting;
 
 /**
  * One entry of a theme's settings form.

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Locations;
+namespace IbisPanel\Http\Requests\Api\Admin\Locations;
 
 use Illuminate\Database\Eloquent\Model;
-use Pterodactyl\Actions\Locations\CreateLocation;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Models\Location;
+use IbisPanel\Actions\Locations\CreateLocation;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
+use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
+use IbisPanel\Models\Location;
 
 class StoreLocationRequest extends AdminApiRequest
 {

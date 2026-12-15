@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client\Servers;
+namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
@@ -10,26 +10,26 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Backups\DeletesBackups;
-use Pterodactyl\Contracts\Backups\GeneratesBackupDownloadLinks;
-use Pterodactyl\Contracts\Backups\InitiatesBackups;
-use Pterodactyl\Contracts\Backups\RestoresBackups;
-use Pterodactyl\Contracts\Backups\TogglesBackupLocks;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Client\ClientApiController;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Backups\DeleteBackupRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Backups\DownloadBackupRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Backups\ListBackupsRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Backups\RestoreBackupRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Backups\StoreBackupRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Backups\ToggleBackupLockRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Backups\ViewBackupRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Client\BackupResource;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Backups\DeletesBackups;
+use IbisPanel\Contracts\Backups\GeneratesBackupDownloadLinks;
+use IbisPanel\Contracts\Backups\InitiatesBackups;
+use IbisPanel\Contracts\Backups\RestoresBackups;
+use IbisPanel\Contracts\Backups\TogglesBackupLocks;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Controllers\Api\Client\ClientApiController;
+use IbisPanel\Http\Requests\Api\Client\Servers\Backups\DeleteBackupRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Backups\DownloadBackupRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Backups\ListBackupsRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Backups\RestoreBackupRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Backups\StoreBackupRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Backups\ToggleBackupLockRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Backups\ViewBackupRequest;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Client\BackupResource;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\Server;
 use Throwable;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]

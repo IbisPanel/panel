@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Users;
+namespace IbisPanel\Http\Requests\Api\Application\Users;
 
 use Illuminate\Database\Eloquent\Model;
-use Pterodactyl\Actions\Users\CreateUser;
-use Pterodactyl\Http\Requests\Api\Application\ApplicationApiRequest;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
+use IbisPanel\Actions\Users\CreateUser;
+use IbisPanel\Http\Requests\Api\Application\ApplicationApiRequest;
+use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Acl\Api\AdminAcl;
 
 class StoreUserRequest extends ApplicationApiRequest
 {

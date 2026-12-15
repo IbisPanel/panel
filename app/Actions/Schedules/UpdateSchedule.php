@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Schedules;
+namespace IbisPanel\Actions\Schedules;
 
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Schedules\UpdatesSchedules;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Schedule;
+use IbisPanel\Contracts\Schedules\UpdatesSchedules;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Schedule;
 use Throwable;
 
 final class UpdateSchedule implements UpdatesSchedules

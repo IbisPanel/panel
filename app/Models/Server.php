@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace IbisPanel\Models;
 
 use Database\Factories\ServerFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
@@ -19,9 +19,9 @@ use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Notifications\Notifiable;
-use Pterodactyl\Contracts\Models\Identifiable;
-use Pterodactyl\Exceptions\Http\Server\ServerStateConflictException;
-use Pterodactyl\Models\Traits\HasRealtimeIdentifier;
+use IbisPanel\Contracts\Models\Identifiable;
+use IbisPanel\Exceptions\Http\Server\ServerStateConflictException;
+use IbisPanel\Models\Traits\HasRealtimeIdentifier;
 use UnexpectedValueException;
 
 /**

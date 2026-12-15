@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Support;
+namespace IbisPanel\Support;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\User;
+use IbisPanel\Models\User;
 use Spatie\QueryBuilder\AllowedFilter;
 
 class ActivityLogFilters

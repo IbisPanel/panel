@@ -3,15 +3,15 @@
 declare(strict_types=1);
 
 return [
-    Pterodactyl\Providers\ActivityLogServiceProvider::class,
-    Pterodactyl\Providers\ActionServiceProvider::class,
-    Pterodactyl\Providers\AppServiceProvider::class,
-    Pterodactyl\Providers\AuthServiceProvider::class,
-    Pterodactyl\Providers\BackupsServiceProvider::class,
-    Pterodactyl\Providers\BladeServiceProvider::class,
-    Pterodactyl\Providers\EventServiceProvider::class,
-    Pterodactyl\Providers\HashidsServiceProvider::class,
-    Pterodactyl\Providers\ViewComposerServiceProvider::class,
+    IbisPanel\Providers\ActivityLogServiceProvider::class,
+    IbisPanel\Providers\ActionServiceProvider::class,
+    IbisPanel\Providers\AppServiceProvider::class,
+    IbisPanel\Providers\AuthServiceProvider::class,
+    IbisPanel\Providers\BackupsServiceProvider::class,
+    IbisPanel\Providers\BladeServiceProvider::class,
+    IbisPanel\Providers\EventServiceProvider::class,
+    IbisPanel\Providers\HashidsServiceProvider::class,
+    IbisPanel\Providers\ViewComposerServiceProvider::class,
     // Last so extensions register against a fully-bound core container.
-    Pterodactyl\Providers\ExtensionServiceProvider::class,
+    IbisPanel\Providers\ExtensionServiceProvider::class,
 ];

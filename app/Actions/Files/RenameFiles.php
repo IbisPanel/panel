@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Files;
+namespace IbisPanel\Actions\Files;
 
-use Pterodactyl\Contracts\Files\RenamesFiles;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Files\RenamesFiles;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Server;
 
 final readonly class RenameFiles implements RenamesFiles
 {

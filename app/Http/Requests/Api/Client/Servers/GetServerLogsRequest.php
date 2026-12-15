@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers;
+namespace IbisPanel\Http\Requests\Api\Client\Servers;
 
-use Pterodactyl\Contracts\Http\ClientPermissionsRequest;
-use Pterodactyl\Contracts\Servers\ReadsServerLogs;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
+use IbisPanel\Contracts\Http\ClientPermissionsRequest;
+use IbisPanel\Contracts\Servers\ReadsServerLogs;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 
 class GetServerLogsRequest extends ClientApiRequest implements ClientPermissionsRequest
 {

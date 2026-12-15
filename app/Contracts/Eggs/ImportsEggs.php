@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Eggs;
+namespace IbisPanel\Contracts\Eggs;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Data\EggImportData;
-use Pterodactyl\Exceptions\Service\InvalidFileUploadException;
-use Pterodactyl\Models\Egg;
+use IbisPanel\Data\EggImportData;
+use IbisPanel\Exceptions\Service\InvalidFileUploadException;
+use IbisPanel\Models\Egg;
 use Throwable;
 
 interface ImportsEggs

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Eggs;
+namespace IbisPanel\Contracts\Eggs;
 
 use JsonException;
-use Pterodactyl\Models\Egg;
+use IbisPanel\Models\Egg;
 
 interface ExportsEggs
 {

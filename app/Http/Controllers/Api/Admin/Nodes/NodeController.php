@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Nodes;
+namespace IbisPanel\Http\Controllers\Api\Admin\Nodes;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -12,21 +12,21 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Nodes\CreatesNodes;
-use Pterodactyl\Contracts\Nodes\DeletesNodes;
-use Pterodactyl\Contracts\Nodes\UpdatesNodes;
-use Pterodactyl\Extensions\Scribe\Attributes\ExtensionFieldsParam;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\DeleteNodeRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\GetNodeRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\GetNodesRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\StoreNodeRequest;
-use Pterodactyl\Http\Requests\Api\Admin\Nodes\UpdateNodeRequest;
-use Pterodactyl\Http\Resources\Api\Admin\NodeResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Models\Node;
+use IbisPanel\Contracts\Nodes\CreatesNodes;
+use IbisPanel\Contracts\Nodes\DeletesNodes;
+use IbisPanel\Contracts\Nodes\UpdatesNodes;
+use IbisPanel\Extensions\Scribe\Attributes\ExtensionFieldsParam;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Nodes\DeleteNodeRequest;
+use IbisPanel\Http\Requests\Api\Admin\Nodes\GetNodeRequest;
+use IbisPanel\Http\Requests\Api\Admin\Nodes\GetNodesRequest;
+use IbisPanel\Http\Requests\Api\Admin\Nodes\StoreNodeRequest;
+use IbisPanel\Http\Requests\Api\Admin\Nodes\UpdateNodeRequest;
+use IbisPanel\Http\Resources\Api\Admin\NodeResource;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Models\Node;
 use Spatie\QueryBuilder\QueryBuilder;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]

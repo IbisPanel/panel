@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api;
+namespace IbisPanel\Http\Resources\Api;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Http\Resources\Api\Includes\IncludeScope;
+use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
+use IbisPanel\Http\Resources\Api\Includes\IncludeScope;
 
 final class NullResource implements IncludedResource
 {

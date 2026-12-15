@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Eggs\Scripts\UpdateInstallScriptTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Eggs\Scripts\UpdateInstallScriptTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Eggs\UpdatesEggInstallScripts;
-use Pterodactyl\Exceptions\Service\Egg\InvalidCopyFromException;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Eggs\UpdatesEggInstallScripts;
+use IbisPanel\Exceptions\Service\Egg\InvalidCopyFromException;
+use IbisPanel\Models\Egg;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

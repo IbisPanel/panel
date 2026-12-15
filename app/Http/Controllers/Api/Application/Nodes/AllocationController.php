@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application\Nodes;
+namespace IbisPanel\Http\Controllers\Api\Application\Nodes;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -11,23 +11,23 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Allocations\CreatesAllocations;
-use Pterodactyl\Contracts\Allocations\DeletesAllocations;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Service\Allocation\CidrOutOfRangeException;
-use Pterodactyl\Exceptions\Service\Allocation\InvalidPortMappingException;
-use Pterodactyl\Exceptions\Service\Allocation\PortOutOfRangeException;
-use Pterodactyl\Exceptions\Service\Allocation\ServerUsingAllocationException;
-use Pterodactyl\Exceptions\Service\Allocation\TooManyPortsInRangeException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
-use Pterodactyl\Http\Requests\Api\Application\Allocations\DeleteAllocationRequest;
-use Pterodactyl\Http\Requests\Api\Application\Allocations\GetAllocationsRequest;
-use Pterodactyl\Http\Requests\Api\Application\Allocations\StoreAllocationRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Application\AllocationResource;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
+use IbisPanel\Contracts\Allocations\CreatesAllocations;
+use IbisPanel\Contracts\Allocations\DeletesAllocations;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Exceptions\Service\Allocation\CidrOutOfRangeException;
+use IbisPanel\Exceptions\Service\Allocation\InvalidPortMappingException;
+use IbisPanel\Exceptions\Service\Allocation\PortOutOfRangeException;
+use IbisPanel\Exceptions\Service\Allocation\ServerUsingAllocationException;
+use IbisPanel\Exceptions\Service\Allocation\TooManyPortsInRangeException;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Controllers\Api\Application\ApplicationApiController;
+use IbisPanel\Http\Requests\Api\Application\Allocations\DeleteAllocationRequest;
+use IbisPanel\Http\Requests\Api\Application\Allocations\GetAllocationsRequest;
+use IbisPanel\Http\Requests\Api\Application\Allocations\StoreAllocationRequest;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Application\AllocationResource;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Node;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 

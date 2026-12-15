@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Facades;
+namespace IbisPanel\Facades;
 
 use Illuminate\Support\Facades\Facade;
-use Pterodactyl\Services\Activity\ActivityLogTargetableService;
+use IbisPanel\Services\Activity\ActivityLogTargetableService;
 
 /**
  * @mixin ActivityLogTargetableService

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Service;
+namespace IbisPanel\Exceptions\Service;
 
-use Pterodactyl\Exceptions\DisplayException;
+use IbisPanel\Exceptions\DisplayException;
 
 class HasActiveServersException extends DisplayException {}

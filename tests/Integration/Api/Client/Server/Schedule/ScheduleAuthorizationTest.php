@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Schedule\ScheduleAuthorizationTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Schedule\ScheduleAuthorizationTest;
 
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('methodDataProvider', function () {

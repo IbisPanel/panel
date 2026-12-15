@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Integration\Api\Admin;
+namespace IbisPanel\Tests\Integration\Api\Admin;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Traits\Http\IntegrationJsonRequestAssertions;
-use Pterodactyl\Tests\Traits\Integration\CreatesTestModels;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Traits\Http\IntegrationJsonRequestAssertions;
+use IbisPanel\Tests\Traits\Integration\CreatesTestModels;
 
 abstract class AdminApiIntegrationTestCase extends IntegrationTestCase
 {

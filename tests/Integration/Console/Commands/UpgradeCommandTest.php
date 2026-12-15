@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Console\Commands\UpgradeCommandTest;
+namespace IbisPanel\Tests\Pest\Integration\Console\Commands\UpgradeCommandTest;
 
 use Illuminate\Process\Exceptions\ProcessFailedException;
 use Illuminate\Process\PendingProcess;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Process;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class);
 

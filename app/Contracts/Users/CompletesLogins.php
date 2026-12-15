@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Users;
+namespace IbisPanel\Contracts\Users;
 
-use Pterodactyl\Data\LoginCheckpoint;
-use Pterodactyl\Data\LoginResult;
-use Pterodactyl\Models\User;
+use IbisPanel\Data\LoginCheckpoint;
+use IbisPanel\Data\LoginResult;
+use IbisPanel\Models\User;
 
 /**
  * The single place that turns "this user has been authenticated" into a panel

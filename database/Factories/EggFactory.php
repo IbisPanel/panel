@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Pterodactyl\Models\Egg;
+use IbisPanel\Models\Egg;
 use Ramsey\Uuid\Uuid;
 
 /**

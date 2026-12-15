@@ -47,12 +47,12 @@ export function useCurrentServerPermissions(): string[] {
     return usePanelPermissions();
 }
 
-/** Identity helper giving extension entrypoints full typing: `export default definePterodactylExtension({...})`. */
-export function definePterodactylExtension(definition: ExtensionDefinition): ExtensionDefinition {
+/** Identity helper giving extension entrypoints full typing: `export default defineIbisPanelExtension({...})`. */
+export function defineIbisPanelExtension(definition: ExtensionDefinition): ExtensionDefinition {
     return definition;
 }
 
-/** Like definePterodactylExtension, with `config` decoded by `parseConfig` and typed screen ids. */
+/** Like defineIbisPanelExtension, with `config` decoded by `parseConfig` and typed screen ids. */
 export function defineConfiguredExtension<TConfig extends ExtensionConfig, TScreenId extends string = string>(
     parseConfig: (config: ExtensionConfig) => TConfig,
     definition: { setup(context: ConfiguredExtensionContext<TConfig, TScreenId>): void }

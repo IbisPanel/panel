@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Tags;
+namespace IbisPanel\Actions\Tags;
 
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Tags\UpdatesTags;
-use Pterodactyl\Enum\EggSpecificTags;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Tag;
+use IbisPanel\Contracts\Tags\UpdatesTags;
+use IbisPanel\Enum\EggSpecificTags;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Models\Tag;
 
 final readonly class UpdateTag implements UpdatesTags
 {

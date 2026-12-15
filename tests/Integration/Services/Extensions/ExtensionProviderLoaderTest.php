@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Extensions\ExtensionProviderLoaderTest;
+namespace IbisPanel\Tests\Pest\Integration\Services\Extensions\ExtensionProviderLoaderTest;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -13,29 +13,29 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
-use Pterodactyl\Actions\Servers\DeleteServer;
-use Pterodactyl\Contracts\Servers\DeletesServers;
-use Pterodactyl\Events\Extensions\ExtensionLoadFailed;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Extensions\ExtensionProvider;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionConsoleRegistry;
-use Pterodactyl\Services\Extensions\ExtensionHeadTags;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Services\Extensions\ExtensionProviderLoader;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingsRegistry;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Actions\Servers\DeleteServer;
+use IbisPanel\Contracts\Servers\DeletesServers;
+use IbisPanel\Events\Extensions\ExtensionLoadFailed;
+use IbisPanel\Events\Server\OperationCompleted;
+use IbisPanel\Extensions\ExtensionProvider;
+use IbisPanel\Models\Extension;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Extensions\ExtensionConsoleRegistry;
+use IbisPanel\Services\Extensions\ExtensionHeadTags;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionManifestValidator;
+use IbisPanel\Services\Extensions\ExtensionPermissionRegistry;
+use IbisPanel\Services\Extensions\ExtensionProviderLoader;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettingsRegistry;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 use RuntimeException;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 
@@ -244,7 +244,7 @@ function writeExtension(string $identifier, array $dependencies = [], bool $rout
     <?php
 
     use Illuminate\Support\Facades\Route;
-    use Pterodactyl\Tests\Pest\Integration\Services\Extensions\ExtensionProviderLoaderTest\RegistrationProbeController;
+    use IbisPanel\Tests\Pest\Integration\Services\Extensions\ExtensionProviderLoaderTest\RegistrationProbeController;
 
     Route::get('/status', RegistrationProbeController::class)->name('status');
     PHP;
@@ -262,7 +262,7 @@ function writeExtension(string $identifier, array $dependencies = [], bool $rout
         Extension::query()->create(['identifier' => $identifier, 'version' => '1.0.0', 'enabled' => true]);
 
         return $this->app->make(ExtensionManifestValidator::class)->fromDirectory($directory);
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 final class RegistrationProbeProvider extends ExtensionProvider

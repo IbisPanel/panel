@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Integration\Api\Fixtures;
+namespace IbisPanel\Tests\Integration\Api\Fixtures;
 
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
@@ -20,35 +20,35 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Assert;
-use Pterodactyl\Contracts\Eggs\ExportsEggs;
-use Pterodactyl\Contracts\Extensions\HashidsInterface;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Facades\Hashids;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerTransfer;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Models\User;
-use Pterodactyl\Models\UserSSHKey;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Services\Eggs\EggCatalogService;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
-use Pterodactyl\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Contracts\Eggs\ExportsEggs;
+use IbisPanel\Contracts\Extensions\HashidsInterface;
+use IbisPanel\Extensions\DynamicDatabaseConnection;
+use IbisPanel\Facades\Hashids;
+use IbisPanel\Models\ActivityLog;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\EggVariable;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Mount;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\ServerTransfer;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Models\Tag;
+use IbisPanel\Models\Task;
+use IbisPanel\Models\User;
+use IbisPanel\Models\UserSSHKey;
+use IbisPanel\Services\Acl\Api\AdminAcl;
+use IbisPanel\Services\Databases\DatabaseHostGateway;
+use IbisPanel\Services\Eggs\EggCatalogService;
+use IbisPanel\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use IbisPanel\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
+use IbisPanel\Tests\TestCase;
 use Ramsey\Uuid\Generator\RandomGeneratorInterface;
 use Ramsey\Uuid\Uuid;
 use Ramsey\Uuid\UuidFactory;
@@ -291,14 +291,14 @@ final class ApiFixtureWorld
             'http.rate_limit.client' => 10000,
             'http.rate_limit.application' => 10000,
             'http.rate_limit.admin' => 10000,
-            'pterodactyl.features.new_server_identifiers' => false,
-            'pterodactyl.service.author' => 'eggs@example.test',
-            'pterodactyl.client_features.databases.enabled' => true,
-            'pterodactyl.client_features.databases.allow_random' => true,
-            'pterodactyl.client_features.allocations.enabled' => true,
-            'pterodactyl.client_features.allocations.range_start' => 25560,
-            'pterodactyl.client_features.allocations.range_end' => 25580,
-            'pterodactyl.client_features.schedules.per_schedule_task_limit' => 10,
+            'ibispanel.features.new_server_identifiers' => false,
+            'ibispanel.service.author' => 'eggs@example.test',
+            'ibispanel.client_features.databases.enabled' => true,
+            'ibispanel.client_features.databases.allow_random' => true,
+            'ibispanel.client_features.allocations.enabled' => true,
+            'ibispanel.client_features.allocations.range_start' => 25560,
+            'ibispanel.client_features.allocations.range_end' => 25580,
+            'ibispanel.client_features.schedules.per_schedule_task_limit' => 10,
             'database.connections.dynamic' => config('database.connections.mysql'),
         ]);
 

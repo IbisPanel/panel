@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Remote\Backups;
+namespace IbisPanel\Http\Controllers\Api\Remote\Backups;
 
 use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Pterodactyl\Contracts\Backups\PresignsBackupUploads;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Http\Requests\Api\Remote\RemoteRequestNode;
-use Pterodactyl\Models\Backup;
+use IbisPanel\Contracts\Backups\PresignsBackupUploads;
+use IbisPanel\Exceptions\Http\HttpForbiddenException;
+use IbisPanel\Http\Controllers\Controller;
+use IbisPanel\Http\Requests\Api\Remote\RemoteRequestNode;
+use IbisPanel\Models\Backup;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Throwable;

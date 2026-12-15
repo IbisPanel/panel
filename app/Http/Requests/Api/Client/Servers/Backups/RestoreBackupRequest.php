@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Backups;
+namespace IbisPanel\Http\Requests\Api\Client\Servers\Backups;
 
-use Pterodactyl\Actions\Backups\RestoreBackup;
-use Pterodactyl\Contracts\Http\ClientPermissionsRequest;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
+use IbisPanel\Actions\Backups\RestoreBackup;
+use IbisPanel\Contracts\Http\ClientPermissionsRequest;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 
 class RestoreBackupRequest extends ClientApiRequest implements ClientPermissionsRequest
 {

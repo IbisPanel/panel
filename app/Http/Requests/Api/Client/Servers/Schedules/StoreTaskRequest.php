@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Schedules;
+namespace IbisPanel\Http\Requests\Api\Client\Servers\Schedules;
 
-use Pterodactyl\Actions\Schedules\CreateScheduleTask;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Task;
+use IbisPanel\Actions\Schedules\CreateScheduleTask;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Task;
 
 class StoreTaskRequest extends ViewScheduleRequest
 {

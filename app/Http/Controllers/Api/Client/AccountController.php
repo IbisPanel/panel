@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client;
+namespace IbisPanel\Http\Controllers\Api\Client;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -14,17 +14,17 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Users\UpdatesUserEmails;
-use Pterodactyl\Contracts\Users\UpdatesUserPasswords;
-use Pterodactyl\Contracts\Users\UpdatesUsers;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Requests\Api\Client\Account\UpdateEmailRequest;
-use Pterodactyl\Http\Requests\Api\Client\Account\UpdatePasswordRequest;
-use Pterodactyl\Http\Requests\Api\Client\Account\UpdateProfileRequest;
-use Pterodactyl\Http\Resources\Api\Client\AccountResource;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Appearance\AppearanceSettings;
+use IbisPanel\Contracts\Users\UpdatesUserEmails;
+use IbisPanel\Contracts\Users\UpdatesUserPasswords;
+use IbisPanel\Contracts\Users\UpdatesUsers;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Requests\Api\Client\Account\UpdateEmailRequest;
+use IbisPanel\Http\Requests\Api\Client\Account\UpdatePasswordRequest;
+use IbisPanel\Http\Requests\Api\Client\Account\UpdateProfileRequest;
+use IbisPanel\Http\Resources\Api\Client\AccountResource;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Appearance\AppearanceSettings;
 use Throwable;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]

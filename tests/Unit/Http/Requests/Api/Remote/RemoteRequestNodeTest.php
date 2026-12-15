@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\Requests\Api\Remote\RemoteRequestNodeTest;
+namespace IbisPanel\Tests\Pest\Unit\Http\Requests\Api\Remote\RemoteRequestNodeTest;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Http\Requests\Api\Remote\RemoteRequestNode;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Http\Requests\Api\Remote\RemoteRequestNode;
+use IbisPanel\Models\Node;
+use IbisPanel\Tests\TestCase;
 use UnexpectedValueException;
 
 uses(TestCase::class);

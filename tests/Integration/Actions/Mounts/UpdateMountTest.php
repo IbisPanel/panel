@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Mounts\UpdateMountTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Mounts\UpdateMountTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Mounts\UpdatesMounts;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Mounts\UpdatesMounts;
+use IbisPanel\Models\Mount;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

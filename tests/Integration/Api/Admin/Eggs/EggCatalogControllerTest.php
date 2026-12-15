@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Eggs\EggCatalogControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Eggs\EggCatalogControllerTest;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Contracts\Eggs\ExportsEggs;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Services\Eggs\EggCatalogService;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Contracts\Eggs\ExportsEggs;
+use IbisPanel\Models\Egg;
+use IbisPanel\Services\Eggs\EggCatalogService;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 

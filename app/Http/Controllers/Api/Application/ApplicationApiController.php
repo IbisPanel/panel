@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application;
+namespace IbisPanel\Http\Controllers\Api\Application;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Http\Controllers\Controller;
+use IbisPanel\Http\Controllers\Controller;
 
 abstract class ApplicationApiController extends Controller
 {

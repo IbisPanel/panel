@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models\Builders;
+namespace IbisPanel\Models\Builders;
 
 use Illuminate\Database\Eloquent\Builder;
-use Pterodactyl\Models\Allocation;
+use IbisPanel\Models\Allocation;
 
 /**
  * @template TModel of Allocation

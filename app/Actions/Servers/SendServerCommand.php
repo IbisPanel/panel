@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Contracts\Servers\SendsServerCommands;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Servers\SendsServerCommands;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Server;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 final readonly class SendServerCommand implements SendsServerCommands

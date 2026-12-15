@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
 use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Pterodactyl\Contracts\Servers\AttachesMountsToServers;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\MountServer;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Servers\AttachesMountsToServers;
+use IbisPanel\Models\Mount;
+use IbisPanel\Models\MountServer;
+use IbisPanel\Models\Server;
 
 final class AttachMountToServer implements AttachesMountsToServers
 {

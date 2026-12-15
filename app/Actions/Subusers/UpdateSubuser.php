@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Subusers;
+namespace IbisPanel\Actions\Subusers;
 
 use Illuminate\Foundation\Bus\PendingDispatch;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Subusers\UpdatesSubusers;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Services\Servers\SubuserPermissionCatalog;
+use IbisPanel\Contracts\Subusers\UpdatesSubusers;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Jobs\RevokeSftpAccessJob;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Services\Servers\SubuserPermissionCatalog;
 
 final readonly class UpdateSubuser implements UpdatesSubusers
 {

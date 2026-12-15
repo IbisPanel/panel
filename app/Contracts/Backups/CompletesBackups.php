@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Backups;
+namespace IbisPanel\Contracts\Backups;
 
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Backup;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Models\Backup;
 use Throwable;
 
 interface CompletesBackups

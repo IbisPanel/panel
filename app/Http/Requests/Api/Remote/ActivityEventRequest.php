@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Remote;
+namespace IbisPanel\Http\Requests\Api\Remote;
 
-use Pterodactyl\Actions\Activity\IngestActivityLogs;
-use Pterodactyl\Http\Requests\Api\ApiRequest;
-use Pterodactyl\Models\Node;
+use IbisPanel\Actions\Activity\IngestActivityLogs;
+use IbisPanel\Http\Requests\Api\ApiRequest;
+use IbisPanel\Models\Node;
 
 class ActivityEventRequest extends ApiRequest
 {

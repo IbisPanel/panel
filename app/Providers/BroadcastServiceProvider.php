@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Providers;
+namespace IbisPanel\Providers;
 
 use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\ServiceProvider;
-use Pterodactyl\Models\User;
+use IbisPanel\Models\User;
 
 class BroadcastServiceProvider extends ServiceProvider
 {

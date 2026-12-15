@@ -2,29 +2,29 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client\Servers;
+namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Allocations\AssignsAllocations;
-use Pterodactyl\Contracts\Allocations\SetsPrimaryAllocations;
-use Pterodactyl\Contracts\Allocations\UnassignsAllocations;
-use Pterodactyl\Contracts\Allocations\UpdatesAllocationNotes;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Client\ClientApiController;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Network\DeleteAllocationRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Network\GetNetworkRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Network\NewAllocationRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Network\SetPrimaryAllocationRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Network\UpdateAllocationRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Client\AllocationResource;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Allocations\AssignsAllocations;
+use IbisPanel\Contracts\Allocations\SetsPrimaryAllocations;
+use IbisPanel\Contracts\Allocations\UnassignsAllocations;
+use IbisPanel\Contracts\Allocations\UpdatesAllocationNotes;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Controllers\Api\Client\ClientApiController;
+use IbisPanel\Http\Requests\Api\Client\Servers\Network\DeleteAllocationRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Network\GetNetworkRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Network\NewAllocationRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Network\SetPrimaryAllocationRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Network\UpdateAllocationRequest;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Client\AllocationResource;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Server;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Server Network', 'View and manage network allocations for an accessible server.')]

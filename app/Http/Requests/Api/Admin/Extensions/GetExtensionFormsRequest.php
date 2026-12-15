@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Extensions;
+namespace IbisPanel\Http\Requests\Api\Admin\Extensions;
 
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
+use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
 
 class GetExtensionFormsRequest extends AdminApiRequest
 {

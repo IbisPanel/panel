@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Schedules;
+namespace IbisPanel\Http\Requests\Api\Client\Servers\Schedules;
 
-use Pterodactyl\Actions\Schedules\CreateSchedule;
-use Pterodactyl\Enum\Permissions;
+use IbisPanel\Actions\Schedules\CreateSchedule;
+use IbisPanel\Enum\Permissions;
 
 class StoreScheduleRequest extends ViewScheduleRequest
 {

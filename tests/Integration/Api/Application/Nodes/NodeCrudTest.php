@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\Nodes\NodeCrudTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Application\Nodes\NodeCrudTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
+use IbisPanel\Services\Acl\Api\AdminAcl;
+use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('node configuration points wings at the configured panel url', function () {

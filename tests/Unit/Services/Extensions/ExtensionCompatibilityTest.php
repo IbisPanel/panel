@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionCompatibilityTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionCompatibilityTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionCompatibility;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Services\Extensions\ExtensionCompatibility;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 

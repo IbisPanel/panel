@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Providers;
+namespace IbisPanel\Providers;
 
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Sanctum\Sanctum;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Policies\ServerPolicy;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Policies\ServerPolicy;
 
 class AuthServiceProvider extends ServiceProvider
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Service\Helper;
+namespace IbisPanel\Exceptions\Service\Helper;
 
 use Exception;
 

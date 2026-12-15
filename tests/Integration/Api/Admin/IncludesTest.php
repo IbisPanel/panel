@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\IncludesTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\IncludesTest;
 
 use Closure;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Models\User;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
-uses(\Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase::class);
+uses(\IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase::class);
 test('server includes', function () {
     $server = createServerWithRelations();
     $includes = 'allocation,allocations,user,subusers,egg,variables,location,node,databases';
@@ -100,7 +100,7 @@ function createServerWithRelations(): Server
         Database::factory()->create(['server_id' => $server->id, 'database_host_id' => $host->id]);
 
         return $server->refresh();
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 function measuredReads(Closure $request): int
@@ -118,11 +118,11 @@ function measuredReads(Closure $request): int
 
 test('admin collections batch nested relationships and aggregates', function (string $resource, string $includes) {
     for ($i = 0; $i < 10; $i++) {
-        $server = $this->createServerModel(['name' => 'nplusone-'.$i, 'egg_id' => \Pterodactyl\Models\Egg::factory()->create(['name' => 'nplusone-'.$i])->id]);
+        $server = $this->createServerModel(['name' => 'nplusone-'.$i, 'egg_id' => \IbisPanel\Models\Egg::factory()->create(['name' => 'nplusone-'.$i])->id]);
         $server->user->update(['username' => 'nplusone-'.$i]);
         $server->node->update(['name' => 'nplusone-'.$i]);
         $server->location->update(['short' => 'nplusone-'.$i]);
-        \Pterodactyl\Models\EggVariable::factory()->create(['egg_id' => $server->egg_id]);
+        \IbisPanel\Models\EggVariable::factory()->create(['egg_id' => $server->egg_id]);
         Subuser::factory()->create(['server_id' => $server->id]);
         Database::factory()->create(['server_id' => $server->id, 'database_host_id' => DatabaseHost::factory()->create(['node_id' => $server->node_id, 'name' => 'nplusone-'.$i])->id]);
     }

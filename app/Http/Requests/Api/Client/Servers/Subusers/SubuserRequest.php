@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Subusers;
+namespace IbisPanel\Http\Requests\Api\Client\Servers\Subusers;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Contracts\Http\ClientPermissionsRequest;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Servers\SubuserPermissionCatalog;
+use IbisPanel\Contracts\Http\ClientPermissionsRequest;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Exceptions\Http\HttpForbiddenException;
+use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Servers\SubuserPermissionCatalog;
 use UnexpectedValueException;
 
 abstract class SubuserRequest extends ClientApiRequest implements ClientPermissionsRequest

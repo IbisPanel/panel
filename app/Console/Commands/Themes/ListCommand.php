@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Themes;
+namespace IbisPanel\Console\Commands\Themes;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Themes\ThemeRepository;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Themes\ThemeRepository;
 
 #[Description('List the built-in and installed themes: which one is active, and which are enabled.')]
 #[Signature('p:theme:list')]

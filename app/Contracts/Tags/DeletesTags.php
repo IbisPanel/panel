@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Tags;
+namespace IbisPanel\Contracts\Tags;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Tag;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Models\Tag;
 
 interface DeletesTags
 {

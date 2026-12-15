@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace IbisPanel\Services\Extensions;
 
 use Composer\Autoload\ClassLoader;
 use Illuminate\Contracts\Foundation\Application;
@@ -10,8 +10,8 @@ use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Routing\RouteCollection;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Collection;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Extensions\ExtensionProvider;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Extensions\ExtensionProvider;
 use Throwable;
 
 class ExtensionProviderLoader

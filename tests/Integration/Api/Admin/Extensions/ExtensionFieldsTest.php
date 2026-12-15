@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Extensions\ExtensionFieldsTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Extensions\ExtensionFieldsTest;
 
 use Illuminate\Container\Attributes\CurrentUser;
 use Illuminate\Contracts\Validation\Factory as ValidationFactory;
@@ -14,25 +14,25 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Users\UpdatesUsers;
-use Pterodactyl\Extensions\Fields;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Http\Resources\Api\Admin\UserResource;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\ExtensionSetting;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionFieldRegistry;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ExtensionRegistration;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Support\JsonEmptyObject;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Contracts\Users\UpdatesUsers;
+use IbisPanel\Extensions\Fields;
+use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
+use IbisPanel\Http\Resources\Api\Admin\UserResource;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Models\Extension;
+use IbisPanel\Models\ExtensionSetting;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Extensions\ExtensionFieldRegistry;
+use IbisPanel\Services\Extensions\ExtensionFields;
+use IbisPanel\Services\Extensions\ExtensionRegistration;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Support\JsonEmptyObject;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 use RuntimeException;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 
@@ -670,7 +670,7 @@ function install(string $identifier, string $model, string $fields): void
         Extension::query()->create(['identifier' => $identifier, 'version' => '1.0.0', 'enabled' => true]);
         $this->app->make(ExtensionRepository::class)->flushDiscovery();
         $this->app->make(ExtensionFieldRegistry::class)->register($identifier, $model, $fields, $this->app->make(ExtensionRegistration::class));
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 /**

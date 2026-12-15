@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions;
+namespace IbisPanel\Extensions;
 
 /**
  * The fields an extension adds to the admin create and edit forms of a user, server,

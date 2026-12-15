@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Daemon;
+namespace IbisPanel\Services\Daemon;
 
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
 
 final class DaemonManager
 {

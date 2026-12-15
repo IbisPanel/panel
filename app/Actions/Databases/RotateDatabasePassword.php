@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Databases;
+namespace IbisPanel\Actions\Databases;
 
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Databases\RotatesDatabasePasswords;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Helpers\Utilities;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
+use IbisPanel\Contracts\Databases\RotatesDatabasePasswords;
+use IbisPanel\Extensions\DynamicDatabaseConnection;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Helpers\Utilities;
+use IbisPanel\Models\Database;
+use IbisPanel\Services\Databases\DatabaseHostGateway;
 
 final readonly class RotateDatabasePassword implements RotatesDatabasePasswords
 {

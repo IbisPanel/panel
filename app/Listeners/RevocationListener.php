@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Listeners;
+namespace IbisPanel\Listeners;
 
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Database\Eloquent\Collection;
@@ -10,11 +10,11 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Bus\PendingDispatch;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Pterodactyl\Events\User\Deleting;
-use Pterodactyl\Events\User\PasswordChanged;
-use Pterodactyl\Extensions\Illuminate\Events\Contracts\SubscribesToEvents;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Node;
+use IbisPanel\Events\User\Deleting;
+use IbisPanel\Events\User\PasswordChanged;
+use IbisPanel\Extensions\Illuminate\Events\Contracts\SubscribesToEvents;
+use IbisPanel\Jobs\RevokeSftpAccessJob;
+use IbisPanel\Models\Node;
 
 class RevocationListener implements SubscribesToEvents
 {

@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\DatabaseHosts\DatabaseHostControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\DatabaseHosts\DatabaseHostControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Testing\Assert;
 use PDOException;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Extensions\DynamicDatabaseConnection;
+use IbisPanel\Models\ActivityLog;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 when accessed by a non-root-administrator. */
@@ -188,5 +188,5 @@ function mockDynamicConnection(): FakeDynamicDatabaseConnection
         $this->app->instance(DynamicDatabaseConnection::class, $fake);
 
         return $fake;
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }

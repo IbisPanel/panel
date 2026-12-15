@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace IbisPanel\Actions\Backups;
 
 use Illuminate\Http\Response;
 use LogicException;
-use Pterodactyl\Contracts\Backups\DeletesBackups;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Exceptions\Service\Backup\BackupLockedException;
-use Pterodactyl\Extensions\Backups\BackupManager;
-use Pterodactyl\Extensions\Filesystem\S3Filesystem;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Backup;
+use IbisPanel\Contracts\Backups\DeletesBackups;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Exceptions\Service\Backup\BackupLockedException;
+use IbisPanel\Extensions\Backups\BackupManager;
+use IbisPanel\Extensions\Filesystem\S3Filesystem;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Backup;
 use Throwable;
 
 final readonly class DeleteBackup implements DeletesBackups

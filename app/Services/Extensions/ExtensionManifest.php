@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace IbisPanel\Services\Extensions;
 
-use Pterodactyl\Services\Themes\ThemeDefinition;
-use Pterodactyl\Services\Themes\ThemeRepository;
+use IbisPanel\Services\Themes\ThemeDefinition;
+use IbisPanel\Services\Themes\ThemeRepository;
 
 /**
  * The parsed, validated extension.json of a single extension package.
@@ -40,7 +40,7 @@ class ExtensionManifest
      * panel's own Composer autoloader maps. Prefixes claimed by other extensions are
      * compared when an extension is enabled.
      */
-    public const array RESERVED_NAMESPACES = ['Pterodactyl\\', 'Illuminate\\', 'Laravel\\', 'Symfony\\'];
+    public const array RESERVED_NAMESPACES = ['IbisPanel\\', 'Pterodactyl\\', 'Illuminate\\', 'Laravel\\', 'Symfony\\'];
 
     /** Lowercase slug a top-level URL prefix claimed under `routes.root` must match. */
     public const string ROOT_PREFIX_REGEX = '/^[a-z][a-z0-9-]{0,47}$/D';

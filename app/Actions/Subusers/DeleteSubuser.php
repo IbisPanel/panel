@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Subusers;
+namespace IbisPanel\Actions\Subusers;
 
 use Illuminate\Foundation\Bus\PendingDispatch;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Subusers\DeletesSubusers;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
+use IbisPanel\Contracts\Subusers\DeletesSubusers;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Jobs\RevokeSftpAccessJob;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Subuser;
 
 final readonly class DeleteSubuser implements DeletesSubusers
 {

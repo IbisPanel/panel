@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\ApiKeys\ApiKeyControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\ApiKeys\ApiKeyControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Testing\Assert;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Services\Acl\Api\AdminAcl;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 when accessed by a non-root-administrator. */

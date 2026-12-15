@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Support\Fakes;
+namespace IbisPanel\Tests\Support\Fakes;
 
 use PHPUnit\Framework\Assert;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
+use IbisPanel\Services\Databases\DatabaseHostGateway;
 use Throwable;
 
 /**

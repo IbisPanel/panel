@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace IbisPanel\Services\Extensions;
 
 use InvalidArgumentException;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\Contracts\ManagesExtensionSettings;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Extensions\Contracts\ManagesExtensionSettings;
 
 class ExtensionSettingsDefinition implements ManagesExtensionSettings
 {

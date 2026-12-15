@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Jobs\Schedule;
+namespace IbisPanel\Jobs\Schedule;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Bus\Queueable;
@@ -11,11 +11,11 @@ use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Backups\InitiatesBackups;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
+use IbisPanel\Contracts\Backups\InitiatesBackups;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Task;
 use Throwable;
 
 class RunTaskJob implements ShouldQueue

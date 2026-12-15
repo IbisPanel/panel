@@ -7,8 +7,8 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
 use Ramsey\Uuid\Uuid;
 
 /**

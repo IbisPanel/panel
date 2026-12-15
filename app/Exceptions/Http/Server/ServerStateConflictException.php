@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Http\Server;
+namespace IbisPanel\Exceptions\Http\Server;
 
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Server;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Throwable;
 

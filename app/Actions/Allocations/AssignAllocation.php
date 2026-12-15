@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Allocations;
+namespace IbisPanel\Actions\Allocations;
 
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Allocations\AssignsAllocations;
-use Pterodactyl\Contracts\Allocations\AssignsAvailableAllocations;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Allocations\AssignsAllocations;
+use IbisPanel\Contracts\Allocations\AssignsAvailableAllocations;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Server;
 
 final readonly class AssignAllocation implements AssignsAllocations
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Schedules\ProcessScheduleTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Schedules\ProcessScheduleTest;
 
 use Carbon\CarbonImmutable;
 use Exception;
@@ -12,17 +12,17 @@ use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 use LogicException;
-use Pterodactyl\Contracts\Schedules\ProcessesSchedules;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Jobs\Schedule\RunTaskJob;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\ThrowingDispatcher;
+use IbisPanel\Contracts\Schedules\ProcessesSchedules;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Jobs\Schedule\RunTaskJob;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Task;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\ThrowingDispatcher;
 use Throwable;
 use TypeError;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 dataset('dispatchNowDataProvider', fn (): array => [[true], [false]]);
@@ -105,7 +105,7 @@ test('task dispatched now is reset properly if error is encountered', function (
 })->with([Exception::class, TypeError::class]);
 function getService(): ProcessesSchedules
 {
-    return (fn () => $this->app->make(ProcessesSchedules::class))->call(pterodactylTestCase());
+    return (fn () => $this->app->make(ProcessesSchedules::class))->call(ibisPanelTestCase());
 }
 
 test('batch processing uses bounded reads while claiming schedules', function (): void {

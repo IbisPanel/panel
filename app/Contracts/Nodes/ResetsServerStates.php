@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Nodes;
+namespace IbisPanel\Contracts\Nodes;
 
-use Pterodactyl\Models\Node;
+use IbisPanel\Models\Node;
 use Throwable;
 
 interface ResetsServerStates

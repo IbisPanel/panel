@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\LogControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\LogControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Contracts\Servers\ReadsServerLogs;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
+use IbisPanel\Contracts\Servers\ReadsServerLogs;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
 
 uses(ClientApiIntegrationTestCase::class);
 test('logs require authentication', function () {

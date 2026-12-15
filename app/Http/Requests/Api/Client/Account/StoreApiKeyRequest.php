@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Account;
+namespace IbisPanel\Http\Requests\Api\Client\Account;
 
 use Closure;
 use Illuminate\Validation\Validator;
-use Pterodactyl\Actions\Api\CreateAccountApiKey;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Validation\Concerns\ValidatesAllowedIps;
+use IbisPanel\Actions\Api\CreateAccountApiKey;
+use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
+use IbisPanel\Validation\Concerns\ValidatesAllowedIps;
 
 class StoreApiKeyRequest extends ClientApiRequest
 {

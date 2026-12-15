@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Announcements;
+namespace IbisPanel\Http\Controllers\Api\Admin\Announcements;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -11,8 +11,8 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Models\Announcement;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Models\Announcement;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Announcements', 'Manage dashboard notices.')]

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\Auth;
+namespace IbisPanel\Events\Auth;
 
-use Pterodactyl\Events\Event;
-use Pterodactyl\Models\User;
+use IbisPanel\Events\Event;
+use IbisPanel\Models\User;
 
 class ProvidedAuthenticationToken extends Event
 {

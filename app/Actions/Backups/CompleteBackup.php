@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace IbisPanel\Actions\Backups;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Backups\CompletesBackups;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Backups\BackupManager;
-use Pterodactyl\Extensions\Filesystem\S3Filesystem;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Backup;
+use IbisPanel\Contracts\Backups\CompletesBackups;
+use IbisPanel\Events\Server\OperationCompleted;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Extensions\Backups\BackupManager;
+use IbisPanel\Extensions\Filesystem\S3Filesystem;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Backup;
 
 final readonly class CompleteBackup implements CompletesBackups
 {

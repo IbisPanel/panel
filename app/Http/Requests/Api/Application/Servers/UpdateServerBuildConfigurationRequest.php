@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Application\Servers;
+namespace IbisPanel\Http\Requests\Api\Application\Servers;
 
-use Pterodactyl\Actions\Servers\UpdateServerBuild;
-use Pterodactyl\Models\Server;
+use IbisPanel\Actions\Servers\UpdateServerBuild;
+use IbisPanel\Models\Server;
 
 class UpdateServerBuildConfigurationRequest extends ServerWriteRequest
 {

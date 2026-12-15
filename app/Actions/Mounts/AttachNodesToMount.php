@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Mounts;
+namespace IbisPanel\Actions\Mounts;
 
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Mounts\AttachesNodesToMounts;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Validation\Concerns\ValidatesArrayExistence;
+use IbisPanel\Contracts\Mounts\AttachesNodesToMounts;
+use IbisPanel\Models\Mount;
+use IbisPanel\Models\Node;
+use IbisPanel\Validation\Concerns\ValidatesArrayExistence;
 
 final readonly class AttachNodesToMount implements AttachesNodesToMounts
 {

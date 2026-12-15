@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Extensions;
+namespace IbisPanel\Contracts\Extensions;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
 
 interface ReplacesExtensionSettingFiles
 {

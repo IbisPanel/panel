@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\ThemeDocumentTest;
+namespace IbisPanel\Tests\Pest\Integration\Http\ThemeDocumentTest;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Testing\TestResponse;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Themes\ThemeRepository;
-use Pterodactyl\Services\Themes\ThemeResolver;
-use Pterodactyl\Tests\Integration\Http\HttpTestCase;
+use IbisPanel\Models\Extension;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Themes\ThemeRepository;
+use IbisPanel\Services\Themes\ThemeResolver;
+use IbisPanel\Tests\Integration\Http\HttpTestCase;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(HttpTestCase::class);
 
@@ -51,7 +51,7 @@ function installTheme(string $id, array $theme = []): void
         File::put($directory.'/dist/theme.css', ':root{}');
         Extension::query()->create(['identifier' => $id, 'version' => '1.0.0', 'enabled' => true]);
         $this->app->make(ExtensionRepository::class)->flushDiscovery();
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 function aurora(): void

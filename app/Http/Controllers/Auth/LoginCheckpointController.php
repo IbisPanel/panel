@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Auth;
+namespace IbisPanel\Http\Controllers\Auth;
 
 use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -20,11 +20,11 @@ use PragmaRX\Google2FA\Exceptions\IncompatibleWithGoogleAuthenticatorException;
 use PragmaRX\Google2FA\Exceptions\InvalidCharactersException;
 use PragmaRX\Google2FA\Exceptions\SecretKeyTooShortException;
 use PragmaRX\Google2FA\Google2FA;
-use Pterodactyl\Contracts\Users\CompletesLogins;
-use Pterodactyl\Data\LoginCheckpoint;
-use Pterodactyl\Events\Auth\ProvidedAuthenticationToken;
-use Pterodactyl\Http\Requests\Auth\LoginCheckpointRequest;
-use Pterodactyl\Models\User;
+use IbisPanel\Contracts\Users\CompletesLogins;
+use IbisPanel\Data\LoginCheckpoint;
+use IbisPanel\Events\Auth\ProvidedAuthenticationToken;
+use IbisPanel\Http\Requests\Auth\LoginCheckpointRequest;
+use IbisPanel\Models\User;
 use UnexpectedValueException;
 
 #[Group('Authentication', 'Browser session authentication endpoints used by the panel frontend.', authenticated: false)]
@@ -124,7 +124,7 @@ class LoginCheckpointController extends AbstractLoginController
                 $decrypted,
                 $request->string('authentication_code')->toString(),
                 $oldTimestamp,
-                config('pterodactyl.auth.2fa.window')
+                config('ibispanel.auth.2fa.window')
             );
 
             if ($verified !== false) {

@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Console\SchedulerTest;
+namespace IbisPanel\Tests\Pest\Integration\Console\SchedulerTest;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Console\Scheduler;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Setting;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonConfiguration;
+use IbisPanel\Console\Scheduler;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Setting;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonConfiguration;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 
 test('telemetry is scheduled and sent only when enabled', function (bool $enabled) {
-    config()->set('pterodactyl.telemetry.enabled', $enabled);
+    config()->set('ibispanel.telemetry.enabled', $enabled);
     $uuid = '00000000-0000-4000-8000-000000000001';
     Setting::put('app:telemetry:uuid', $uuid);
     $node = Node::factory()->for(Location::factory())->create();

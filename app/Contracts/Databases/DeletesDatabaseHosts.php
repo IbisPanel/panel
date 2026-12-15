@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Databases;
+namespace IbisPanel\Contracts\Databases;
 
-use Pterodactyl\Exceptions\Service\HasActiveServersException;
-use Pterodactyl\Models\DatabaseHost;
+use IbisPanel\Exceptions\Service\HasActiveServersException;
+use IbisPanel\Models\DatabaseHost;
 
 interface DeletesDatabaseHosts
 {

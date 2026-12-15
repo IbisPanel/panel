@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Notifications;
+namespace IbisPanel\Notifications;
 
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Pterodactyl\Models\User;
+use IbisPanel\Models\User;
 
 class MailTested extends Notification
 {

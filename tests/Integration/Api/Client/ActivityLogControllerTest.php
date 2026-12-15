@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\ActivityLogControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\ActivityLogControllerTest;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\User;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\ActivityLog;
+use IbisPanel\Models\User;
 
-uses(\Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase::class);
+uses(\IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase::class);
 test('account activity is returned', function () {
     /** @var User $user */
     $user = User::factory()->create();

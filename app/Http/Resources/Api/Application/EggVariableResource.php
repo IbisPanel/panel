@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Application;
+namespace IbisPanel\Http\Resources\Api\Application;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\EggVariable;
 
 /**
  * @extends ApplicationResource<EggVariable>

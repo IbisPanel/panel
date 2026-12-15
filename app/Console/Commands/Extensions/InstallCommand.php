@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Extensions;
+namespace IbisPanel\Console\Commands\Extensions;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Contracts\Extensions\InstallsExtensions;
-use Pterodactyl\Exceptions\Extensions\ExtensionAlreadyInstalledException;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionDirectories;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionUrlDownloader;
+use IbisPanel\Contracts\Extensions\InstallsExtensions;
+use IbisPanel\Exceptions\Extensions\ExtensionAlreadyInstalledException;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Services\Extensions\ExtensionDirectories;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionUrlDownloader;
 
 #[Description('Install an extension package into the extensions directory.')]
 #[Signature('p:extension:install

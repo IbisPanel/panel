@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionJobProgressTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionJobProgressTest;
 
 use InvalidArgumentException;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionJobProgress;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Extensions\ExtensionJobProgress;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 

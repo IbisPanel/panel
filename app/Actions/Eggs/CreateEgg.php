@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs;
+namespace IbisPanel\Actions\Eggs;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Eggs\CreatesEggs;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Rules\DockerImageList;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use IbisPanel\Contracts\Eggs\CreatesEggs;
+use IbisPanel\Models\Egg;
+use IbisPanel\Rules\DockerImageList;
+use IbisPanel\Services\Extensions\ExtensionFields;
+use IbisPanel\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class CreateEgg implements CreatesEggs
 {
@@ -89,7 +89,7 @@ final readonly class CreateEgg implements CreatesEggs
                 'docker_images' => self::dockerImages(Arr::string($validated, 'docker_images')),
                 'force_outgoing_ip' => $validated['force_outgoing_ip'] ?? false,
                 'features' => $validated['features'] ?? [],
-                'author' => Config::string('pterodactyl.service.author'),
+                'author' => Config::string('ibispanel.service.author'),
             ]);
             $this->extensions->save($egg, $extensions);
 

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Client;
+namespace IbisPanel\Http\Resources\Api\Client;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Models\UserSSHKey;
+use IbisPanel\Models\UserSSHKey;
 
 /**
  * @extends ClientResource<UserSSHKey>

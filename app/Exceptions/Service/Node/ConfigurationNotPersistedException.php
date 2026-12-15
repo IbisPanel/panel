@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Service\Node;
+namespace IbisPanel\Exceptions\Service\Node;
 
-use Pterodactyl\Exceptions\DisplayException;
+use IbisPanel\Exceptions\DisplayException;
 
 class ConfigurationNotPersistedException extends DisplayException {}

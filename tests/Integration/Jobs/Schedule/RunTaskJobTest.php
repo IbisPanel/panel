@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Jobs\Schedule\RunTaskJobTest;
+namespace IbisPanel\Tests\Pest\Integration\Jobs\Schedule\RunTaskJobTest;
 
 use Carbon\CarbonImmutable;
 use DateTimeInterface;
@@ -13,14 +13,14 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Http;
 use InvalidArgumentException;
 use LogicException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Jobs\Schedule\RunTaskJob;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonPower;
-use Pterodactyl\Tests\Support\Fakes\ThrowingDispatcher;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Jobs\Schedule\RunTaskJob;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Task;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonPower;
+use IbisPanel\Tests\Support\Fakes\ThrowingDispatcher;
 use TypeError;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);

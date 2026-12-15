@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Support\Fakes;
+namespace IbisPanel\Tests\Support\Fakes;
 
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Models\DatabaseHost;
+use IbisPanel\Extensions\DynamicDatabaseConnection;
+use IbisPanel\Models\DatabaseHost;
 use Throwable;
 
 class FakeDynamicDatabaseConnection extends DynamicDatabaseConnection

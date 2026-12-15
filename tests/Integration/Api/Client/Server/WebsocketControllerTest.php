@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\WebsocketControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\WebsocketControllerTest;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Response;
@@ -11,11 +11,11 @@ use Lcobucci\JWT\Signer\Hmac\Sha256;
 use Lcobucci\JWT\Signer\Key\InMemory;
 use Lcobucci\JWT\Token\Plain;
 use Lcobucci\JWT\Validation\Constraint\SignedWith;
-use Pterodactyl\Enum\JwtScope;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Enum\JwtScope;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 test('subuser without websocket permission receives error', function () {

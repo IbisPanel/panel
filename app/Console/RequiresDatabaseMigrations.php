@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console;
+namespace IbisPanel\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Database\Migrations\Migrator;

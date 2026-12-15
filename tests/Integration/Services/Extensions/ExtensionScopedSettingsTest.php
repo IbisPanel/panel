@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Extensions\ExtensionScopedSettingsTest;
+namespace IbisPanel\Tests\Pest\Integration\Services\Extensions\ExtensionScopedSettingsTest;
 
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use InvalidArgumentException;
-use Pterodactyl\Models\ExtensionSetting;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Models\ExtensionSetting;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettings;
+use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class);
 uses(DatabaseTransactions::class);

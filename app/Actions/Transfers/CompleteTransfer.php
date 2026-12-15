@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Transfers;
+namespace IbisPanel\Actions\Transfers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;
-use Pterodactyl\Contracts\Transfers\CompletesTransfers;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerTransfer;
+use IbisPanel\Contracts\Transfers\CompletesTransfers;
+use IbisPanel\Events\Server\OperationCompleted;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\ServerTransfer;
 
 final readonly class CompleteTransfer implements CompletesTransfers
 {

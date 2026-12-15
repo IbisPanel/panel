@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace IbisPanel\Actions\Users;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Session;
-use Pterodactyl\Contracts\Users\CompletesLogins;
-use Pterodactyl\Data\LoginCheckpoint;
-use Pterodactyl\Data\LoginResult;
-use Pterodactyl\Events\Auth\DirectLogin;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\User;
+use IbisPanel\Contracts\Users\CompletesLogins;
+use IbisPanel\Data\LoginCheckpoint;
+use IbisPanel\Data\LoginResult;
+use IbisPanel\Events\Auth\DirectLogin;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\User;
 
 final readonly class CompleteLogin implements CompletesLogins
 {

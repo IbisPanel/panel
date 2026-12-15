@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Support\Fakes;
+namespace IbisPanel\Tests\Support\Fakes;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use Illuminate\Cache\ArrayStore;
 use Illuminate\Cache\Repository;
-use Pterodactyl\Services\Helpers\SoftwareVersionService;
+use IbisPanel\Services\Helpers\SoftwareVersionService;
 
 class FakeSoftwareVersionService extends SoftwareVersionService
 {

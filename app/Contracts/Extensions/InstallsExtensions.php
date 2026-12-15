@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Extensions;
+namespace IbisPanel\Contracts\Extensions;
 
-use Pterodactyl\Exceptions\Extensions\ExtensionAlreadyInstalledException;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
+use IbisPanel\Exceptions\Extensions\ExtensionAlreadyInstalledException;
+use IbisPanel\Services\Extensions\ExtensionManifest;
 
 interface InstallsExtensions
 {

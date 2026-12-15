@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use LogicException;
-use Pterodactyl\Contracts\Servers\ChangesServerEgg;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerVariable;
+use IbisPanel\Contracts\Servers\ChangesServerEgg;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\ServerVariable;
 
 final readonly class ChangeServerEgg implements ChangesServerEgg
 {

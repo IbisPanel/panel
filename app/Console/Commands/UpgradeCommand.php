@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands;
+namespace IbisPanel\Console\Commands;
 
 use Closure;
 use Exception;
@@ -13,20 +13,17 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
-use Pterodactyl\Services\FilesystemChanges;
+use IbisPanel\Services\FilesystemChanges;
 use Symfony\Component\Console\Helper\ProgressBar;
 
-#[Description('Downloads an upstream panel archive unless --url is supplied; review compatibility before upgrading IbisPanel.')]
-#[Signature('p:upgrade
+#[Description('Upgrades IbisPanel from a supplied release archive or the files already in place.')]
+#[Signature('ibis:upgrade
         {--user= : The user that PHP runs under. All files will be owned by this user.}
         {--group= : The group that PHP runs under. All files will be owned by this group.}
         {--url= : The specific archive to download.}
-        {--release= : A specific upstream Pterodactyl release to download from GitHub. Leave blank to use latest.}
-        {--skip-download : If set no archive will be downloaded.}')]
+        {--skip-download : If set no archive will be downloaded.}', aliases: ['p:upgrade'])]
 class UpgradeCommand extends Command
 {
-    protected const string DEFAULT_URL = 'https://github.com/pterodactyl/panel/releases/%s/panel.tar.gz';
-
     /**
      * Executes an upgrade command which will run through all of our standard
      * commands for the panel and enable users to basically just download
@@ -40,11 +37,16 @@ class UpgradeCommand extends Command
     public function handle(FilesystemChanges $files): int
     {
         $skipDownload = $this->option('skip-download');
+        $url = $this->option('url');
         if (! $skipDownload) {
-            $this->output->warning('The default download source is upstream Pterodactyl, not an IbisPanel release. An upstream archive may replace IbisPanel changes. Supply a verified IbisPanel archive with --url or use --skip-download.');
+            if (! is_string($url) || $url === '') {
+                $this->error('Supply a verified IbisPanel archive with --url, or use --skip-download for files already in place.');
+
+                return self::FAILURE;
+            }
             $this->output->warning('This command does not verify the integrity of downloaded assets. Please ensure that you trust the download source before continuing. If you do not wish to download an archive, please indicate that using the --skip-download flag, or answering "no" to the question below.');
             $this->output->comment('Download Source (set with --url=):');
-            $this->line($this->getUrl());
+            $this->line($url);
         }
 
         $user = is_string($this->option('user')) ? $this->option('user') : 'www-data';
@@ -102,8 +104,8 @@ class UpgradeCommand extends Command
 
         $this->withProgress($bar, fn () => $this->runArtisan('down'));
 
-        if (! $skipDownload) {
-            $this->withProgress($bar, fn () => $this->download($files));
+        if (! $skipDownload && is_string($url)) {
+            $this->withProgress($bar, fn () => $this->download($files, $url));
         }
 
         $this->withProgress($bar, fn () => $this->runProcess(['chmod', '-R', '755', 'storage', 'bootstrap/cache']));
@@ -139,23 +141,14 @@ class UpgradeCommand extends Command
         $bar->display();
     }
 
-    protected function getUrl(): string
-    {
-        if ($this->option('url')) {
-            return $this->option('url');
-        }
-
-        return sprintf(self::DEFAULT_URL, $this->option('release') ? 'download/v'.$this->option('release') : 'latest/download');
-    }
-
-    private function download(FilesystemChanges $files): void
+    private function download(FilesystemChanges $files, string $url): void
     {
         $directory = storage_path('app/.upgrade-'.Str::uuid());
         throw_unless(File::makeDirectory($directory, 0700, true), Exception::class, 'Unable to create a temporary upgrade directory.');
         $archive = $directory.DIRECTORY_SEPARATOR.'panel.tar.gz';
 
         try {
-            $this->runProcess(['curl', '--fail', '--location', '--output', $archive, $this->getUrl()]);
+            $this->runProcess(['curl', '--fail', '--location', '--output', $archive, '--', $url]);
             $this->runProcess(['tar', '-xzvf', $archive, '--directory', $this->getLaravel()->basePath()]);
         } finally {
             rescue(fn () => $files->delete($directory));

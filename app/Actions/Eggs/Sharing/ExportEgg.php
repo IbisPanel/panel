@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs\Sharing;
+namespace IbisPanel\Actions\Eggs\Sharing;
 
 use Illuminate\Support\Collection;
-use Pterodactyl\Contracts\Eggs\ExportsEggs;
-use Pterodactyl\Models\Egg;
+use IbisPanel\Contracts\Eggs\ExportsEggs;
+use IbisPanel\Models\Egg;
 
 final class ExportEgg implements ExportsEggs
 {

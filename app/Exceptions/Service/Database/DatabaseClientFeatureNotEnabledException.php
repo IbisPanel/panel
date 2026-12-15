@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Service\Database;
+namespace IbisPanel\Exceptions\Service\Database;
 
-use Pterodactyl\Exceptions\PterodactylException;
+use IbisPanel\Exceptions\IbisPanelException;
 
-class DatabaseClientFeatureNotEnabledException extends PterodactylException
+class DatabaseClientFeatureNotEnabledException extends IbisPanelException
 {
     public function __construct()
     {

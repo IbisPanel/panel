@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\Resources\Api\ApiResourceTest;
+namespace IbisPanel\Tests\Pest\Unit\Http\Resources\Api\ApiResourceTest;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Pagination\LengthAwarePaginator;
 use LogicException;
-use Pterodactyl\Http\Resources\Api\Admin\AdminResource;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Application\ApplicationResource;
-use Pterodactyl\Http\Resources\Api\CallbackResource;
-use Pterodactyl\Http\Resources\Api\Client\ClientResource;
-use Pterodactyl\Http\Resources\Api\Includes\IncludedResource;
-use Pterodactyl\Http\Resources\Wings\ServerConfigurationCollection;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Http\Resources\Api\Admin\AdminResource;
+use IbisPanel\Http\Resources\Api\ApiResource;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Application\ApplicationResource;
+use IbisPanel\Http\Resources\Api\CallbackResource;
+use IbisPanel\Http\Resources\Api\Client\ClientResource;
+use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
+use IbisPanel\Http\Resources\Wings\ServerConfigurationCollection;
+use IbisPanel\Models\Location;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 
@@ -279,7 +279,7 @@ test('responses answer 200 unless the controller asks for another status', funct
 
 test('resources nest only resources of their own api', function (): void {
     expect(fn () => render(new ApplicationFixtureResource(['id' => 1]), '/?include=admin'))
-        ->toThrow(\Pterodactyl\Exceptions\Resource\InvalidResourceLevelException::class);
+        ->toThrow(\IbisPanel\Exceptions\Resource\InvalidResourceLevelException::class);
 });
 
 test('api resources never wrap their response while wings resources keep laravel wrapping', function (): void {

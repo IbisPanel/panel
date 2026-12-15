@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionFailureAttributorTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionFailureAttributorTest;
 
 use Illuminate\Support\Facades\File;
 use Mockery;
-use Pterodactyl\Services\Extensions\ExtensionFailureAttributor;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Services\Extensions\ExtensionFailureAttributor;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Tests\TestCase;
 use RuntimeException;
 use Throwable;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(TestCase::class);
 
@@ -85,7 +85,7 @@ function extensionCode(string $class, string $body): callable
         require $path;
 
         return new ($namespace.'\\'.$class);
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 function capture(callable $callback): Throwable

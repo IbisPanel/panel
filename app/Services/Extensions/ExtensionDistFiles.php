@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace IbisPanel\Services\Extensions;
 
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use Symfony\Component\Finder\Finder;
 
 /**

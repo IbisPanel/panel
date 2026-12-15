@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events;
+namespace IbisPanel\Events;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\ActivityLog;
+use IbisPanel\Models\ActivityLog;
 
 class ActivityLogged extends Event
 {

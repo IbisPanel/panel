@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Extensions\Lcobucci\JWT\Encoding\TimestampDatesTest;
+namespace IbisPanel\Tests\Pest\Unit\Extensions\Lcobucci\JWT\Encoding\TimestampDatesTest;
 
 use DateTimeImmutable;
-use Pterodactyl\Extensions\Lcobucci\JWT\Encoding\TimestampDates;
+use IbisPanel\Extensions\Lcobucci\JWT\Encoding\TimestampDates;
 use UnexpectedValueException;
 
 test('formats registered date claims as unix timestamps', function () {

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Subuser\ExtensionSubuserPermissionsTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Subuser\ExtensionSubuserPermissionsTest;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Extensions\ExtensionPermissionRegistry;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 beforeEach(function (): void {

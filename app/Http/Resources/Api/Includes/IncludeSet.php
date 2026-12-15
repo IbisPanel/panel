@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Includes;
+namespace IbisPanel\Http\Resources\Api\Includes;
 
 use Illuminate\Http\Request;
 use UnexpectedValueException;

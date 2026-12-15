@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\DatabaseHosts;
+namespace IbisPanel\Http\Requests\Api\Admin\DatabaseHosts;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
 
 class DeleteDatabaseHostRequest extends AdminApiRequest
 {

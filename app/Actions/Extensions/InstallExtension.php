@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Extensions;
+namespace IbisPanel\Actions\Extensions;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Contracts\Extensions\InstallsExtensions;
-use Pterodactyl\Contracts\Extensions\SetsExtensionEnabled;
-use Pterodactyl\Events\Extensions\ExtensionInstalled;
-use Pterodactyl\Events\Extensions\ExtensionInstalling;
-use Pterodactyl\Exceptions\Extensions\ExtensionAlreadyInstalledException;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionCompatibility;
-use Pterodactyl\Services\Extensions\ExtensionDirectories;
-use Pterodactyl\Services\Extensions\ExtensionLock;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionPackageFiles;
-use Pterodactyl\Services\Extensions\ExtensionPackageLocator;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionRuntimeRefresher;
+use IbisPanel\Contracts\Extensions\InstallsExtensions;
+use IbisPanel\Contracts\Extensions\SetsExtensionEnabled;
+use IbisPanel\Events\Extensions\ExtensionInstalled;
+use IbisPanel\Events\Extensions\ExtensionInstalling;
+use IbisPanel\Exceptions\Extensions\ExtensionAlreadyInstalledException;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Models\Extension;
+use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
+use IbisPanel\Services\Extensions\ExtensionCompatibility;
+use IbisPanel\Services\Extensions\ExtensionDirectories;
+use IbisPanel\Services\Extensions\ExtensionLock;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionManifestValidator;
+use IbisPanel\Services\Extensions\ExtensionPackageFiles;
+use IbisPanel\Services\Extensions\ExtensionPackageLocator;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Extensions\ExtensionRuntimeRefresher;
 
 final readonly class InstallExtension implements InstallsExtensions
 {

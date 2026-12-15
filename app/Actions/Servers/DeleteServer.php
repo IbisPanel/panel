@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;
-use Pterodactyl\Contracts\Databases\DeletesDatabases;
-use Pterodactyl\Contracts\Servers\DeletesServers;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Databases\DeletesDatabases;
+use IbisPanel\Contracts\Servers\DeletesServers;
+use IbisPanel\Events\Server\OperationCompleted;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Server;
 use Throwable;
 
 final class DeleteServer implements DeletesServers

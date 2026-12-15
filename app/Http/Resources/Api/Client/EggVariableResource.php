@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Client;
+namespace IbisPanel\Http\Resources\Api\Client;
 
 use BadMethodCallException;
 use Illuminate\Http\Request;
-use Pterodactyl\Models\EggVariable;
+use IbisPanel\Models\EggVariable;
 
 /**
  * @extends ClientResource<EggVariable>

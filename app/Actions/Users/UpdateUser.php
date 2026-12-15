@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace IbisPanel\Actions\Users;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Users\UpdatesUsers;
-use Pterodactyl\Events\User\PasswordChanged;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use IbisPanel\Contracts\Users\UpdatesUsers;
+use IbisPanel\Events\User\PasswordChanged;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Extensions\ExtensionFields;
+use IbisPanel\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class UpdateUser implements UpdatesUsers
 {

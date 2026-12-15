@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Providers\ExtensionAboutTest;
+namespace IbisPanel\Tests\Pest\Unit\Providers\ExtensionAboutTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 beforeEach(function (): void {

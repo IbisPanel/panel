@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace IbisPanel\Actions\Users;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Password;
@@ -11,15 +11,15 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\In;
 use Illuminate\Validation\Rules\Password as PasswordRule;
-use Pterodactyl\Contracts\Users\CreatesUsers;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\User;
-use Pterodactyl\Notifications\AccountCreated;
-use Pterodactyl\Rules\UserEmail;
-use Pterodactyl\Rules\Username;
-use Pterodactyl\Services\Appearance\AppearanceSettings;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use IbisPanel\Contracts\Users\CreatesUsers;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\User;
+use IbisPanel\Notifications\AccountCreated;
+use IbisPanel\Rules\UserEmail;
+use IbisPanel\Rules\Username;
+use IbisPanel\Services\Appearance\AppearanceSettings;
+use IbisPanel\Services\Extensions\ExtensionFields;
+use IbisPanel\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class CreateUser implements CreatesUsers
 {

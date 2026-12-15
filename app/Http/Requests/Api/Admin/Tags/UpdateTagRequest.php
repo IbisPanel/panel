@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Tags;
+namespace IbisPanel\Http\Requests\Api\Admin\Tags;
 
-use Pterodactyl\Actions\Tags\CreateTag;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Tag;
+use IbisPanel\Actions\Tags\CreateTag;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Tag;
 
 class UpdateTagRequest extends StoreTagRequest
 {

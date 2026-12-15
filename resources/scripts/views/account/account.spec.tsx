@@ -53,7 +53,7 @@ let host: ExtensionTestHost | undefined;
 
 beforeEach(() => {
     vi.clearAllMocks();
-    (window as Window & { PterodactylUser?: object }).PterodactylUser = {
+    (window as Window & { IbisPanelUser?: object }).IbisPanelUser = {
         uuid: 'account-test-user',
         username: 'alex',
         email: 'alex@example.test',
@@ -78,7 +78,7 @@ afterEach(() => {
     cleanup();
     host?.dispose();
     host = undefined;
-    delete (window as Window & { PterodactylUser?: object }).PterodactylUser;
+    delete (window as Window & { IbisPanelUser?: object }).IbisPanelUser;
     delete (window as Window & { SiteConfiguration?: object }).SiteConfiguration;
 });
 

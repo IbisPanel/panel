@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\ApiKeyAccessTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\ApiKeyAccessTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Traits\Http\IntegrationJsonRequestAssertions;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Tag;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Traits\Http\IntegrationJsonRequestAssertions;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class, IntegrationJsonRequestAssertions::class);
 test('an application key cannot use the admin API, whatever its permissions', function (array $permissions): void {
@@ -75,6 +75,6 @@ test('a root administrator session can still reach the extension install endpoin
  */
 function withKey(ApiKey $key): void
 {
-    pterodactylTestCase()->withHeader('Accept', 'application/vnd.pterodactyl.v1+json')
+    ibisPanelTestCase()->withHeader('Accept', 'application/vnd.pterodactyl.v1+json')
         ->withHeader('Authorization', 'Bearer '.$key->identifier.decrypt($key->token));
 }

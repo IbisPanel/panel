@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin;
+namespace IbisPanel\Http\Requests\Api\Admin;
 
 class GetLanguagesRequest extends AdminApiRequest
 {

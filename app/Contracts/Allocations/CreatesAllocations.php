@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Allocations;
+namespace IbisPanel\Contracts\Allocations;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Service\Allocation\CidrOutOfRangeException;
-use Pterodactyl\Exceptions\Service\Allocation\InvalidPortMappingException;
-use Pterodactyl\Exceptions\Service\Allocation\PortOutOfRangeException;
-use Pterodactyl\Exceptions\Service\Allocation\TooManyPortsInRangeException;
-use Pterodactyl\Models\Node;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Exceptions\Service\Allocation\CidrOutOfRangeException;
+use IbisPanel\Exceptions\Service\Allocation\InvalidPortMappingException;
+use IbisPanel\Exceptions\Service\Allocation\PortOutOfRangeException;
+use IbisPanel\Exceptions\Service\Allocation\TooManyPortsInRangeException;
+use IbisPanel\Models\Node;
 
 interface CreatesAllocations
 {

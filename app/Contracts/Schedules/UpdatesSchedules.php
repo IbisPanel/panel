@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Schedules;
+namespace IbisPanel\Contracts\Schedules;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Schedule;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Models\Schedule;
 
 interface UpdatesSchedules
 {

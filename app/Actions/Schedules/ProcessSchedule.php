@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Schedules;
+namespace IbisPanel\Actions\Schedules;
 
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Schedules\ProcessesSchedules;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Jobs\Schedule\RunTaskJob;
-use Pterodactyl\Models\Schedule;
+use IbisPanel\Contracts\Schedules\ProcessesSchedules;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Jobs\Schedule\RunTaskJob;
+use IbisPanel\Models\Schedule;
 use Throwable;
 
 final readonly class ProcessSchedule implements ProcessesSchedules

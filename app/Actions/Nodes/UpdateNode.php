@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Nodes;
+namespace IbisPanel\Actions\Nodes;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Crypt;
@@ -10,13 +10,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Pterodactyl\Contracts\Nodes\UpdatesNodes;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Exceptions\Service\Node\ConfigurationNotPersistedException;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use IbisPanel\Contracts\Nodes\UpdatesNodes;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Exceptions\Service\Node\ConfigurationNotPersistedException;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Node;
+use IbisPanel\Services\Extensions\ExtensionFields;
+use IbisPanel\Services\Extensions\ValidatedExtensionValues;
 
 final readonly class UpdateNode implements UpdatesNodes
 {

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace IbisPanel\Actions\Backups;
 
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Backups\GeneratesBackupDownloadLinks;
-use Pterodactyl\Contracts\Backups\RestoresBackups;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use IbisPanel\Contracts\Backups\GeneratesBackupDownloadLinks;
+use IbisPanel\Contracts\Backups\RestoresBackups;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 final readonly class RestoreBackup implements RestoresBackups

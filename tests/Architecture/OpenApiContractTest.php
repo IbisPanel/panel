@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Architecture\OpenApiContractTest;
+namespace IbisPanel\Tests\Pest\Architecture\OpenApiContractTest;
 
 use Generator;
 use Illuminate\Routing\Route as RegisteredRoute;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
-use Pterodactyl\Tests\Support\OpenApiSpecValidator;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Tests\Support\OpenApiSpecValidator;
+use IbisPanel\Tests\TestCase;
 use Symfony\Component\Yaml\Yaml;
 
 uses(TestCase::class);

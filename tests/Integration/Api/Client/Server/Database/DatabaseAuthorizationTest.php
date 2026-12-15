@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Database\DatabaseAuthorizationTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Database\DatabaseAuthorizationTest;
 
-use Pterodactyl\Contracts\Extensions\HashidsInterface;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use IbisPanel\Contracts\Extensions\HashidsInterface;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Services\Databases\DatabaseHostGateway;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDatabaseHostGateway;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('methodDataProvider', function () {

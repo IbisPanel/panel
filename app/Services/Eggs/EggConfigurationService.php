@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Eggs;
+namespace IbisPanel\Services\Eggs;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use JsonException;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Servers\ServerConfigurationStructureService;
-use Pterodactyl\Support\JsonEmptyObject;
+use IbisPanel\Models\Server;
+use IbisPanel\Services\Servers\ServerConfigurationStructureService;
+use IbisPanel\Support\JsonEmptyObject;
 use Stringable;
 use UnexpectedValueException;
 

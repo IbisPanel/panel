@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\MinecraftContentTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\MinecraftContentTest;
 
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Jobs\MinecraftContentInstallJob;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Services\Minecraft\MinecraftContentService;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonFile;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Jobs\MinecraftContentInstallJob;
+use IbisPanel\Models\Tag;
+use IbisPanel\Services\Minecraft\MinecraftContentService;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonFile;
 use RuntimeException;
 
 uses(ClientApiIntegrationTestCase::class);

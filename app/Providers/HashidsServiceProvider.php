@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Providers;
+namespace IbisPanel\Providers;
 
 use Illuminate\Config\Repository;
 use Illuminate\Support\ServiceProvider;
-use Pterodactyl\Contracts\Extensions\HashidsInterface;
-use Pterodactyl\Extensions\Hashids;
+use IbisPanel\Contracts\Extensions\HashidsInterface;
+use IbisPanel\Extensions\Hashids;
 
 class HashidsServiceProvider extends ServiceProvider
 {

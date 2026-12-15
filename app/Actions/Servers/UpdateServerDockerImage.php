@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
-use Pterodactyl\Contracts\Servers\UpdatesServerDockerImage;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Servers\UpdatesServerDockerImage;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Server;
 
 final readonly class UpdateServerDockerImage implements UpdatesServerDockerImage
 {

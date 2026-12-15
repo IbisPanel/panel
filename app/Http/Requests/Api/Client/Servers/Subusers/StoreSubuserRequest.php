@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Subusers;
+namespace IbisPanel\Http\Requests\Api\Client\Servers\Subusers;
 
-use Pterodactyl\Actions\Subusers\CreateSubuser;
-use Pterodactyl\Enum\Permissions;
+use IbisPanel\Actions\Subusers\CreateSubuser;
+use IbisPanel\Enum\Permissions;
 
 class StoreSubuserRequest extends SubuserRequest
 {

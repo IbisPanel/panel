@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Users;
+namespace IbisPanel\Contracts\Users;
 
-use Pterodactyl\Models\User;
+use IbisPanel\Models\User;
 
 interface DisablesTwoFactor
 {

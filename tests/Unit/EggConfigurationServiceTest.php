@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\EggConfigurationServiceTest;
+namespace IbisPanel\Tests\Pest\Unit\EggConfigurationServiceTest;
 
 use Illuminate\Support\Facades\Exceptions;
 use JsonException;
 use PHPUnit\Framework\Assert;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Eggs\EggConfigurationService;
-use Pterodactyl\Services\Servers\ServerConfigurationStructureService;
-use Pterodactyl\Support\JsonEmptyObject;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Server;
+use IbisPanel\Services\Eggs\EggConfigurationService;
+use IbisPanel\Services\Servers\ServerConfigurationStructureService;
+use IbisPanel\Support\JsonEmptyObject;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 test('maps legacy placeholders into the wings configuration', function () {

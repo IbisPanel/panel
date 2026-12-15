@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Files;
+namespace IbisPanel\Services\Files;
 
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Contracts\Files\CreatesDirectories;
-use Pterodactyl\Contracts\Files\DeletesFiles;
-use Pterodactyl\Contracts\Files\ListsDirectories;
-use Pterodactyl\Contracts\Files\WritesFileContents;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Files\CreatesDirectories;
+use IbisPanel\Contracts\Files\DeletesFiles;
+use IbisPanel\Contracts\Files\ListsDirectories;
+use IbisPanel\Contracts\Files\WritesFileContents;
+use IbisPanel\Models\Server;
 use RuntimeException;
 use Throwable;
 use ZipArchive;

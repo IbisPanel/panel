@@ -25,7 +25,7 @@ let client: QueryClient;
 const wrapper = ({ children }: PropsWithChildren) => (
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
 );
-const bootstrap = window as Window & { PterodactylUser?: object; SiteConfiguration?: object };
+const bootstrap = window as Window & { IbisPanelUser?: object; SiteConfiguration?: object };
 const ok = <T,>(data: T) => ({ headers: {}, status: 200, statusText: 'OK', data });
 
 describe('session queries', () => {
@@ -33,7 +33,7 @@ describe('session queries', () => {
         adapter.mockReset();
         http.defaults.adapter = adapter;
         client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-        bootstrap.PterodactylUser = {
+        bootstrap.IbisPanelUser = {
             uuid: 'user-uuid',
             username: 'alex',
             email: 'alex@example.test',
@@ -50,7 +50,7 @@ describe('session queries', () => {
         cleanup();
         client.clear();
         http.defaults.adapter = originalAdapter;
-        delete bootstrap.PterodactylUser;
+        delete bootstrap.IbisPanelUser;
         delete bootstrap.SiteConfiguration;
     });
 

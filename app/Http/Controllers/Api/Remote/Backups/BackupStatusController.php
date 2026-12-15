@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Remote\Backups;
+namespace IbisPanel\Http\Controllers\Api\Remote\Backups;
 
 use Illuminate\Http\JsonResponse;
-use Pterodactyl\Contracts\Backups\CompletesBackups;
-use Pterodactyl\Contracts\Backups\RestoresBackupStatuses;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Http\Requests\Api\Remote\RemoteRequestNode;
-use Pterodactyl\Http\Requests\Api\Remote\ReportBackupCompleteRequest;
-use Pterodactyl\Http\Requests\Api\Remote\ReportBackupRestoreRequest;
-use Pterodactyl\Models\Backup;
+use IbisPanel\Contracts\Backups\CompletesBackups;
+use IbisPanel\Contracts\Backups\RestoresBackupStatuses;
+use IbisPanel\Exceptions\Http\HttpForbiddenException;
+use IbisPanel\Http\Controllers\Controller;
+use IbisPanel\Http\Requests\Api\Remote\RemoteRequestNode;
+use IbisPanel\Http\Requests\Api\Remote\ReportBackupCompleteRequest;
+use IbisPanel\Http\Requests\Api\Remote\ReportBackupRestoreRequest;
+use IbisPanel\Models\Backup;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Throwable;
 

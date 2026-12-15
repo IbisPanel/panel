@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Servers;
+namespace IbisPanel\Services\Servers;
 
 use Illuminate\Support\Collection;
-use Pterodactyl\Models\Permission;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
+use IbisPanel\Models\Permission;
+use IbisPanel\Services\Extensions\ExtensionPermissionRegistry;
 
 final readonly class SubuserPermissionCatalog
 {

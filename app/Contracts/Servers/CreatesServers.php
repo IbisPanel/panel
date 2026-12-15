@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Servers;
+namespace IbisPanel\Contracts\Servers;
 
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Service\Deployment\NoViableAllocationException;
-use Pterodactyl\Exceptions\Service\Deployment\NoViableNodeException;
-use Pterodactyl\Models\Objects\DeploymentObject;
-use Pterodactyl\Models\Server;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Exceptions\Service\Deployment\NoViableAllocationException;
+use IbisPanel\Exceptions\Service\Deployment\NoViableNodeException;
+use IbisPanel\Models\Objects\DeploymentObject;
+use IbisPanel\Models\Server;
 use Throwable;
 
 interface CreatesServers

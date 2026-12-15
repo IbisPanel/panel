@@ -15,7 +15,7 @@ return [
     | down.
     |
     */
-    'enabled' => (bool) env('PTERODACTYL_EXTENSIONS_ENABLED', true),
+    'enabled' => (bool) env('IBISPANEL_EXTENSIONS_ENABLED', env('PTERODACTYL_EXTENSIONS_ENABLED', true)),
 
     'panel_version' => config('app.version') === 'canary' ? '2.0.0-dev' : config('app.version'),
     'sdk_version' => '2.0.0-beta.6',
@@ -28,13 +28,13 @@ return [
     'root_routes_per_minute' => 120,
 
     // Where extension packages are installed.
-    'directory' => env('PTERODACTYL_EXTENSIONS_DIRECTORY', base_path('extensions')),
+    'directory' => env('IBISPANEL_EXTENSIONS_DIRECTORY', env('PTERODACTYL_EXTENSIONS_DIRECTORY', base_path('extensions'))),
 
     // Where enabled extensions' built frontend assets are published.
     'assets_directory' => public_path('assets/extensions'),
 
     'signed_urls' => [
-        'enabled' => (bool) env('PTERODACTYL_EXTENSIONS_URL_INSTALLS_ENABLED', true),
+        'enabled' => (bool) env('IBISPANEL_EXTENSIONS_URL_INSTALLS_ENABLED', env('PTERODACTYL_EXTENSIONS_URL_INSTALLS_ENABLED', true)),
         'public_key' => 'eMHrvRiVVicU1SwUF8yeV3KXkQq6qAOZpmpilO0dg/o=',
         'issuer' => 'Infraly, LLC',
         'audience' => 'pterodactyl-panel',
@@ -43,5 +43,5 @@ return [
     // The filesystem disk that holds files uploaded through `file` settings. They are
     // served by the panel from /extension-files with sandboxing headers, so the disk must
     // be private: a public disk (such as `public`) is refused.
-    'files_disk' => env('PTERODACTYL_EXTENSIONS_FILES_DISK', 'local'),
+    'files_disk' => env('IBISPANEL_EXTENSIONS_FILES_DISK', env('PTERODACTYL_EXTENSIONS_FILES_DISK', 'local')),
 ];

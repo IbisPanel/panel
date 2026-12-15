@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Appearance;
+namespace IbisPanel\Services\Appearance;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Setting;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Setting;
+use IbisPanel\Services\Themes\ThemeResolver;
 
 /** First-party appearance values. The request-scoped instance avoids repeated settings queries on server lists. */
 class AppearanceSettings
@@ -86,7 +87,8 @@ class AppearanceSettings
         $available = explode(',', $this->get('available_modes') ?? self::DEFAULTS['available_modes']);
         $stored = $request->user()?->getAttributes()['appearance_mode'] ?? $request->cookie('ibis_appearance');
         if ($stored === null) {
-            $previous = $request->cookie('pterodactyl_scheme');
+            $previous = $request->cookie(ThemeResolver::SCHEME_COOKIE)
+                ?? $request->cookie(ThemeResolver::LEGACY_SCHEME_COOKIE);
             $stored = $previous === 'dark' ? 'legacy' : $previous;
         }
         $default = $this->get('default_mode');

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Backups;
+namespace IbisPanel\Contracts\Backups;
 
-use Pterodactyl\Models\Backup;
+use IbisPanel\Models\Backup;
 use Throwable;
 
 interface DeletesBackups

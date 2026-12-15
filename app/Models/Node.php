@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace IbisPanel\Models;
 
 use Database\Factories\NodeFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -17,9 +17,9 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
-use Pterodactyl\Contracts\Models\Identifiable;
-use Pterodactyl\Models\Builders\NodeBuilder;
-use Pterodactyl\Models\Traits\HasRealtimeIdentifier;
+use IbisPanel\Contracts\Models\Identifiable;
+use IbisPanel\Models\Builders\NodeBuilder;
+use IbisPanel\Models\Traits\HasRealtimeIdentifier;
 use Symfony\Component\Yaml\Yaml;
 use UnexpectedValueException;
 

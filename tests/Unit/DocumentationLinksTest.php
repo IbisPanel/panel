@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\DocumentationLinksTest;
+namespace IbisPanel\Tests\Pest\Unit\DocumentationLinksTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Tests\TestCase;
 use Symfony\Component\Finder\SplFileInfo;
 
 uses(TestCase::class);

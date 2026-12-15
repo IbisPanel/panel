@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Servers;
+namespace IbisPanel\Services\Servers;
 
 use Illuminate\Auth\Access\AuthorizationException;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Server;
 
 /**
  * Resolves workload capabilities from administrator-managed Egg metadata.

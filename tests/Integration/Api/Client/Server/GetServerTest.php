@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\GetServerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\GetServerTest;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Tag;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 test('server details are returned to the owner', function () {

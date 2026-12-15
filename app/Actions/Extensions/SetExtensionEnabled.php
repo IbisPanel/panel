@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Extensions;
+namespace IbisPanel\Actions\Extensions;
 
 use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Contracts\Extensions\SetsExtensionEnabled;
-use Pterodactyl\Events\Extensions\ExtensionDisabled;
-use Pterodactyl\Events\Extensions\ExtensionDisabling;
-use Pterodactyl\Events\Extensions\ExtensionEnabled;
-use Pterodactyl\Events\Extensions\ExtensionEnabling;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionCompatibility;
-use Pterodactyl\Services\Extensions\ExtensionDirectories;
-use Pterodactyl\Services\Extensions\ExtensionLock;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionRuntimeRefresher;
-use Pterodactyl\Services\Themes\ThemeRepository;
+use IbisPanel\Contracts\Extensions\SetsExtensionEnabled;
+use IbisPanel\Events\Extensions\ExtensionDisabled;
+use IbisPanel\Events\Extensions\ExtensionDisabling;
+use IbisPanel\Events\Extensions\ExtensionEnabled;
+use IbisPanel\Events\Extensions\ExtensionEnabling;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Models\Extension;
+use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
+use IbisPanel\Services\Extensions\ExtensionCompatibility;
+use IbisPanel\Services\Extensions\ExtensionDirectories;
+use IbisPanel\Services\Extensions\ExtensionLock;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Extensions\ExtensionRuntimeRefresher;
+use IbisPanel\Services\Themes\ThemeRepository;
 
 final readonly class SetExtensionEnabled implements SetsExtensionEnabled
 {

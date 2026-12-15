@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Telemetry;
+namespace IbisPanel\Actions\Telemetry;
 
 use Exception;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Contracts\Telemetry\SendsTelemetry;
-use Pterodactyl\Services\Telemetry\TelemetryCollectionService;
+use IbisPanel\Contracts\Telemetry\SendsTelemetry;
+use IbisPanel\Services\Telemetry\TelemetryCollectionService;
 
 final readonly class SendTelemetry implements SendsTelemetry
 {

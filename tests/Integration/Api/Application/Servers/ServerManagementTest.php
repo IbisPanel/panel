@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\Servers\ServerManagementTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Application\Servers\ServerManagementTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonRevocation;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Databases\DatabaseHostGateway;
+use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonRevocation;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
+use IbisPanel\Tests\Support\Fakes\FakeDatabaseHostGateway;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('server can be fetched by external id', function (): void {

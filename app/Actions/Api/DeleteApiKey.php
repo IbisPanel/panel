@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Api;
+namespace IbisPanel\Actions\Api;
 
-use Pterodactyl\Contracts\Api\DeletesApiKeys;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\ApiKey;
+use IbisPanel\Contracts\Api\DeletesApiKeys;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\ApiKey;
 
 final readonly class DeleteApiKey implements DeletesApiKeys
 {

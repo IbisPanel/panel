@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Models\User;
 
 /**
  * @extends Factory<Subuser>

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Providers\SettingsServiceProviderTest;
+namespace IbisPanel\Tests\Pest\Integration\Providers\SettingsServiceProviderTest;
 
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Contracts\Encryption\Encrypter;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Psr\Log\LoggerInterface;
-use Pterodactyl\Models\Setting;
-use Pterodactyl\Providers\SettingsServiceProvider;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Models\Setting;
+use IbisPanel\Providers\SettingsServiceProvider;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 
@@ -35,24 +35,24 @@ test('stored numbers take the integer type of the configuration they replace', f
     ]);
 
     expect(config('mail.mailers.smtp.port'))->toBe(587)
-        ->and(config('pterodactyl.auth.2fa_required'))->toBe(2)
-        ->and(config('pterodactyl.guzzle.timeout'))->toBe(30)
-        ->and(config('pterodactyl.guzzle.connect_timeout'))->toBe(10);
+        ->and(config('ibispanel.auth.2fa_required'))->toBe(2)
+        ->and(config('ibispanel.guzzle.timeout'))->toBe(30)
+        ->and(config('ibispanel.guzzle.connect_timeout'))->toBe(10);
 });
 
 test('stored booleans take the boolean type of the configuration they replace', function (string $stored, bool $expected) {
     bootSettings(['recaptcha:enabled' => $stored, 'pterodactyl:client_features:allocations:enabled' => $stored]);
 
     expect(config('recaptcha.enabled'))->toBe($expected)
-        ->and(config('pterodactyl.client_features.allocations.enabled'))->toBe($expected);
+        ->and(config('ibispanel.client_features.allocations.enabled'))->toBe($expected);
 })->with([['true', true], ['1', true], ['false', false], ['0', false]]);
 
 test('stored values for keys without a typed default are kept as stored', function () {
-    config()->set('pterodactyl.client_features.allocations.range_start', null);
+    config()->set('ibispanel.client_features.allocations.range_start', null);
 
     bootSettings(['pterodactyl:client_features:allocations:range_start' => '5000', 'app:name' => 'Test Panel']);
 
-    expect(config('pterodactyl.client_features.allocations.range_start'))->toBe('5000')
+    expect(config('ibispanel.client_features.allocations.range_start'))->toBe('5000')
         ->and(config('app.name'))->toBe('Test Panel');
 });
 
@@ -71,6 +71,6 @@ test('stored null and encrypted values keep their meaning', function () {
 test('configuration without a stored setting is left unchanged', function () {
     bootSettings([]);
 
-    expect(config('pterodactyl.auth.2fa_required'))->toBe(0)
+    expect(config('ibispanel.auth.2fa_required'))->toBe(0)
         ->and(config('recaptcha.enabled'))->toBeBool();
 });

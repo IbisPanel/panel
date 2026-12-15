@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\DatabaseHosts;
+namespace IbisPanel\Http\Requests\Api\Admin\DatabaseHosts;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\DatabaseHost;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\DatabaseHost;
 
 class UpdateDatabaseHostRequest extends StoreDatabaseHostRequest
 {

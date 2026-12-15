@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Actions\Servers\ReadServerStateTest;
+namespace IbisPanel\Tests\Pest\Unit\Actions\Servers\ReadServerStateTest;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Actions\Servers\ReadServerState;
-use Pterodactyl\Contracts\Servers\ReadsServerState;
-use Pterodactyl\Data\ServerState;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Actions\Servers\ReadServerState;
+use IbisPanel\Contracts\Servers\ReadsServerState;
+use IbisPanel\Data\ServerState;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 

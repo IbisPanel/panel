@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Allocations;
+namespace IbisPanel\Actions\Allocations;
 
-use Pterodactyl\Contracts\Allocations\SetsPrimaryAllocations;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Allocations\SetsPrimaryAllocations;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Server;
 
 final class SetPrimaryAllocation implements SetsPrimaryAllocations
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Extensions\ExtensionInstallerTest;
+namespace IbisPanel\Tests\Pest\Integration\Services\Extensions\ExtensionInstallerTest;
 
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Support\Facades\Artisan;
@@ -12,31 +12,31 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\File;
 use Mockery;
-use Pterodactyl\Contracts\Extensions\InstallsExtensions;
-use Pterodactyl\Contracts\Extensions\RemovesExtensions;
-use Pterodactyl\Contracts\Extensions\SetsExtensionEnabled;
-use Pterodactyl\Events\Extensions\ExtensionDisabled;
-use Pterodactyl\Events\Extensions\ExtensionDisabling;
-use Pterodactyl\Events\Extensions\ExtensionEnabled;
-use Pterodactyl\Events\Extensions\ExtensionEnabling;
-use Pterodactyl\Events\Extensions\ExtensionInstalled;
-use Pterodactyl\Events\Extensions\ExtensionInstalling;
-use Pterodactyl\Events\Extensions\ExtensionRemoved;
-use Pterodactyl\Events\Extensions\ExtensionRemoving;
-use Pterodactyl\Exceptions\Extensions\ExtensionAlreadyInstalledException;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionPackageLocator;
-use Pterodactyl\Services\Extensions\ExtensionProviderLoader;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Extensions\InstallsExtensions;
+use IbisPanel\Contracts\Extensions\RemovesExtensions;
+use IbisPanel\Contracts\Extensions\SetsExtensionEnabled;
+use IbisPanel\Events\Extensions\ExtensionDisabled;
+use IbisPanel\Events\Extensions\ExtensionDisabling;
+use IbisPanel\Events\Extensions\ExtensionEnabled;
+use IbisPanel\Events\Extensions\ExtensionEnabling;
+use IbisPanel\Events\Extensions\ExtensionInstalled;
+use IbisPanel\Events\Extensions\ExtensionInstalling;
+use IbisPanel\Events\Extensions\ExtensionRemoved;
+use IbisPanel\Events\Extensions\ExtensionRemoving;
+use IbisPanel\Exceptions\Extensions\ExtensionAlreadyInstalledException;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Models\Extension;
+use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
+use IbisPanel\Services\Extensions\ExtensionManifestValidator;
+use IbisPanel\Services\Extensions\ExtensionPackageLocator;
+use IbisPanel\Services\Extensions\ExtensionProviderLoader;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Extensions\ExtensionSettings;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 use RuntimeException;
 use ZipArchive;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(IntegrationTestCase::class);
 beforeEach(function (): void {
@@ -85,7 +85,7 @@ function writeExtension(string $identifier): string
         File::put($path.DIRECTORY_SEPARATOR.'extension.json', json_encode(['id' => $identifier, 'name' => 'Eventful', 'version' => '1.0.0'], JSON_THROW_ON_ERROR));
 
         return $path;
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 test('asset rollback failures preserve the previous package and the original error', function (): void {

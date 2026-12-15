@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\User;
+namespace IbisPanel\Console\Commands\User;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Users\DeletesUsers;
-use Pterodactyl\Models\User;
+use IbisPanel\Contracts\Users\DeletesUsers;
+use IbisPanel\Models\User;
 
 #[Description('Deletes a user from the Panel if no servers are attached to their account.')]
 #[Signature('p:user:delete {--user=}')]

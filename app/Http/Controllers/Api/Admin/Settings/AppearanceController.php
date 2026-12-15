@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Settings;
+namespace IbisPanel\Http\Controllers\Api\Admin\Settings;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -14,11 +14,11 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Setting;
-use Pterodactyl\Services\Appearance\AppearanceSettings;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Setting;
+use IbisPanel\Services\Appearance\AppearanceSettings;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Settings', 'View and update global panel settings.')]
@@ -35,7 +35,7 @@ class AppearanceController extends AdminApiController
     #[ScribeResponse(['company_name' => 'IbisPanel', 'accent' => '#00e5ec', 'default_mode' => 'legacy', 'navigation_position' => 'left', 'roundness' => 35, 'storage_unit' => 'binary', 'card_layout' => 'compact', 'glass' => false, 'banners_enabled' => true], description: 'Appearance updated, including asset and banner maps.')]
     public function update(Request $request, AppearanceSettings $appearance): JsonResponse
     {
-        abort_if(config('pterodactyl.load_environment_only'), 403);
+        abort_if(config('ibispanel.load_environment_only'), 403);
         $request->merge(['company_name' => trim((string) $request->input('company_name'))]);
         $data = $request->validate([
             'company_name' => ['required', 'string', 'min:1', 'max:100'],
@@ -84,7 +84,7 @@ class AppearanceController extends AdminApiController
     #[ScribeResponse(['card_layout' => 'compact', 'default_mode' => 'legacy'], description: 'Defaults restored.')]
     public function reset(AppearanceSettings $appearance): JsonResponse
     {
-        abort_if(config('pterodactyl.load_environment_only'), 403);
+        abort_if(config('ibispanel.load_environment_only'), 403);
         foreach (AppearanceSettings::DEFAULTS as $key => $value) {
             $appearance->put($key, $value);
         }
@@ -96,7 +96,7 @@ class AppearanceController extends AdminApiController
     #[ScribeResponse(['company_name' => 'IbisPanel'], description: 'Image updated; the response also includes the updated asset and banner maps.')]
     public function upload(Request $request, AppearanceSettings $appearance): JsonResponse
     {
-        abort_if(config('pterodactyl.load_environment_only'), 403);
+        abort_if(config('ibispanel.load_environment_only'), 403);
         $data = $request->validate([
             'slot' => ['required', Rule::in([...array_keys(AppearanceSettings::ASSETS), 'egg_banner', 'server_banner', 'egg_icon', 'server_icon'])],
             'target_id' => ['required_if:slot,egg_banner,server_banner,egg_icon,server_icon', 'nullable', 'integer', 'min:1'],
@@ -115,7 +115,7 @@ class AppearanceController extends AdminApiController
     #[ScribeResponse(['company_name' => 'IbisPanel'], description: 'Image restored; the response also includes the updated asset and banner maps.')]
     public function clear(Request $request, AppearanceSettings $appearance): JsonResponse
     {
-        abort_if(config('pterodactyl.load_environment_only'), 403);
+        abort_if(config('ibispanel.load_environment_only'), 403);
         $data = $request->validate([
             'slot' => ['required', Rule::in([...array_keys(AppearanceSettings::ASSETS), 'egg_banner', 'server_banner', 'egg_icon', 'server_icon'])],
             'target_id' => ['required_if:slot,egg_banner,server_banner,egg_icon,server_icon', 'nullable', 'integer', 'min:1'],

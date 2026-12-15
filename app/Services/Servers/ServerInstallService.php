@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Servers;
+namespace IbisPanel\Services\Servers;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Http\Requests\Api\Remote\RemoteRequestNode;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
+use IbisPanel\Exceptions\Http\HttpForbiddenException;
+use IbisPanel\Http\Requests\Api\Remote\RemoteRequestNode;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Server;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class ServerInstallService

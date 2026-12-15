@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Servers\ServerManagementTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Servers\ServerManagementTest;
 
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerTransfer;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
+use IbisPanel\Jobs\RevokeSftpAccessJob;
+use IbisPanel\Models\ActivityLog;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\ServerTransfer;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
 
 uses(AdminApiIntegrationTestCase::class);
 test('suspend server', function (): void {

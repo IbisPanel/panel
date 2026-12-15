@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Database\DatabaseControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Database\DatabaseControllerTest;
 
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Databases\DatabaseHostGateway;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDatabaseHostGateway;
 
 uses(ClientApiIntegrationTestCase::class);
 test('databases can be listed', function () {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Eggs\Variables;
+namespace IbisPanel\Http\Requests\Api\Admin\Eggs\Variables;
 
-use Pterodactyl\Actions\Eggs\Variables\ReorderEggVariables;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
+use IbisPanel\Actions\Eggs\Variables\ReorderEggVariables;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
 
 class ReorderVariablesRequest extends AdminApiRequest
 {

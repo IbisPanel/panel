@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Backups;
+namespace IbisPanel\Contracts\Backups;
 
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
 use Throwable;
 
 interface RestoresBackups

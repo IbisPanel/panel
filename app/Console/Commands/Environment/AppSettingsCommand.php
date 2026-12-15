@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Environment;
+namespace IbisPanel\Console\Commands\Environment;
 
 use DateTimeZone;
 use Illuminate\Console\Attributes\Description;
@@ -10,8 +10,8 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Str;
-use Pterodactyl\Exceptions\PterodactylException;
-use Pterodactyl\Traits\Commands\EnvironmentWriterTrait;
+use IbisPanel\Exceptions\IbisPanelException;
+use IbisPanel\Traits\Commands\EnvironmentWriterTrait;
 
 #[Description('Configure basic environment settings for the Panel.')]
 #[Signature('p:environment:setup
@@ -65,7 +65,7 @@ class AppSettingsCommand extends Command
     /**
      * Handle command execution.
      *
-     * @throws PterodactylException
+     * @throws IbisPanelException
      */
     public function handle(): int
     {
@@ -76,7 +76,7 @@ class AppSettingsCommand extends Command
         $this->output->comment('Provide the email address that eggs exported by this Panel should be from. This should be a valid email address.');
         $this->variables['APP_SERVICE_AUTHOR'] = $this->answer(fn () => $this->option('author') ?? $this->ask(
             'Egg Author Email',
-            $this->configured('pterodactyl.service.author', 'unknown@unknown.com')
+            $this->configured('ibispanel.service.author', 'unknown@unknown.com')
         ));
 
         if (! filter_var($this->variables['APP_SERVICE_AUTHOR'], FILTER_VALIDATE_EMAIL)) {
@@ -132,7 +132,7 @@ class AppSettingsCommand extends Command
         } else {
             $this->variables['PTERODACTYL_TELEMETRY_ENABLED'] = $this->confirm(
                 'Enable sending anonymous telemetry data?',
-                config()->boolean('pterodactyl.telemetry.enabled', true)
+                config()->boolean('ibispanel.telemetry.enabled', true)
             ) ? 'true' : 'false';
         }
 

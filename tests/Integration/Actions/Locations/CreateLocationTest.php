@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Locations\CreateLocationTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Locations\CreateLocationTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Locations\CreatesLocations;
-use Pterodactyl\Contracts\Locations\UpdatesLocations;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Locations\CreatesLocations;
+use IbisPanel\Contracts\Locations\UpdatesLocations;
+use IbisPanel\Models\Location;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

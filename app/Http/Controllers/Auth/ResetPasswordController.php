@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Auth;
+namespace IbisPanel\Http\Controllers\Auth;
 
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Contracts\Auth\CanResetPassword;
@@ -14,11 +14,11 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Unauthenticated;
-use Pterodactyl\Contracts\Users\UpdatesUserPasswords;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Http\Requests\Auth\ResetPasswordRequest;
-use Pterodactyl\Models\User;
+use IbisPanel\Contracts\Users\UpdatesUserPasswords;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Http\Controllers\Controller;
+use IbisPanel\Http\Requests\Auth\ResetPasswordRequest;
+use IbisPanel\Models\User;
 
 #[Group('Authentication', 'Browser session authentication endpoints used by the panel frontend.', authenticated: false)]
 class ResetPasswordController extends Controller

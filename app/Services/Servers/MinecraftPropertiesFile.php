@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Servers;
+namespace IbisPanel\Services\Servers;
 
-use Pterodactyl\Contracts\Files\ListsDirectories;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Files\ListsDirectories;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Server;
 
 /** Resolves the file from the administrator-managed Egg configuration. */
 final readonly class MinecraftPropertiesFile

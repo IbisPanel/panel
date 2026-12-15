@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Mounts\AttachToMountTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Mounts\AttachToMountTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Mounts\AttachesEggsToMounts;
-use Pterodactyl\Contracts\Mounts\AttachesNodesToMounts;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Mounts\AttachesEggsToMounts;
+use IbisPanel\Contracts\Mounts\AttachesNodesToMounts;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Mount;
+use IbisPanel\Models\Node;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

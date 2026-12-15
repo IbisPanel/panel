@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Schedules;
+namespace IbisPanel\Actions\Schedules;
 
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Schedules\CreatesSchedules;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Schedules\CreatesSchedules;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Server;
 use Throwable;
 
 final class CreateSchedule implements CreatesSchedules

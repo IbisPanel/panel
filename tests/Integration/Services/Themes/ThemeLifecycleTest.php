@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Themes\ThemeLifecycleTest;
+namespace IbisPanel\Tests\Pest\Integration\Services\Themes\ThemeLifecycleTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Contracts\Extensions\InstallsExtensions;
-use Pterodactyl\Contracts\Extensions\RemovesExtensions;
-use Pterodactyl\Contracts\Extensions\SetsExtensionEnabled;
-use Pterodactyl\Contracts\Themes\ActivatesThemes;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Themes\ThemeRepository;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Extensions\InstallsExtensions;
+use IbisPanel\Contracts\Extensions\RemovesExtensions;
+use IbisPanel\Contracts\Extensions\SetsExtensionEnabled;
+use IbisPanel\Contracts\Themes\ActivatesThemes;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Themes\ThemeRepository;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 
@@ -59,7 +59,7 @@ function themePackage(string $id, array $theme = [], array $files = []): string
         }
 
         return $path;
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 test('a stylesheet-only theme publishes, activates, lists and resets from the console', function (): void {

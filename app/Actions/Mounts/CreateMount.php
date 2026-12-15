@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Mounts;
+namespace IbisPanel\Actions\Mounts;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Mounts\CreatesMounts;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Rules\NotInPathHierarchy;
-use Pterodactyl\Services\Extensions\ExtensionFields;
-use Pterodactyl\Services\Extensions\ValidatedExtensionValues;
+use IbisPanel\Contracts\Mounts\CreatesMounts;
+use IbisPanel\Models\Mount;
+use IbisPanel\Rules\NotInPathHierarchy;
+use IbisPanel\Services\Extensions\ExtensionFields;
+use IbisPanel\Services\Extensions\ValidatedExtensionValues;
 use Ramsey\Uuid\Uuid;
 
 final readonly class CreateMount implements CreatesMounts

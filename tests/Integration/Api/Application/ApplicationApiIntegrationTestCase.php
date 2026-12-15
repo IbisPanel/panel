@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Integration\Api\Application;
+namespace IbisPanel\Tests\Integration\Api\Application;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Traits\Http\IntegrationJsonRequestAssertions;
-use Pterodactyl\Tests\Traits\Integration\CreatesTestModels;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Acl\Api\AdminAcl;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Traits\Http\IntegrationJsonRequestAssertions;
+use IbisPanel\Tests\Traits\Integration\CreatesTestModels;
 
 abstract class ApplicationApiIntegrationTestCase extends IntegrationTestCase
 {

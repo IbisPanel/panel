@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Facades;
+namespace IbisPanel\Facades;
 
 use Illuminate\Support\Facades\Facade;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Daemon\DaemonManager;
-use Pterodactyl\Services\Daemon\NodeClient;
-use Pterodactyl\Services\Daemon\ServerClient;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Services\Daemon\DaemonManager;
+use IbisPanel\Services\Daemon\NodeClient;
+use IbisPanel\Services\Daemon\ServerClient;
 
 /**
  * @method static ServerClient server(Server $server, Node|null $node = null)

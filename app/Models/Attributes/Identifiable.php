@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models\Attributes;
+namespace IbisPanel\Models\Attributes;
 
 use Attribute;
 

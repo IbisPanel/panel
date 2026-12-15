@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware\Api\Client\Server;
+namespace IbisPanel\Http\Middleware\Api\Client\Server;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use InvalidArgumentException;
-use Pterodactyl\Http\Concerns\ResolvesRequestContext;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Models\User;
+use IbisPanel\Http\Concerns\ResolvesRequestContext;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Models\Task;
+use IbisPanel\Models\User;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 

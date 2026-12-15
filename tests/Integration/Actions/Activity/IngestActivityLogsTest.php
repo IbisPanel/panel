@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Activity\IngestActivityLogsTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Activity\IngestActivityLogsTest;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Activity\IngestsActivityLogs;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Activity\IngestsActivityLogs;
+use IbisPanel\Models\ActivityLog;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

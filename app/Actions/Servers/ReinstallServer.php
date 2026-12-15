@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Servers\ReinstallsServers;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Servers\ReinstallsServers;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Server;
 
 final readonly class ReinstallServer implements ReinstallsServers
 {

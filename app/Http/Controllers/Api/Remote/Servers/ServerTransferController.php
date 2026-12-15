@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Remote\Servers;
+namespace IbisPanel\Http\Controllers\Api\Remote\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Pterodactyl\Contracts\Transfers\CompletesTransfers;
-use Pterodactyl\Contracts\Transfers\FailsTransfers;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Http\Requests\Api\Remote\RemoteRequestNode;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerTransfer;
+use IbisPanel\Contracts\Transfers\CompletesTransfers;
+use IbisPanel\Contracts\Transfers\FailsTransfers;
+use IbisPanel\Exceptions\Http\HttpForbiddenException;
+use IbisPanel\Http\Controllers\Controller;
+use IbisPanel\Http\Requests\Api\Remote\RemoteRequestNode;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\ServerTransfer;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Throwable;
 

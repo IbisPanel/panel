@@ -1,4 +1,4 @@
-// Every export here is public, semver-governed "@pterodactyl/sdk" API.
+// Every export here is public, semver-governed "@ibispanel/sdk" API.
 import type { ComponentType } from 'react';
 import type { ViewName, ViewOverride } from '@/views/registry';
 import type { ExtensionTableName, ExtensionTableColumn } from '@/extensions/tableTypes';
@@ -118,7 +118,8 @@ export type { SdkUser, SdkSiteSettings, SdkServer };
 export {
     cn,
     defineConfiguredExtension,
-    definePterodactylExtension,
+    defineIbisPanelExtension,
+    defineIbisPanelExtension as definePterodactylExtension,
     useCurrentServer,
     useCurrentServerPermissions,
     useCurrentServerRequired,

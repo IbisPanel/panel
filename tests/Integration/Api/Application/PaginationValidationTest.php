@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\PaginationValidationTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Application\PaginationValidationTest;
 
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
 
-uses(\Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase::class);
+uses(\IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase::class);
 dataset('listEndpointProvider', function () {
     return ['users' => ['/api/application/users?per_page=invalid'], 'nodes' => ['/api/application/nodes?per_page=invalid'], 'locations' => ['/api/application/locations?per_page=invalid'], 'eggs' => ['/api/application/eggs?per_page=invalid'], 'servers' => ['/api/application/servers?per_page=invalid'], 'allocations' => ['/api/application/nodes/{node}/allocations?per_page=invalid'], 'deployable nodes' => ['/api/application/nodes/deployable?memory=0&disk=0&page=1&per_page=invalid']];
 });

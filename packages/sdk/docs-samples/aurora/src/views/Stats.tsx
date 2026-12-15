@@ -1,5 +1,5 @@
-import { Badge, Card, ProgressBar, bytesToString } from '@pterodactyl/sdk';
-import type { ServerStatMetric, ViewProps } from '@pterodactyl/sdk/theme';
+import { Badge, Card, ProgressBar, bytesToString } from '@ibispanel/sdk';
+import type { ServerStatMetric, ViewProps } from '@ibispanel/sdk/theme';
 
 /** A limit of 0 is unlimited, which has no percentage to show. */
 const percent = ({ value, limit }: ServerStatMetric) => (limit > 0 ? Math.min((value / limit) * 100, 100) : null);

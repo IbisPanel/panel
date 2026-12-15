@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Admin\Mounts;
+namespace IbisPanel\Http\Requests\Api\Admin\Mounts;
 
 use Illuminate\Database\Eloquent\Model;
-use Pterodactyl\Actions\Mounts\CreateMount;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Admin\AdminApiRequest;
-use Pterodactyl\Http\Requests\Concerns\ValidatesExtensionFields;
-use Pterodactyl\Models\Mount;
+use IbisPanel\Actions\Mounts\CreateMount;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
+use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
+use IbisPanel\Models\Mount;
 
 class StoreMountRequest extends AdminApiRequest
 {

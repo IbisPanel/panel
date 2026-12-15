@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Api;
+namespace IbisPanel\Contracts\Api;
 
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Laravel\Sanctum\NewAccessToken;
-use Pterodactyl\Models\User;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Extensions\Laravel\Sanctum\NewAccessToken;
+use IbisPanel\Models\User;
 
 interface CreatesAccountApiKeys
 {

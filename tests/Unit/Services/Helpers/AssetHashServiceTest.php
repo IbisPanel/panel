@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Helpers\AssetHashServiceTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Helpers\AssetHashServiceTest;
 
 use Illuminate\Filesystem\FilesystemManager;
-use Pterodactyl\Services\Helpers\AssetHashService;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Services\Helpers\AssetHashService;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 test('reads native vite entries for the panel and extension runtime', function () {
@@ -15,7 +15,7 @@ test('reads native vite entries for the panel and extension runtime', function (
     (function () {
         static::$manifest = null;
     })->bindTo(null, AssetHashService::class)();
-    config()->set('pterodactyl.assets.use_hash', true);
+    config()->set('ibispanel.assets.use_hash', true);
     $manifest = [AssetHashService::MAIN_ENTRY => ['file' => 'bundle.abc.js', 'integrity' => 'sha384-main', 'css' => ['main.abc.css'], 'cssIntegrity' => ['main.abc.css' => 'sha384-css']], 'resources/scripts/ext-runtime/react.ts' => ['file' => 'ext-runtime.react.abc.js', 'integrity' => 'sha384-react'], 'invalid.ts' => ['file' => false]];
     $root = sys_get_temp_dir().'/pterodactyl-asset-hash-'.uniqid();
     mkdir($root.'/assets', 0777, true);

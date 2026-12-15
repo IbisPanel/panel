@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Locations;
+namespace IbisPanel\Contracts\Locations;
 
-use Pterodactyl\Models\Location;
+use IbisPanel\Models\Location;
 
 interface UpdatesLocations
 {

@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Backups\InitiateBackupTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Backups\InitiateBackupTest;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Backups\InitiatesBackups;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Exceptions\Service\Backup\TooManyBackupsException;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonBackup;
+use IbisPanel\Contracts\Backups\InitiatesBackups;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Exceptions\Service\Backup\TooManyBackupsException;
+use IbisPanel\Models\Backup;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonBackup;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

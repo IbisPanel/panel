@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client\Servers;
+namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
@@ -12,14 +12,14 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Files\ReadsFileContents;
-use Pterodactyl\Contracts\Files\WritesFileContents;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Http\Controllers\Api\Client\ClientApiController;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Services\Servers\MinecraftPropertiesFile;
-use Pterodactyl\Services\Servers\ServerCapabilities;
+use IbisPanel\Contracts\Files\ReadsFileContents;
+use IbisPanel\Contracts\Files\WritesFileContents;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Controllers\Api\Client\ClientApiController;
+use IbisPanel\Models\Server;
+use IbisPanel\Services\Servers\MinecraftPropertiesFile;
+use IbisPanel\Services\Servers\ServerCapabilities;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Minecraft Properties', 'Read and update the configured Java server properties file.')]

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Servers\Settings;
+namespace IbisPanel\Http\Requests\Api\Client\Servers\Settings;
 
 use Illuminate\Validation\Rule;
-use Pterodactyl\Actions\Eggs\CreateEgg;
-use Pterodactyl\Contracts\Http\ClientPermissionsRequest;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
-use Pterodactyl\Models\Server;
+use IbisPanel\Actions\Eggs\CreateEgg;
+use IbisPanel\Contracts\Http\ClientPermissionsRequest;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
+use IbisPanel\Models\Server;
 use UnexpectedValueException;
 
 class SetDockerImageRequest extends ClientApiRequest implements ClientPermissionsRequest

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models\Builders;
+namespace IbisPanel\Models\Builders;
 
 use Illuminate\Database\Eloquent\Builder;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\User;
+use IbisPanel\Models\ActivityLog;
+use IbisPanel\Models\User;
 
 /**
  * @template TModel of ActivityLog

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
-use Pterodactyl\Contracts\Servers\ReadsServerLogs;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Servers\ReadsServerLogs;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Server;
 
 final readonly class ReadServerLogs implements ReadsServerLogs
 {

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\CommandControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\CommandControllerTest;
 
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonCommand;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonCommand;
 
 uses(ClientApiIntegrationTestCase::class);
 test('validation error is returned if no command is present', function () {

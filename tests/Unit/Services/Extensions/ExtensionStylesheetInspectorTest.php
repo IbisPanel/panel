@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionStylesheetInspectorTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionStylesheetInspectorTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Extensions\ExtensionStylesheetInspector;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Services\Extensions\ExtensionManifestValidator;
+use IbisPanel\Services\Extensions\ExtensionStylesheetInspector;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 

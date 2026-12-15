@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Allocations;
+namespace IbisPanel\Contracts\Allocations;
 
-use Pterodactyl\Models\Allocation;
+use IbisPanel\Models\Allocation;
 
 interface UpdatesAllocationNotes
 {

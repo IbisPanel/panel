@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Application\Servers\ServerControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Application\Servers\ServerControllerTest;
 
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\ServerTransfer;
-use Pterodactyl\Models\ServerVariable;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\ServerTransfer;
+use IbisPanel\Models\ServerVariable;
+use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
 
 uses(ApplicationApiIntegrationTestCase::class);
 

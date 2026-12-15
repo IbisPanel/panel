@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Files;
+namespace IbisPanel\Actions\Files;
 
-use Pterodactyl\Contracts\Files\ReadsFileContents;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Files\ReadsFileContents;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Server;
 
 final readonly class ReadFileContents implements ReadsFileContents
 {
@@ -14,7 +14,7 @@ final readonly class ReadFileContents implements ReadsFileContents
     {
         return Daemon::server($server)->files()->getContent(
             $path,
-            $maxBytes ?? config('pterodactyl.files.max_edit_size')
+            $maxBytes ?? config('ibispanel.files.max_edit_size')
         );
     }
 }

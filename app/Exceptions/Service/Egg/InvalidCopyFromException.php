@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Service\Egg;
+namespace IbisPanel\Exceptions\Service\Egg;
 
-use Pterodactyl\Exceptions\DisplayException;
+use IbisPanel\Exceptions\DisplayException;
 
 class InvalidCopyFromException extends DisplayException {}

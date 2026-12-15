@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionSettingValueGuardTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionSettingValueGuardTest;
 
-use Pterodactyl\Services\Extensions\ExtensionSettingValueGuard;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Services\Extensions\ExtensionSettingValueGuard;
+use IbisPanel\Tests\TestCase;
 use stdClass;
 use UnexpectedValueException;
 

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace IbisPanel\Actions\Backups;
 
-use Pterodactyl\Contracts\Backups\TogglesBackupLocks;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Backup;
+use IbisPanel\Contracts\Backups\TogglesBackupLocks;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Backup;
 
 final class ToggleBackupLock implements TogglesBackupLocks
 {

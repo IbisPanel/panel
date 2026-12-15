@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client;
+namespace IbisPanel\Http\Controllers\Api\Client;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -13,12 +13,12 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Users\DisablesTwoFactor;
-use Pterodactyl\Contracts\Users\SetsUpTwoFactor;
-use Pterodactyl\Contracts\Users\TogglesTwoFactor;
-use Pterodactyl\Exceptions\Http\Base\InvalidPasswordProvidedException;
-use Pterodactyl\Http\Requests\Api\Client\Account\DisableTwoFactorRequest;
-use Pterodactyl\Http\Requests\Api\Client\Account\EnableTwoFactorRequest;
+use IbisPanel\Contracts\Users\DisablesTwoFactor;
+use IbisPanel\Contracts\Users\SetsUpTwoFactor;
+use IbisPanel\Contracts\Users\TogglesTwoFactor;
+use IbisPanel\Exceptions\Http\Base\InvalidPasswordProvidedException;
+use IbisPanel\Http\Requests\Api\Client\Account\DisableTwoFactorRequest;
+use IbisPanel\Http\Requests\Api\Client\Account\EnableTwoFactorRequest;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Throwable;
 
@@ -28,7 +28,7 @@ class TwoFactorController extends ClientApiController
 {
     private const array TWO_FACTOR_SETUP_EXAMPLE = [
         'data' => [
-            'image_url_data' => 'otpauth://totp/Pterodactyl:user@example.com?secret=EXAMPLESECRET&issuer=Pterodactyl',
+            'image_url_data' => 'otpauth://totp/IbisPanel:user@example.com?secret=EXAMPLESECRET&issuer=IbisPanel',
             'secret' => 'EXAMPLESECRET',
         ],
     ];

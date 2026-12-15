@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs\Variables;
+namespace IbisPanel\Actions\Eggs\Variables;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use Pterodactyl\Contracts\Eggs\CreatesEggVariables;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Rules\UnreservedEnvironmentVariable;
-use Pterodactyl\Rules\ValidRuleSet;
+use IbisPanel\Contracts\Eggs\CreatesEggVariables;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\EggVariable;
+use IbisPanel\Rules\UnreservedEnvironmentVariable;
+use IbisPanel\Rules\ValidRuleSet;
 
 final class CreateEggVariable implements CreatesEggVariables
 {

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Files;
+namespace IbisPanel\Contracts\Files;
 
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Server;
 
 interface PullsFiles
 {

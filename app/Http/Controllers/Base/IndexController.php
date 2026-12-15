@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Base;
+namespace IbisPanel\Http\Controllers\Base;
 
 use Illuminate\View\View;
-use Pterodactyl\Http\Controllers\Controller;
+use IbisPanel\Http\Controllers\Controller;
 
 class IndexController extends Controller
 {

@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Servers\ToggleServerSuspensionTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Servers\ToggleServerSuspensionTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use InvalidArgumentException;
-use Pterodactyl\Contracts\Servers\TogglesServerSuspension;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
+use IbisPanel\Contracts\Servers\TogglesServerSuspension;
+use IbisPanel\Events\Server\OperationCompleted;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Models\Server;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 /**
@@ -53,7 +53,7 @@ function getService(): TogglesServerSuspension
 {
     return (function () {
         return $this->app->make(TogglesServerSuspension::class);
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 test('accepted suspension changes are reported to operation listeners', function () {

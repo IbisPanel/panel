@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Api;
+namespace IbisPanel\Contracts\Api;
 
-use Pterodactyl\Models\ApiKey;
+use IbisPanel\Models\ApiKey;
 
 interface UpdatesApiKeys
 {

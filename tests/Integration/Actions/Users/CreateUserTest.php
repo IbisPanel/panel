@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Users\CreateUserTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Users\CreateUserTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Subusers\CreatesSubusers;
-use Pterodactyl\Contracts\Users\CreatesUsers;
-use Pterodactyl\Models\User;
-use Pterodactyl\Notifications\AccountCreated;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Subusers\CreatesSubusers;
+use IbisPanel\Contracts\Users\CreatesUsers;
+use IbisPanel\Models\User;
+use IbisPanel\Notifications\AccountCreated;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

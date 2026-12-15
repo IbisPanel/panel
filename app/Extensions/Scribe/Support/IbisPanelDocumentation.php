@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Scribe\Support;
+namespace IbisPanel\Extensions\Scribe\Support;
 
-use Pterodactyl\Support\JsonEmptyObject;
+use IbisPanel\Support\JsonEmptyObject;
 use ReflectionMethod;
 
-class PterodactylDocumentation
+class IbisPanelDocumentation
 {
     public const array VALIDATION_ERROR = [
         'errors' => [

@@ -1,5 +1,5 @@
-import { NamedIcon, cn } from '@pterodactyl/sdk';
-import { Main, Navigation, NavigationLink, Slot, View, type ViewProps } from '@pterodactyl/sdk/theme';
+import { NamedIcon, cn } from '@ibispanel/sdk';
+import { Main, Navigation, NavigationLink, Slot, View, type ViewProps } from '@ibispanel/sdk/theme';
 
 const tabClass =
     'flex shrink-0 items-center gap-2 rounded-full px-3 py-1.5 text-sm text-muted-foreground no-underline hover:text-foreground';

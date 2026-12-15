@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Eggs\EggImporterServiceTest;
+namespace IbisPanel\Tests\Pest\Integration\Services\Eggs\EggImporterServiceTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Contracts\Eggs\ExportsEggs;
-use Pterodactyl\Contracts\Eggs\ImportsEggs;
-use Pterodactyl\Contracts\Eggs\UpdatesEggsFromImports;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Eggs\ExportsEggs;
+use IbisPanel\Contracts\Eggs\ImportsEggs;
+use IbisPanel\Contracts\Eggs\UpdatesEggsFromImports;
+use IbisPanel\Models\Tag;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class);
 uses(DatabaseTransactions::class);

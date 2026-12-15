@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Allocation\AllocationAuthorizationTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Allocation\AllocationAuthorizationTest;
 
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('methodDataProvider', function () {

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin;
+namespace IbisPanel\Http\Controllers\Api\Admin;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Http\Requests\Api\Admin\Activity\GetActivityLogsRequest;
-use Pterodactyl\Models\ActivityLog;
+use IbisPanel\Http\Requests\Api\Admin\Activity\GetActivityLogsRequest;
+use IbisPanel\Models\ActivityLog;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Activity', 'Panel-wide activity log covering every actor and subject.')]

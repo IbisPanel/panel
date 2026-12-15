@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs\Variables;
+namespace IbisPanel\Actions\Eggs\Variables;
 
-use Pterodactyl\Contracts\Eggs\DeletesEggVariables;
-use Pterodactyl\Models\EggVariable;
+use IbisPanel\Contracts\Eggs\DeletesEggVariables;
+use IbisPanel\Models\EggVariable;
 
 final readonly class DeleteEggVariable implements DeletesEggVariables
 {

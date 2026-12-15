@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Scribe\OpenApi;
+namespace IbisPanel\Extensions\Scribe\OpenApi;
 
 use BackedEnum;
 use Closure;
@@ -12,15 +12,15 @@ use Illuminate\Support\Str;
 use Knuckles\Camel\Extraction\Response as ExtractedResponse;
 use Knuckles\Camel\Output\OutputEndpointData;
 use Knuckles\Scribe\Writing\OpenApiSpecGenerators\OpenApiGenerator;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseField;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Extensions\Scribe\Support\PterodactylDocumentation;
-use Pterodactyl\Http\Middleware\Api\Admin\RequireSessionAuthentication;
-use Pterodactyl\Models\Permission;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
-use Pterodactyl\Services\Themes\ThemeSetting;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Extensions\Scribe\Support\IbisPanelDocumentation;
+use IbisPanel\Http\Middleware\Api\Admin\RequireSessionAuthentication;
+use IbisPanel\Models\Permission;
+use IbisPanel\Services\Extensions\ExtensionPermissionRegistry;
+use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettings;
+use IbisPanel\Services\Themes\ThemeSetting;
 use ReflectionAttribute;
 use ReflectionClass;
 use ReflectionMethod;
@@ -32,7 +32,7 @@ use UnitEnum;
  * @phpstan-type OpenApiDocument array{components: array{schemas: array<string, array<mixed>>, securitySchemes: array<string, mixed>, ...}, paths?: array<string, array<string, mixed>>, ...}
  * @phpstan-type FieldMetadata array{description: ?string, type: ?string, required: ?bool, example: mixed, enum: mixed, nullable: ?bool, schema: array<mixed>}
  */
-class PterodactylOpenApiGenerator extends OpenApiGenerator
+class IbisPanelOpenApiGenerator extends OpenApiGenerator
 {
     /** @var array<string, string>|null */
     private ?array $operationIds = null;
@@ -216,7 +216,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
                     }
 
                     try {
-                        $schemas[$attributes] = PterodactylDocumentation::schemaForValue($attributeValues);
+                        $schemas[$attributes] = IbisPanelDocumentation::schemaForValue($attributeValues);
                     } catch (UnexpectedValueException $exception) {
                         throw new UnexpectedValueException("Unable to infer the {$attributes} schema for {$endpoint->uri}.", $exception->getCode(), previous: $exception);
                     }
@@ -569,7 +569,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
     /** @return array<mixed> */
     private function adminServerVariableAttributesSchema(): array
     {
-        $schema = PterodactylDocumentation::schemaForValue([
+        $schema = IbisPanelDocumentation::schemaForValue([
             'id' => 1,
             'egg_id' => 1,
             'name' => 'Server Jar File',
@@ -596,7 +596,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
     /** @return array<mixed> */
     private function adminThemeSettingAttributesSchema(): array
     {
-        $schema = PterodactylDocumentation::schemaForValue([
+        $schema = IbisPanelDocumentation::schemaForValue([
             'key' => 'navigation',
             'type' => 'select',
             'label' => 'Navigation',
@@ -642,7 +642,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
                     'properties' => [
                         'image_url_data' => [
                             'type' => 'string',
-                            'example' => 'otpauth://totp/Pterodactyl:user@example.com?secret=EXAMPLESECRET&issuer=Pterodactyl',
+                            'example' => 'otpauth://totp/IbisPanel:user@example.com?secret=EXAMPLESECRET&issuer=IbisPanel',
                         ],
                         'secret' => [
                             'type' => 'string',
@@ -1435,7 +1435,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
         if (isset($endpoint->bodyParameters['environment'])) {
             $properties['environment'] = [
                 'type' => 'object',
-                'description' => PterodactylDocumentation::fieldDescription('environment'),
+                'description' => IbisPanelDocumentation::fieldDescription('environment'),
                 'additionalProperties' => ['type' => 'string'],
                 'example' => ['SERVER_JARFILE' => 'server.jar'],
             ];
@@ -1445,9 +1445,9 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
             if (isset($endpoint->bodyParameters[$name])) {
                 $properties[$name] = [
                     'type' => 'array',
-                    'description' => PterodactylDocumentation::fieldDescription($name),
+                    'description' => IbisPanelDocumentation::fieldDescription($name),
                     'items' => ['type' => 'string'],
-                    'example' => PterodactylDocumentation::fieldExample($name, 'string[]'),
+                    'example' => IbisPanelDocumentation::fieldExample($name, 'string[]'),
                 ];
             }
         }
@@ -1455,14 +1455,14 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
         if (isset($endpoint->bodyParameters['permissions'])) {
             $properties['permissions'] = [
                 ...$this->permissionsSchema(),
-                'description' => PterodactylDocumentation::fieldDescription('permissions'),
+                'description' => IbisPanelDocumentation::fieldDescription('permissions'),
             ];
         }
 
         if (isset($endpoint->bodyParameters['preferences.language']) && is_array(data_get($properties, 'preferences.properties'))) {
             Arr::set($properties, 'preferences.properties.language', [
                 'type' => 'string',
-                'description' => PterodactylDocumentation::fieldDescription('preferences.language'),
+                'description' => IbisPanelDocumentation::fieldDescription('preferences.language'),
                 'example' => 'en',
             ]);
         }
@@ -1499,12 +1499,12 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
 
         Arr::set($properties, 'deploy.properties.dedicated_ip', [
             'type' => 'boolean',
-            'description' => PterodactylDocumentation::fieldDescription('deploy.dedicated_ip'),
+            'description' => IbisPanelDocumentation::fieldDescription('deploy.dedicated_ip'),
             'example' => false,
         ]);
         Arr::set($properties, 'deploy.properties.tags', [
             'type' => 'array',
-            'description' => PterodactylDocumentation::fieldDescription('deploy.tags'),
+            'description' => IbisPanelDocumentation::fieldDescription('deploy.tags'),
             'items' => [
                 'oneOf' => [
                     ['type' => 'integer'],
@@ -1574,7 +1574,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
         if (isset($properties['default_locale'])) {
             $properties['default_locale'] = [
                 'type' => 'string',
-                'description' => PterodactylDocumentation::fieldDescription('default_locale'),
+                'description' => IbisPanelDocumentation::fieldDescription('default_locale'),
                 'example' => 'en',
             ];
         }
@@ -1593,7 +1593,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
             'type' => 'string',
             'nullable' => true,
             'enum' => ['tls', 'ssl', null],
-            'description' => PterodactylDocumentation::fieldDescription('smtp.encryption'),
+            'description' => IbisPanelDocumentation::fieldDescription('smtp.encryption'),
             'example' => 'tls',
         ]);
     }
@@ -1677,7 +1677,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
             && is_array($schema['example'] ?? null)
             && isset($schema['example'][0])
         ) {
-            $schema['items'] = PterodactylDocumentation::schemaForValue($schema['example'][0]);
+            $schema['items'] = IbisPanelDocumentation::schemaForValue($schema['example'][0]);
         }
 
         foreach (['properties', 'items', 'additionalProperties', 'oneOf', 'anyOf', 'allOf'] as $key) {
@@ -1736,7 +1736,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
             && is_array($schema['example'] ?? null)
             && is_array($schema['example'][0] ?? null)
         ) {
-            $schema['items'] = PterodactylDocumentation::schemaForValue($schema['example'][0]);
+            $schema['items'] = IbisPanelDocumentation::schemaForValue($schema['example'][0]);
         }
 
         foreach ($schema as &$value) {
@@ -1838,26 +1838,26 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
     private function relationshipValueSchema(OutputEndpointData $endpoint, string $name, mixed $relationship, array $knownComponents): array
     {
         if (! is_array($relationship)) {
-            return PterodactylDocumentation::schemaForValue($relationship);
+            return IbisPanelDocumentation::schemaForValue($relationship);
         }
 
         if (($relationship['object'] ?? null) === 'list') {
             $item = data_get($relationship, 'data.0');
             if (is_array($item) && is_string($item['object'] ?? null)) {
                 return $this->relationshipRefSchema($endpoint, $knownComponents, 'list', $name, $item['object'])
-                    ?? PterodactylDocumentation::schemaForValue($relationship);
+                    ?? IbisPanelDocumentation::schemaForValue($relationship);
             }
 
             return $this->relationshipRefSchema($endpoint, $knownComponents, 'list', $name)
-                ?? PterodactylDocumentation::schemaForValue($relationship);
+                ?? IbisPanelDocumentation::schemaForValue($relationship);
         }
 
         if (is_string($relationship['object'] ?? null) && is_array($relationship['attributes'] ?? null)) {
             return $this->relationshipRefSchema($endpoint, $knownComponents, 'item', $name, $relationship['object'])
-                ?? PterodactylDocumentation::schemaForValue($relationship);
+                ?? IbisPanelDocumentation::schemaForValue($relationship);
         }
 
-        return PterodactylDocumentation::schemaForValue($relationship);
+        return IbisPanelDocumentation::schemaForValue($relationship);
     }
 
     /**
@@ -1999,7 +1999,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
      */
     private function metaSchema(array $meta): array
     {
-        $properties = array_map(PterodactylDocumentation::schemaForValue(...), $meta);
+        $properties = array_map(IbisPanelDocumentation::schemaForValue(...), $meta);
 
         if (isset($properties['docker_images'])) {
             $properties['docker_images'] = [
@@ -2147,7 +2147,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
     /** @return array<mixed> */
     private function adminNodeConfigurationSchema(): array
     {
-        return PterodactylDocumentation::schemaForValue([
+        return IbisPanelDocumentation::schemaForValue([
             'debug' => false,
             'uuid' => '1b19cf3f-2f89-4f88-a81e-321e7fe326bc',
             'token_id' => 'abcd1234',
@@ -2176,7 +2176,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
     /** @return array<mixed> */
     private function adminNodeDeployTokenSchema(): array
     {
-        return PterodactylDocumentation::schemaForValue([
+        return IbisPanelDocumentation::schemaForValue([
             'node' => 1,
             'token' => 'ptla_1234567890abcdef',
             'panel_url' => 'https://panel.example.com',
@@ -2187,7 +2187,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
     /** @return array<mixed> */
     private function adminNodeSystemInformationSchema(): array
     {
-        return PterodactylDocumentation::schemaForValue([
+        return IbisPanelDocumentation::schemaForValue([
             'architecture' => 'amd64',
             'cpu_count' => 8,
             'kernel_version' => '6.8.0',
@@ -2206,7 +2206,7 @@ class PterodactylOpenApiGenerator extends OpenApiGenerator
             'css' => 'green',
         ];
 
-        return PterodactylDocumentation::schemaForValue([
+        return IbisPanelDocumentation::schemaForValue([
             'disk' => $metric,
             'memory' => $metric,
         ]);

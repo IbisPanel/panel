@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\Controllers\Auth\PasswordResetActivityTest;
+namespace IbisPanel\Tests\Pest\Integration\Http\Controllers\Auth\PasswordResetActivityTest;
 
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Http\HttpTestCase;
+use IbisPanel\Models\ActivityLog;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\Http\HttpTestCase;
 
 uses(HttpTestCase::class);
 

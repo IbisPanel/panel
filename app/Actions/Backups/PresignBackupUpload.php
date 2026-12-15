@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Backups;
+namespace IbisPanel\Actions\Backups;
 
 use Carbon\CarbonImmutable;
-use Pterodactyl\Contracts\Backups\PresignsBackupUploads;
-use Pterodactyl\Extensions\Backups\BackupManager;
-use Pterodactyl\Extensions\Filesystem\S3Filesystem;
-use Pterodactyl\Models\Backup;
+use IbisPanel\Contracts\Backups\PresignsBackupUploads;
+use IbisPanel\Extensions\Backups\BackupManager;
+use IbisPanel\Extensions\Filesystem\S3Filesystem;
+use IbisPanel\Models\Backup;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 final readonly class PresignBackupUpload implements PresignsBackupUploads

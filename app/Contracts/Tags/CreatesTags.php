@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Tags;
+namespace IbisPanel\Contracts\Tags;
 
-use Pterodactyl\Models\Tag;
+use IbisPanel\Models\Tag;
 
 interface CreatesTags
 {

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions;
+namespace IbisPanel\Extensions;
 
 use Hashids\Hashids as VendorHashids;
 use Illuminate\Support\Arr;
-use Pterodactyl\Contracts\Extensions\HashidsInterface;
+use IbisPanel\Contracts\Extensions\HashidsInterface;
 
 class Hashids extends VendorHashids implements HashidsInterface
 {

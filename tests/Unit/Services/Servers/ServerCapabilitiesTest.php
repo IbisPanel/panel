@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Servers\ServerCapabilitiesTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Servers\ServerCapabilitiesTest;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Collection;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Services\Servers\ServerCapabilities;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Tag;
+use IbisPanel\Services\Servers\ServerCapabilities;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 

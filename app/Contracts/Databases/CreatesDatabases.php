@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Databases;
+namespace IbisPanel\Contracts\Databases;
 
-use Pterodactyl\Exceptions\Service\Database\DatabaseClientFeatureNotEnabledException;
-use Pterodactyl\Exceptions\Service\Database\TooManyDatabasesException;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\Server;
+use IbisPanel\Exceptions\Service\Database\DatabaseClientFeatureNotEnabledException;
+use IbisPanel\Exceptions\Service\Database\TooManyDatabasesException;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\Server;
 use Throwable;
 
 interface CreatesDatabases

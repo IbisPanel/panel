@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace IbisPanel\Services\Extensions;
 
 use Composer\Semver\Semver;
 use Illuminate\Support\Collection;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 
 final class ExtensionCompatibility
 {

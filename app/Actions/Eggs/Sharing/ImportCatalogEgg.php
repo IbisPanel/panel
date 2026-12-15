@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Eggs\Sharing;
+namespace IbisPanel\Actions\Eggs\Sharing;
 
 use JsonException;
-use Pterodactyl\Contracts\Eggs\ImportsCatalogEggs;
-use Pterodactyl\Contracts\Eggs\ImportsEggs;
-use Pterodactyl\Data\EggImportData;
-use Pterodactyl\Exceptions\Service\InvalidFileUploadException;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Services\Eggs\EggCatalogService;
+use IbisPanel\Contracts\Eggs\ImportsCatalogEggs;
+use IbisPanel\Contracts\Eggs\ImportsEggs;
+use IbisPanel\Data\EggImportData;
+use IbisPanel\Exceptions\Service\InvalidFileUploadException;
+use IbisPanel\Models\Egg;
+use IbisPanel\Services\Eggs\EggCatalogService;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use UnexpectedValueException;

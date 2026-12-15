@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Activity;
+namespace IbisPanel\Services\Activity;
 
 use Illuminate\Database\Eloquent\Model;
 

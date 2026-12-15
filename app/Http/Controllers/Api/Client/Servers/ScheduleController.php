@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Client\Servers;
+namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -12,22 +12,22 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Schedules\CreatesSchedules;
-use Pterodactyl\Contracts\Schedules\DeletesSchedules;
-use Pterodactyl\Contracts\Schedules\ProcessesSchedules;
-use Pterodactyl\Contracts\Schedules\UpdatesSchedules;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Client\ClientApiController;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Schedules\DeleteScheduleRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Schedules\StoreScheduleRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Schedules\TriggerScheduleRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Schedules\UpdateScheduleRequest;
-use Pterodactyl\Http\Requests\Api\Client\Servers\Schedules\ViewScheduleRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Client\ScheduleResource;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Schedules\CreatesSchedules;
+use IbisPanel\Contracts\Schedules\DeletesSchedules;
+use IbisPanel\Contracts\Schedules\ProcessesSchedules;
+use IbisPanel\Contracts\Schedules\UpdatesSchedules;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Controllers\Api\Client\ClientApiController;
+use IbisPanel\Http\Requests\Api\Client\Servers\Schedules\DeleteScheduleRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Schedules\StoreScheduleRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Schedules\TriggerScheduleRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Schedules\UpdateScheduleRequest;
+use IbisPanel\Http\Requests\Api\Client\Servers\Schedules\ViewScheduleRequest;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Client\ScheduleResource;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Server;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
 

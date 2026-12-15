@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Fixtures\ApplicationApiFixturesTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Fixtures\ApplicationApiFixturesTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Extensions\Attributes\ApplicationApi;
-use Pterodactyl\Extensions\Fields;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Services\Extensions\ExtensionFieldRegistry;
-use Pterodactyl\Services\Extensions\ExtensionRegistration;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
-use Pterodactyl\Tests\Integration\Api\Fixtures\ApiFixtureWorld as World;
+use IbisPanel\Extensions\Attributes\ApplicationApi;
+use IbisPanel\Extensions\Fields;
+use IbisPanel\Models\Extension;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Acl\Api\AdminAcl;
+use IbisPanel\Services\Extensions\ExtensionFieldRegistry;
+use IbisPanel\Services\Extensions\ExtensionRegistration;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use IbisPanel\Tests\Integration\Api\Fixtures\ApiFixtureWorld as World;
 
 uses(ApplicationApiIntegrationTestCase::class);
 

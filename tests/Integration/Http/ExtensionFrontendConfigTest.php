@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\ExtensionFrontendConfigTest;
+namespace IbisPanel\Tests\Pest\Integration\Http\ExtensionFrontendConfigTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettingsRegistry;
-use Pterodactyl\Tests\Integration\Http\HttpTestCase;
+use IbisPanel\Models\Extension;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettingsRegistry;
+use IbisPanel\Tests\Integration\Http\HttpTestCase;
 
 uses(HttpTestCase::class, DatabaseTransactions::class);
 beforeEach(function (): void {

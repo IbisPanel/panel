@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Extensions\DynamicDatabaseConnectionTest;
+namespace IbisPanel\Tests\Pest\Integration\Extensions\DynamicDatabaseConnectionTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Extensions\DynamicDatabaseConnection;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

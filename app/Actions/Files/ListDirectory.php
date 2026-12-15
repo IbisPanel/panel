@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Files;
+namespace IbisPanel\Actions\Files;
 
-use Pterodactyl\Contracts\Files\ListsDirectories;
-use Pterodactyl\Facades\Daemon;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Files\ListsDirectories;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Server;
 
 final readonly class ListDirectory implements ListsDirectories
 {

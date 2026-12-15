@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use LogicException;
-use Pterodactyl\Contracts\Servers\ChangesServerEgg;
-use Pterodactyl\Contracts\Servers\UpdatesServerDockerImage;
-use Pterodactyl\Contracts\Servers\UpdatesServerStartup;
-use Pterodactyl\Contracts\Servers\UpdatesServerVariable;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Servers\VariableValidatorService;
+use IbisPanel\Contracts\Servers\ChangesServerEgg;
+use IbisPanel\Contracts\Servers\UpdatesServerDockerImage;
+use IbisPanel\Contracts\Servers\UpdatesServerStartup;
+use IbisPanel\Contracts\Servers\UpdatesServerVariable;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Servers\VariableValidatorService;
 use UnexpectedValueException;
 
 final readonly class UpdateServerStartup implements UpdatesServerStartup

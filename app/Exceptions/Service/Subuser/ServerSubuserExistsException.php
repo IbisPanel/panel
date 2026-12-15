@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Service\Subuser;
+namespace IbisPanel\Exceptions\Service\Subuser;
 
-use Pterodactyl\Exceptions\DisplayException;
+use IbisPanel\Exceptions\DisplayException;
 
 class ServerSubuserExistsException extends DisplayException {}

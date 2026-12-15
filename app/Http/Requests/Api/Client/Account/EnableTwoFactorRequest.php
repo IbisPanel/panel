@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Account;
+namespace IbisPanel\Http\Requests\Api\Client\Account;
 
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
+use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 
 class EnableTwoFactorRequest extends ClientApiRequest
 {

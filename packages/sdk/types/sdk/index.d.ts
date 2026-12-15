@@ -68,7 +68,7 @@ export { useDebouncedCallback, type DebouncedCallback } from "../plugins/useDebo
 export { useShortcut, type Shortcut } from "../plugins/useShortcut.js";
 export { useCurrentResource, type ExtensionResourceContext } from "../extensions/resourceContext.js";
 export type { SdkUser, SdkSiteSettings, SdkServer };
-export { cn, defineConfiguredExtension, definePterodactylExtension, useCurrentServer, useCurrentServerPermissions, useCurrentServerRequired, useCurrentServerUuid, useCurrentUser, useServerPermission, useServerWebsocketEvent, useSiteSettings, updateLanguagePreference, updateCurrentUser, } from "./core.js";
+export { cn, defineConfiguredExtension, defineIbisPanelExtension, useCurrentServer, useCurrentServerPermissions, useCurrentServerRequired, useCurrentServerUuid, useCurrentUser, useServerPermission, useServerWebsocketEvent, useSiteSettings, updateLanguagePreference, updateCurrentUser, } from "./core.js";
 export { usePermissions } from "../plugins/usePermissions.js";
 export { useExtensionCallback as useExtensionAction } from "../extensions/context.js";
 export { SLOT_NAMES } from "../extensions/registry.js";

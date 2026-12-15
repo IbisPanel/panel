@@ -107,19 +107,19 @@ return [
 
     'client_features' => [
         'databases' => [
-            'enabled' => (bool) env('PTERODACTYL_CLIENT_DATABASES_ENABLED', true),
-            'allow_random' => (bool) env('PTERODACTYL_CLIENT_DATABASES_ALLOW_RANDOM', true),
+            'enabled' => (bool) env('IBISPANEL_CLIENT_DATABASES_ENABLED', env('PTERODACTYL_CLIENT_DATABASES_ENABLED', true)),
+            'allow_random' => (bool) env('IBISPANEL_CLIENT_DATABASES_ALLOW_RANDOM', env('PTERODACTYL_CLIENT_DATABASES_ALLOW_RANDOM', true)),
         ],
 
         'schedules' => [
             // The total number of tasks that can exist for any given schedule at once.
-            'per_schedule_task_limit' => (int) env('PTERODACTYL_PER_SCHEDULE_TASK_LIMIT', 10),
+            'per_schedule_task_limit' => (int) env('IBISPANEL_PER_SCHEDULE_TASK_LIMIT', env('PTERODACTYL_PER_SCHEDULE_TASK_LIMIT', 10)),
         ],
 
         'allocations' => [
-            'enabled' => (bool) env('PTERODACTYL_CLIENT_ALLOCATIONS_ENABLED', false),
-            'range_start' => env('PTERODACTYL_CLIENT_ALLOCATIONS_RANGE_START'),
-            'range_end' => env('PTERODACTYL_CLIENT_ALLOCATIONS_RANGE_END'),
+            'enabled' => (bool) env('IBISPANEL_CLIENT_ALLOCATIONS_ENABLED', env('PTERODACTYL_CLIENT_ALLOCATIONS_ENABLED', false)),
+            'range_start' => env('IBISPANEL_CLIENT_ALLOCATIONS_RANGE_START', env('PTERODACTYL_CLIENT_ALLOCATIONS_RANGE_START')),
+            'range_end' => env('IBISPANEL_CLIENT_ALLOCATIONS_RANGE_END', env('PTERODACTYL_CLIENT_ALLOCATIONS_RANGE_END')),
         ],
     ],
 
@@ -132,7 +132,7 @@ return [
     */
 
     'files' => [
-        'max_edit_size' => (int) env('PTERODACTYL_FILES_MAX_EDIT_SIZE', 1024 * 1024 * 4),
+        'max_edit_size' => (int) env('IBISPANEL_FILES_MAX_EDIT_SIZE', env('PTERODACTYL_FILES_MAX_EDIT_SIZE', 1024 * 1024 * 4)),
     ],
 
     /*
@@ -162,7 +162,7 @@ return [
     */
 
     'assets' => [
-        'use_hash' => (bool) env('PTERODACTYL_USE_ASSET_HASH', false),
+        'use_hash' => (bool) env('IBISPANEL_USE_ASSET_HASH', env('PTERODACTYL_USE_ASSET_HASH', false)),
     ],
 
     /*
@@ -175,9 +175,9 @@ return [
 
     'email' => [
         // Should an email be sent to a server owner once their server has completed it's first install process?
-        'send_install_notification' => (bool) env('PTERODACTYL_SEND_INSTALL_NOTIFICATION', true),
+        'send_install_notification' => (bool) env('IBISPANEL_SEND_INSTALL_NOTIFICATION', env('PTERODACTYL_SEND_INSTALL_NOTIFICATION', true)),
         // Should an email be sent to a server owner whenever their server is reinstalled?
-        'send_reinstall_notification' => (bool) env('PTERODACTYL_SEND_REINSTALL_NOTIFICATION', true),
+        'send_reinstall_notification' => (bool) env('IBISPANEL_SEND_REINSTALL_NOTIFICATION', env('PTERODACTYL_SEND_REINSTALL_NOTIFICATION', true)),
     ],
 
     /*
@@ -189,10 +189,10 @@ return [
     */
 
     'telemetry' => [
-        'enabled' => (bool) env('PTERODACTYL_TELEMETRY_ENABLED', true),
+        'enabled' => (bool) env('IBISPANEL_TELEMETRY_ENABLED', env('PTERODACTYL_TELEMETRY_ENABLED', true)),
     ],
 
     'features' => [
-        'new_server_identifiers' => (bool) env('PTERODACTYL_USE_SERVER_IDENTIFIERS', false),
+        'new_server_identifiers' => (bool) env('IBISPANEL_USE_SERVER_IDENTIFIERS', env('PTERODACTYL_USE_SERVER_IDENTIFIERS', false)),
     ],
 ];

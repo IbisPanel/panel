@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\ClientControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\ClientControllerTest;
 
 use Closure;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Permission;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerVariable;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Models\Permission;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\ServerVariable;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Models\User;
 use Ramsey\Uuid\Uuid;
 
-uses(\Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase::class);
+uses(\IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase::class);
 dataset('filterTypeDataProvider', function () {
     return [['admin'], ['admin-all']];
 });

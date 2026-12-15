@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Api\CreateApiKeyTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Api\CreateApiKeyTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Api\CreatesApiKeys;
-use Pterodactyl\Models\ApiKey;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Acl\Api\AdminAcl;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Api\CreatesApiKeys;
+use IbisPanel\Models\ApiKey;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Acl\Api\AdminAcl;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

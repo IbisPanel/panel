@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Schedules;
+namespace IbisPanel\Actions\Schedules;
 
-use Pterodactyl\Contracts\Schedules\DeletesSchedules;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Schedule;
+use IbisPanel\Contracts\Schedules\DeletesSchedules;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Schedule;
 
 final class DeleteSchedule implements DeletesSchedules
 {

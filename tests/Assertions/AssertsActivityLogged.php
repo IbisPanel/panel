@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Assertions;
+namespace IbisPanel\Tests\Assertions;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Event;
 use PHPUnit\Framework\Assert;
-use Pterodactyl\Events\ActivityLogged;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\ActivityLogSubject;
+use IbisPanel\Events\ActivityLogged;
+use IbisPanel\Models\ActivityLog;
+use IbisPanel\Models\ActivityLogSubject;
 
 trait AssertsActivityLogged
 {

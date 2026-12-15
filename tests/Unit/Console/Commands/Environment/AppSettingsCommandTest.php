@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Console\Commands\Environment\AppSettingsCommandTest;
+namespace IbisPanel\Tests\Pest\Unit\Console\Commands\Environment\AppSettingsCommandTest;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Tests\TestCase;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(TestCase::class);
 test('telemetry option is written as passed', function (string $option, string $expected): void {
@@ -28,7 +28,7 @@ function runSetup(array $options): string
 {
     $directory = storage_path('framework/testing/'.Str::random(12));
     File::ensureDirectoryExists($directory);
-    File::put("{$directory}/.env", "APP_NAME=Pterodactyl\n");
+    File::put("{$directory}/.env", "APP_NAME=IbisPanel\n");
     $basePath = base_path();
 
     try {
@@ -47,7 +47,7 @@ function runSetup(array $options): string
             ]);
             $this->app->setBasePath($directory);
             $command->assertSuccessful()->run();
-        })->call(pterodactylTestCase());
+        })->call(ibisPanelTestCase());
 
         return File::get("{$directory}/.env");
     } finally {

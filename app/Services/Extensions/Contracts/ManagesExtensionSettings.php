@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions\Contracts;
+namespace IbisPanel\Services\Extensions\Contracts;
 
 interface ManagesExtensionSettings
 {

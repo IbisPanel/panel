@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Themes\ThemeManifestTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Themes\ThemeManifestTest;
 
 use Illuminate\Support\Facades\File;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Services\Themes\ThemeSetting;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionManifestValidator;
+use IbisPanel\Services\Themes\ThemeSetting;
+use IbisPanel\Tests\TestCase;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(TestCase::class);
 
@@ -37,7 +37,7 @@ function theme(array $overrides = []): ExtensionManifest
         ], JSON_THROW_ON_ERROR));
 
         return (new ExtensionManifestValidator)->fromDirectory($this->directory);
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 /** @param array<string, mixed> $setting */

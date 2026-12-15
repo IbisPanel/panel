@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Middleware\Activity;
+namespace IbisPanel\Http\Middleware\Activity;
 
 use Closure;
 use Illuminate\Http\Request;
-use Pterodactyl\Facades\LogTarget;
-use Pterodactyl\Models\ApiKey;
+use IbisPanel\Facades\LogTarget;
+use IbisPanel\Models\ApiKey;
 use Symfony\Component\HttpFoundation\Response;
 
 class TrackAPIKey

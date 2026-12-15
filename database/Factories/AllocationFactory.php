@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
 
 /**
  * @extends Factory<Allocation>

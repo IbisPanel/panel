@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Api\Client\Account;
+namespace IbisPanel\Http\Requests\Api\Client\Account;
 
 use Illuminate\Support\Facades\Hash;
-use Pterodactyl\Actions\Users\CreateUser;
-use Pterodactyl\Exceptions\Http\Base\InvalidPasswordProvidedException;
-use Pterodactyl\Http\Requests\Api\Client\ClientApiRequest;
+use IbisPanel\Actions\Users\CreateUser;
+use IbisPanel\Exceptions\Http\Base\InvalidPasswordProvidedException;
+use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 
 class UpdateEmailRequest extends ClientApiRequest
 {

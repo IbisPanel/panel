@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionSettingsDefinitionTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionSettingsDefinitionTest;
 
 use InvalidArgumentException;
-use Pterodactyl\Rules\ValidExtensionSettingType;
-use Pterodactyl\Services\Extensions\ExtensionSettingDefinition;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
-use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Rules\ValidExtensionSettingType;
+use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
+use IbisPanel\Services\Extensions\ExtensionSettings;
+use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
+use IbisPanel\Tests\TestCase;
 use UnexpectedValueException;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(TestCase::class);
 test('schema describes fields with current public values', function (): void {
@@ -91,7 +91,7 @@ function settings(array $initial = []): ExtensionSettings
         {
             $this->values = array_replace($this->values, $values);
         }
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 function definition(array $initial = []): ExtensionSettingsDefinition

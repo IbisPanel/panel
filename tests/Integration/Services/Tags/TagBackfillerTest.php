@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Tags\TagBackfillerTest;
+namespace IbisPanel\Tests\Pest\Integration\Services\Tags\TagBackfillerTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Services\Tags\TagBackfiller;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Tag;
+use IbisPanel\Services\Tags\TagBackfiller;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

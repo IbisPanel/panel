@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\ViewComposers;
+namespace IbisPanel\Http\ViewComposers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
-use Pterodactyl\Http\Controllers\Api\Admin\Settings\LoaderController;
-use Pterodactyl\Services\Appearance\AppearanceSettings;
-use Pterodactyl\Services\Extensions\ExtensionHeadTags;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Helpers\AssetHashService;
-use Pterodactyl\Services\Themes\ThemeResolver;
+use IbisPanel\Http\Controllers\Api\Admin\Settings\LoaderController;
+use IbisPanel\Services\Appearance\AppearanceSettings;
+use IbisPanel\Services\Extensions\ExtensionHeadTags;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Helpers\AssetHashService;
+use IbisPanel\Services\Themes\ThemeResolver;
 use Throwable;
 
 class AssetComposer

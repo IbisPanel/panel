@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Servers\MinecraftPropertiesFileTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Servers\MinecraftPropertiesFileTest;
 
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Services\Servers\MinecraftPropertiesFile;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Models\Egg;
+use IbisPanel\Services\Servers\MinecraftPropertiesFile;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 

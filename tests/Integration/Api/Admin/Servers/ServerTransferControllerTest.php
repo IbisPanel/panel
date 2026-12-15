@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Servers\ServerTransferControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Servers\ServerTransferControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonTransfer;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonTransfer;
 
 uses(AdminApiIntegrationTestCase::class);
 test('server can be transferred', function (bool $nullAdditional): void {

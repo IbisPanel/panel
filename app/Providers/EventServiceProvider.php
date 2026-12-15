@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Providers;
+namespace IbisPanel\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
-use Pterodactyl\Events\Server\Installed as ServerInstalledEvent;
-use Pterodactyl\Listeners\AuthenticationListener;
-use Pterodactyl\Listeners\RevocationListener;
-use Pterodactyl\Listeners\TwoFactorListener;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Notifications\ServerInstalled as ServerInstalledNotification;
-use Pterodactyl\Observers\ServerObserver;
-use Pterodactyl\Observers\SubuserObserver;
-use Pterodactyl\Observers\UserObserver;
+use IbisPanel\Events\Server\Installed as ServerInstalledEvent;
+use IbisPanel\Listeners\AuthenticationListener;
+use IbisPanel\Listeners\RevocationListener;
+use IbisPanel\Listeners\TwoFactorListener;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Models\User;
+use IbisPanel\Notifications\ServerInstalled as ServerInstalledNotification;
+use IbisPanel\Observers\ServerObserver;
+use IbisPanel\Observers\SubuserObserver;
+use IbisPanel\Observers\UserObserver;
 
 class EventServiceProvider extends ServiceProvider
 {

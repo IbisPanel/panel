@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Data;
+namespace IbisPanel\Data;
 
 final readonly class ValidatedEggVariable
 {

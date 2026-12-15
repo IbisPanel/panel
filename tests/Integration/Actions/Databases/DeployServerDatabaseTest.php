@@ -2,34 +2,34 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Databases\DeployServerDatabaseTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Databases\DeployServerDatabaseTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Contracts\Databases\DeploysServerDatabases;
-use Pterodactyl\Exceptions\Service\Database\NoSuitableDatabaseHostException;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use IbisPanel\Contracts\Databases\DeploysServerDatabases;
+use IbisPanel\Exceptions\Service\Database\NoSuitableDatabaseHostException;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Models\Node;
+use IbisPanel\Services\Databases\DatabaseHostGateway;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDatabaseHostGateway;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 /**
  * Setup tests.
  */
 beforeEach(function () {
-    config()->set('pterodactyl.client_features.databases.enabled', true);
+    config()->set('ibispanel.client_features.databases.enabled', true);
     $this->app->instance(DatabaseHostGateway::class, $this->gateway = new FakeDatabaseHostGateway());
 });
 /**
  * Ensure we reset the config to the expected value.
  */
 afterEach(function () {
-    config()->set('pterodactyl.client_features.databases.allow_random', true);
+    config()->set('ibispanel.client_features.databases.allow_random', true);
     Database::query()->delete();
     DatabaseHost::query()->delete();
 });
@@ -92,7 +92,7 @@ test('error is thrown if no database hosts exist on node', function () {
     $server = $this->createServerModel(['database_limit' => 5]);
     $node = Node::factory()->create(['location_id' => $server->location->id]);
     DatabaseHost::factory()->create(['node_id' => $node->id]);
-    config()->set('pterodactyl.client_features.databases.allow_random', false);
+    config()->set('ibispanel.client_features.databases.allow_random', false);
     $this->expectException(NoSuitableDatabaseHostException::class);
     getService()->deploy($server, ['database' => 'something', 'remote' => '%']);
 });
@@ -134,5 +134,5 @@ function getService(): DeploysServerDatabases
 {
     return (function () {
         return $this->app->make(DeploysServerDatabases::class);
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }

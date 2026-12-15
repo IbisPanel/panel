@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Schedules;
+namespace IbisPanel\Actions\Schedules;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Schedules\UpdatesScheduleTasks;
-use Pterodactyl\Exceptions\Http\HttpForbiddenException;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\Task;
+use IbisPanel\Contracts\Schedules\UpdatesScheduleTasks;
+use IbisPanel\Exceptions\Http\HttpForbiddenException;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\Task;
 
 final readonly class UpdateScheduleTask implements UpdatesScheduleTasks
 {

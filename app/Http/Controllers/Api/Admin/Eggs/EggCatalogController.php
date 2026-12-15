@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Eggs;
+namespace IbisPanel\Http\Controllers\Api\Admin\Eggs;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -11,10 +11,10 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\ResponseField;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Data\EggCatalogEntry;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Eggs\GetEggsRequest;
-use Pterodactyl\Services\Eggs\EggCatalogService;
+use IbisPanel\Data\EggCatalogEntry;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Eggs\GetEggsRequest;
+use IbisPanel\Services\Eggs\EggCatalogService;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Egg Catalog', 'Browse and import eggs from eggs.pterodactyl.io.')]

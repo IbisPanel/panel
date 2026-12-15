@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Config\EnvironmentFlagsTest;
+namespace IbisPanel\Tests\Pest\Unit\Config\EnvironmentFlagsTest;
 
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 
@@ -17,7 +17,7 @@ test('boolean settings read 1 and 0 from the environment as booleans', function 
 
     try {
         $recaptcha = require config_path('recaptcha.php');
-        $pterodactyl = require config_path('pterodactyl.php');
+        $pterodactyl = require config_path('ibispanel.php');
 
         expect($recaptcha['enabled'])->toBe($expected)
             ->and($pterodactyl['client_features']['allocations']['enabled'])->toBe($expected)
@@ -42,7 +42,7 @@ test('numeric settings read from the environment as integers', function () {
 
     try {
         $mail = require config_path('mail.php');
-        $pterodactyl = require config_path('pterodactyl.php');
+        $pterodactyl = require config_path('ibispanel.php');
         $backups = require config_path('backups.php');
 
         expect($mail['mailers']['smtp']['port'])->toBe(2)

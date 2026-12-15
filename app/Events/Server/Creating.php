@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\Server;
+namespace IbisPanel\Events\Server;
 
 use Illuminate\Queue\SerializesModels;
-use Pterodactyl\Events\Event;
-use Pterodactyl\Models\Server;
+use IbisPanel\Events\Event;
+use IbisPanel\Models\Server;
 
 class Creating extends Event
 {

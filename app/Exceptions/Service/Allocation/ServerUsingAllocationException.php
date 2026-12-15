@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Exceptions\Service\Allocation;
+namespace IbisPanel\Exceptions\Service\Allocation;
 
-use Pterodactyl\Exceptions\DisplayException;
+use IbisPanel\Exceptions\DisplayException;
 
 class ServerUsingAllocationException extends DisplayException {}

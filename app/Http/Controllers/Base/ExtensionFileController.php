@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Base;
+namespace IbisPanel\Http\Controllers\Base;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Http\Controllers\Controller;
-use Pterodactyl\Services\Extensions\ExtensionSettingFiles;
+use IbisPanel\Http\Controllers\Controller;
+use IbisPanel\Services\Extensions\ExtensionSettingFiles;
 
 class ExtensionFileController extends Controller
 {

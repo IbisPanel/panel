@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace IbisPanel\Services\Extensions;
 
 use Illuminate\Contracts\Container\ContextualAttribute;
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
-use Pterodactyl\Extensions\Attributes\ApplicationApi;
-use Pterodactyl\Extensions\Fields;
+use IbisPanel\Extensions\Attributes\ApplicationApi;
+use IbisPanel\Extensions\Fields;
 use ReflectionAttribute;
 use ReflectionClass;
 use ReflectionMethod;

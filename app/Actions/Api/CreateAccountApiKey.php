@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Api;
+namespace IbisPanel\Actions\Api;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Api\CreatesAccountApiKeys;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Laravel\Sanctum\NewAccessToken;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\User;
-use Pterodactyl\Validation\Concerns\ValidatesAllowedIps;
+use IbisPanel\Contracts\Api\CreatesAccountApiKeys;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Extensions\Laravel\Sanctum\NewAccessToken;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\User;
+use IbisPanel\Validation\Concerns\ValidatesAllowedIps;
 
 final readonly class CreateAccountApiKey implements CreatesAccountApiKeys
 {

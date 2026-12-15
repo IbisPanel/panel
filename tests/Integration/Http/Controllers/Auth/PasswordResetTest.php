@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\Controllers\Auth\PasswordResetTest;
+namespace IbisPanel\Tests\Pest\Integration\Http\Controllers\Auth\PasswordResetTest;
 
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
-use Pterodactyl\Contracts\Users\UpdatesUserPasswords;
-use Pterodactyl\Events\Auth\FailedPasswordReset;
-use Pterodactyl\Events\User\PasswordChanged;
-use Pterodactyl\Models\User;
-use Pterodactyl\Notifications\SendPasswordReset;
-use Pterodactyl\Tests\Integration\Http\HttpTestCase;
+use IbisPanel\Contracts\Users\UpdatesUserPasswords;
+use IbisPanel\Events\Auth\FailedPasswordReset;
+use IbisPanel\Events\User\PasswordChanged;
+use IbisPanel\Models\User;
+use IbisPanel\Notifications\SendPasswordReset;
+use IbisPanel\Tests\Integration\Http\HttpTestCase;
 
 uses(HttpTestCase::class);
 beforeEach(function () {

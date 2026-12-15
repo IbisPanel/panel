@@ -9,7 +9,7 @@ import { themeParents } from './theme-chain.mjs';
  * others also gets `<id>/dist/…` for each of them, found as its build finds them (`extensions`, the
  * panel's extensions directory, then node_modules), so its tests import `aurora/dist/client.js`.
  */
-export function pterodactylTestAliases({ root = process.cwd(), extensions } = {}) {
+export function ibisPanelTestAliases({ root = process.cwd(), extensions } = {}) {
     const require = createRequire(resolve(root, 'package.json'));
     const runtime = fileURLToPath(new URL('./testing-runtime/', import.meta.url));
     const peers = Object.keys(JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).peerDependencies);
@@ -34,5 +34,5 @@ export function pterodactylTestAliases({ root = process.cwd(), extensions } = {}
     ];
 }
 
-export const pterodactylTestSetup = fileURLToPath(new URL('./vitest-setup.mjs', import.meta.url));
-export const pterodactylTestDirectory = fileURLToPath(new URL('.', import.meta.url));
+export const ibisPanelTestSetup = fileURLToPath(new URL('./vitest-setup.mjs', import.meta.url));
+export const ibisPanelTestDirectory = fileURLToPath(new URL('.', import.meta.url));

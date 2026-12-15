@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Http\ReferrerPolicyTest;
+namespace IbisPanel\Tests\Pest\Integration\Http\ReferrerPolicyTest;
 
 use Illuminate\Support\Facades\Route;
-use Pterodactyl\Tests\Integration\Http\HttpTestCase;
+use IbisPanel\Tests\Integration\Http\HttpTestCase;
 
 uses(HttpTestCase::class);
 

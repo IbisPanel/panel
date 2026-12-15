@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Themes;
+namespace IbisPanel\Services\Themes;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Appearance\AppearanceSettings;
-use Pterodactyl\Services\Extensions\ExtensionAssetPublisher;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Services\Extensions\ExtensionSettings;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Services\Appearance\AppearanceSettings;
+use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Extensions\ExtensionSettings;
 use WeakMap;
 
 /**
@@ -28,7 +28,9 @@ class ThemeResolver
     public const string PREVIEW = 'theme.preview';
 
     /** `dark`, `light` or `system`, written by the SPA. */
-    public const string SCHEME_COOKIE = 'pterodactyl_scheme';
+    public const string SCHEME_COOKIE = 'ibispanel_scheme';
+
+    public const string LEGACY_SCHEME_COOKIE = 'pterodactyl_scheme';
 
     /** @var WeakMap<Request, ThemeDocument> every view of a request renders the same theme */
     private WeakMap $documents;

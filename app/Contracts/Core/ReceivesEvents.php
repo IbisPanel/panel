@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Core;
+namespace IbisPanel\Contracts\Core;
 
-use Pterodactyl\Events\Event;
+use IbisPanel\Events\Event;
 
 interface ReceivesEvents
 {

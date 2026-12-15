@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Concerns;
+namespace IbisPanel\Http\Requests\Concerns;
 
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Support\Collection;
-use Pterodactyl\Models\Tag;
-use Pterodactyl\Rules\TagSlug;
+use IbisPanel\Models\Tag;
+use IbisPanel\Rules\TagSlug;
 
 /**
  * Shared deploy tag handling for the server store requests and the deployable nodes

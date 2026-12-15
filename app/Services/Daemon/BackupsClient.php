@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Daemon;
+namespace IbisPanel\Services\Daemon;
 
 use Illuminate\Http\Client\Response;
-use Pterodactyl\Models\Backup;
+use IbisPanel\Models\Backup;
 
 final readonly class BackupsClient
 {

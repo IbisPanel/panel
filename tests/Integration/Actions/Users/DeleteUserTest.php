@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Actions\Users\DeleteUserTest;
+namespace IbisPanel\Tests\Pest\Integration\Actions\Users\DeleteUserTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Bus;
-use Pterodactyl\Contracts\Users\DeletesUsers;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Jobs\RevokeSftpAccessJob;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Users\DeletesUsers;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Jobs\RevokeSftpAccessJob;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 beforeEach(function () {

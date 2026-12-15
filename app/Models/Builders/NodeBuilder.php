@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models\Builders;
+namespace IbisPanel\Models\Builders;
 
 use Illuminate\Database\Eloquent\Builder;
-use Pterodactyl\Models\Node;
+use IbisPanel\Models\Node;
 
 /**
  * @template TModel of Node

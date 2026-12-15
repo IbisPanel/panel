@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Actions\Servers\ReadServerLogsTest;
+namespace IbisPanel\Tests\Pest\Unit\Actions\Servers\ReadServerLogsTest;
 
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Actions\Servers\ReadServerLogs;
-use Pterodactyl\Contracts\Servers\ReadsServerLogs;
-use Pterodactyl\Exceptions\Http\Connection\DaemonConnectionException;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Actions\Servers\ReadServerLogs;
+use IbisPanel\Contracts\Servers\ReadsServerLogs;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 

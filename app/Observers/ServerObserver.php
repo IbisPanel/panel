@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Observers;
+namespace IbisPanel\Observers;
 
 use Illuminate\Foundation\Bus\DispatchesJobs;
-use Pterodactyl\Events\Server\Created;
-use Pterodactyl\Events\Server\Creating;
-use Pterodactyl\Events\Server\Deleted;
-use Pterodactyl\Events\Server\Deleting;
-use Pterodactyl\Events\Server\Saved;
-use Pterodactyl\Events\Server\Saving;
-use Pterodactyl\Events\Server\Updated;
-use Pterodactyl\Events\Server\Updating;
-use Pterodactyl\Models\Server;
+use IbisPanel\Events\Server\Created;
+use IbisPanel\Events\Server\Creating;
+use IbisPanel\Events\Server\Deleted;
+use IbisPanel\Events\Server\Deleting;
+use IbisPanel\Events\Server\Saved;
+use IbisPanel\Events\Server\Saving;
+use IbisPanel\Events\Server\Updated;
+use IbisPanel\Events\Server\Updating;
+use IbisPanel\Models\Server;
 
 class ServerObserver
 {

@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Extensions\ExtensionProviderTest;
+namespace IbisPanel\Tests\Pest\Unit\Extensions\ExtensionProviderTest;
 
 use Illuminate\Routing\Route as IlluminateRoute;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
 use Mockery;
-use Pterodactyl\Extensions\ExtensionProvider;
-use Pterodactyl\Http\Middleware\Activity\ServerSubject;
-use Pterodactyl\Http\Middleware\Api\Application\AuthorizeExtensionApplicationRequest;
-use Pterodactyl\Http\Middleware\Api\Client\Server\AuthenticateServerAccess;
-use Pterodactyl\Http\Middleware\Api\Client\Server\AuthenticateServerParameterAccess;
-use Pterodactyl\Http\Middleware\Api\Client\Server\ResourceBelongsToServer;
-use Pterodactyl\Http\Middleware\RequireTwoFactorAuthentication;
-use Pterodactyl\Services\Extensions\ExtensionManifest;
-use Pterodactyl\Services\Extensions\ExtensionManifestValidator;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Extensions\ExtensionProvider;
+use IbisPanel\Http\Middleware\Activity\ServerSubject;
+use IbisPanel\Http\Middleware\Api\Application\AuthorizeExtensionApplicationRequest;
+use IbisPanel\Http\Middleware\Api\Client\Server\AuthenticateServerAccess;
+use IbisPanel\Http\Middleware\Api\Client\Server\AuthenticateServerParameterAccess;
+use IbisPanel\Http\Middleware\Api\Client\Server\ResourceBelongsToServer;
+use IbisPanel\Http\Middleware\RequireTwoFactorAuthentication;
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionManifestValidator;
+use IbisPanel\Tests\TestCase;
 use RuntimeException;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(TestCase::class);
 beforeEach(function () {
@@ -136,7 +136,7 @@ function useTemporaryBootstrapPath(string $directory): void
         $bootstrap = $this->directory.DIRECTORY_SEPARATOR.$directory;
         File::ensureDirectoryExists($bootstrap.DIRECTORY_SEPARATOR.'cache');
         $this->app->useBootstrapPath($bootstrap);
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 function provider(string $identifier): ExtensionProvider
 {
@@ -178,7 +178,7 @@ function provider(string $identifier): ExtensionProvider
                 $this->registerApiRoutes($directory);
             }
         };
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 function writeRouteFile(string $filename, string $uri, string $name): string
 {
@@ -193,7 +193,7 @@ function writeRouteFile(string $filename, string $uri, string $name): string
         PHP);
 
         return $path;
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 function writeExtensionRouteFile(string $identifier, string $filename, string $uri, string $name): string
 {
@@ -202,7 +202,7 @@ function writeExtensionRouteFile(string $identifier, string $filename, string $u
         File::ensureDirectoryExists($directory);
 
         return writeRouteFileTo($directory.DIRECTORY_SEPARATOR.$filename, $uri, $name);
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 function writeRouteFileTo(string $path, string $uri, string $name): string
 {
@@ -218,17 +218,17 @@ function writeRouteFileTo(string $path, string $uri, string $name): string
 }
 
 test('curated operation listeners isolate extension failures from other listeners', function (): void {
-    $repository = Mockery::mock(\Pterodactyl\Services\Extensions\ExtensionRepository::class);
+    $repository = Mockery::mock(\IbisPanel\Services\Extensions\ExtensionRepository::class);
     $repository->shouldReceive('recordFailure')->once()->with('operation-probe', 'failed', Mockery::type(RuntimeException::class), 'event');
-    $this->app->instance(\Pterodactyl\Services\Extensions\ExtensionRepository::class, $repository);
+    $this->app->instance(\IbisPanel\Services\Extensions\ExtensionRepository::class, $repository);
     provider('operation-probe')->operationListener(function (): void {
         throw new RuntimeException('failed');
     });
     $seen = [];
-    \Illuminate\Support\Facades\Event::listen(\Pterodactyl\Events\Server\OperationCompleted::class,
+    \Illuminate\Support\Facades\Event::listen(\IbisPanel\Events\Server\OperationCompleted::class,
         function ($event) use (&$seen): void {
             $seen[] = $event->resourceUuid;
         });
-    \Illuminate\Support\Facades\Event::dispatch(new \Pterodactyl\Events\Server\OperationCompleted('server', 'backup', true, 'backup'));
+    \Illuminate\Support\Facades\Event::dispatch(new \IbisPanel\Events\Server\OperationCompleted('server', 'backup', true, 'backup'));
     expect($seen)->toBe(['backup']);
 });

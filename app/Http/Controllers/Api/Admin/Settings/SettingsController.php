@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Admin\Settings;
+namespace IbisPanel\Http\Controllers\Api\Admin\Settings;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Http\Controllers\Api\Admin\AdminApiController;
-use Pterodactyl\Http\Requests\Api\Admin\Settings\GetSettingsRequest;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Settings\GetSettingsRequest;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Settings', 'View and update global panel settings.')]
@@ -58,7 +58,7 @@ class SettingsController extends AdminApiController
         return new JsonResponse([
             'general' => [
                 'app:name' => config('app.name'),
-                'pterodactyl:auth:2fa_required' => config('pterodactyl.auth.2fa_required'),
+                'pterodactyl:auth:2fa_required' => config('ibispanel.auth.2fa_required'),
                 'app:locale' => config('app.locale'),
             ],
             'mail' => [
@@ -76,14 +76,14 @@ class SettingsController extends AdminApiController
                 'recaptcha:enabled' => config('recaptcha.enabled'),
                 'recaptcha:secret_key' => '',
                 'recaptcha:website_key' => config('recaptcha.website_key'),
-                'pterodactyl:guzzle:timeout' => config('pterodactyl.guzzle.timeout'),
-                'pterodactyl:guzzle:connect_timeout' => config('pterodactyl.guzzle.connect_timeout'),
-                'pterodactyl:client_features:allocations:enabled' => config('pterodactyl.client_features.allocations.enabled'),
-                'pterodactyl:client_features:allocations:range_start' => config('pterodactyl.client_features.allocations.range_start'),
-                'pterodactyl:client_features:allocations:range_end' => config('pterodactyl.client_features.allocations.range_end'),
+                'pterodactyl:guzzle:timeout' => config('ibispanel.guzzle.timeout'),
+                'pterodactyl:guzzle:connect_timeout' => config('ibispanel.guzzle.connect_timeout'),
+                'pterodactyl:client_features:allocations:enabled' => config('ibispanel.client_features.allocations.enabled'),
+                'pterodactyl:client_features:allocations:range_start' => config('ibispanel.client_features.allocations.range_start'),
+                'pterodactyl:client_features:allocations:range_end' => config('ibispanel.client_features.allocations.range_end'),
             ],
             'meta' => [
-                'load_environment_only' => config('pterodactyl.load_environment_only'),
+                'load_environment_only' => config('ibispanel.load_environment_only'),
                 'show_recaptcha_warning' => config('recaptcha._shipped_secret_key') === config('recaptcha.secret_key')
                     || config('recaptcha._shipped_website_key') === config('recaptcha.website_key'),
             ],

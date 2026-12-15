@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Servers;
+namespace IbisPanel\Actions\Servers;
 
-use Pterodactyl\Contracts\Servers\TogglesServerInstallStatus;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Models\Server;
+use IbisPanel\Contracts\Servers\TogglesServerInstallStatus;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Models\Server;
 
 final readonly class ToggleServerInstallStatus implements TogglesServerInstallStatus
 {

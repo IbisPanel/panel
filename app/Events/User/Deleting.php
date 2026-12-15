@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Events\User;
+namespace IbisPanel\Events\User;
 
 use Illuminate\Queue\SerializesModels;
-use Pterodactyl\Events\Event;
-use Pterodactyl\Models\User;
+use IbisPanel\Events\Event;
+use IbisPanel\Models\User;
 
 class Deleting extends Event
 {

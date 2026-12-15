@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Mounts;
+namespace IbisPanel\Actions\Mounts;
 
-use Pterodactyl\Contracts\Mounts\DetachesEggsFromMounts;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Mount;
+use IbisPanel\Contracts\Mounts\DetachesEggsFromMounts;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Mount;
 
 final readonly class DetachEggFromMount implements DetachesEggsFromMounts
 {

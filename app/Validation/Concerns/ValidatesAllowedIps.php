@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Validation\Concerns;
+namespace IbisPanel\Validation\Concerns;
 
 use Illuminate\Validation\Validator;
 use InvalidArgumentException;

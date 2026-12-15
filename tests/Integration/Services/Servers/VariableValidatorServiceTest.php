@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Servers\VariableValidatorServiceTest;
+namespace IbisPanel\Tests\Pest\Integration\Services\Servers\VariableValidatorServiceTest;
 
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Servers\VariableValidatorService;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Servers\VariableValidatorService;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 beforeEach(function () {
@@ -89,5 +89,5 @@ function getService(): VariableValidatorService
 {
     return (function () {
         return $this->app->make(VariableValidatorService::class);
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }

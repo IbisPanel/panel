@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Servers\DatabaseControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Servers\DatabaseControllerTest;
 
 use Illuminate\Http\Response;
 use Illuminate\Testing\Assert;
-use Pterodactyl\Contracts\Extensions\HashidsInterface;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use IbisPanel\Contracts\Extensions\HashidsInterface;
+use IbisPanel\Models\Database;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Services\Databases\DatabaseHostGateway;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDatabaseHostGateway;
 use RuntimeException;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 when accessed by a user that is not a root administrator. */
@@ -174,5 +174,5 @@ test('non admin forbidden', function (string $method, string $routeName): void {
 /** Return the HashID encoded identifier for a database, as the route binding resolves it. */
 function hashid(int $id): string
 {
-    return (fn () => $this->app->make(HashidsInterface::class)->encode($id))->call(pterodactylTestCase());
+    return (fn () => $this->app->make(HashidsInterface::class)->encode($id))->call(ibisPanelTestCase());
 }

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Services\Extensions\ExtensionPermissionRegistryTest;
+namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionPermissionRegistryTest;
 
 use InvalidArgumentException;
-use Pterodactyl\Services\Extensions\ExtensionPermissionRegistry;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Services\Extensions\ExtensionPermissionRegistry;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 test('registers an extension permission group under ext.<id>', function (): void {

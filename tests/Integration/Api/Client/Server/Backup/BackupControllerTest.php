@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Backup\BackupControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Backup\BackupControllerTest;
 
-use Pterodactyl\Contracts\Nodes\ResetsServerStates;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Models\Backup;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonBackup;
+use IbisPanel\Contracts\Nodes\ResetsServerStates;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Backup;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonBackup;
 
 uses(ClientApiIntegrationTestCase::class);
 test('backups can be listed', function () {

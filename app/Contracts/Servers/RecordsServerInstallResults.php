@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Servers;
+namespace IbisPanel\Contracts\Servers;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Models\Server;
+use IbisPanel\Models\Server;
 
 interface RecordsServerInstallResults
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Requests\Base;
+namespace IbisPanel\Http\Requests\Base;
 
 use Illuminate\Foundation\Http\FormRequest;
 

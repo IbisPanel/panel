@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Transfers;
+namespace IbisPanel\Actions\Transfers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
-use Pterodactyl\Contracts\Transfers\FailsTransfers;
-use Pterodactyl\Events\Server\OperationCompleted;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\ServerTransfer;
+use IbisPanel\Contracts\Transfers\FailsTransfers;
+use IbisPanel\Events\Server\OperationCompleted;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\ServerTransfer;
 
 final readonly class FailTransfer implements FailsTransfers
 {

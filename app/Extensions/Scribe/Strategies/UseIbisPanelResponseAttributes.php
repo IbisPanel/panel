@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Extensions\Scribe\Strategies;
+namespace IbisPanel\Extensions\Scribe\Strategies;
 
 use Closure;
 use Illuminate\Database\Eloquent\Model;
@@ -12,13 +12,13 @@ use InvalidArgumentException;
 use Knuckles\Scribe\Attributes\ResponseFromApiResource;
 use Knuckles\Scribe\Extracting\DatabaseTransactionHelpers;
 use Knuckles\Scribe\Extracting\Strategies\Responses\UseResponseAttributes;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Resources\Api\ApiResource;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Includes\IncludeSet;
-use Pterodactyl\Models\User;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Resources\Api\ApiResource;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Includes\IncludeSet;
+use IbisPanel\Models\User;
 
-class UsePterodactylResponseAttributes extends UseResponseAttributes
+class UseIbisPanelResponseAttributes extends UseResponseAttributes
 {
     use DatabaseTransactionHelpers;
 

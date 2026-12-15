@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Http\Requests\Api\Application\Servers\StoreServerRequestTest;
+namespace IbisPanel\Tests\Pest\Unit\Http\Requests\Api\Application\Servers\StoreServerRequestTest;
 
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Http\Requests\Api\Application\Servers\StoreServerRequest;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Http\Requests\Api\Application\Servers\StoreServerRequest;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 test('deployment dedicated ip must be boolean', function () {

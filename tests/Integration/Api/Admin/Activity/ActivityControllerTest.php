@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Activity\ActivityControllerTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Activity\ActivityControllerTest;
 
 use Illuminate\Http\Response;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\ActivityLog;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\ActivityLog;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Client\Server\Files\GitRepositoryImportTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Files\GitRepositoryImportTest;
 
 use Illuminate\Support\Facades\Http;
 use Mockery;
-use Pterodactyl\Contracts\Files\CreatesDirectories;
-use Pterodactyl\Contracts\Files\DeletesFiles;
-use Pterodactyl\Contracts\Files\ListsDirectories;
-use Pterodactyl\Contracts\Files\WritesFileContents;
-use Pterodactyl\Enum\Permissions;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Contracts\Files\CreatesDirectories;
+use IbisPanel\Contracts\Files\DeletesFiles;
+use IbisPanel\Contracts\Files\ListsDirectories;
+use IbisPanel\Contracts\Files\WritesFileContents;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 use RuntimeException;
 use ZipArchive;
 

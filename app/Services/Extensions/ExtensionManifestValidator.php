@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Services\Extensions;
+namespace IbisPanel\Services\Extensions;
 
 use Closure;
 use Composer\Autoload\ClassLoader;
@@ -13,10 +13,10 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use InvalidArgumentException;
 use JsonException;
-use Pterodactyl\Exceptions\Extensions\InvalidExtensionException;
-use Pterodactyl\Services\Themes\ThemeDefinition;
-use Pterodactyl\Services\Themes\ThemeRepository;
-use Pterodactyl\Services\Themes\ThemeSetting;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Services\Themes\ThemeDefinition;
+use IbisPanel\Services\Themes\ThemeRepository;
+use IbisPanel\Services\Themes\ThemeSetting;
 use ReflectionClass;
 use UnexpectedValueException;
 

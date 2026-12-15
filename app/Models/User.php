@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Models;
+namespace IbisPanel\Models;
 
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -17,12 +17,12 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\TransientToken;
-use Pterodactyl\Contracts\Models\Identifiable;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Traits\HasAccessTokens;
-use Pterodactyl\Models\Traits\HasRealtimeIdentifier;
-use Pterodactyl\Notifications\SendPasswordReset as ResetPasswordNotification;
-use Pterodactyl\Traits\Helpers\AvailableLanguages;
+use IbisPanel\Contracts\Models\Identifiable;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Traits\HasAccessTokens;
+use IbisPanel\Models\Traits\HasRealtimeIdentifier;
+use IbisPanel\Notifications\SendPasswordReset as ResetPasswordNotification;
+use IbisPanel\Traits\Helpers\AvailableLanguages;
 
 /**
  * @property-read int|null $subuser_of_count

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application\Users;
+namespace IbisPanel\Http\Controllers\Api\Application\Users;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
@@ -10,20 +10,20 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Users\CreatesUsers;
-use Pterodactyl\Contracts\Users\DeletesUsers;
-use Pterodactyl\Contracts\Users\UpdatesUsers;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Extensions\Scribe\Attributes\ExtensionFieldsParam;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
-use Pterodactyl\Http\Requests\Api\Application\Users\DeleteUserRequest;
-use Pterodactyl\Http\Requests\Api\Application\Users\GetUsersRequest;
-use Pterodactyl\Http\Requests\Api\Application\Users\StoreUserRequest;
-use Pterodactyl\Http\Requests\Api\Application\Users\UpdateUserRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Application\UserResource;
-use Pterodactyl\Models\User;
+use IbisPanel\Contracts\Users\CreatesUsers;
+use IbisPanel\Contracts\Users\DeletesUsers;
+use IbisPanel\Contracts\Users\UpdatesUsers;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Extensions\Scribe\Attributes\ExtensionFieldsParam;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Controllers\Api\Application\ApplicationApiController;
+use IbisPanel\Http\Requests\Api\Application\Users\DeleteUserRequest;
+use IbisPanel\Http\Requests\Api\Application\Users\GetUsersRequest;
+use IbisPanel\Http\Requests\Api\Application\Users\StoreUserRequest;
+use IbisPanel\Http\Requests\Api\Application\Users\UpdateUserRequest;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Application\UserResource;
+use IbisPanel\Models\User;
 use Spatie\QueryBuilder\QueryBuilder;
 use Throwable;
 

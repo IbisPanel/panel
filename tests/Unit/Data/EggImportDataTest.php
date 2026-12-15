@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Data\EggImportDataTest;
+namespace IbisPanel\Tests\Pest\Unit\Data\EggImportDataTest;
 
 use Illuminate\Http\UploadedFile;
-use Pterodactyl\Data\EggImportData;
-use Pterodactyl\Exceptions\Service\InvalidFileUploadException;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Data\EggImportData;
+use IbisPanel\Exceptions\Service\InvalidFileUploadException;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 test('parses a v2 egg into typed import data', function () {

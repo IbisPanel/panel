@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Contracts\Databases;
+namespace IbisPanel\Contracts\Databases;
 
-use Pterodactyl\Models\DatabaseHost;
+use IbisPanel\Models\DatabaseHost;
 use Throwable;
 
 interface CreatesDatabaseHosts

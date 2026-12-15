@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\Servers\ChangeServerEggTest;
+namespace IbisPanel\Tests\Pest\Integration\Services\Servers\ChangeServerEggTest;
 
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
-use Pterodactyl\Contracts\Servers\ChangesServerEgg;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\EggVariable;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\ServerVariable;
-use Pterodactyl\Tests\Integration\IntegrationTestCase;
+use IbisPanel\Contracts\Servers\ChangesServerEgg;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\EggVariable;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\ServerVariable;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 
@@ -29,7 +29,7 @@ function targetEgg(Server $server): Egg
         $egg->forceFill(['startup' => 'java -jar new.jar', 'docker_images' => ['Java 21' => 'ghcr.io/example/java:21', 'Java 17' => 'ghcr.io/example/java:17']])->save();
 
         return $egg->refresh();
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 function store(Server $server, string $environment, string $value): void
@@ -40,7 +40,7 @@ function store(Server $server, string $environment, string $value): void
 
 function changer(): ChangesServerEgg
 {
-    return (fn (): ChangesServerEgg => $this->app->make(ChangesServerEgg::class))->call(pterodactylTestCase());
+    return (fn (): ChangesServerEgg => $this->app->make(ChangesServerEgg::class))->call(ibisPanelTestCase());
 }
 
 test('egg, startup command and docker image are reset to the new egg defaults', function () {

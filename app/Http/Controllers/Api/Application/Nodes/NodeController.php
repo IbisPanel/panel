@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Controllers\Api\Application\Nodes;
+namespace IbisPanel\Http\Controllers\Api\Application\Nodes;
 
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
@@ -10,21 +10,21 @@ use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\QueryParam;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use Pterodactyl\Contracts\Nodes\CreatesNodes;
-use Pterodactyl\Contracts\Nodes\DeletesNodes;
-use Pterodactyl\Contracts\Nodes\UpdatesNodes;
-use Pterodactyl\Exceptions\Service\HasActiveServersException;
-use Pterodactyl\Extensions\Scribe\Attributes\ExtensionFieldsParam;
-use Pterodactyl\Extensions\Scribe\Attributes\ResponseFromResource;
-use Pterodactyl\Http\Controllers\Api\Application\ApplicationApiController;
-use Pterodactyl\Http\Requests\Api\Application\Nodes\DeleteNodeRequest;
-use Pterodactyl\Http\Requests\Api\Application\Nodes\GetNodeRequest;
-use Pterodactyl\Http\Requests\Api\Application\Nodes\GetNodesRequest;
-use Pterodactyl\Http\Requests\Api\Application\Nodes\StoreNodeRequest;
-use Pterodactyl\Http\Requests\Api\Application\Nodes\UpdateNodeRequest;
-use Pterodactyl\Http\Resources\Api\ApiResourceCollection;
-use Pterodactyl\Http\Resources\Api\Application\NodeResource;
-use Pterodactyl\Models\Node;
+use IbisPanel\Contracts\Nodes\CreatesNodes;
+use IbisPanel\Contracts\Nodes\DeletesNodes;
+use IbisPanel\Contracts\Nodes\UpdatesNodes;
+use IbisPanel\Exceptions\Service\HasActiveServersException;
+use IbisPanel\Extensions\Scribe\Attributes\ExtensionFieldsParam;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Controllers\Api\Application\ApplicationApiController;
+use IbisPanel\Http\Requests\Api\Application\Nodes\DeleteNodeRequest;
+use IbisPanel\Http\Requests\Api\Application\Nodes\GetNodeRequest;
+use IbisPanel\Http\Requests\Api\Application\Nodes\GetNodesRequest;
+use IbisPanel\Http\Requests\Api\Application\Nodes\StoreNodeRequest;
+use IbisPanel\Http\Requests\Api\Application\Nodes\UpdateNodeRequest;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Application\NodeResource;
+use IbisPanel\Models\Node;
 use Spatie\QueryBuilder\QueryBuilder;
 use Throwable;
 

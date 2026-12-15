@@ -2,31 +2,31 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Services\BackendWriteConsistencyTest;
+namespace IbisPanel\Tests\Pest\Integration\Services\BackendWriteConsistencyTest;
 
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Schema;
-use Pterodactyl\Contracts\Schedules\DeletesScheduleTasks;
-use Pterodactyl\Contracts\Schedules\UpdatesScheduleTasks;
-use Pterodactyl\Contracts\Subusers\CreatesSubusers;
-use Pterodactyl\Contracts\Subusers\DeletesSubusers;
-use Pterodactyl\Contracts\Subusers\UpdatesSubusers;
-use Pterodactyl\Contracts\Transfers\InitiatesTransfers;
-use Pterodactyl\Exceptions\DisplayException;
-use Pterodactyl\Exceptions\Http\Server\ServerStateConflictException;
-use Pterodactyl\Exceptions\Service\Subuser\ServerSubuserExistsException;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Schedule;
-use Pterodactyl\Models\ServerTransfer;
-use Pterodactyl\Models\Subuser;
-use Pterodactyl\Models\Task;
-use Pterodactyl\Models\User;
-use Pterodactyl\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonTransfer;
+use IbisPanel\Contracts\Schedules\DeletesScheduleTasks;
+use IbisPanel\Contracts\Schedules\UpdatesScheduleTasks;
+use IbisPanel\Contracts\Subusers\CreatesSubusers;
+use IbisPanel\Contracts\Subusers\DeletesSubusers;
+use IbisPanel\Contracts\Subusers\UpdatesSubusers;
+use IbisPanel\Contracts\Transfers\InitiatesTransfers;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Exceptions\Http\Server\ServerStateConflictException;
+use IbisPanel\Exceptions\Service\Subuser\ServerSubuserExistsException;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Schedule;
+use IbisPanel\Models\ServerTransfer;
+use IbisPanel\Models\Subuser;
+use IbisPanel\Models\Task;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonTransfer;
 use RuntimeException;
 
 uses(ClientApiIntegrationTestCase::class);

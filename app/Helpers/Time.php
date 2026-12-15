@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Helpers;
+namespace IbisPanel\Helpers;
 
 use Carbon\CarbonImmutable;
 

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Users;
+namespace IbisPanel\Actions\Users;
 
 use Illuminate\Support\Facades\Validator;
-use Pterodactyl\Contracts\Users\CreatesSshKeys;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\User;
-use Pterodactyl\Models\UserSSHKey;
+use IbisPanel\Contracts\Users\CreatesSshKeys;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\User;
+use IbisPanel\Models\UserSSHKey;
 
 final readonly class CreateSshKey implements CreatesSshKeys
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Http\Resources\Api\Client;
+namespace IbisPanel\Http\Resources\Api\Client;
 
 use Illuminate\Http\Request;
-use Pterodactyl\Models\User;
+use IbisPanel\Models\User;
 
 /**
  * @extends ClientResource<User>

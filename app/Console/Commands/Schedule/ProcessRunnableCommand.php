@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Schedule;
+namespace IbisPanel\Console\Commands\Schedule;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Log;
-use Pterodactyl\Contracts\Schedules\ProcessesSchedules;
-use Pterodactyl\Models\Schedule;
+use IbisPanel\Contracts\Schedules\ProcessesSchedules;
+use IbisPanel\Models\Schedule;
 use Throwable;
 
 #[Description('Process schedules in the database and determine which are ready to run.')]

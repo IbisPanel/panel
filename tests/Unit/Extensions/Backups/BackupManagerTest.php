@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Unit\Extensions\Backups\BackupManagerTest;
+namespace IbisPanel\Tests\Pest\Unit\Extensions\Backups\BackupManagerTest;
 
 use InvalidArgumentException;
 use League\Flysystem\InMemory\InMemoryFilesystemAdapter;
-use Pterodactyl\Extensions\Backups\BackupManager;
-use Pterodactyl\Tests\TestCase;
+use IbisPanel\Extensions\Backups\BackupManager;
+use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 test('resolves custom creators by adapter name', function () {

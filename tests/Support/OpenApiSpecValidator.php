@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Support;
+namespace IbisPanel\Tests\Support;
 
 use Symfony\Component\Yaml\Yaml;
 

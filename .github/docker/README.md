@@ -83,13 +83,13 @@ Scribe executes factories while generating response examples. Use an isolated do
 ## Build
 
 ```sh
-docker build -t pterodactyl-panel:local .
+docker build -t ibispanel/panel:local .
 docker buildx build --platform linux/amd64,linux/arm64 -t REGISTRY/panel:VERSION --push .
 ```
 
 BuildKit caches npm and Composer downloads. `.dockerignore` excludes local secrets, installed dependencies, storage data, and generated bundles while preserving static assets. The repository lockfiles determine package versions.
 
-Run `bash .github/docker/smoke-test.sh pterodactyl-panel:local` to test the image with disposable MariaDB and Redis containers. The suite checks startup without migrations, Redis sessions/cache/queue processing, documentation generation, scheduler execution, graceful shutdown, restart, HTTPS, and disabled services. CI builds each platform on a native amd64 or arm64 runner, runs this suite against that image, pushes it by digest, and then joins both digests into one multi-platform tag.
+Run `bash .github/docker/smoke-test.sh ibispanel/panel:local` to test the image with disposable MariaDB and Redis containers. The suite checks startup without migrations, Redis sessions/cache/queue processing, documentation generation, scheduler execution, graceful shutdown, restart, HTTPS, and disabled services. CI builds each platform on a native amd64 or arm64 runner, runs this suite against that image, pushes it by digest, and then joins both digests into one multi-platform tag.
 
 ## Laravel deployment caches and PHP sizing
 

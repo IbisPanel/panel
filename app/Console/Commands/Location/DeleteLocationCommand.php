@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Console\Commands\Location;
+namespace IbisPanel\Console\Commands\Location;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Collection;
-use Pterodactyl\Contracts\Locations\DeletesLocations;
-use Pterodactyl\Exceptions\Service\Location\HasActiveNodesException;
-use Pterodactyl\Models\Location;
+use IbisPanel\Contracts\Locations\DeletesLocations;
+use IbisPanel\Exceptions\Service\Location\HasActiveNodesException;
+use IbisPanel\Models\Location;
 
 #[Description('Deletes a location from the Panel.')]
 #[Signature('p:location:delete {--short= : The short code of the location to delete.}')]

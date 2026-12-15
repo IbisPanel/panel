@@ -2,35 +2,35 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Tests\Pest\Integration\Api\Admin\Extensions\ExtensionFieldEndpointsTest;
+namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Extensions\ExtensionFieldEndpointsTest;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Extensions\Fields;
-use Pterodactyl\Models\Allocation;
-use Pterodactyl\Models\DatabaseHost;
-use Pterodactyl\Models\Egg;
-use Pterodactyl\Models\Extension;
-use Pterodactyl\Models\Location;
-use Pterodactyl\Models\Mount;
-use Pterodactyl\Models\Node;
-use Pterodactyl\Models\Server;
-use Pterodactyl\Models\User;
-use Pterodactyl\Services\Extensions\ExtensionFieldRegistry;
-use Pterodactyl\Services\Extensions\ExtensionRegistration;
-use Pterodactyl\Services\Extensions\ExtensionRepository;
-use Pterodactyl\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonConfiguration;
-use Pterodactyl\Tests\Support\Fakes\FakeDaemonServer;
-use Pterodactyl\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
+use IbisPanel\Extensions\DynamicDatabaseConnection;
+use IbisPanel\Extensions\Fields;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\DatabaseHost;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Extension;
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Mount;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Services\Extensions\ExtensionFieldRegistry;
+use IbisPanel\Services\Extensions\ExtensionRegistration;
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonConfiguration;
+use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
+use IbisPanel\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
 use RuntimeException;
 use stdClass;
 
-use function pterodactylTestCase;
+use function ibisPanelTestCase;
 
 uses(AdminApiIntegrationTestCase::class);
 
@@ -213,7 +213,7 @@ function registerFields(string $model, string $fields): void
 {
     (function () use ($model, $fields): void {
         $this->app->make(ExtensionFieldRegistry::class)->register('fields', $model, $fields, $this->app->make(ExtensionRegistration::class));
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }
 
 /**
@@ -283,5 +283,5 @@ function formCase(string $endpoint): array
         };
 
         return ['method' => $case[0], 'url' => $case[1], 'payload' => $case[2], 'find' => $case[3], 'subject' => $case[4]];
-    })->call(pterodactylTestCase());
+    })->call(ibisPanelTestCase());
 }

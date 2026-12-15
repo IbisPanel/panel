@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Pterodactyl\Actions\Databases;
+namespace IbisPanel\Actions\Databases;
 
-use Pterodactyl\Contracts\Databases\DeletesDatabases;
-use Pterodactyl\Extensions\DynamicDatabaseConnection;
-use Pterodactyl\Facades\Activity;
-use Pterodactyl\Models\Database;
-use Pterodactyl\Services\Databases\DatabaseHostGateway;
+use IbisPanel\Contracts\Databases\DeletesDatabases;
+use IbisPanel\Extensions\DynamicDatabaseConnection;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Database;
+use IbisPanel\Services\Databases\DatabaseHostGateway;
 
 final readonly class DeleteDatabase implements DeletesDatabases
 {
