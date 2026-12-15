@@ -2477,8 +2477,8 @@ class IbisPanelOpenApiGenerator extends OpenApiGenerator
                 'latest' => ['type' => 'string', 'example' => '1.0.0'],
                 'is_latest' => ['type' => 'boolean', 'example' => true],
                 'daemon' => ['type' => 'string', 'example' => '1.0.0'],
-                'discord' => ['type' => 'string', 'example' => 'https://pterodactyl.io/discord'],
-                'donations' => ['type' => 'string', 'example' => 'https://github.com/sponsors/pterodactyl'],
+                'discord' => ['type' => 'string', 'example' => ''],
+                'donations' => ['type' => 'string', 'example' => ''],
             ],
         ];
     }

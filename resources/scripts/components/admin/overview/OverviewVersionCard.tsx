@@ -15,25 +15,7 @@ export default function OverviewVersionCard({ version }: { version: AdminVersion
             ) : (
                 <>
                     You are running IbisPanel build <code className='font-mono'>{version.current}</code>. The upstream
-                    base reports version{' '}
-                    <a
-                        href={`https://github.com/pterodactyl/panel/releases/v${version.latest}`}
-                        target='_blank'
-                        rel='noreferrer'
-                        className='font-mono underline transition-colors hover:text-accent'
-                    >
-                        {version.latest}
-                    </a>
-                    . Review the upstream{' '}
-                    <a
-                        href='https://pterodactyl.io/docs/v2/panel/updating'
-                        target='_blank'
-                        rel='noreferrer'
-                        className='underline transition-colors hover:text-accent'
-                    >
-                        release guidance
-                    </a>{' '}
-                    before planning an IbisPanel update. Do not install upstream archives over this derivative.
+                    base reports version <code className='font-mono'>{version.latest}</code>.
                 </>
             )}
         </Alert>

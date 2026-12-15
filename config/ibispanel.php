@@ -29,6 +29,17 @@ return [
         'author' => env('APP_SERVICE_AUTHOR', 'unknown@unknown.com'),
     ],
 
+    'links' => [
+        'website' => env('IBISPANEL_WEBSITE_URL', 'https://ibispanel.online/'),
+        'community' => env('IBISPANEL_COMMUNITY_URL'),
+        'documentation' => env('IBISPANEL_DOCUMENTATION_URL', 'https://github.com/IbisPanel/docs'),
+        'source' => env('IBISPANEL_SOURCE_URL', 'https://github.com/IbisPanel/panel'),
+        'issues' => env('IBISPANEL_ISSUES_URL', 'https://github.com/IbisPanel/panel/issues'),
+        'support' => env('IBISPANEL_SUPPORT_URL'),
+        'releases' => env('IBISPANEL_RELEASES_URL', 'https://github.com/IbisPanel/panel/releases'),
+        'security' => env('IBISPANEL_SECURITY_URL', 'https://github.com/IbisPanel/panel/security'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Authentication

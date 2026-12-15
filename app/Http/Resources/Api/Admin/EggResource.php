@@ -11,6 +11,7 @@ use IbisPanel\Models\Egg;
 use IbisPanel\Models\EggVariable;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\Tag;
+use IbisPanel\Support\EggProvenance;
 use IbisPanel\Support\JsonEmptyObject;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -19,6 +20,7 @@ use Illuminate\Support\Arr;
  * @extends AdminResource<Egg>
  */
 #[ResponseField('description', nullable: true)]
+#[ResponseField('provenance', schema: ['type' => 'object', 'properties' => ['maintainer' => ['type' => 'string', 'nullable' => true], 'original_author' => ['type' => 'string'], 'source' => ['type' => 'string', 'enum' => ['ibispanel', 'ibispanel-derived', 'external-or-local']]]])]
 #[ResponseField('features', nullable: true)]
 #[ResponseField('docker_images', schema: ['type' => 'object', 'additionalProperties' => ['type' => 'string'], 'example' => ['Java 23' => 'ghcr.io/pterodactyl/yolks:java_23']])]
 #[ResponseField('config.files', nullable: true, schema: ['type' => 'object', 'additionalProperties' => ['type' => 'object', 'properties' => ['parser' => ['type' => 'string'], 'find' => ['type' => 'object', 'additionalProperties' => ['oneOf' => [['type' => 'string'], ['type' => 'number'], ['type' => 'boolean'], ['type' => 'object', 'additionalProperties' => ['type' => 'string']]]]]]], 'example' => ['server.properties' => ['parser' => 'properties', 'find' => ['server-port' => '{{server.build.default.port}}']]]])]
@@ -50,6 +52,7 @@ class EggResource extends AdminResource
             'id' => $egg->id,
             'uuid' => $egg->uuid,
             'author' => $egg->author,
+            'provenance' => EggProvenance::describe($egg),
             'name' => $egg->name,
             'description' => $egg->description,
             'features' => $egg->features,

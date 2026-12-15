@@ -8,6 +8,7 @@ use Carbon\CarbonImmutable;
 use Exception;
 use GuzzleHttp\Client;
 use IbisPanel\Exceptions\Service\Helper\CdnVersionFetchingException;
+use IbisPanel\Support\ProductLinks;
 use Illuminate\Contracts\Cache\Repository as CacheRepository;
 
 class SoftwareVersionService
@@ -46,7 +47,7 @@ class SoftwareVersionService
      */
     public function getDiscord(): string
     {
-        return $this->versionData()['discord'] ?? 'https://pterodactyl.io/discord';
+        return ProductLinks::all()['community'] ?? '';
     }
 
     /**
@@ -54,7 +55,7 @@ class SoftwareVersionService
      */
     public function getDonations(): string
     {
-        return $this->versionData()['donations'] ?? 'https://github.com/sponsors/matthewpi';
+        return ProductLinks::all()['support'] ?? '';
     }
 
     /**
@@ -116,7 +117,7 @@ class SoftwareVersionService
         }
 
         $normalized = [];
-        foreach (['panel', 'wings', 'discord', 'donations'] as $key) {
+        foreach (['panel', 'wings'] as $key) {
             $item = $value[$key] ?? null;
             if (is_string($item)) {
                 $normalized[$key] = $item;

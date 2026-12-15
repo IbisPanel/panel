@@ -9,6 +9,7 @@ use IbisPanel\Data\EggImportData;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\EggVariable;
 use IbisPanel\Models\Tag;
+use IbisPanel\Support\EggProvenance;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Ramsey\Uuid\Uuid;
@@ -29,6 +30,7 @@ final readonly class ImportEgg implements ImportsEggs
                 'copy_script_from' => null,
                 ...$parsed->attributes(),
             ]);
+            $egg->ibispanel_source = EggProvenance::identify($egg);
             $egg->save();
             foreach ($parsed->variables as $variable) {
                 EggVariable::query()->forceCreate($variable->attributesForEgg($egg->id));

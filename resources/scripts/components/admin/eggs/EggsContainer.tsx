@@ -39,12 +39,19 @@ const eggColumns = [
     },
     {
         id: 'author',
-        header: 'Author',
-        cell: ({ row }) => (
-            <span className='block max-w-64 truncate text-sm' title={row.original.attributes.author}>
-                {row.original.attributes.author}
-            </span>
-        ),
+        header: 'Maintainer',
+        cell: ({ row }) => {
+            const provenance = row.original.attributes.provenance;
+
+            return (
+                <div className='text-sm'>
+                    <span>{provenance?.maintainer ?? 'External or local'}</span>
+                    {provenance?.source === 'ibispanel-derived' && (
+                        <p className='text-xs text-muted-foreground'>Adapted from IbisPanel</p>
+                    )}
+                </div>
+            );
+        },
         meta: { headerClassName: 'hidden w-64 md:table-cell', cellClassName: 'hidden w-64 md:table-cell' },
     },
     {

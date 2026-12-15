@@ -10,6 +10,7 @@ use IbisPanel\Services\Extensions\ExtensionHeadTags;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Services\Helpers\AssetHashService;
 use IbisPanel\Services\Themes\ThemeResolver;
+use IbisPanel\Support\ProductLinks;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -45,6 +46,7 @@ class AssetComposer
             'name' => config('app.name', 'IbisPanel'),
             'appearance' => $this->appearance->publicValues(),
             'locale' => config('app.locale', 'en'),
+            'product_links' => ProductLinks::all(),
             'loader' => ['url' => LoaderController::url()],
             'recaptcha' => [
                 'enabled' => config('recaptcha.enabled', false),

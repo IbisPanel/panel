@@ -6,6 +6,7 @@ namespace IbisPanel\Actions\Eggs\Sharing;
 
 use IbisPanel\Contracts\Eggs\ExportsEggs;
 use IbisPanel\Models\Egg;
+use IbisPanel\Support\EggProvenance;
 use Illuminate\Support\Collection;
 
 final class ExportEgg implements ExportsEggs
@@ -33,6 +34,8 @@ final class ExportEgg implements ExportsEggs
             'meta' => [
                 'version' => Egg::EXPORT_VERSION,
                 'update_url' => $egg->update_url,
+                ...($egg->ibispanel_source !== null || EggProvenance::identify($egg) !== null
+                    ? ['ibispanel' => EggProvenance::describe($egg)] : []),
             ],
             'exported_at' => now()->toAtomString(),
             'name' => $egg->name,

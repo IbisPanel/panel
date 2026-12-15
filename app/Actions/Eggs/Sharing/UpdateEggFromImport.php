@@ -10,6 +10,7 @@ use IbisPanel\Data\EggImportVariable;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\EggVariable;
 use IbisPanel\Models\Tag;
+use IbisPanel\Support\EggProvenance;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 
@@ -20,7 +21,9 @@ final readonly class UpdateEggFromImport implements UpdatesEggsFromImports
         $parsed = EggImportData::fromFile($file);
 
         return DB::transaction(function () use ($egg, $parsed): Egg {
-            $egg->forceFill($parsed->attributes())->save();
+            $egg->forceFill($parsed->attributes());
+            $egg->ibispanel_source = EggProvenance::identify($egg);
+            $egg->save();
 
             foreach ($parsed->variables as $variable) {
                 EggVariable::unguarded(function () use ($egg, $variable): void {

@@ -18,8 +18,13 @@ test('normalizes version service response fields', function () {
     $service = service(['panel' => '2.1.0', 'wings' => '1.12.0', 'discord' => 'https://example.com/discord', 'donations' => 'https://example.com/donate']);
     expect($service->getPanel())->toBe('2.1.0');
     expect($service->getDaemon())->toBe('1.12.0');
-    expect($service->getDiscord())->toBe('https://example.com/discord');
-    expect($service->getDonations())->toBe('https://example.com/donate');
+    expect($service->getDiscord())->toBe('');
+    expect($service->getDonations())->toBe('');
+
+    config()->set('ibispanel.links.community', 'https://example.com/community');
+    config()->set('ibispanel.links.support', 'https://example.com/support');
+    expect($service->getDiscord())->toBe('https://example.com/community');
+    expect($service->getDonations())->toBe('https://example.com/support');
 });
 test('ignores version fields with invalid types', function () {
     $service = service(['panel' => ['invalid'], 'wings' => '1.12.0']);

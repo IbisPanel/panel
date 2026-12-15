@@ -2,7 +2,7 @@ import { BookOpen, Code2, HeartHandshake, LifeBuoy } from 'lucide-react';
 import { Link, type LinkProps } from '@tanstack/react-router';
 import Icon from '@/components/elements/Icon';
 import { useAdminVersion } from '@/api/admin/version/queries';
-import type { AdminVersion } from '@/api/admin/version/queries';
+import { getBootstrapSiteSettings } from '@/bootstrap';
 import AdminContentBlock from '@/components/admin/AdminContentBlock';
 import OverviewVersionCard from '@/components/admin/overview/OverviewVersionCard';
 import Spinner from '@/components/elements/Spinner';
@@ -24,15 +24,16 @@ const sections: { to: LinkProps['to']; label: string; description: string }[] = 
     { to: '/panel/api', label: 'API Keys', description: 'Issue application API credentials.' },
 ];
 
-const externalLinks = (version: AdminVersion) => [
-    { href: version.discord, label: 'Upstream Community', icon: LifeBuoy },
-    { href: 'https://pterodactyl.io', label: 'Upstream Documentation', icon: BookOpen },
-    { href: 'https://github.com/pterodactyl/panel', label: 'Upstream Source', icon: Code2 },
-    { href: version.donations, label: 'Support Upstream', icon: HeartHandshake },
-];
+const externalLinks = [
+    { id: 'community', label: 'IbisPanel Community', icon: LifeBuoy },
+    { id: 'documentation', label: 'IbisPanel Documentation', icon: BookOpen },
+    { id: 'source', label: 'IbisPanel Source', icon: Code2 },
+    { id: 'support', label: 'Support IbisPanel', icon: HeartHandshake },
+] as const;
 
 export default function OverviewContainer() {
     const { data: version, error, refetch } = useAdminVersion();
+    const links = getBootstrapSiteSettings()?.product_links;
 
     if (error && !version) {
         return <ServerError message={httpErrorToHuman(error)} onRetry={() => refetch()} />;
@@ -49,21 +50,24 @@ export default function OverviewContainer() {
                 <>
                     <OverviewVersionCard version={version} />
                     <div className='mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4'>
-                        {externalLinks(version).map((link) => (
-                            <a
-                                key={link.href}
-                                href={link.href}
-                                target='_blank'
-                                rel='noreferrer'
-                                className={cn(
-                                    'inline-flex items-center justify-center rounded-sm border border-border bg-card px-4 py-3 text-sm font-medium text-foreground no-underline hover:text-accent',
-                                    interactiveSurfaceClass
-                                )}
-                            >
-                                <Icon icon={link.icon} className='mr-2 h-4 w-4' />
-                                {link.label}
-                            </a>
-                        ))}
+                        {externalLinks.map(
+                            (link) =>
+                                links?.[link.id] && (
+                                    <a
+                                        key={link.id}
+                                        href={links[link.id]}
+                                        target='_blank'
+                                        rel='noreferrer'
+                                        className={cn(
+                                            'inline-flex items-center justify-center rounded-sm border border-border bg-card px-4 py-3 text-sm font-medium text-foreground no-underline hover:text-accent',
+                                            interactiveSurfaceClass
+                                        )}
+                                    >
+                                        <Icon icon={link.icon} className='mr-2 h-4 w-4' />
+                                        {link.label}
+                                    </a>
+                                )
+                        )}
                     </div>
                 </>
             ) : (
@@ -84,6 +88,13 @@ export default function OverviewContainer() {
                     </Link>
                 ))}
             </div>
+            <details className='mt-6 text-sm text-muted-foreground'>
+                <summary className='cursor-pointer'>About and third-party notices</summary>
+                <p className='mt-2'>
+                    IbisPanel is maintained by IbisPanel Software and builds on Pterodactyl Panel and Wings. Original
+                    credits and licenses are retained in the relevant source repositories.
+                </p>
+            </details>
             <Slot name='panel.overview.after' />
         </AdminContentBlock>
     );

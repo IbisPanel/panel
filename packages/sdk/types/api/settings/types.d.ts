@@ -2,6 +2,7 @@
 export interface SiteSettings {
     name: string;
     locale: string;
+    product_links?: Partial<Record<'website' | 'community' | 'documentation' | 'source' | 'issues' | 'support' | 'releases' | 'security', string>>;
     appearance?: {
         accent: string;
         default_mode: 'system' | 'oled' | 'light' | 'legacy';

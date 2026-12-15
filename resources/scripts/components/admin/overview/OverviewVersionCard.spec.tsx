@@ -28,13 +28,7 @@ describe('OverviewVersionCard', () => {
         render(<OverviewVersionCard version={{ ...version, is_latest: false }} />);
 
         expect(screen.getByRole('alert')).toHaveTextContent('Upstream base release available for review');
-        expect(screen.getByRole('link', { name: '1.12.0' })).toHaveAttribute(
-            'href',
-            'https://github.com/pterodactyl/panel/releases/v1.12.0'
-        );
-        expect(screen.getByRole('link', { name: 'release guidance' })).toHaveAttribute(
-            'href',
-            'https://pterodactyl.io/docs/v2/panel/updating'
-        );
+        expect(screen.getByRole('alert')).toHaveTextContent('1.12.0');
+        expect(screen.queryByRole('link')).not.toBeInTheDocument();
     });
 });

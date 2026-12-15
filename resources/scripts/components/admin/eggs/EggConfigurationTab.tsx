@@ -13,6 +13,12 @@ interface Props {
     egg: AdminEgg;
 }
 
+const sources = {
+    ibispanel: 'IbisPanel workload definitions',
+    'ibispanel-derived': 'Adapted from IbisPanel',
+    'external-or-local': 'External or local definition',
+};
+
 function EggConfigurationForm({ egg }: Props) {
     const logsEditor = useRef<CodemirrorEditorHandle | null>(null);
     const filesEditor = useRef<CodemirrorEditorHandle | null>(null);
@@ -52,6 +58,22 @@ function EggConfigurationForm({ egg }: Props) {
 
     return (
         <Form form={form}>
+            <dl className='mb-5 grid gap-3 rounded-md border border-border bg-card p-4 text-sm sm:grid-cols-3'>
+                <div>
+                    <dt className='text-muted-foreground'>Maintainer</dt>
+                    <dd>{egg.attributes.provenance?.maintainer ?? 'Unverified'}</dd>
+                </div>
+                <div>
+                    <dt className='text-muted-foreground'>Original author</dt>
+                    <dd className='break-words'>
+                        {egg.attributes.provenance?.original_author ?? egg.attributes.author}
+                    </dd>
+                </div>
+                <div>
+                    <dt className='text-muted-foreground'>Source</dt>
+                    <dd>{sources[egg.attributes.provenance?.source ?? 'external-or-local']}</dd>
+                </div>
+            </dl>
             <EggConfigurationFields
                 form={form}
                 eggs={eggs}

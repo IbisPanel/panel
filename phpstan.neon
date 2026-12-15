@@ -26,7 +26,7 @@ parameters:
         ViteManifestEntry: 'array{file: string, integrity?: string, css?: list<string>, cssIntegrity?: array<string, string>}'
         ViteManifest: 'array<string, ViteManifestEntry>'
         JwtClaims: 'array<non-empty-string, mixed>'
-        SoftwareVersionData: 'array{panel?: string, wings?: string, discord?: string, donations?: string}'
+        SoftwareVersionData: 'array{panel?: string, wings?: string}'
         NodeConfiguration: 'array{debug: bool, uuid: string, token_id: string, token: string, api: array{host: string, port: int, ssl: array{enabled: bool, cert: string, key: string}, upload_limit: int}, system: array{data: string, sftp: array{bind_port: int}}, allowed_mounts: list<string>, remote: string}'
         BackupDiskConfig: 'array{}|array{adapter: string, key?: string, secret?: string, token?: string, bucket?: string, prefix?: string, options?: array<string, mixed>, ...<string, mixed>}'
         S3BackupDiskConfig: 'array{adapter: string, bucket: string, key?: string, secret?: string, token?: string, prefix?: string, options?: array<string, mixed>, ...<string, mixed>}'

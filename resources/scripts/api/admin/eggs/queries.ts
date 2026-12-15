@@ -43,9 +43,17 @@ import {
 } from '@/api/generated';
 import { notifyHttpError } from '@/plugins/notifications';
 
-export type AdminEgg = AdminEggResource;
+type EggProvenance = {
+    maintainer: string | null;
+    original_author: string;
+    source: 'ibispanel' | 'ibispanel-derived' | 'external-or-local';
+};
+
+export type AdminEgg = AdminEggResource & {
+    attributes: AdminEggResource['attributes'] & { provenance?: EggProvenance };
+};
 export type AdminEggVariable = AdminEggVariableResource;
-export type AdminEggListItem = AdminEggResource;
+export type AdminEggListItem = AdminEgg;
 export type EggConfigurationBody = AdminCreateEggData['body'];
 export type EggScriptBody = AdminUpdateEggInstallScriptData['body'];
 export type EggImportBody = AdminUpdateEggFromImportData['body'];
