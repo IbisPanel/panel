@@ -1,6 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { X } from 'lucide-react';
-import http from '@/api/http';
+import { toast } from 'sonner';
+import http, { httpErrorToHuman } from '@/api/http';
+
+export const activeAnnouncementsKey = ['announcements', 'active'] as const;
 
 export interface Announcement {
     id: number;
@@ -23,15 +26,26 @@ export const announcementColors = {
 export default function AnnouncementBanners() {
     const client = useQueryClient();
     const { data = [] } = useQuery({
-        queryKey: ['announcements', 'active'],
+        queryKey: activeAnnouncementsKey,
         queryFn: () => http.get<Announcement[]>('/api/client/announcements').then(({ data }) => data),
-        staleTime: 60_000,
-        refetchInterval: 60_000,
+        refetchOnMount: 'always',
+        refetchOnWindowFocus: 'always',
+        refetchInterval: 15_000,
     });
     const dismiss = useMutation({
         mutationFn: (id: number) => http.post(`/api/client/announcements/${id}/dismiss`),
-        onSuccess: () => client.invalidateQueries({ queryKey: ['announcements', 'active'] }),
+        onSuccess: async (_, id) => {
+            client.setQueryData<Announcement[]>(activeAnnouncementsKey, (items) =>
+                items?.filter((item) => item.id !== id)
+            );
+            await client.invalidateQueries({ queryKey: activeAnnouncementsKey });
+        },
+        onError: (error) => toast.error(httpErrorToHuman(error)),
     });
+
+    if (!data.length) {
+        return null;
+    }
 
     return (
         <div className='space-y-3 mb-6' aria-label='Announcements'>
@@ -40,7 +54,9 @@ export default function AnnouncementBanners() {
                     key={announcement.id}
                     className={`relative rounded-md border-l-4 p-4 ${announcementColors[announcement.type]}`}
                 >
-                    <h2 className='font-semibold'>{announcement.title}</h2>
+                    <h2 className={announcement.dismissible ? 'pr-8 font-semibold' : 'font-semibold'}>
+                        {announcement.title}
+                    </h2>
                     <p className='mt-1 whitespace-pre-wrap break-words text-sm'>{announcement.body}</p>
                     {announcement.dismissible && (
                         <button

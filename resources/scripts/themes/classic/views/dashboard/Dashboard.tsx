@@ -4,11 +4,11 @@ import PageStatus from '../shared/PageStatus';
 
 export default function Dashboard({ model, className }: ViewProps<'page.dashboard'>) {
     return (
-        <PageStatus model={model} className={className}>
-            <PageContentBlock title='Dashboard' className={className}>
-                <AnnouncementBanners />
+        <PageContentBlock title='Dashboard' className={className}>
+            <AnnouncementBanners />
+            <PageStatus model={model}>
                 <View name='dashboard.serverList' />
-            </PageContentBlock>
-        </PageStatus>
+            </PageStatus>
+        </PageContentBlock>
     );
 }

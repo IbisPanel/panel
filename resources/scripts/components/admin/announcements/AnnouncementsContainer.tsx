@@ -1,11 +1,17 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import http, { httpErrorToHuman } from '@/api/http';
 import AdminContentBlock from '@/components/admin/AdminContentBlock';
-import { announcementColors, type Announcement } from '@/components/dashboard/AnnouncementBanners';
+import {
+    activeAnnouncementsKey,
+    announcementColors,
+    type Announcement,
+} from '@/components/dashboard/AnnouncementBanners';
 
 type Draft = Omit<Announcement, 'id'>;
+type AdminAnnouncement = Announcement & { status: 'draft' | 'scheduled' | 'live' | 'expired' };
+const statuses = { draft: 'Draft', scheduled: 'Scheduled', live: 'Live', expired: 'Expired' } as const;
 const empty: Draft = {
     title: '',
     body: '',
@@ -31,6 +37,7 @@ const toUtc = (value: string | null): string | null => (value ? new Date(value).
 
 export default function AnnouncementsContainer() {
     const client = useQueryClient();
+    const titleField = useRef<HTMLInputElement>(null);
     const [draft, setDraft] = useState<Draft>(empty);
     const [editing, setEditing] = useState<number | null>(null);
     const [preview, setPreview] = useState(false);
@@ -38,18 +45,22 @@ export default function AnnouncementsContainer() {
     const [page, setPage] = useState(1);
     const { data, isLoading, error } = useQuery({
         queryKey: ['admin', 'announcements', page],
+        refetchInterval: 15_000,
         queryFn: () =>
             http
-                .get<{ data: Announcement[]; current_page: number; last_page: number }>('/api/admin/announcements', {
-                    params: { page },
-                })
+                .get<{ data: AdminAnnouncement[]; current_page: number; last_page: number }>(
+                    '/api/admin/announcements',
+                    {
+                        params: { page },
+                    }
+                )
                 .then(({ data }) => data),
     });
 
     const refresh = async () => {
         await Promise.all([
             client.invalidateQueries({ queryKey: ['admin', 'announcements'] }),
-            client.invalidateQueries({ queryKey: ['announcements', 'active'] }),
+            client.invalidateQueries({ queryKey: activeAnnouncementsKey }),
         ]);
     };
 
@@ -59,17 +70,16 @@ export default function AnnouncementsContainer() {
         try {
             const payload = { ...draft, starts_at: toUtc(draft.starts_at), expires_at: toUtc(draft.expires_at) };
 
-            if (editing) {
-                await http.put(`/api/admin/announcements/${editing}`, payload);
-            } else {
-                await http.post('/api/admin/announcements', payload);
-            }
+            const { data: saved } =
+                editing === null
+                    ? await http.post<AdminAnnouncement>('/api/admin/announcements', payload)
+                    : await http.put<AdminAnnouncement>(`/api/admin/announcements/${editing}`, payload);
 
             setDraft(empty);
             setEditing(null);
             setPreview(false);
             await refresh();
-            toast.success('Announcement saved');
+            toast.success(`Announcement saved. Status: ${statuses[saved.status]}.`);
         } catch (cause) {
             toast.error(httpErrorToHuman(cause));
         } finally {
@@ -103,19 +113,21 @@ export default function AnnouncementsContainer() {
             expires_at: toLocalInput(item.expires_at),
         });
         setPreview(false);
+        titleField.current?.focus();
     };
 
     return (
         <AdminContentBlock
             title='Admin · Announcements'
             heading='Announcements'
-            description='Create and schedule notices for the dashboard.'
+            description='Create and schedule dashboard notices for all signed-in users.'
         >
             <form onSubmit={save} className='rounded-lg border border-border bg-card p-5 space-y-4'>
                 <h2 className='text-lg font-semibold'>{editing ? 'Edit announcement' : 'New announcement'}</h2>
                 <label className='block'>
                     Title
                     <input
+                        ref={titleField}
                         className={input}
                         value={draft.title}
                         maxLength={120}
@@ -149,7 +161,7 @@ export default function AnnouncementsContainer() {
                         </select>
                     </label>
                     <label>
-                        Starts at (optional)
+                        Starts at (local time)
                         <input
                             className={input}
                             type='datetime-local'
@@ -158,7 +170,7 @@ export default function AnnouncementsContainer() {
                         />
                     </label>
                     <label>
-                        Expires at (optional)
+                        Expires at (local time)
                         <input
                             className={input}
                             type='datetime-local'
@@ -226,7 +238,7 @@ export default function AnnouncementsContainer() {
                         <div>
                             <h3 className='font-semibold'>{item.title}</h3>
                             <p className='text-sm text-muted-foreground'>
-                                {item.published ? 'Published' : 'Draft'} · {item.type}
+                                {statuses[item.status]} · All signed-in users · {item.type}
                                 {item.starts_at ? ` · Starts ${new Date(item.starts_at).toLocaleString()}` : ''}
                                 {item.expires_at ? ` · Expires ${new Date(item.expires_at).toLocaleString()}` : ''}
                             </p>

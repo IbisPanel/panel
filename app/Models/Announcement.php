@@ -28,8 +28,22 @@ class Announcement extends Model
 
     public function scopeActive(Builder $query): Builder
     {
+        $now = now();
+
         return $query->where('published', true)
-            ->where(fn (Builder $query) => $query->whereNull('starts_at')->orWhere('starts_at', '<=', now()))
-            ->where(fn (Builder $query) => $query->whereNull('expires_at')->orWhere('expires_at', '>', now()));
+            ->where(fn (Builder $query) => $query->whereNull('starts_at')->orWhere('starts_at', '<=', $now))
+            ->where(fn (Builder $query) => $query->whereNull('expires_at')->orWhere('expires_at', '>', $now));
+    }
+
+    public function publicationStatus(): string
+    {
+        $now = now();
+
+        return match (true) {
+            ! $this->published => 'draft',
+            $this->expires_at?->lte($now) ?? false => 'expired',
+            $this->starts_at?->gt($now) ?? false => 'scheduled',
+            default => 'live',
+        };
     }
 }

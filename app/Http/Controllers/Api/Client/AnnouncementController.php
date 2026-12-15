@@ -7,6 +7,7 @@ namespace IbisPanel\Http\Controllers\Api\Client;
 use IbisPanel\Models\Announcement;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
@@ -21,18 +22,24 @@ class AnnouncementController extends ClientApiController
     public function index(Request $request): JsonResponse
     {
         $items = Announcement::query()->active()
-            ->whereNotIn('id', fn ($query) => $query->select('announcement_id')->from('announcement_dismissals')->where('user_id', $request->user()->id))
-            ->orderByDesc('created_at')->limit(10)->get();
+            ->where(fn ($query) => $query->where('dismissible', false)
+                ->orWhereDoesntHave('dismissedBy', fn ($users) => $users->whereKey($request->user()->id)))
+            ->latest('id')->get();
 
-        return response()->json($items);
+        return response()->json($items)->header('Cache-Control', 'private, no-store');
     }
 
     #[Endpoint('Dismiss announcement', 'Hides a dismissible announcement for the current user.')]
     #[ScribeResponse(status: 204, description: 'Announcement dismissed.')]
     public function dismiss(Request $request, Announcement $announcement): JsonResponse
     {
-        abort_unless($announcement->dismissible && $announcement->published, 404);
-        $announcement->dismissedBy()->syncWithoutDetaching([$request->user()->id]);
+        DB::transaction(function () use ($request, $announcement): void {
+            $current = Announcement::query()->active()->where('dismissible', true)->lockForUpdate()->findOrFail($announcement->id);
+            DB::table('announcement_dismissals')->insertOrIgnore([
+                'announcement_id' => $current->id,
+                'user_id' => $request->user()->id,
+            ]);
+        });
 
         return response()->json(null, 204);
     }
