@@ -46,7 +46,7 @@ final class Scheduler
     private function scheduleTelemetry(Schedule $schedule): void
     {
         try {
-            $uuid = Setting::fetch('apibis:telemetry:uuid');
+            $uuid = Setting::fetch('app:telemetry:uuid');
         } catch (QueryException) {
             return;
         }
@@ -54,7 +54,7 @@ final class Scheduler
         if ($uuid === null) {
             try {
                 $uuid = Uuid::uuid4()->toString();
-                Setting::put('apibis:telemetry:uuid', $uuid);
+                Setting::put('app:telemetry:uuid', $uuid);
             } catch (QueryException) {
                 return;
             }
