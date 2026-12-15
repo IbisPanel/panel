@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\User;
 
+use IbisPanel\Contracts\Users\DeletesUsers;
+use IbisPanel\Models\User;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use InvalidArgumentException;
-use IbisPanel\Contracts\Users\DeletesUsers;
-use IbisPanel\Models\User;
 
 #[Description('Deletes a user from the Panel if no servers are attached to their account.')]
-#[Signature('p:user:delete {--user=}')]
+#[Signature('ibis:user:delete {--user=}', aliases: ['p:user:delete'])]
 class DeleteUserCommand extends Command
 {
     public function handle(DeletesUsers $users): int

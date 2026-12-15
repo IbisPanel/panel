@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace IbisPanel\Models\Traits;
 
+use IbisPanel\Models\Attributes\Identifiable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -12,7 +13,6 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use ParagonIE\ConstantTime\Base32;
-use IbisPanel\Models\Attributes\Identifiable;
 use Ramsey\Uuid\Uuid;
 use ReflectionClass;
 

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Services\Extensions\ExtensionScopedSettingsTest;
 
-use Illuminate\Contracts\Encryption\DecryptException;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use InvalidArgumentException;
 use IbisPanel\Models\ExtensionSetting;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettings;
 use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Contracts\Encryption\DecryptException;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use InvalidArgumentException;
 
 uses(IntegrationTestCase::class);
 uses(DatabaseTransactions::class);

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Servers;
 
-use Illuminate\Foundation\Bus\PendingDispatch;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 use IbisPanel\Contracts\Servers\UpdatesServerDetails;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Jobs\RevokeSftpAccessJob;
 use IbisPanel\Models\Server;
 use IbisPanel\Services\Extensions\ExtensionFields;
 use IbisPanel\Services\Extensions\ValidatedExtensionValues;
+use Illuminate\Foundation\Bus\PendingDispatch;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 final readonly class UpdateServerDetails implements UpdatesServerDetails
 {

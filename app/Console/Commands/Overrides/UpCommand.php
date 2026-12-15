@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Overrides;
 
-use Illuminate\Foundation\Console\UpCommand as BaseUpCommand;
 use IbisPanel\Console\RequiresDatabaseMigrations;
+use Illuminate\Foundation\Console\UpCommand as BaseUpCommand;
 
 class UpCommand extends BaseUpCommand
 {

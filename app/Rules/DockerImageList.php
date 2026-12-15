@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace IbisPanel\Rules;
 
 use Closure;
+use IbisPanel\Actions\Eggs\CreateEgg;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use IbisPanel\Actions\Eggs\CreateEgg;
 
 /**
  * A newline-separated list of Docker images, as the admin egg form submits them. Each

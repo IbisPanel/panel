@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Users;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 use IbisPanel\Contracts\Users\UpdatesUsers;
 use IbisPanel\Events\User\PasswordChanged;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Extensions\ExtensionFields;
 use IbisPanel\Services\Extensions\ValidatedExtensionValues;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 final readonly class UpdateUser implements UpdatesUsers
 {

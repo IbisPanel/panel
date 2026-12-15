@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Admin\DatabaseHosts;
 
-use Illuminate\Database\Eloquent\Model;
 use IbisPanel\Actions\Databases\CreateDatabaseHost;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
 use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
 use IbisPanel\Models\DatabaseHost;
+use Illuminate\Database\Eloquent\Model;
 
 class StoreDatabaseHostRequest extends AdminApiRequest
 {

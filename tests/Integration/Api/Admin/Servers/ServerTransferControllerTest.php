@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Servers\ServerTransferControllerTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonTransfer;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Http;
 
 uses(AdminApiIntegrationTestCase::class);
 test('server can be transferred', function (bool $nullAdditional): void {

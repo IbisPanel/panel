@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Databases\RotateDatabasePasswordTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use IbisPanel\Contracts\Databases\RotatesDatabasePasswords;
 use IbisPanel\Models\Database;
 use IbisPanel\Models\DatabaseHost;
 use IbisPanel\Services\Databases\DatabaseHostGateway;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 use function ibisPanelTestCase;
 

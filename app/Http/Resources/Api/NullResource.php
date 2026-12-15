@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api;
 
-use Illuminate\Http\Request;
 use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
 use IbisPanel\Http\Resources\Api\Includes\IncludeScope;
+use Illuminate\Http\Request;
 
 final class NullResource implements IncludedResource
 {

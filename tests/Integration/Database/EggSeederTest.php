@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Integration\Database\EggSeederTest;
 
 use Database\Seeders\EggSeeder;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Contracts\Eggs\UpdatesEggsFromImports;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Tag;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

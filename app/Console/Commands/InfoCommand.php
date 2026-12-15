@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands;
 
+use IbisPanel\Services\Helpers\SoftwareVersionService;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use IbisPanel\Services\Helpers\SoftwareVersionService;
 
 #[Description('Displays the application, database, and email configurations along with the panel version.')]
-#[Signature('p:info')]
+#[Signature('ibis:info', aliases: ['p:info'])]
 class InfoCommand extends Command
 {
     public function __construct(private readonly SoftwareVersionService $versionService)

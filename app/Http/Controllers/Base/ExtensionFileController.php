@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Base;
 
-use Illuminate\Http\Response;
 use IbisPanel\Http\Controllers\Controller;
 use IbisPanel\Services\Extensions\ExtensionSettingFiles;
+use Illuminate\Http\Response;
 
 class ExtensionFileController extends Controller
 {

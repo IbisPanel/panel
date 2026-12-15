@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Transfers\InitiateTransferTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Contracts\Transfers\InitiatesTransfers;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonTransfer;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Validation\ValidationException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

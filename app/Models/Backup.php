@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace IbisPanel\Models;
 
 use Database\Factories\BackupFactory;
+use IbisPanel\Contracts\Models\Identifiable;
+use IbisPanel\Models\Traits\HasRealtimeIdentifier;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use IbisPanel\Contracts\Models\Identifiable;
-use IbisPanel\Models\Traits\HasRealtimeIdentifier;
 
 /**
  * @property list<string> $ignored_files

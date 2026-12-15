@@ -6,7 +6,7 @@ import dynamicIconImports from 'lucide-react/dynamicIconImports.mjs';
 
 // The icon names `nav.icon` and the SDK's <NamedIcon> resolve: lucide's canonical names
 // (deprecated aliases are left out) in the release the panel is built with. PHP reads
-// this list (p:extension:doctor) because it cannot inspect the frontend bundle, and
+// this list (ibis:extension:doctor) because it cannot inspect the frontend bundle, and
 // extension tooling can read it from the SDK package.
 const output = resolve(dirname(fileURLToPath(import.meta.url)), '../packages/sdk/icons.json');
 const exportName = (name) => name.replace(/(?:^|-)([a-z0-9])/g, (_match, letter) => letter.toUpperCase());

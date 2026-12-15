@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Eggs\CreateEggTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Contracts\Eggs\CreatesEggs;
 use IbisPanel\Models\Egg;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Validation\ValidationException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

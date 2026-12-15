@@ -4,14 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\ApiKeys;
 
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Crypt;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\QueryParam;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Api\CreatesApiKeys;
 use IbisPanel\Contracts\Api\DeletesApiKeys;
 use IbisPanel\Contracts\Api\UpdatesApiKeys;
@@ -25,6 +17,14 @@ use IbisPanel\Http\Requests\Api\Admin\ApiKeys\UpdateApiKeyRequest;
 use IbisPanel\Http\Resources\Api\Admin\ApiKeyResource;
 use IbisPanel\Http\Resources\Api\ApiResourceCollection;
 use IbisPanel\Models\ApiKey;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Crypt;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\QueryParam;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 use Spatie\QueryBuilder\QueryBuilder;
 use UnexpectedValueException;
 

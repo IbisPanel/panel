@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Users\UserControllerTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Testing\Assert;
 use IbisPanel\Contracts\Users\DisablesTwoFactor;
 use IbisPanel\Models\ActivityLog;
 use IbisPanel\Models\Subuser;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use Illuminate\Http\Response;
+use Illuminate\Testing\Assert;
 
 uses(AdminApiIntegrationTestCase::class);
 const ADMIN_USER_ATTRIBUTES = ['id', 'external_id', 'uuid', 'username', 'email', 'first_name', 'last_name', 'language', 'root_admin', '2fa', 'image', 'servers_count', 'subuser_of_count', 'created_at', 'updated_at'];

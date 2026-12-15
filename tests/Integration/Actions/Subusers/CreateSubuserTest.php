@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Subusers\CreateSubuserTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\Notification;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Contracts\Subusers\CreatesSubusers;
 use IbisPanel\Exceptions\Service\Subuser\ServerSubuserExistsException;
 use IbisPanel\Exceptions\Service\Subuser\UserIsServerOwnerException;
@@ -14,6 +11,9 @@ use IbisPanel\Models\Subuser;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Extensions\ExtensionPermissionRegistry;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Validation\ValidationException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionProviderLoaderTest;
 
-use Illuminate\Database\Migrations\Migrator;
-use Illuminate\Support\Facades\File;
-use Mockery;
 use IbisPanel\Exceptions\Service\Location\HasActiveNodesException;
 use IbisPanel\Services\Extensions\ExtensionManifest;
 use IbisPanel\Services\Extensions\ExtensionManifestValidator;
 use IbisPanel\Services\Extensions\ExtensionProviderLoader;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Database\Migrations\Migrator;
+use Illuminate\Support\Facades\File;
+use Mockery;
 use ReflectionClass;
 use Throwable;
 

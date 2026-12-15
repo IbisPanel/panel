@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Mounts;
 
-use Illuminate\Http\Response;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Mounts\DetachesEggsFromMounts;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
 use IbisPanel\Http\Requests\Api\Admin\Mounts\DetachEggRequest;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Mount;
+use Illuminate\Http\Response;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Mounts', 'Create and manage mount definitions and their egg or node attachments.')]

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Themes;
 
+use IbisPanel\Services\Themes\ThemeRepository;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use IbisPanel\Services\Themes\ThemeRepository;
 
 #[Description('Make the built-in classic theme active again.')]
-#[Signature('p:theme:reset')]
+#[Signature('ibis:theme:reset', aliases: ['p:theme:reset'])]
 class ResetCommand extends Command
 {
     public function handle(ThemeRepository $themes): int

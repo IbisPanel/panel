@@ -5,6 +5,10 @@ declare(strict_types=1);
 namespace IbisPanel\Models;
 
 use Database\Factories\ActivityLogFactory;
+use IbisPanel\Contracts\Models\Identifiable;
+use IbisPanel\Events\ActivityLogged;
+use IbisPanel\Models\Builders\ActivityLogBuilder;
+use IbisPanel\Models\Traits\HasRealtimeIdentifier;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
 use Illuminate\Database\Eloquent\Attributes\WithoutTimestamps;
@@ -18,10 +22,6 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Event;
 use LogicException;
-use IbisPanel\Contracts\Models\Identifiable;
-use IbisPanel\Events\ActivityLogged;
-use IbisPanel\Models\Builders\ActivityLogBuilder;
-use IbisPanel\Models\Traits\HasRealtimeIdentifier;
 
 /**
  * @property Collection<string, mixed> $properties

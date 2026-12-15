@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Observers;
 
-use Illuminate\Foundation\Bus\DispatchesJobs;
 use IbisPanel\Events\Server\Created;
 use IbisPanel\Events\Server\Creating;
 use IbisPanel\Events\Server\Deleted;
@@ -14,6 +13,7 @@ use IbisPanel\Events\Server\Saving;
 use IbisPanel\Events\Server\Updated;
 use IbisPanel\Events\Server\Updating;
 use IbisPanel\Models\Server;
+use Illuminate\Foundation\Bus\DispatchesJobs;
 
 class ServerObserver
 {

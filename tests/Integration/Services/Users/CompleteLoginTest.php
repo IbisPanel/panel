@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Services\Users\CompleteLoginTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Session;
 use IbisPanel\Contracts\Users\CompletesLogins;
 use IbisPanel\Data\LoginCheckpoint;
 use IbisPanel\Events\ActivityLogged;
 use IbisPanel\Events\Auth\DirectLogin;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 beforeEach(function () {

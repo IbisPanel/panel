@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Eggs;
 
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use IbisPanel\Contracts\Eggs\CreatesEggs;
 use IbisPanel\Models\Egg;
 use IbisPanel\Rules\DockerImageList;
 use IbisPanel\Services\Extensions\ExtensionFields;
 use IbisPanel\Services\Extensions\ValidatedExtensionValues;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 final readonly class CreateEgg implements CreatesEggs
 {

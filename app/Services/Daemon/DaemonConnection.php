@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Daemon;
 
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Models\Node;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\Client\Response;
@@ -12,8 +14,6 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use JsonException;
-use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
-use IbisPanel\Models\Node;
 use UnexpectedValueException;
 
 /** @phpstan-type RequestOptions array{json?: array<string, mixed>, query?: array<string, int|string>, body?: string, timeout?: int} */

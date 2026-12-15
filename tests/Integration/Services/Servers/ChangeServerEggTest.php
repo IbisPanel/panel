@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Services\Servers\ChangeServerEggTest;
 
-use Illuminate\Database\QueryException;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Contracts\Servers\ChangesServerEgg;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\EggVariable;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\ServerVariable;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Database\QueryException;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
 
 use function ibisPanelTestCase;
 

@@ -4,11 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Application\Servers;
 
-use Illuminate\Validation\ValidationException;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Servers\UpdatesServerStartup;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
@@ -17,6 +12,11 @@ use IbisPanel\Http\Requests\Api\Application\Servers\UpdateServerStartupRequest;
 use IbisPanel\Http\Resources\Api\Application\ServerResource;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
+use Illuminate\Validation\ValidationException;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 
 #[Group('Application API', 'Root administrator endpoints for managing panel resources using application API tokens.')]
 #[Subgroup('Servers', 'Create, update, retrieve, manage, and delete servers.')]

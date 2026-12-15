@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Servers;
 
-use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Databases\RotatesDatabasePasswords;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
 use IbisPanel\Facades\Activity;
@@ -16,6 +12,10 @@ use IbisPanel\Http\Requests\Api\Admin\Servers\Databases\ServerDatabaseWriteReque
 use IbisPanel\Http\Resources\Api\Admin\ServerDatabaseResource;
 use IbisPanel\Models\Database;
 use IbisPanel\Models\Server;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Subgroup;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Server Databases', 'Create, inspect, and delete databases assigned to a server.')]

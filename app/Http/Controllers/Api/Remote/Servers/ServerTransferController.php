@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Remote\Servers;
 
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use IbisPanel\Contracts\Transfers\CompletesTransfers;
 use IbisPanel\Contracts\Transfers\FailsTransfers;
 use IbisPanel\Exceptions\Http\HttpForbiddenException;
@@ -14,6 +11,9 @@ use IbisPanel\Http\Controllers\Controller;
 use IbisPanel\Http\Requests\Api\Remote\RemoteRequestNode;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\ServerTransfer;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Throwable;
 

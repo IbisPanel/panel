@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Schedule\CreateServerScheduleTest;
 
-use Illuminate\Http\Response;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Models\Schedule;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use Illuminate\Http\Response;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('permissionsDataProvider', fn (): array => [[[]], [[Permissions::ScheduleCreate->value]]]);

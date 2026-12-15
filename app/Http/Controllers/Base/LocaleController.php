@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Base;
 
+use IbisPanel\Http\Controllers\Controller;
+use IbisPanel\Http\Requests\Base\LocaleRequest;
 use Illuminate\Contracts\Translation\Loader;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Translation\Translator;
-use IbisPanel\Http\Controllers\Controller;
-use IbisPanel\Http\Requests\Base\LocaleRequest;
 use UnexpectedValueException;
 
 class LocaleController extends Controller

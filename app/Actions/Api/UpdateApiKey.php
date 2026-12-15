@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Api;
 
-use Illuminate\Support\Facades\Validator;
 use IbisPanel\Contracts\Api\UpdatesApiKeys;
 use IbisPanel\Models\ApiKey;
+use Illuminate\Support\Facades\Validator;
 
 final readonly class UpdateApiKey implements UpdatesApiKeys
 {

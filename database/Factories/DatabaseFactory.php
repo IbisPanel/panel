@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Str;
 use IbisPanel\Models\Database;
 use IbisPanel\Models\DatabaseHost;
 use IbisPanel\Models\Server;
+use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Str;
 
 /**
  * @extends Factory<Database>

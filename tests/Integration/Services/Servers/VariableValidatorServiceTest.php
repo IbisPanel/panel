@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Services\Servers\VariableValidatorServiceTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Collection;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Servers\VariableValidatorService;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Collection;
+use Illuminate\Validation\ValidationException;
 
 use function ibisPanelTestCase;
 

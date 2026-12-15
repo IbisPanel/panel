@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Admin\Extensions;
 
-use Illuminate\Http\UploadedFile;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
+use Illuminate\Http\UploadedFile;
 use UnexpectedValueException;
 
 class InstallExtensionRequest extends AdminApiRequest

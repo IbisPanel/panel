@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Http\ExtensionFileRouteTest;
 
+use IbisPanel\Http\Controllers\Base\ExtensionFileController;
+use IbisPanel\Services\Extensions\ExtensionSettingFiles;
+use IbisPanel\Tests\TestCase;
 use Illuminate\Routing\Router;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
-use IbisPanel\Http\Controllers\Base\ExtensionFileController;
-use IbisPanel\Services\Extensions\ExtensionSettingFiles;
-use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 

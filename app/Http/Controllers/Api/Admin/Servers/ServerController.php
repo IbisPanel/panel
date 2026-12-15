@@ -4,14 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Servers;
 
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Response;
-use Knuckles\Scribe\Attributes\BodyParam;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\QueryParam;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Servers\CreatesServers;
 use IbisPanel\Contracts\Servers\DeletesServers;
 use IbisPanel\Extensions\Scribe\Attributes\ExtensionFieldsParam;
@@ -27,6 +19,14 @@ use IbisPanel\Http\Resources\Api\Admin\ServerResource;
 use IbisPanel\Http\Resources\Api\ApiResourceCollection;
 use IbisPanel\Models\Filters\AdminServerFilter;
 use IbisPanel\Models\Server;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
+use Knuckles\Scribe\Attributes\BodyParam;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\QueryParam;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 

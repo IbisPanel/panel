@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Database\LegacyNestSchemaTest;
 
-use Illuminate\Support\Facades\Schema;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Support\Facades\Schema;
 
 uses(IntegrationTestCase::class);
 /**

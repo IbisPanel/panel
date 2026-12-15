@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Extensions;
 
-use Illuminate\Console\Attributes\Description;
-use Illuminate\Console\Attributes\Signature;
-use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Process;
 use IbisPanel\Contracts\Extensions\InstallsExtensions;
 use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
 use IbisPanel\Services\Extensions\ExtensionManifestValidator;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Process;
 
 #[Description('Build and publish a local extension; --watch republishes each successful build.')]
-#[Signature('p:extension:dev {path : Path to the source package.} {--watch : Watch frontend sources for changes.} {--enable : Enable after the initial build.}')]
+#[Signature('ibis:extension:dev {path : Path to the source package.} {--watch : Watch frontend sources for changes.} {--enable : Enable after the initial build.}', aliases: ['p:extension:dev'])]
 class DevCommand extends Command
 {
     public function handle(ExtensionManifestValidator $validator, InstallsExtensions $installer, ExtensionAssetPublisher $assets): int

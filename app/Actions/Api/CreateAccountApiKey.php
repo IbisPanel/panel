@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Api;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 use IbisPanel\Contracts\Api\CreatesAccountApiKeys;
 use IbisPanel\Exceptions\DisplayException;
 use IbisPanel\Extensions\Laravel\Sanctum\NewAccessToken;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Models\User;
 use IbisPanel\Validation\Concerns\ValidatesAllowedIps;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 final readonly class CreateAccountApiKey implements CreatesAccountApiKeys
 {

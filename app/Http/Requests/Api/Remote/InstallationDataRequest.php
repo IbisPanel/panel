@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Remote;
 
-use Illuminate\Foundation\Http\FormRequest;
 use IbisPanel\Actions\Servers\RecordServerInstallResult;
+use Illuminate\Foundation\Http\FormRequest;
 
 class InstallationDataRequest extends FormRequest
 {

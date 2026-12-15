@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace IbisPanel\Models;
 
 use Database\Factories\NodeFactory;
+use IbisPanel\Contracts\Models\Identifiable;
+use IbisPanel\Models\Builders\NodeBuilder;
+use IbisPanel\Models\Traits\HasRealtimeIdentifier;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
@@ -17,9 +20,6 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
-use IbisPanel\Contracts\Models\Identifiable;
-use IbisPanel\Models\Builders\NodeBuilder;
-use IbisPanel\Models\Traits\HasRealtimeIdentifier;
 use Symfony\Component\Yaml\Yaml;
 use UnexpectedValueException;
 

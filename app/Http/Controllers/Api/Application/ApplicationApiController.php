@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Application;
 
-use Illuminate\Http\Response;
 use IbisPanel\Http\Controllers\Controller;
+use Illuminate\Http\Response;
 
 abstract class ApplicationApiController extends Controller
 {

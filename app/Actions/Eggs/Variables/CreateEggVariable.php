@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Eggs\Variables;
 
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use IbisPanel\Contracts\Eggs\CreatesEggVariables;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\EggVariable;
 use IbisPanel\Rules\UnreservedEnvironmentVariable;
 use IbisPanel\Rules\ValidRuleSet;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 final class CreateEggVariable implements CreatesEggVariables
 {

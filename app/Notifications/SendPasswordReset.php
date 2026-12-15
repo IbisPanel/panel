@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Notifications;
 
+use IbisPanel\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use IbisPanel\Models\User;
 
 class SendPasswordReset extends Notification implements ShouldQueue
 {

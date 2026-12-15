@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Nodes\UpdateNodeTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Contracts\Nodes\UpdatesNodes;
 use IbisPanel\Models\Location;
 use IbisPanel\Models\Node;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonConfiguration;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Validation\ValidationException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

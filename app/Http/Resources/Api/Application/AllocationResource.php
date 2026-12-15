@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Application;
 
-use Illuminate\Http\Request;
 use IbisPanel\Http\Resources\Api\ApiResource;
 use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
 use IbisPanel\Http\Resources\Api\NullResource;
@@ -12,6 +11,7 @@ use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Services\Acl\Api\AdminAcl;
+use Illuminate\Http\Request;
 
 /**
  * @extends ApplicationResource<Allocation>

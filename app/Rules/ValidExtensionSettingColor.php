@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace IbisPanel\Rules;
 
 use Closure;
+use IbisPanel\Services\Extensions\ExtensionSettingValueGuard;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Translation\PotentiallyTranslatedString;
-use IbisPanel\Services\Extensions\ExtensionSettingValueGuard;
 
 final class ValidExtensionSettingColor implements ValidationRule
 {

@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Application\Eggs;
 
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\QueryParam;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
 use IbisPanel\Http\Controllers\Api\Application\ApplicationApiController;
 use IbisPanel\Http\Requests\Api\Application\Eggs\GetEggRequest;
@@ -15,6 +11,10 @@ use IbisPanel\Http\Requests\Api\Application\Eggs\GetEggsRequest;
 use IbisPanel\Http\Resources\Api\ApiResourceCollection;
 use IbisPanel\Http\Resources\Api\Application\EggResource;
 use IbisPanel\Models\Egg;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\QueryParam;
+use Knuckles\Scribe\Attributes\Subgroup;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Schedules;
 
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Contracts\Schedules\DeletesScheduleTasks;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Models\Schedule;
 use IbisPanel\Models\Task;
+use Illuminate\Support\Facades\DB;
 
 final readonly class DeleteScheduleTask implements DeletesScheduleTasks
 {

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Tags\TagControllerTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Tag;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 
 uses(AdminApiIntegrationTestCase::class);
 test('tag crud', function () {

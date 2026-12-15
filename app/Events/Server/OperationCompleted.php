@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Events\Server;
 
-use Illuminate\Contracts\Events\ShouldDispatchAfterCommit;
 use IbisPanel\Events\Event;
+use Illuminate\Contracts\Events\ShouldDispatchAfterCommit;
 
 /**
  * Immutable operation result; listeners never depend on a model surviving in the queue.

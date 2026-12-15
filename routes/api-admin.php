@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Facades\Route;
 use IbisPanel\Http\Controllers\Api\Admin\ActivityController;
 use IbisPanel\Http\Controllers\Api\Admin\ActivityFilterController;
 use IbisPanel\Http\Controllers\Api\Admin\Announcements\AnnouncementController;
@@ -66,6 +65,7 @@ use IbisPanel\Http\Controllers\Api\Admin\Users\ExternalController as UserExterna
 use IbisPanel\Http\Controllers\Api\Admin\Users\UserController;
 use IbisPanel\Http\Controllers\Api\Admin\VersionController;
 use IbisPanel\Http\Middleware\Api\Admin\RequireSessionAuthentication;
+use Illuminate\Support\Facades\Route;
 
 // Admin API (/api/admin), gated on the global root administrator flag.
 

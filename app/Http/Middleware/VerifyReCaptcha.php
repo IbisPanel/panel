@@ -7,10 +7,10 @@ namespace IbisPanel\Http\Middleware;
 use Closure;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
+use IbisPanel\Events\Auth\FailedCaptcha;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
-use IbisPanel\Events\Auth\FailedCaptcha;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class VerifyReCaptcha

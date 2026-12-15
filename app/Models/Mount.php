@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace IbisPanel\Models;
 
 use Database\Factories\MountFactory;
+use IbisPanel\Contracts\Models\Identifiable;
+use IbisPanel\Models\Traits\HasRealtimeIdentifier;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\WithoutTimestamps;
@@ -12,8 +14,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Str;
-use IbisPanel\Contracts\Models\Identifiable;
-use IbisPanel\Models\Traits\HasRealtimeIdentifier;
 
 #[Attributes\Identifiable('moun')]
 #[Guarded(['id', 'uuid'])]

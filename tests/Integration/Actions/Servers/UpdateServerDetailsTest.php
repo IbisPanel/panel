@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Servers\UpdateServerDetailsTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\Bus;
-use Illuminate\Validation\ValidationException;
-use InvalidArgumentException;
 use IbisPanel\Contracts\Servers\UpdatesServerDetails;
 use IbisPanel\Jobs\RevokeSftpAccessJob;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

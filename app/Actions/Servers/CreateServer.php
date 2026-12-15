@@ -4,13 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Servers;
 
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\ValidatedInput;
-use Illuminate\Validation\Rule;
 use IbisPanel\Actions\Allocations\CreateAllocations;
 use IbisPanel\Contracts\Servers\CreatesServers;
 use IbisPanel\Contracts\Servers\DeletesServers;
@@ -31,6 +24,13 @@ use IbisPanel\Models\User;
 use IbisPanel\Services\Extensions\ExtensionFields;
 use IbisPanel\Services\Extensions\ValidatedExtensionValues;
 use IbisPanel\Services\Servers\VariableValidatorService;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\ValidatedInput;
+use Illuminate\Validation\Rule;
 use Ramsey\Uuid\Uuid;
 use UnexpectedValueException;
 

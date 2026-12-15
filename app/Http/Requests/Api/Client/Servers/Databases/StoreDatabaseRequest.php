@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Client\Servers\Databases;
 
-use Illuminate\Database\Query\Builder;
-use Illuminate\Validation\Rule;
 use IbisPanel\Actions\Databases\DeployServerDatabase;
 use IbisPanel\Contracts\Http\ClientPermissionsRequest;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 use IbisPanel\Models\Server;
 use IbisPanel\Support\DatabaseName;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Validation\Rule;
 
 class StoreDatabaseRequest extends ClientApiRequest implements ClientPermissionsRequest
 {

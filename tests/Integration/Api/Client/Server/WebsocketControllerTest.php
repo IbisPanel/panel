@@ -5,17 +5,17 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\WebsocketControllerTest;
 
 use Carbon\CarbonImmutable;
+use IbisPanel\Enum\JwtScope;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Server;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 use Illuminate\Http\Response;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Hmac\Sha256;
 use Lcobucci\JWT\Signer\Key\InMemory;
 use Lcobucci\JWT\Token\Plain;
 use Lcobucci\JWT\Validation\Constraint\SignedWith;
-use IbisPanel\Enum\JwtScope;
-use IbisPanel\Enum\Permissions;
-use IbisPanel\Models\Server;
-use IbisPanel\Models\User;
-use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 
 uses(ClientApiIntegrationTestCase::class);
 test('subuser without websocket permission receives error', function () {

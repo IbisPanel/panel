@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Servers;
 
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Servers\UpdatesServerStartup;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
 use IbisPanel\Facades\Activity;
@@ -15,6 +12,9 @@ use IbisPanel\Http\Requests\Api\Admin\Servers\UpdateServerStartupRequest;
 use IbisPanel\Http\Resources\Api\Admin\ServerResource;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Subgroup;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Servers', 'Create, update, retrieve, and operate servers.')]

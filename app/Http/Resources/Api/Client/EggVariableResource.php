@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Resources\Api\Client;
 
 use BadMethodCallException;
-use Illuminate\Http\Request;
 use IbisPanel\Models\EggVariable;
+use Illuminate\Http\Request;
 
 /**
  * @extends ClientResource<EggVariable>

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Servers;
 
-use Illuminate\Support\Facades\Cache;
 use IbisPanel\Contracts\Servers\ReadsServerState;
 use IbisPanel\Data\ServerState;
 use IbisPanel\Facades\Daemon;
 use IbisPanel\Models\Server;
+use Illuminate\Support\Facades\Cache;
 
 final readonly class ReadServerState implements ReadsServerState
 {

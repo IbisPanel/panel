@@ -5,15 +5,15 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Integration\Services\Extensions\ExtensionUrlDownloaderTest;
 
 use Carbon\CarbonImmutable;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Services\Extensions\ExtensionUrlDownloader;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Eddsa;
 use Lcobucci\JWT\Signer\Key\InMemory;
-use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
-use IbisPanel\Services\Extensions\ExtensionUrlDownloader;
-use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class);
 uses(WithFaker::class);

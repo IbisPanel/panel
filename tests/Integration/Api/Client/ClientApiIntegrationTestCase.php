@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Integration\Api\Client;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use InvalidArgumentException;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Backup;
 use IbisPanel\Models\Schedule;
@@ -15,6 +11,10 @@ use IbisPanel\Models\Server;
 use IbisPanel\Models\Task;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Integration\TestResponse;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use InvalidArgumentException;
 
 abstract class ClientApiIntegrationTestCase extends IntegrationTestCase
 {

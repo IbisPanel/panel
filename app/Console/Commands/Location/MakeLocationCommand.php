@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Location;
 
+use IbisPanel\Contracts\Locations\CreatesLocations;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Validation\ValidationException;
-use IbisPanel\Contracts\Locations\CreatesLocations;
 
 #[Description('Creates a new location on the system via the CLI.')]
-#[Signature('p:location:make
+#[Signature('ibis:location:make
                             {--short= : The shortcode name of this location (ex. us1).}
-                            {--long= : A longer description of this location.}')]
+                            {--long= : A longer description of this location.}', aliases: ['p:location:make'])]
 class MakeLocationCommand extends Command
 {
     /**

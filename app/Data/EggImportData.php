@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Data;
 
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Validator;
-use JsonException;
 use IbisPanel\Actions\Eggs\CreateEgg;
 use IbisPanel\Actions\Eggs\Variables\CreateEggVariable;
 use IbisPanel\Actions\Tags\SyncTags;
 use IbisPanel\Exceptions\Service\InvalidFileUploadException;
 use IbisPanel\Models\Egg;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Validator;
+use JsonException;
 
 final readonly class EggImportData
 {

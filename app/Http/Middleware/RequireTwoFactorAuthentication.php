@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Middleware;
 
 use Closure;
-use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use IbisPanel\Exceptions\Http\TwoFactorAuthRequiredException;
 use IbisPanel\Http\Concerns\ResolvesRequestContext;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class RequireTwoFactorAuthentication

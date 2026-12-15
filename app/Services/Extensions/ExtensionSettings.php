@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Extensions;
 
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Arr;
-use InvalidArgumentException;
 use IbisPanel\Models\DatabaseHost;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\ExtensionSetting;
@@ -16,6 +12,10 @@ use IbisPanel\Models\Mount;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Arr;
+use InvalidArgumentException;
 use Throwable;
 
 /**

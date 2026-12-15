@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Application\Extensions\ExtensionFieldsTest;
 
-use Illuminate\Support\Facades\File;
 use IbisPanel\Extensions\Attributes\ApplicationApi;
 use IbisPanel\Extensions\Fields;
 use IbisPanel\Models\Extension;
@@ -13,6 +12,7 @@ use IbisPanel\Services\Extensions\ExtensionFieldRegistry;
 use IbisPanel\Services\Extensions\ExtensionRegistration;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use Illuminate\Support\Facades\File;
 
 uses(ApplicationApiIntegrationTestCase::class);
 

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Contracts\Users;
 
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Models\User;
 use IbisPanel\Models\UserSSHKey;
+use Illuminate\Validation\ValidationException;
 
 interface CreatesSshKeys
 {

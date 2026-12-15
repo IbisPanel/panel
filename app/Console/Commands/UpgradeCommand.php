@@ -6,6 +6,7 @@ namespace IbisPanel\Console\Commands;
 
 use Closure;
 use Exception;
+use IbisPanel\Services\FilesystemChanges;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -13,7 +14,6 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
-use IbisPanel\Services\FilesystemChanges;
 use Symfony\Component\Console\Helper\ProgressBar;
 
 #[Description('Upgrades IbisPanel from a supplied release archive or the files already in place.')]

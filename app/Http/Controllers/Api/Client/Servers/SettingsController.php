@@ -4,13 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Response;
-use Knuckles\Scribe\Attributes\BodyParam;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Servers\ReinstallsServers;
 use IbisPanel\Contracts\Servers\UpdatesServerDetails;
 use IbisPanel\Contracts\Servers\UpdatesServerDockerImage;
@@ -19,6 +12,13 @@ use IbisPanel\Http\Requests\Api\Client\Servers\Settings\ReinstallServerRequest;
 use IbisPanel\Http\Requests\Api\Client\Servers\Settings\RenameServerRequest;
 use IbisPanel\Http\Requests\Api\Client\Servers\Settings\SetDockerImageRequest;
 use IbisPanel\Models\Server;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
+use Knuckles\Scribe\Attributes\BodyParam;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Throwable;
 use UnexpectedValueException;

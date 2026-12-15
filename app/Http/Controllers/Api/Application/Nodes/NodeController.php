@@ -4,12 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Application\Nodes;
 
-use Illuminate\Http\JsonResponse;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\QueryParam;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Nodes\CreatesNodes;
 use IbisPanel\Contracts\Nodes\DeletesNodes;
 use IbisPanel\Contracts\Nodes\UpdatesNodes;
@@ -25,6 +19,12 @@ use IbisPanel\Http\Requests\Api\Application\Nodes\UpdateNodeRequest;
 use IbisPanel\Http\Resources\Api\ApiResourceCollection;
 use IbisPanel\Http\Resources\Api\Application\NodeResource;
 use IbisPanel\Models\Node;
+use Illuminate\Http\JsonResponse;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\QueryParam;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 use Spatie\QueryBuilder\QueryBuilder;
 use Throwable;
 

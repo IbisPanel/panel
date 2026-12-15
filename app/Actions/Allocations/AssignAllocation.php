@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Allocations;
 
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Contracts\Allocations\AssignsAllocations;
 use IbisPanel\Contracts\Allocations\AssignsAvailableAllocations;
 use IbisPanel\Exceptions\DisplayException;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Server;
+use Illuminate\Support\Facades\DB;
 
 final readonly class AssignAllocation implements AssignsAllocations
 {

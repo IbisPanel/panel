@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Server;
 
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Server;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\Factory as ValidatorFactory;
 use Illuminate\Validation\ValidationException;
-use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
-use IbisPanel\Facades\Daemon;
-use IbisPanel\Models\Server;
 
 #[Description('Perform bulk power management on large groupings of servers or nodes at once.')]
-#[Signature('p:server:bulk-power
+#[Signature('ibis:server:bulk-power
                             {action : The action to perform (start, stop, restart, kill)}
                             {--servers= : A comma separated list of servers.}
-                            {--nodes= : A comma separated list of nodes.}')]
+                            {--nodes= : A comma separated list of nodes.}', aliases: ['p:server:bulk-power'])]
 class BulkPowerActionCommand extends Command
 {
     /**

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Middleware\Api;
 
 use Closure;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Concerns\ResolvesRequestContext;
 use Illuminate\Http\Request;
 use InvalidArgumentException;
 use IPTools\Exception\IpException;
@@ -13,8 +15,6 @@ use IPTools\IP;
 use IPTools\Range;
 use Laravel\Sanctum\Contracts\HasAbilities;
 use Laravel\Sanctum\TransientToken;
-use IbisPanel\Facades\Activity;
-use IbisPanel\Http\Concerns\ResolvesRequestContext;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 

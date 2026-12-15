@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Models\NodeDeploymentScopesTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Collection;
 use IbisPanel\Models\Database;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Location;
@@ -13,6 +11,8 @@ use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\Tag;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Collection;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 beforeEach(function () {

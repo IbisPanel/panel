@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Application;
 
-use Laravel\Sanctum\TransientToken;
 use IbisPanel\Exceptions\IbisPanelException;
 use IbisPanel\Http\Requests\Api\ApiRequest;
 use IbisPanel\Models\ApiKey;
 use IbisPanel\Services\Acl\Api\AdminAcl;
+use Laravel\Sanctum\TransientToken;
 
 abstract class ApplicationApiRequest extends ApiRequest
 {

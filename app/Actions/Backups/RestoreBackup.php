@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Backups;
 
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Contracts\Backups\GeneratesBackupDownloadLinks;
 use IbisPanel\Contracts\Backups\RestoresBackups;
 use IbisPanel\Facades\Activity;
@@ -12,6 +11,7 @@ use IbisPanel\Facades\Daemon;
 use IbisPanel\Models\Backup;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 final readonly class RestoreBackup implements RestoresBackups

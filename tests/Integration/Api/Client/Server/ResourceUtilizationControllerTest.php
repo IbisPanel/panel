@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\ResourceUtilizationControllerTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Exceptions;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\Http;
 
 uses(ClientApiIntegrationTestCase::class);
 test('server resource utilization is returned', function () {

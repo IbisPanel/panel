@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Servers\UpdateServerBuildTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Contracts\Servers\UpdatesServerBuild;
 use IbisPanel\Exceptions\DisplayException;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
@@ -14,6 +11,9 @@ use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Validation\ValidationException;
 
 use function ibisPanelTestCase;
 

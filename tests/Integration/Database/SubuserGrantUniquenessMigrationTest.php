@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Database\SubuserGrantUniquenessMigrationTest;
 
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 use Illuminate\Database\Migrations\Migrator;
 use Illuminate\Database\QueryException;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class);
 

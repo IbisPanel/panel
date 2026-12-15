@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Client;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\Request;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
 use IbisPanel\Http\Resources\Api\ApiResource;
 use IbisPanel\Http\Resources\Api\Concerns\FormatsActivityLogs;
@@ -14,6 +12,8 @@ use IbisPanel\Http\Resources\Api\NullResource;
 use IbisPanel\Models\ActivityLog;
 use IbisPanel\Models\ActivityLogSubject;
 use IbisPanel\Models\User;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 
 /**
  * @extends ClientResource<ActivityLog>

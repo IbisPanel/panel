@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Daemon;
 
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Arr;
 use Lcobucci\JWT\UnencryptedToken;
-use IbisPanel\Models\Node;
-use IbisPanel\Models\Server;
 
 final readonly class ServerClient
 {

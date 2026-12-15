@@ -4,11 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Services\BackendWriteConsistencyTest;
 
-use Illuminate\Database\Events\QueryExecuted;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\Schema;
 use IbisPanel\Contracts\Schedules\DeletesScheduleTasks;
 use IbisPanel\Contracts\Schedules\UpdatesScheduleTasks;
 use IbisPanel\Contracts\Subusers\CreatesSubusers;
@@ -27,6 +22,11 @@ use IbisPanel\Models\Task;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonTransfer;
+use Illuminate\Database\Events\QueryExecuted;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Schema;
 use RuntimeException;
 
 uses(ClientApiIntegrationTestCase::class);

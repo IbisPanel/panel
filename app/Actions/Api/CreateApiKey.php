@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Api;
 
-use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
 use IbisPanel\Contracts\Api\CreatesApiKeys;
 use IbisPanel\Models\ApiKey;
 use IbisPanel\Services\Acl\Api\AdminAcl;
 use IbisPanel\Validation\Concerns\ValidatesAllowedIps;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 final readonly class CreateApiKey implements CreatesApiKeys
 {

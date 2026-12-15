@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace IbisPanel\Models;
 
 use Database\Factories\DatabaseFactory;
+use IbisPanel\Facades\Hashids;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use IbisPanel\Facades\Hashids;
 
 /**
  * @property-read DatabaseHost $host

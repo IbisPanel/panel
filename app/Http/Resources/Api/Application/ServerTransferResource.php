@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Application;
 
-use Illuminate\Http\Request;
 use IbisPanel\Models\ServerTransfer;
+use Illuminate\Http\Request;
 
 /**
  * @extends ApplicationResource<ServerTransfer>

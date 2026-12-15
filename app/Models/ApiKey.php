@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace IbisPanel\Models;
 
 use Database\Factories\ApiKeyFactory;
+use IbisPanel\Services\Acl\Api\AdminAcl;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,7 +14,6 @@ use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Laravel\Sanctum\Contracts\HasAbilities;
 use Laravel\Sanctum\Guard;
-use IbisPanel\Services\Acl\Api\AdminAcl;
 
 /**
  * @property list<string>|null $allowed_ips

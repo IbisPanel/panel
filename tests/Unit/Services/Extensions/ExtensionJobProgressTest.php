@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionJobProgressTest;
 
-use InvalidArgumentException;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Extensions\ExtensionJobProgress;
 use IbisPanel\Tests\TestCase;
+use InvalidArgumentException;
 
 uses(TestCase::class);
 

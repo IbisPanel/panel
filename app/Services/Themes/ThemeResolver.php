@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Themes;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use IbisPanel\Services\Appearance\AppearanceSettings;
 use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
 use IbisPanel\Services\Extensions\ExtensionManifest;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Services\Extensions\ExtensionSettings;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use WeakMap;
 
 /**

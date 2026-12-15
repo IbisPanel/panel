@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Servers;
 
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Models\Server;
+use Illuminate\Support\Facades\DB;
 
 /** An administrator's explicit, per-server attestation of the installed Java distribution. */
 final class MinecraftContentProfile

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Extensions;
 
+use IbisPanel\Events\Extensions\ExtensionLoadFailed;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Models\Extension;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
-use IbisPanel\Events\Extensions\ExtensionLoadFailed;
-use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
-use IbisPanel\Models\Extension;
 use Symfony\Component\Finder\SplFileInfo;
 use Throwable;
 

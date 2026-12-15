@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Application;
 
-use Illuminate\Http\Request;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\EggVariable;
+use Illuminate\Http\Request;
 
 /**
  * @extends ApplicationResource<EggVariable>

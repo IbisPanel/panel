@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Client\Account;
 
-use Illuminate\Support\Facades\Hash;
 use IbisPanel\Actions\Users\CreateUser;
 use IbisPanel\Exceptions\Http\Base\InvalidPasswordProvidedException;
 use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
+use Illuminate\Support\Facades\Hash;
 
 class UpdateEmailRequest extends ClientApiRequest
 {

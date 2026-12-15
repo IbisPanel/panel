@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Themes;
 
+use IbisPanel\Contracts\Themes\ActivatesThemes;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use IbisPanel\Contracts\Themes\ActivatesThemes;
-use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 
 #[Description('Make an installed, enabled theme the active theme.')]
-#[Signature('p:theme:activate {id : The theme identifier, or "classic".}')]
+#[Signature('ibis:theme:activate {id : The theme identifier, or "classic".}', aliases: ['p:theme:activate'])]
 class ActivateCommand extends Command
 {
     public function handle(ActivatesThemes $themes): int

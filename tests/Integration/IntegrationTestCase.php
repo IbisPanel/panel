@@ -6,15 +6,15 @@ namespace IbisPanel\Tests\Integration;
 
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
-use Illuminate\Contracts\Foundation\Application;
-use Illuminate\Filesystem\FilesystemManager;
-use Illuminate\Support\Facades\Event;
 use IbisPanel\Events\ActivityLogged;
 use IbisPanel\Http\Resources\Api\ApiResource;
 use IbisPanel\Services\Helpers\AssetHashService;
 use IbisPanel\Tests\Assertions\AssertsActivityLogged;
 use IbisPanel\Tests\TestCase;
 use IbisPanel\Tests\Traits\Integration\CreatesTestModels;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Filesystem\FilesystemManager;
+use Illuminate\Support\Facades\Event;
 
 abstract class IntegrationTestCase extends TestCase
 {

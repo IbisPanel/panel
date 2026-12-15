@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Eggs\EggCrudControllerTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Testing\Assert;
 use IbisPanel\Models\Egg;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use Illuminate\Http\Response;
+use Illuminate\Testing\Assert;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 error when accessed by a non-root-administrator. */

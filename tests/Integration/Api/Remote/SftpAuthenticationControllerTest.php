@@ -4,11 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Remote\SftpAuthenticationControllerTest;
 
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
-use phpseclib3\Crypt\EC;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Models\ActivityLog;
 use IbisPanel\Models\Node;
@@ -16,6 +11,11 @@ use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
 use IbisPanel\Models\UserSSHKey;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use phpseclib3\Crypt\EC;
 
 use function ibisPanelTestCase;
 

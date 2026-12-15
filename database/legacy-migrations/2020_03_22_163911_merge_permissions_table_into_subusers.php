@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
+use IbisPanel\Models\Permission as P;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use IbisPanel\Models\Permission as P;
 
 class MergePermissionsTableIntoSubusers extends Migration
 {

@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Console\SchedulerTest;
 
-use Illuminate\Console\Scheduling\Schedule;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Http\Client\Request;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Console\Scheduler;
 use IbisPanel\Models\Location;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Setting;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonConfiguration;
+use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Http;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

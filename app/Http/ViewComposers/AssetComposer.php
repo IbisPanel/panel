@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\ViewComposers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\View\View;
 use IbisPanel\Http\Controllers\Api\Admin\Settings\LoaderController;
 use IbisPanel\Services\Appearance\AppearanceSettings;
 use IbisPanel\Services\Extensions\ExtensionHeadTags;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Services\Helpers\AssetHashService;
 use IbisPanel\Services\Themes\ThemeResolver;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 use Throwable;
 
 class AssetComposer

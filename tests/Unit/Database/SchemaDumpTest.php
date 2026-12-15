@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Database\SchemaDumpTest;
 
-use Illuminate\Support\Facades\File;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\File;
 
 uses(TestCase::class);
 test('every mysql family connection loads the same schema dump on a fresh install', function (string $connection): void {

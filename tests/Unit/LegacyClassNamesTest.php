@@ -12,8 +12,8 @@ it('deserializes an existing queued content job under the new namespace', functi
     $job->contentId = 42;
     $job->versionId = 'fixture';
 
-    $newHeader = sprintf('O:%d:"%s"', strlen(MinecraftContentInstallJob::class), MinecraftContentInstallJob::class);
-    $oldHeader = sprintf('O:%d:"%s"', strlen($legacy), $legacy);
+    $newHeader = sprintf('O:%d:"%s"', mb_strlen(MinecraftContentInstallJob::class), MinecraftContentInstallJob::class);
+    $oldHeader = sprintf('O:%d:"%s"', mb_strlen($legacy), $legacy);
     $payload = str_replace($newHeader, $oldHeader, serialize($job));
     expect($payload)->toStartWith($oldHeader);
 

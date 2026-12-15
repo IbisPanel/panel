@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Admin\Extensions;
 
-use Illuminate\Support\Facades\Validator;
 use IbisPanel\Rules\ValidExtensionSettings;
 use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettingValueGuard;
+use Illuminate\Support\Facades\Validator;
 
 class UpdateExtensionSettingsRequest extends UpdateExtensionRequest
 {

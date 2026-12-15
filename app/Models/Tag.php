@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace IbisPanel\Models;
 
 use Database\Factories\TagFactory;
+use IbisPanel\Enum\EggSpecificTags;
+use IbisPanel\Rules\TagSlug;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -12,8 +14,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
-use IbisPanel\Enum\EggSpecificTags;
-use IbisPanel\Rules\TagSlug;
 
 #[Fillable([
     'name',

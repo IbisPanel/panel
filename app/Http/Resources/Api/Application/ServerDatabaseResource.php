@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Application;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Crypt;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
 use IbisPanel\Http\Resources\Api\ApiResource;
 use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
@@ -13,6 +11,8 @@ use IbisPanel\Http\Resources\Api\NullResource;
 use IbisPanel\Models\Database;
 use IbisPanel\Models\DatabaseHost;
 use IbisPanel\Services\Acl\Api\AdminAcl;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
 
 /**
  * @extends ApplicationResource<Database>

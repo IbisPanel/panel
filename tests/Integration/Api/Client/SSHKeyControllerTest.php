@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\SSHKeyControllerTest;
 
 use ArrayObject;
-use phpseclib3\Crypt\EC;
 use IbisPanel\Contracts\Api\DeletesApiKeys;
 use IbisPanel\Contracts\Users\CreatesSshKeys;
 use IbisPanel\Contracts\Users\DeletesSshKeys;
@@ -13,6 +12,7 @@ use IbisPanel\Models\ApiKey;
 use IbisPanel\Models\User;
 use IbisPanel\Models\UserSSHKey;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use phpseclib3\Crypt\EC;
 
 uses(ClientApiIntegrationTestCase::class);
 test('ssh keys are returned', function (): void {

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Subuser\CreateServerSubuserTest;
 
-use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Models\Subuser;
 use IbisPanel\Models\User;
 use IbisPanel\Rules\Username;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 uses(ClientApiIntegrationTestCase::class);
 uses(WithFaker::class);

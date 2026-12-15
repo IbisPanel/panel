@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Minecraft\ModrinthArtifactTest;
 
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Services\Minecraft\ModrinthArtifact;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\Http;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 uses(TestCase::class);

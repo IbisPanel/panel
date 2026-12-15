@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Users;
 
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Session;
 use IbisPanel\Contracts\Users\CompletesLogins;
 use IbisPanel\Data\LoginCheckpoint;
 use IbisPanel\Data\LoginResult;
 use IbisPanel\Events\Auth\DirectLogin;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Session;
 
 final readonly class CompleteLogin implements CompletesLogins
 {

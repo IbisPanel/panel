@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Helpers;
 
+use IbisPanel\Exceptions\ManifestDoesNotExistException;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Filesystem\FilesystemManager;
-use IbisPanel\Exceptions\ManifestDoesNotExistException;
 use UnexpectedValueException;
 
 class AssetHashService
@@ -39,10 +39,12 @@ class AssetHashService
         '@pterodactyl/sdk/theme' => 'resources/scripts/sdk/theme.ts',
     ];
 
-    /** @var ViteManifest|null */
-    protected static ?array $manifest = null;
+    /** @var array<string, ViteManifest> */
+    private static array $manifests = [];
 
     private readonly Filesystem $filesystem;
+
+    private readonly string $publicPath;
 
     /**
      * AssetHashService constructor.
@@ -51,7 +53,8 @@ class AssetHashService
      */
     public function __construct(FilesystemManager $filesystem, ?string $publicPath = null)
     {
-        $this->filesystem = $filesystem->createLocalDriver(['root' => $publicPath ?? public_path()]);
+        $this->publicPath = $publicPath ?? public_path();
+        $this->filesystem = $filesystem->createLocalDriver(['root' => $this->publicPath]);
     }
 
     /**
@@ -174,17 +177,14 @@ class AssetHashService
      */
     protected function manifest(): array
     {
-        if (static::$manifest === null) {
+        if (! isset(self::$manifests[$this->publicPath])) {
             $contents = $this->filesystem->get(self::MANIFEST_PATH);
             throw_if($contents === null, ManifestDoesNotExistException::class);
 
-            self::$manifest = $this->parseManifest($contents);
+            self::$manifests[$this->publicPath] = $this->parseManifest($contents);
         }
 
-        $manifest = static::$manifest;
-        throw_if($manifest === null, ManifestDoesNotExistException::class);
-
-        return $manifest;
+        return self::$manifests[$this->publicPath];
     }
 
     private function stylesheetTag(string $href, string $integrity = ''): string

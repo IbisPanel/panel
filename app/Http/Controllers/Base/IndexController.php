@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Base;
 
-use Illuminate\View\View;
 use IbisPanel\Http\Controllers\Controller;
+use Illuminate\View\View;
 
 class IndexController extends Controller
 {

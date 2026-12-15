@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Node;
 
+use IbisPanel\Models\Node;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use IbisPanel\Models\Node;
 
-#[Signature('p:node:list {--format=text : The output format: "text" or "json". }')]
+#[Signature('ibis:node:list {--format=text : The output format: "text" or "json". }', aliases: ['p:node:list'])]
 class NodeListCommand extends Command
 {
     public function handle(): int

@@ -5,15 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
 use Carbon\CarbonImmutable;
-use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\QueryParam;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Files\ChangesFilePermissions;
 use IbisPanel\Contracts\Files\CompressesFiles;
 use IbisPanel\Contracts\Files\CopiesFiles;
@@ -46,6 +37,15 @@ use IbisPanel\Http\Resources\Api\ApiResourceCollection;
 use IbisPanel\Http\Resources\Api\Client\FileObjectResource;
 use IbisPanel\Models\Server;
 use IbisPanel\Services\Nodes\NodeJwt;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\QueryParam;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 use Throwable;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]

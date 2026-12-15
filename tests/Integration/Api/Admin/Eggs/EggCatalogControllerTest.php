@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Eggs\EggCatalogControllerTest;
 
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Contracts\Eggs\ExportsEggs;
 use IbisPanel\Models\Egg;
 use IbisPanel\Services\Eggs\EggCatalogService;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
 
 uses(AdminApiIntegrationTestCase::class);
 

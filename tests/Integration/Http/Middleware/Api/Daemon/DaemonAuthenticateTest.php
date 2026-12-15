@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Http\Middleware\Api\Daemon\DaemonAuthenticateTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use IbisPanel\Http\Middleware\Api\Daemon\DaemonAuthenticate;
 use IbisPanel\Models\Node;
 use IbisPanel\Tests\Assertions\MiddlewareAttributeAssertionsTrait;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Traits\Http\MocksMiddlewareClosure;
 use IbisPanel\Tests\Traits\Http\RequestMockHelpers;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\HttpException;

@@ -8,12 +8,12 @@ use DOMComment;
 use DOMDocument;
 use DOMElement;
 use DOMText;
+use IbisPanel\Models\ExtensionSetting;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
-use IbisPanel\Models\ExtensionSetting;
 use UnexpectedValueException;
 
 /**

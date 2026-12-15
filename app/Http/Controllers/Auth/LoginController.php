@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Auth;
 
+use IbisPanel\Contracts\Users\CompletesLogins;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Http\Requests\Auth\LoginRequest;
+use IbisPanel\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -16,10 +20,6 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Unauthenticated;
-use IbisPanel\Contracts\Users\CompletesLogins;
-use IbisPanel\Exceptions\DisplayException;
-use IbisPanel\Http\Requests\Auth\LoginRequest;
-use IbisPanel\Models\User;
 
 #[Group('Authentication', 'Browser session authentication endpoints used by the panel frontend.', authenticated: false)]
 class LoginController extends AbstractLoginController

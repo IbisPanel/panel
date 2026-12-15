@@ -192,7 +192,7 @@ const externalizedClientImports = [
     ...new Set(
         Array.from(
             readFileSync(resolve(root, 'packages/sdk/openapi.mjs'), 'utf8').matchAll(
-                /import [^;'"]+ from '@pterodactyl\/sdk\/api';/g
+                /import [^;'"]+ from '@ibispanel\/sdk\/api';/g
             ),
             ([statement]) => statement
         )
@@ -308,7 +308,7 @@ describe('linked SDK consumer', () => {
                 metadata.version += '-consumer';
                 writeFileSync(resolve(destination, 'package.json'), JSON.stringify(metadata));
             }
-            mkdirSync(resolve(directory, 'node_modules/@pterodactyl'), { recursive: true });
+            mkdirSync(resolve(directory, 'node_modules/@ibispanel'), { recursive: true });
             symlinkSync(__dirname, resolve(directory, 'node_modules/@ibispanel/sdk'), 'junction');
             mkdirSync(resolve(directory, 'src/client'), { recursive: true });
             writeFileSync(

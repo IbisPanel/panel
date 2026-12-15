@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Application;
 
-use Illuminate\Database\Eloquent\Model;
 use IbisPanel\Data\ServerState;
 use IbisPanel\Exceptions\Resource\InvalidResourceLevelException;
 use IbisPanel\Http\Resources\Api\ApiResource;
 use IbisPanel\Models\ApiKey;
 use IbisPanel\Services\Acl\Api\AdminAcl;
+use Illuminate\Database\Eloquent\Model;
 
 /**
  * @template TResource of Model|ServerState|array<mixed>

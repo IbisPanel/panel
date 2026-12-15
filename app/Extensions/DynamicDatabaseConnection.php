@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Extensions;
 
+use IbisPanel\Models\DatabaseHost;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
-use IbisPanel\Models\DatabaseHost;
 
 class DynamicDatabaseConnection
 {

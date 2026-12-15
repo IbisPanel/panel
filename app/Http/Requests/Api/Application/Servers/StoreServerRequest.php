@@ -5,9 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Requests\Api\Application\Servers;
 
 use Closure;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Validation\Rule;
-use Illuminate\Validation\Validator;
 use IbisPanel\Actions\Servers\CreateServer;
 use IbisPanel\Http\Requests\Api\Application\ApplicationApiRequest;
 use IbisPanel\Http\Requests\Concerns\FiltersDeployTags;
@@ -15,6 +12,9 @@ use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
 use IbisPanel\Models\Objects\DeploymentObject;
 use IbisPanel\Models\Server;
 use IbisPanel\Services\Acl\Api\AdminAcl;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class StoreServerRequest extends ApplicationApiRequest
 {

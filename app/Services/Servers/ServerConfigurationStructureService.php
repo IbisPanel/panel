@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Servers;
 
-use Illuminate\Database\Eloquent\Collection;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Mount;
 use IbisPanel\Models\Server;
+use Illuminate\Database\Eloquent\Collection;
 use UnexpectedValueException;
 
 class ServerConfigurationStructureService

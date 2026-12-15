@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Admin\Locations;
 
-use Illuminate\Database\Eloquent\Model;
 use IbisPanel\Actions\Locations\CreateLocation;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
 use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
 use IbisPanel\Models\Location;
+use Illuminate\Database\Eloquent\Model;
 
 class StoreLocationRequest extends AdminApiRequest
 {

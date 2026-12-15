@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Eggs;
 
+use IbisPanel\Data\EggCatalogEntry;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
-use IbisPanel\Data\EggCatalogEntry;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class EggCatalogService

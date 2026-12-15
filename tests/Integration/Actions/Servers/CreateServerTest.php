@@ -4,13 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Servers\CreateServerTest;
 
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Validation\ValidationException;
-use InvalidArgumentException;
 use IbisPanel\Contracts\Servers\CreatesServers;
 use IbisPanel\Events\Server\OperationCompleted;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
@@ -24,6 +17,13 @@ use IbisPanel\Models\User;
 use IbisPanel\Support\JsonEmptyObject;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 use UnexpectedValueException;
 
 use function ibisPanelTestCase;

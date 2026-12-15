@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Listeners;
 
-use Illuminate\Contracts\Events\Dispatcher;
 use IbisPanel\Events\Auth\ProvidedAuthenticationToken;
 use IbisPanel\Extensions\Illuminate\Events\Contracts\SubscribesToEvents;
 use IbisPanel\Facades\Activity;
+use Illuminate\Contracts\Events\Dispatcher;
 
 class TwoFactorListener implements SubscribesToEvents
 {

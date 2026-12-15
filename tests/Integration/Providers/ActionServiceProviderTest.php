@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Providers\ActionServiceProviderTest;
 
-use Illuminate\Support\Facades\File;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Support\Facades\File;
 use ReflectionClass;
 
 uses(IntegrationTestCase::class);

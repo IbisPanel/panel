@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
 use IbisPanel\Models\Tag;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * @extends Factory<Tag>

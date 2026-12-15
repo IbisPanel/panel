@@ -6,8 +6,6 @@ namespace IbisPanel\Tests\Pest\Integration\Actions\Backups\CompleteBackupTest;
 
 use Aws\MockHandler;
 use Aws\Result;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Contracts\Backups\CompletesBackups;
 use IbisPanel\Extensions\Backups\BackupManager;
 use IbisPanel\Models\Backup;
@@ -15,6 +13,8 @@ use IbisPanel\Models\Server;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeBackupManager;
 use IbisPanel\Tests\Support\Fakes\FakeS3Filesystem;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Validation\ValidationException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

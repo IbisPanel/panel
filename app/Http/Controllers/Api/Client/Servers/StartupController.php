@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Servers\UpdatesServerVariable;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
 use IbisPanel\Http\Controllers\Api\Client\ClientApiController;
@@ -17,6 +13,10 @@ use IbisPanel\Http\Resources\Api\ApiResourceCollection;
 use IbisPanel\Http\Resources\Api\Client\EggVariableResource;
 use IbisPanel\Models\EggVariable;
 use IbisPanel\Models\Server;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use UnexpectedValueException;
 

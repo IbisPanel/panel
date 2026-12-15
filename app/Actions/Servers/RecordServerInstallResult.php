@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace IbisPanel\Actions\Servers;
 
 use Carbon\CarbonImmutable;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Event;
 use IbisPanel\Contracts\Servers\RecordsServerInstallResults;
 use IbisPanel\Events\Server\Installed as ServerInstalled;
 use IbisPanel\Events\Server\OperationCompleted;
 use IbisPanel\Models\Server;
 use IbisPanel\Services\Servers\ServerInstallService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
 
 final readonly class RecordServerInstallResult implements RecordsServerInstallResults
 {

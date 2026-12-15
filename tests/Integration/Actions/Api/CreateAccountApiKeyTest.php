@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Api\CreateAccountApiKeyTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Contracts\Api\CreatesAccountApiKeys;
 use IbisPanel\Exceptions\DisplayException;
 use IbisPanel\Models\ApiKey;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Validation\ValidationException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

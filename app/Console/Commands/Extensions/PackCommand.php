@@ -4,25 +4,25 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Extensions;
 
-use Illuminate\Console\Attributes\Description;
-use Illuminate\Console\Attributes\Signature;
-use Illuminate\Console\Command;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Str;
 use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
 use IbisPanel\Services\Extensions\ExtensionComposerInspector;
 use IbisPanel\Services\Extensions\ExtensionManifest;
 use IbisPanel\Services\Extensions\ExtensionManifestValidator;
 use IbisPanel\Services\Themes\ThemeRepository;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use ZipArchive;
 
 #[Description('Package the runtime files of a built extension into a .pteroext archive.')]
-#[Signature('p:extension:pack
+#[Signature('ibis:extension:pack
                             {path : Path to the unpacked extension.}
                             {--output= : Archive filename.}
                             {--force : Overwrite an existing archive.}
-                            {--sourcemaps : Include *.map files, which can embed the full sources.}')]
+                            {--sourcemaps : Include *.map files, which can embed the full sources.}', aliases: ['p:extension:pack'])]
 class PackCommand extends Command
 {
     public function handle(ExtensionManifestValidator $validator, ExtensionAssetPublisher $assets, ExtensionComposerInspector $composer, ThemeRepository $themes): int

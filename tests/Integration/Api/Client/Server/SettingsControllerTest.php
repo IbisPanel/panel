@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\SettingsControllerTest;
 
-use Illuminate\Http\Response;
 use IbisPanel\Actions\Servers\UpdateServerDockerImage;
 use IbisPanel\Contracts\Servers\UpdatesServerDockerImage;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
+use Illuminate\Http\Response;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('renamePermissionsDataProvider', fn (): array => [[[]], [[Permissions::SettingsRename->value]]]);

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Transfers;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Event;
 use IbisPanel\Contracts\Transfers\FailsTransfers;
 use IbisPanel\Events\Server\OperationCompleted;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\ServerTransfer;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 
 final readonly class FailTransfer implements FailsTransfers
 {

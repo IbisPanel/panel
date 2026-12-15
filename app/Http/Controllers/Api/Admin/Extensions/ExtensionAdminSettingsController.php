@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Extensions;
 
-use Illuminate\Http\Request;
 use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
 use IbisPanel\Services\Extensions\Contracts\ManagesExtensionSettings;
 use IbisPanel\Services\Extensions\ExtensionSettingValueGuard;
+use Illuminate\Http\Request;
 
 abstract class ExtensionAdminSettingsController extends AdminApiController
 {

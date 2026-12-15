@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Servers\ServerCapabilitiesTest;
 
-use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Database\Eloquent\Collection;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\Tag;
 use IbisPanel\Services\Servers\ServerCapabilities;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\Collection;
 
 uses(TestCase::class);
 

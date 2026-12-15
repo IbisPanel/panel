@@ -4,22 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Admin\Settings;
 
-use Illuminate\Validation\Rule;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
 use IbisPanel\Traits\Helpers\AvailableLanguages;
+use Illuminate\Validation\Rule;
 
 class UpdateGeneralSettingsRequest extends AdminApiRequest
 {
     use AvailableLanguages;
-
-    protected function prepareForValidation(): void
-    {
-        $name = $this->input('branding.name');
-        if (is_string($name)) {
-            $this->merge(['branding' => array_merge((array) $this->input('branding', []), ['name' => trim($name)])]);
-        }
-    }
 
     public function permissions(): array
     {
@@ -63,5 +55,13 @@ class UpdateGeneralSettingsRequest extends AdminApiRequest
             'pterodactyl:auth:2fa_required' => $this->integer('misc.required_2fa'),
             'app:locale' => $this->string('default_locale')->toString(),
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $name = $this->input('branding.name');
+        if (is_string($name)) {
+            $this->merge(['branding' => array_merge((array) $this->input('branding', []), ['name' => trim($name)])]);
+        }
     }
 }

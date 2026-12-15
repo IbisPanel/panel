@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Events\Subuser;
 
-use Illuminate\Queue\SerializesModels;
 use IbisPanel\Events\Event;
 use IbisPanel\Models\Subuser;
+use Illuminate\Queue\SerializesModels;
 
 class Deleted extends Event
 {

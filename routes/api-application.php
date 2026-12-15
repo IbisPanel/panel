@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Facades\Route;
 use IbisPanel\Http\Controllers\Api\Application\Eggs\EggController;
 use IbisPanel\Http\Controllers\Api\Application\Locations\LocationController;
 use IbisPanel\Http\Controllers\Api\Application\Nodes\AllocationController;
@@ -18,6 +17,7 @@ use IbisPanel\Http\Controllers\Api\Application\Servers\StartupController;
 use IbisPanel\Http\Controllers\Api\Application\Tags\TagController;
 use IbisPanel\Http\Controllers\Api\Application\Users\ExternalUserController;
 use IbisPanel\Http\Controllers\Api\Application\Users\UserController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------

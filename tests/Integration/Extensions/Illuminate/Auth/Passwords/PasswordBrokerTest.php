@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Extensions\Illuminate\Auth\Passwords\PasswordBrokerTest;
 
+use IbisPanel\Extensions\Illuminate\Auth\Passwords\DatabaseTokenRepository;
+use IbisPanel\Extensions\Illuminate\Auth\Passwords\PasswordBroker;
+use IbisPanel\Models\User;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 use Illuminate\Contracts\Hashing\Hasher;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
-use IbisPanel\Extensions\Illuminate\Auth\Passwords\DatabaseTokenRepository;
-use IbisPanel\Extensions\Illuminate\Auth\Passwords\PasswordBroker;
-use IbisPanel\Models\User;
-use IbisPanel\Tests\Integration\IntegrationTestCase;
 use RuntimeException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);

@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Nodes;
 
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\DB;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Allocations\DeletesAllocations;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
 use IbisPanel\Http\Requests\Api\Admin\Nodes\Allocations\BlockDeleteAllocationRequest;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Node;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 use Throwable;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]

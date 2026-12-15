@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Tags;
 
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use IbisPanel\Contracts\Tags\UpdatesTags;
 use IbisPanel\Enum\EggSpecificTags;
 use IbisPanel\Exceptions\DisplayException;
 use IbisPanel\Models\Tag;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 final readonly class UpdateTag implements UpdatesTags
 {

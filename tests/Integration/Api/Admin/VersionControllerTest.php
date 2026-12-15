@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\VersionControllerTest;
 
-use Illuminate\Http\Response;
 use IbisPanel\Services\Helpers\SoftwareVersionService;
 use IbisPanel\Tests\Support\Fakes\FakeSoftwareVersionService;
+use Illuminate\Http\Response;
 
 uses(\IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase::class);
 test('get version', function () {

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Client;
 
-use Illuminate\Http\Request;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
 use IbisPanel\Models\Task;
+use Illuminate\Http\Request;
 
 /**
  * @extends ClientResource<Task>

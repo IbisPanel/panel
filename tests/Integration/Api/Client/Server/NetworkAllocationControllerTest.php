@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\NetworkAllocationControllerTest;
 
-use Illuminate\Http\Response;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use Illuminate\Http\Response;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('updatePermissionsDataProvider', fn (): array => [[[]], [[Permissions::AllocationUpdate->value]]]);

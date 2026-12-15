@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Resources\Api;
 
 use Closure;
+use IbisPanel\Data\ServerState;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\AbstractPaginator;
 use Illuminate\Support\Collection;
 use LogicException;
-use IbisPanel\Data\ServerState;
 
 /**
  * @template TResource of Model|ServerState|array<mixed>

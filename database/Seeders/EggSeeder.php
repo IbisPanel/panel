@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use DirectoryIterator;
-use Illuminate\Database\Seeder;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Contracts\Eggs\ImportsEggs;
 use IbisPanel\Contracts\Eggs\UpdatesEggsFromImports;
 use IbisPanel\Enum\EggSpecificTags;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Tag;
+use Illuminate\Database\Seeder;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 
 class EggSeeder extends Seeder
 {

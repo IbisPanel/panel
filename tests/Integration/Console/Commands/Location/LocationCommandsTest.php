@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Console\Commands\Location\LocationCommandsTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use IbisPanel\Models\Location;
 use IbisPanel\Models\Node;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 test('make creates a location', function () {

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Contracts\Transfers;
 
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Exceptions\DisplayException;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\ServerTransfer;
+use Illuminate\Validation\ValidationException;
 use Throwable;
 
 interface InitiatesTransfers

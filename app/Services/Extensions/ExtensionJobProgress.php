@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Extensions;
 
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Str;
-use InvalidArgumentException;
 use IbisPanel\Data\Extensions\ExtensionJobSnapshot;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
+use InvalidArgumentException;
 use UnexpectedValueException;
 
 /** Shared snapshots survive reconnects and worker boundaries for the configured retention period. */

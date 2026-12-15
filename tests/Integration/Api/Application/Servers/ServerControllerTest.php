@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Application\Servers\ServerControllerTest;
 
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Location;
@@ -13,6 +12,7 @@ use IbisPanel\Models\ServerTransfer;
 use IbisPanel\Models\ServerVariable;
 use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
+use Illuminate\Support\Facades\DB;
 
 uses(ApplicationApiIntegrationTestCase::class);
 

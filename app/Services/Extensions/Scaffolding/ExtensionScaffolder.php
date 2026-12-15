@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Extensions\Scaffolding;
 
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Str;
 use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use IbisPanel\Services\Extensions\ExtensionManifest;
 use IbisPanel\Services\Extensions\ExtensionManifestValidator;
 use IbisPanel\Services\Themes\ThemeDefinition;
 use IbisPanel\Services\Themes\ThemeRepository;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 
 /**
  * Scaffolds a new extension package the way `php artisan make:*` scaffolds core

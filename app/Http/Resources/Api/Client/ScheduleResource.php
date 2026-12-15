@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Client;
 
-use Illuminate\Http\Request;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
 use IbisPanel\Http\Resources\Api\ApiResourceCollection;
 use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
 use IbisPanel\Models\Schedule;
 use IbisPanel\Models\Task;
+use Illuminate\Http\Request;
 
 /**
  * @extends ClientResource<Schedule>

@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api;
 
+use IbisPanel\Http\Resources\Api\Concerns\BuildsResponse;
+use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
+use IbisPanel\Http\Resources\Api\Includes\IncludeScope;
+use IbisPanel\Http\Resources\Api\Includes\IncludeSet;
+use IbisPanel\Support\JsonEmptyObject;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection as ModelCollection;
 use Illuminate\Database\Eloquent\Model;
@@ -11,11 +16,6 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Pagination\AbstractPaginator;
 use Illuminate\Support\Collection;
-use IbisPanel\Http\Resources\Api\Concerns\BuildsResponse;
-use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
-use IbisPanel\Http\Resources\Api\Includes\IncludeScope;
-use IbisPanel\Http\Resources\Api\Includes\IncludeSet;
-use IbisPanel\Support\JsonEmptyObject;
 
 /**
  * Keys are dropped. At the root of a response a length-aware paginator adds `pagination`

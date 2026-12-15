@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Services\Themes\ThemeLifecycleTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\File;
 use IbisPanel\Contracts\Extensions\InstallsExtensions;
 use IbisPanel\Contracts\Extensions\RemovesExtensions;
 use IbisPanel\Contracts\Extensions\SetsExtensionEnabled;
@@ -15,6 +13,8 @@ use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Services\Themes\ThemeRepository;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\File;
 
 use function ibisPanelTestCase;
 

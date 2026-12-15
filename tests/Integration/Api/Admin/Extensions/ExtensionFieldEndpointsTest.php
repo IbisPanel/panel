@@ -4,11 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Extensions\ExtensionFieldEndpointsTest;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Bus;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Extensions\DynamicDatabaseConnection;
 use IbisPanel\Extensions\Fields;
 use IbisPanel\Models\Allocation;
@@ -27,6 +22,11 @@ use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonConfiguration;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
 use IbisPanel\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Http;
 use RuntimeException;
 use stdClass;
 

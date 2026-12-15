@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace IbisPanel\Console\Commands\Maintenance;
 
 use Carbon\CarbonImmutable;
+use IbisPanel\Models\Backup;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use InvalidArgumentException;
-use IbisPanel\Models\Backup;
 
 #[Description('Marks all backups older than "n" minutes that have not yet completed as being failed.')]
-#[Signature('p:maintenance:prune-backups {--prune-age=}')]
+#[Signature('ibis:maintenance:prune-backups {--prune-age=}', aliases: ['p:maintenance:prune-backups'])]
 class PruneOrphanedBackupsCommand extends Command
 {
     public function handle(): void

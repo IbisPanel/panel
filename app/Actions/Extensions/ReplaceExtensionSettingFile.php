@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Extensions;
 
-use Illuminate\Http\UploadedFile;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Contracts\Extensions\ReplacesExtensionSettingFiles;
 use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettingFiles;
 use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Validation\ValidationException;
 use Throwable;
 
 final readonly class ReplaceExtensionSettingFile implements ReplacesExtensionSettingFiles

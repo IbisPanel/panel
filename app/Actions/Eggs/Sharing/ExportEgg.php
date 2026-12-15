@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Eggs\Sharing;
 
-use Illuminate\Support\Collection;
 use IbisPanel\Contracts\Eggs\ExportsEggs;
 use IbisPanel\Models\Egg;
+use Illuminate\Support\Collection;
 
 final class ExportEgg implements ExportsEggs
 {

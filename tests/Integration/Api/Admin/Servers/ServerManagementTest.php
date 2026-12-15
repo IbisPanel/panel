@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Servers\ServerManagementTest;
 
-use Illuminate\Http\Client\Request as HttpRequest;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Bus;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Jobs\RevokeSftpAccessJob;
 use IbisPanel\Models\ActivityLog;
 use IbisPanel\Models\Allocation;
@@ -17,6 +13,10 @@ use IbisPanel\Models\ServerTransfer;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
+use Illuminate\Http\Client\Request as HttpRequest;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Http;
 
 uses(AdminApiIntegrationTestCase::class);
 test('suspend server', function (): void {

@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Tags;
 
+use IbisPanel\Contracts\Tags\SyncsTags;
+use IbisPanel\Models\Egg;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Tag;
+use IbisPanel\Rules\TagSlug;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Collection;
@@ -11,11 +16,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use IbisPanel\Contracts\Tags\SyncsTags;
-use IbisPanel\Models\Egg;
-use IbisPanel\Models\Node;
-use IbisPanel\Models\Tag;
-use IbisPanel\Rules\TagSlug;
 
 final readonly class SyncTags implements SyncsTags
 {

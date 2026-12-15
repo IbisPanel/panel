@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Concerns;
 
-use Illuminate\Support\Str;
 use IbisPanel\Models\ActivityLog;
+use Illuminate\Support\Str;
 use stdClass;
 
 trait FormatsActivityLogs

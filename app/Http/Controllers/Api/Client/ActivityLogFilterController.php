@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Client;
 
+use IbisPanel\Http\Controllers\Api\Admin\ActivityFilterController;
+use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use IbisPanel\Http\Controllers\Api\Admin\ActivityFilterController;
-use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Account', 'Manage the authenticated user account.')]

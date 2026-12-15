@@ -189,7 +189,7 @@ return [
     */
 
     'telemetry' => [
-        'enabled' => (bool) env('IBISPANEL_TELEMETRY_ENABLED', env('PTERODACTYL_TELEMETRY_ENABLED', true)),
+        'enabled' => (bool) env('IBISPANEL_TELEMETRY_ENABLED', env('PTERODACTYL_TELEMETRY_ENABLED', false)),
     ],
 
     'features' => [

@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Eggs;
 
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Eggs\ReordersEggVariables;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
 use IbisPanel\Facades\Activity;
@@ -16,6 +13,9 @@ use IbisPanel\Http\Resources\Api\Admin\EggVariableResource;
 use IbisPanel\Http\Resources\Api\ApiResourceCollection;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\EggVariable;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Subgroup;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Egg Variables', 'Create and manage startup variables for an egg.')]

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
+use IbisPanel\Models\Setting;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
-use IbisPanel\Models\Setting;
 
 return new class extends Migration
 {

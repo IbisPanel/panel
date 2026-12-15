@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Http\ThemeDocumentTest;
 
-use Illuminate\Support\Facades\File;
-use Illuminate\Testing\TestResponse;
 use IbisPanel\Models\Extension;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Services\Themes\ThemeRepository;
 use IbisPanel\Services\Themes\ThemeResolver;
 use IbisPanel\Tests\Integration\Http\HttpTestCase;
+use Illuminate\Support\Facades\File;
+use Illuminate\Testing\TestResponse;
 
 use function ibisPanelTestCase;
 

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Subuser\DeleteSubuserTest;
 
-use Illuminate\Support\Facades\Bus;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Jobs\RevokeSftpAccessJob;
 use IbisPanel\Models\Subuser;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use Illuminate\Support\Facades\Bus;
 use Ramsey\Uuid\Uuid;
 
 uses(ClientApiIntegrationTestCase::class);

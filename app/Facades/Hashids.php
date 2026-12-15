@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Facades;
 
-use Illuminate\Support\Facades\Facade;
 use IbisPanel\Contracts\Extensions\HashidsInterface;
+use Illuminate\Support\Facades\Facade;
 
 /**
  * @method static string encode(mixed ...$numbers)

@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Facades\Route;
 use IbisPanel\Http\Controllers\Api\Remote\ActivityProcessingController;
 use IbisPanel\Http\Controllers\Api\Remote\Backups\BackupRemoteUploadController;
 use IbisPanel\Http\Controllers\Api\Remote\Backups\BackupStatusController;
@@ -10,6 +9,7 @@ use IbisPanel\Http\Controllers\Api\Remote\Servers\ServerDetailsController;
 use IbisPanel\Http\Controllers\Api\Remote\Servers\ServerInstallController;
 use IbisPanel\Http\Controllers\Api\Remote\Servers\ServerTransferController;
 use IbisPanel\Http\Controllers\Api\Remote\SftpAuthenticationController;
+use Illuminate\Support\Facades\Route;
 
 // Routes for the Wings daemon.
 Route::post('/sftp/auth', SftpAuthenticationController::class);

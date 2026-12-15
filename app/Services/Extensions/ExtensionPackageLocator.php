@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace IbisPanel\Services\Extensions;
 
 use Closure;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use Throwable;
 use ZipArchive;
 

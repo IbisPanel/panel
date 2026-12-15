@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Admin;
 
-use Illuminate\Http\Request;
 use IbisPanel\Http\Resources\Api\ApiResource;
 use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
 use IbisPanel\Http\Resources\Api\NullResource;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
+use Illuminate\Http\Request;
 
 /**
  * @extends AdminResource<Allocation>

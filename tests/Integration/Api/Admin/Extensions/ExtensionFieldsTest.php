@@ -4,16 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Extensions\ExtensionFieldsTest;
 
-use Illuminate\Container\Attributes\CurrentUser;
-use Illuminate\Contracts\Validation\Factory as ValidationFactory;
-use Illuminate\Contracts\Validation\Validator;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Routing\Redirector;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\File;
-use Illuminate\Validation\ValidationException;
-use InvalidArgumentException;
 use IbisPanel\Contracts\Users\UpdatesUsers;
 use IbisPanel\Extensions\Fields;
 use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
@@ -30,6 +20,16 @@ use IbisPanel\Services\Extensions\ExtensionRegistration;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Support\JsonEmptyObject;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use Illuminate\Container\Attributes\CurrentUser;
+use Illuminate\Contracts\Validation\Factory as ValidationFactory;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Routing\Redirector;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 use RuntimeException;
 
 use function ibisPanelTestCase;

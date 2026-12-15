@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Providers;
 
-use Illuminate\Config\Repository;
-use Illuminate\Support\ServiceProvider;
 use IbisPanel\Contracts\Extensions\HashidsInterface;
 use IbisPanel\Extensions\Hashids;
+use Illuminate\Config\Repository;
+use Illuminate\Support\ServiceProvider;
 
 class HashidsServiceProvider extends ServiceProvider
 {

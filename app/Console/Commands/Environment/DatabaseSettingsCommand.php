@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Environment;
 
+use IbisPanel\Exceptions\IbisPanelException;
+use IbisPanel\Traits\Commands\EnvironmentWriterTrait;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\DB;
 use PDOException;
-use IbisPanel\Exceptions\IbisPanelException;
-use IbisPanel\Traits\Commands\EnvironmentWriterTrait;
 
 #[Description('Configure database settings for the Panel.')]
-#[Signature('p:environment:database
+#[Signature('ibis:environment:database
                             {--host= : The connection address for the MySQL server.}
                             {--port= : The connection port for the MySQL server.}
                             {--database= : The database to use.}
                             {--username= : Username to use when connecting.}
-                            {--password= : Password to use for this database.}')]
+                            {--password= : Password to use for this database.}', aliases: ['p:environment:database'])]
 class DatabaseSettingsCommand extends Command
 {
     use EnvironmentWriterTrait;

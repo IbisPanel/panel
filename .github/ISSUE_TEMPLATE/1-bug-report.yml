@@ -4,7 +4,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Bug reports should only be used for reporting issues with how the software works. For assistance installing this software, as well as debugging issues with dependencies, please use our [Discord server](https://discord.gg/pterodactyl).
+        Use this form for reproducible issues in IbisPanel. See the [project website](https://ibispanel.online) for installation information.
 
   - type: textarea
     attributes:
@@ -64,11 +64,10 @@ body:
     attributes:
       label: Error Logs
       description: |
-        Run the following command to collect logs on your system.
+        Collect the relevant lines locally and redact credentials, tokens, and private addresses before posting.
 
-        Wings: `sudo wings diagnostics`
-        Panel: `tail -n 150 /var/www/pterodactyl/storage/logs/laravel-$(date +%F).log | nc pteropaste.com 99`
-      placeholder: "https://pteropaste.com/a1h6z"
+        Wings (systemd): `sudo journalctl -u wings -n 150 --no-pager`
+        Panel (from its installation directory): `tail -n 150 storage/logs/laravel-$(date +%F).log`
       render: bash
     validations:
       required: false
@@ -76,7 +75,7 @@ body:
   - type: checkboxes
     attributes:
       label: Is there an existing issue for this?
-      description: Please [search here](https://github.com/pterodactyl/panel/issues) to see if an issue already exists for your problem.
+      description: Search this repository's Issues tab for an existing report.
       options:
         - label: I have searched the existing issues before opening this issue. I understand that maintainers may close this issue without communication if I have not provided sufficient information.
           required: true

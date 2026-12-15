@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Files\FileActivityTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use IbisPanel\Contracts\Files\DeletesFiles;
 use IbisPanel\Contracts\Files\WritesFileContents;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonFile;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

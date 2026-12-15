@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Client;
 
+use IbisPanel\Http\Requests\Api\Client\GetExtensionProgressRequest;
+use IbisPanel\Models\Server;
+use IbisPanel\Services\Extensions\ExtensionJobProgress;
+use IbisPanel\Services\Extensions\ExtensionRepository;
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\ResponseField;
 use Knuckles\Scribe\Attributes\Subgroup;
-use IbisPanel\Http\Requests\Api\Client\GetExtensionProgressRequest;
-use IbisPanel\Models\Server;
-use IbisPanel\Services\Extensions\ExtensionJobProgress;
-use IbisPanel\Services\Extensions\ExtensionRepository;
 
 #[Group('Client API')]
 #[Subgroup('Extension progress')]

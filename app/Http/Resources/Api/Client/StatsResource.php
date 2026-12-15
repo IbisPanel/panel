@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Client;
 
-use Illuminate\Http\Request;
 use IbisPanel\Data\ServerState;
+use Illuminate\Http\Request;
 
 /**
  * @extends ClientResource<ServerState>

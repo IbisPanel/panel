@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\DocumentationLinksTest;
 
-use Illuminate\Support\Facades\File;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\File;
 use Symfony\Component\Finder\SplFileInfo;
 
 uses(TestCase::class);

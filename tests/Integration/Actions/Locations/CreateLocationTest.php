@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Locations\CreateLocationTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Validation\ValidationException;
-use InvalidArgumentException;
 use IbisPanel\Contracts\Locations\CreatesLocations;
 use IbisPanel\Contracts\Locations\UpdatesLocations;
 use IbisPanel\Models\Location;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

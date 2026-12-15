@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Admin;
 
-use Illuminate\Http\Request;
 use IbisPanel\Services\Extensions\ExtensionSettingFiles;
 use IbisPanel\Services\Themes\ThemeSetting;
+use Illuminate\Http\Request;
 
 /**
  * One entry of a theme's settings form.

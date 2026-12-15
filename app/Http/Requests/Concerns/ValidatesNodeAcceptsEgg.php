@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Concerns;
 
-use Illuminate\Validation\Validator;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Tag;
+use Illuminate\Validation\Validator;
 
 /**
  * Lets an Admin API request that places a server on a node refuse a node that does not

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Auth;
 
-use Illuminate\Foundation\Http\FormRequest;
 use IbisPanel\Actions\Users\CreateUser;
+use Illuminate\Foundation\Http\FormRequest;
 
 class ResetPasswordRequest extends FormRequest
 {

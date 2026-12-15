@@ -8,10 +8,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check IbisPanel SDK source settings
+        if: vars.IBISPANEL_SDK_REPOSITORY == '' || vars.IBISPANEL_SDK_REF == ''
+        run: |
+          echo 'Set IBISPANEL_SDK_REPOSITORY and IBISPANEL_SDK_REF to the IbisPanel Panel checkout used for SDK builds.' >&2
+          exit 1
       - uses: actions/checkout@v4
         with:
-          repository: pterodactyl/panel-next
-          ref: 2.0-develop
+          repository: ${{ vars.IBISPANEL_SDK_REPOSITORY }}
+          ref: ${{ vars.IBISPANEL_SDK_REF }}
           path: .panel
       - run: npm ci && npm run sdk:generate && npm run sdk:testing
         working-directory: .panel

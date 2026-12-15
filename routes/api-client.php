@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Facades\Route;
 use IbisPanel\Enum\ResourceLimit;
 use IbisPanel\Http\Controllers\Api\Client;
 use IbisPanel\Http\Controllers\Api\Client\AccountController;
@@ -39,6 +38,7 @@ use IbisPanel\Http\Middleware\Activity\ServerSubject;
 use IbisPanel\Http\Middleware\Api\Client\Server\AuthenticateServerAccess;
 use IbisPanel\Http\Middleware\Api\Client\Server\ResourceBelongsToServer;
 use IbisPanel\Http\Middleware\RequireTwoFactorAuthentication;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------

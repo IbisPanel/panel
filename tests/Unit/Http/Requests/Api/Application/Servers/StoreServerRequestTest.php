@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Http\Requests\Api\Application\Servers\StoreServerRequestTest;
 
-use Illuminate\Support\Facades\Validator;
 use IbisPanel\Http\Requests\Api\Application\Servers\StoreServerRequest;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\Validator;
 
 uses(TestCase::class);
 test('deployment dedicated ip must be boolean', function () {

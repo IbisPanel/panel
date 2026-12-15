@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Settings;
 
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Settings\UpdateAdvancedSettingsRequest;
+use IbisPanel\Models\Setting;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Http\Response;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
-use IbisPanel\Http\Requests\Api\Admin\Settings\UpdateAdvancedSettingsRequest;
-use IbisPanel\Models\Setting;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Settings', 'View and update global panel settings.')]

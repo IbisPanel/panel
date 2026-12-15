@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Servers;
 
-use Illuminate\Http\Response;
 use IbisPanel\Contracts\Servers\SendsServerCommands;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Facades\Daemon;
 use IbisPanel\Models\Server;
+use Illuminate\Http\Response;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 final readonly class SendServerCommand implements SendsServerCommands

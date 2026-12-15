@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Requests\Api\Application\Nodes;
 
 use Closure;
-use Illuminate\Validation\Validator;
 use IbisPanel\Http\Requests\Concerns\FiltersDeployTags;
+use Illuminate\Validation\Validator;
 
 class GetDeployableNodesRequest extends GetNodesRequest
 {

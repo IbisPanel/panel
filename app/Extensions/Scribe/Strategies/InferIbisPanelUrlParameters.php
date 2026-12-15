@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Extensions\Scribe\Strategies;
 
+use IbisPanel\Extensions\Scribe\Support\IbisPanelDocumentation;
 use Knuckles\Camel\Extraction\ExtractedEndpointData;
 use Knuckles\Scribe\Extracting\Strategies\UrlParameters\GetFromLaravelAPI;
-use IbisPanel\Extensions\Scribe\Support\IbisPanelDocumentation;
 
 class InferIbisPanelUrlParameters extends GetFromLaravelAPI
 {

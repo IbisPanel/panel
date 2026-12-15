@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Mounts;
 
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use IbisPanel\Contracts\Mounts\AttachesEggsToMounts;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Mount;
 use IbisPanel\Validation\Concerns\ValidatesArrayExistence;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 final readonly class AttachEggsToMount implements AttachesEggsToMounts
 {

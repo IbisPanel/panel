@@ -8,10 +8,10 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
-use Illuminate\Cache\ArrayStore;
-use Illuminate\Cache\Repository;
 use IbisPanel\Services\Helpers\SoftwareVersionService;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Cache\ArrayStore;
+use Illuminate\Cache\Repository;
 
 uses(TestCase::class);
 test('normalizes version service response fields', function () {

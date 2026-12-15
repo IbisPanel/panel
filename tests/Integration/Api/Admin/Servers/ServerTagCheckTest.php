@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Servers\ServerTagCheckTest;
 
-use Illuminate\Support\Str;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Location;
@@ -15,6 +14,7 @@ use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonTransfer;
+use Illuminate\Support\Str;
 
 uses(AdminApiIntegrationTestCase::class);
 

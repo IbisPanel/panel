@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Databases;
 
-use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 use IbisPanel\Contracts\Databases\CreatesDatabaseHosts;
 use IbisPanel\Extensions\DynamicDatabaseConnection;
 use IbisPanel\Models\DatabaseHost;
 use IbisPanel\Services\Extensions\ExtensionFields;
 use IbisPanel\Services\Extensions\ValidatedExtensionValues;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 final readonly class CreateDatabaseHost implements CreatesDatabaseHosts
 {

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Events\Auth;
 
-use Illuminate\Queue\SerializesModels;
 use IbisPanel\Events\Event;
+use Illuminate\Queue\SerializesModels;
 
 class FailedCaptcha extends Event
 {

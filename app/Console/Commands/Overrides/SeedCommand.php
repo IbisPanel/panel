@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Overrides;
 
-use Illuminate\Database\Console\Seeds\SeedCommand as BaseSeedCommand;
 use IbisPanel\Console\RequiresDatabaseMigrations;
+use Illuminate\Database\Console\Seeds\SeedCommand as BaseSeedCommand;
 
 class SeedCommand extends BaseSeedCommand
 {

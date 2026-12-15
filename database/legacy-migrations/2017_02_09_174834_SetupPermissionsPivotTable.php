@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
+use IbisPanel\Models\Permission;
+use IbisPanel\Models\Subuser;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use IbisPanel\Models\Permission;
-use IbisPanel\Models\Subuser;
 
 class SetupPermissionsPivotTable extends Migration
 {

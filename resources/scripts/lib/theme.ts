@@ -1,4 +1,5 @@
-export const THEME_CHANGE_EVENT = 'pterodactyl:theme-change';
+export const THEME_CHANGE_EVENT = 'ibispanel:theme-change';
+const LEGACY_THEME_CHANGE_EVENT = 'pterodactyl:theme-change';
 
 type ThemeChangeListener = () => void;
 
@@ -55,6 +56,7 @@ const watch = (): (() => void) => {
 
     document.head.addEventListener('load', onLoad, true);
     window.addEventListener(THEME_CHANGE_EVENT, schedule);
+    window.addEventListener(LEGACY_THEME_CHANGE_EVENT, schedule);
 
     const scheme = window.matchMedia?.('(prefers-color-scheme: dark)');
 
@@ -64,6 +66,7 @@ const watch = (): (() => void) => {
         observer.disconnect();
         document.head.removeEventListener('load', onLoad, true);
         window.removeEventListener(THEME_CHANGE_EVENT, schedule);
+        window.removeEventListener(LEGACY_THEME_CHANGE_EVENT, schedule);
         scheme?.removeEventListener('change', schedule);
         if (frame !== undefined) {
             cancelAnimationFrame(frame);
@@ -88,6 +91,7 @@ export const onThemeChange = (listener: ThemeChangeListener): (() => void) => {
 
 export const notifyThemeChange = (): void => {
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+    window.dispatchEvent(new Event(LEGACY_THEME_CHANGE_EVENT));
 };
 
 export const readThemeToken = (name: `--${string}`): string =>

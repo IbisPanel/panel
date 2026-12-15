@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Remote;
 
-use Illuminate\Http\Request;
 use IbisPanel\Models\Node;
+use Illuminate\Http\Request;
 use UnexpectedValueException;
 
 final class RemoteRequestNode

@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Extensions\ExtensionControllerTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
 use IbisPanel\Models\Extension;
 use IbisPanel\Models\ExtensionSetting;
 use IbisPanel\Models\Subuser;
@@ -17,6 +13,10 @@ use IbisPanel\Services\Extensions\ExtensionSettingFiles;
 use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettingsRegistry;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use Illuminate\Http\Response;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use ZipArchive;
 
 use function ibisPanelTestCase;

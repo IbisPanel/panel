@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace IbisPanel\Models;
 
 use Database\Factories\ServerFactory;
+use IbisPanel\Contracts\Models\Identifiable;
+use IbisPanel\Exceptions\Http\Server\ServerStateConflictException;
+use IbisPanel\Models\Traits\HasRealtimeIdentifier;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -19,9 +22,6 @@ use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Notifications\Notifiable;
-use IbisPanel\Contracts\Models\Identifiable;
-use IbisPanel\Exceptions\Http\Server\ServerStateConflictException;
-use IbisPanel\Models\Traits\HasRealtimeIdentifier;
 use UnexpectedValueException;
 
 /**

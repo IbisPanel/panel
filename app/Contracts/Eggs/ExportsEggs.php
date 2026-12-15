@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Contracts\Eggs;
 
-use JsonException;
 use IbisPanel\Models\Egg;
+use JsonException;
 
 interface ExportsEggs
 {

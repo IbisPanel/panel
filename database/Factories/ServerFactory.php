@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Str;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\EggVariable;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 
 /**

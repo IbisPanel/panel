@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Users;
 
-use Illuminate\Support\Facades\Validator;
 use IbisPanel\Contracts\Users\CreatesSshKeys;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Models\User;
 use IbisPanel\Models\UserSSHKey;
+use Illuminate\Support\Facades\Validator;
 
 final readonly class CreateSshKey implements CreatesSshKeys
 {

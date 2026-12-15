@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Models\Builders;
 
-use Illuminate\Database\Eloquent\Builder;
 use IbisPanel\Models\ActivityLog;
 use IbisPanel\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 
 /**
  * @template TModel of ActivityLog

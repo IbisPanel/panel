@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Enum;
 
+use IbisPanel\Models\Server;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\RateLimiter;
 use InvalidArgumentException;
-use IbisPanel\Models\Server;
 
 /**
  * A basic resource throttler for individual servers. This is applied in addition

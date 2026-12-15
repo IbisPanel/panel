@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Admin\Eggs;
 
-use Illuminate\Database\Eloquent\Model;
 use IbisPanel\Actions\Eggs\CreateEgg;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
 use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
 use IbisPanel\Models\Egg;
+use Illuminate\Database\Eloquent\Model;
 
 class StoreEggRequest extends AdminApiRequest
 {

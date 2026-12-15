@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Application\Nodes\NodeController\UpdateNodeTest;
 
-use Illuminate\Http\Client\Request as HttpRequest;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Models\Location;
 use IbisPanel\Models\Node;
 use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonConfiguration;
+use Illuminate\Http\Client\Request as HttpRequest;
+use Illuminate\Support\Facades\Http;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('can update node properties', function () {

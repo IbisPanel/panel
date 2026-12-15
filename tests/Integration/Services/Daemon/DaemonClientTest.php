@@ -4,12 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Services\Daemon\DaemonClientTest;
 
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Http\Client\Request;
-use Illuminate\Http\Client\RequestException;
-use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
 use IbisPanel\Exceptions\Http\Server\FileSizeTooLargeException;
 use IbisPanel\Facades\Daemon;
@@ -17,6 +11,12 @@ use IbisPanel\Models\Backup;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Request;
+use Illuminate\Http\Client\RequestException;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Http;
 
 uses(TestCase::class);
 

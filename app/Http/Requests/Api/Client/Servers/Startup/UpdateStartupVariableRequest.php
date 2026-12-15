@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Client\Servers\Startup;
 
-use Illuminate\Support\Str;
 use IbisPanel\Contracts\Http\ClientPermissionsRequest;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 use IbisPanel\Models\EggVariable;
 use IbisPanel\Models\Server;
+use Illuminate\Support\Str;
 
 class UpdateStartupVariableRequest extends ClientApiRequest implements ClientPermissionsRequest
 {

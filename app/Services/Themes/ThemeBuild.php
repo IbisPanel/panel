@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Themes;
 
-use Illuminate\Support\Facades\File;
 use IbisPanel\Services\Extensions\ExtensionManifest;
+use Illuminate\Support\Facades\File;
 
 /**
  * The `dist/theme.json` defineThemeConfig writes beside a theme's build.

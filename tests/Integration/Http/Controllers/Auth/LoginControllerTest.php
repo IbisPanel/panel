@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Http\Controllers\Auth\LoginControllerTest;
 
-use Illuminate\Auth\Events\Failed;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Hash;
-use PragmaRX\Google2FA\Google2FA;
 use IbisPanel\Data\LoginCheckpoint;
 use IbisPanel\Events\ActivityLogged;
 use IbisPanel\Events\Auth\DirectLogin;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\Http\HttpTestCase;
+use Illuminate\Auth\Events\Failed;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Hash;
+use PragmaRX\Google2FA\Google2FA;
 
 uses(HttpTestCase::class);
 beforeEach(function () {

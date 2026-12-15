@@ -7,13 +7,6 @@ namespace IbisPanel\Http\Resources\Api;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Closure;
-use Illuminate\Database\Eloquent\Collection as ModelCollection;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\App;
-use LogicException;
 use IbisPanel\Data\ServerState;
 use IbisPanel\Http\Resources\Api\Concerns\BuildsResponse;
 use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
@@ -21,6 +14,13 @@ use IbisPanel\Http\Resources\Api\Includes\IncludeScope;
 use IbisPanel\Http\Resources\Api\Includes\IncludeSet;
 use IbisPanel\Services\Extensions\ExtensionFields;
 use IbisPanel\Support\JsonEmptyObject;
+use Illuminate\Database\Eloquent\Collection as ModelCollection;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\App;
+use LogicException;
 use UnexpectedValueException;
 
 /**

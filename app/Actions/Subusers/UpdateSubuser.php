@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Subusers;
 
-use Illuminate\Foundation\Bus\PendingDispatch;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 use IbisPanel\Contracts\Subusers\UpdatesSubusers;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Jobs\RevokeSftpAccessJob;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\Subuser;
 use IbisPanel\Services\Servers\SubuserPermissionCatalog;
+use Illuminate\Foundation\Bus\PendingDispatch;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 final readonly class UpdateSubuser implements UpdatesSubusers
 {

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Nodes;
 
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Contracts\Nodes\DeletesNodes;
 use IbisPanel\Exceptions\Service\HasActiveServersException;
 use IbisPanel\Models\Node;
+use Illuminate\Support\Facades\DB;
 
 final class DeleteNode implements DeletesNodes
 {

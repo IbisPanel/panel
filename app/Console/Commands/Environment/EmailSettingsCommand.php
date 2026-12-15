@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Environment;
 
+use IbisPanel\Exceptions\IbisPanelException;
+use IbisPanel\Traits\Commands\EnvironmentWriterTrait;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use IbisPanel\Exceptions\IbisPanelException;
-use IbisPanel\Traits\Commands\EnvironmentWriterTrait;
 
 #[Description('Set or update the email sending configuration for the Panel.')]
-#[Signature('p:environment:mail
+#[Signature('ibis:environment:mail
                             {--driver= : The mail driver to use.}
                             {--email= : Email address that messages from the Panel will originate from.}
                             {--from= : The name emails from the Panel will appear to be from.}
@@ -20,7 +20,7 @@ use IbisPanel\Traits\Commands\EnvironmentWriterTrait;
                             {--port=}
                             {--endpoint=}
                             {--username=}
-                            {--password=}')]
+                            {--password=}', aliases: ['p:environment:mail'])]
 class EmailSettingsCommand extends Command
 {
     use EnvironmentWriterTrait;

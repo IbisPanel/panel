@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Startup\UpdateStartupVariableTest;
 
-use Illuminate\Http\Response;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Models\EggVariable;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use Illuminate\Http\Response;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('permissionsDataProvider', fn (): array => [[[]], [[Permissions::StartupUpdate->value]]]);

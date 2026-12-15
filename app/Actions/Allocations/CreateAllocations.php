@@ -5,12 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Actions\Allocations;
 
 use Exception;
-use Illuminate\Database\Query\Builder;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Exists;
-use IPTools\Network;
 use IbisPanel\Contracts\Allocations\CreatesAllocations;
 use IbisPanel\Exceptions\DisplayException;
 use IbisPanel\Exceptions\Service\Allocation\CidrOutOfRangeException;
@@ -19,6 +13,12 @@ use IbisPanel\Exceptions\Service\Allocation\PortOutOfRangeException;
 use IbisPanel\Exceptions\Service\Allocation\TooManyPortsInRangeException;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Node;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Exists;
+use IPTools\Network;
 
 final readonly class CreateAllocations implements CreatesAllocations
 {

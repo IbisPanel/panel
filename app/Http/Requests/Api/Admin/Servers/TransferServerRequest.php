@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Requests\Api\Admin\Servers;
 
 use Closure;
-use Illuminate\Validation\Validator;
 use IbisPanel\Actions\Transfers\InitiateTransfer;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Http\Requests\Concerns\ValidatesNodeAcceptsEgg;
@@ -14,6 +13,7 @@ use IbisPanel\Models\Egg;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Validation\Concerns\ValidatesArrayExistence;
+use Illuminate\Validation\Validator;
 
 class TransferServerRequest extends ServerWriteRequest
 {

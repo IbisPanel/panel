@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Databases;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 use IbisPanel\Contracts\Databases\CreatesDatabases;
 use IbisPanel\Contracts\Databases\DeploysServerDatabases;
 use IbisPanel\Exceptions\DisplayException;
@@ -14,6 +12,8 @@ use IbisPanel\Models\Database;
 use IbisPanel\Models\DatabaseHost;
 use IbisPanel\Models\Server;
 use IbisPanel\Support\DatabaseName;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 final readonly class DeployServerDatabase implements DeploysServerDatabases
 {

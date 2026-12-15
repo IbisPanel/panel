@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Admin\Themes;
 
-use Illuminate\Http\UploadedFile;
 use IbisPanel\Services\Extensions\ExtensionSettingFiles;
+use Illuminate\Http\UploadedFile;
 use UnexpectedValueException;
 
 class UploadThemeImageRequest extends UpdateThemeRequest

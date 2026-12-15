@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Middleware;
 
 use Closure;
-use Illuminate\Http\Request;
-use InvalidArgumentException;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
+use Illuminate\Http\Request;
+use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\Response;
 
 class MaintenanceMiddleware

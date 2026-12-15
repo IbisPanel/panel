@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Facade;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Facades\LogBatch;
 use IbisPanel\Facades\LogTarget;
+use Illuminate\Support\Facades\Facade;
 
 return [
     /*

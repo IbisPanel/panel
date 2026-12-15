@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Client;
 
-use Illuminate\Http\Request;
 use IbisPanel\Models\Egg;
+use Illuminate\Http\Request;
 
 /**
  * @extends ClientResource<Egg>

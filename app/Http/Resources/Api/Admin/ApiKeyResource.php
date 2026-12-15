@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Admin;
 
-use Illuminate\Http\Request;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
 use IbisPanel\Models\ApiKey;
 use IbisPanel\Services\Acl\Api\AdminAcl;
+use Illuminate\Http\Request;
 use UnexpectedValueException;
 
 /**

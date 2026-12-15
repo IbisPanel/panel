@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace IbisPanel\Models;
 
 use Database\Factories\TaskFactory;
+use IbisPanel\Enum\Permissions;
+use IbisPanel\Models\Traits\HasHashid;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Touches;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
-use IbisPanel\Enum\Permissions;
-use IbisPanel\Models\Traits\HasHashid;
 
 /**
  * @property-read Schedule $schedule

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Users\DeleteUserTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\Bus;
 use IbisPanel\Contracts\Users\DeletesUsers;
 use IbisPanel\Exceptions\DisplayException;
 use IbisPanel\Jobs\RevokeSftpAccessJob;
 use IbisPanel\Models\Subuser;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Bus;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 beforeEach(function () {

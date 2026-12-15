@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Users;
 
-use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
-use PragmaRX\Google2FA\Google2FA;
 use IbisPanel\Contracts\Users\TogglesTwoFactor;
 use IbisPanel\Exceptions\Service\User\TwoFactorAuthenticationTokenInvalid;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Models\RecoveryToken;
 use IbisPanel\Models\User;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use PragmaRX\Google2FA\Google2FA;
 use UnexpectedValueException;
 
 final readonly class ToggleTwoFactor implements TogglesTwoFactor

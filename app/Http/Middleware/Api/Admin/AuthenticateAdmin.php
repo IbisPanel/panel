@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Middleware\Api\Admin;
 
 use Closure;
+use IbisPanel\Models\ApiKey;
 use Illuminate\Http\Request;
 use Laravel\Sanctum\Contracts\HasAbilities;
 use Laravel\Sanctum\TransientToken;
-use IbisPanel\Models\ApiKey;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 

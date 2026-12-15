@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\ApiKeyAccessTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use IbisPanel\Models\ApiKey;
 use IbisPanel\Models\Location;
 use IbisPanel\Models\Node;
@@ -12,6 +11,7 @@ use IbisPanel\Models\Tag;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Traits\Http\IntegrationJsonRequestAssertions;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 use function ibisPanelTestCase;
 

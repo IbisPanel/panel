@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Daemon;
 
-use Illuminate\Http\Client\Response;
 use IbisPanel\Models\Node;
+use Illuminate\Http\Client\Response;
 
 final readonly class NodeClient
 {

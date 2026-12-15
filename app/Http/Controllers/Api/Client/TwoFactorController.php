@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Client;
 
+use IbisPanel\Contracts\Users\DisablesTwoFactor;
+use IbisPanel\Contracts\Users\SetsUpTwoFactor;
+use IbisPanel\Contracts\Users\TogglesTwoFactor;
+use IbisPanel\Exceptions\Http\Base\InvalidPasswordProvidedException;
+use IbisPanel\Http\Requests\Api\Client\Account\DisableTwoFactorRequest;
+use IbisPanel\Http\Requests\Api\Client\Account\EnableTwoFactorRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -13,12 +19,6 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use IbisPanel\Contracts\Users\DisablesTwoFactor;
-use IbisPanel\Contracts\Users\SetsUpTwoFactor;
-use IbisPanel\Contracts\Users\TogglesTwoFactor;
-use IbisPanel\Exceptions\Http\Base\InvalidPasswordProvidedException;
-use IbisPanel\Http\Requests\Api\Client\Account\DisableTwoFactorRequest;
-use IbisPanel\Http\Requests\Api\Client\Account\EnableTwoFactorRequest;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Throwable;
 

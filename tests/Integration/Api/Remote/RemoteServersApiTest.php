@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Remote\RemoteServersApiTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Models\Backup;
 use IbisPanel\Models\Location;
@@ -14,6 +12,8 @@ use IbisPanel\Models\Server;
 use IbisPanel\Models\ServerVariable;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
 
 use function ibisPanelTestCase;
 

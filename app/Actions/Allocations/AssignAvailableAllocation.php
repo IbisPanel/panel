@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Allocations;
 
-use Illuminate\Support\Collection;
 use IbisPanel\Contracts\Allocations\AssignsAvailableAllocations;
 use IbisPanel\Contracts\Allocations\CreatesAllocations;
 use IbisPanel\Data\AllocationRange;
@@ -13,6 +12,7 @@ use IbisPanel\Exceptions\Service\Allocation\NoAutoAllocationSpaceAvailableExcept
 use IbisPanel\Facades\Activity;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Server;
+use Illuminate\Support\Collection;
 use UnexpectedValueException;
 
 final readonly class AssignAvailableAllocation implements AssignsAvailableAllocations

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace IbisPanel\Actions\Telemetry;
 
 use Exception;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Contracts\Telemetry\SendsTelemetry;
 use IbisPanel\Services\Telemetry\TelemetryCollectionService;
+use Illuminate\Support\Facades\Http;
 
 final readonly class SendTelemetry implements SendsTelemetry
 {

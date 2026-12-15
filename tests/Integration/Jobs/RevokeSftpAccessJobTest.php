@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Jobs\RevokeSftpAccessJobTest;
 
-use Illuminate\Http\Client\ConnectionException;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
 use IbisPanel\Jobs\RevokeSftpAccessJob;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonRevocation;
+use Illuminate\Http\Client\ConnectionException;
 use Throwable;
 
 uses(IntegrationTestCase::class);

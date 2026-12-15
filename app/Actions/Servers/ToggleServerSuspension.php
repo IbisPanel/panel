@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace IbisPanel\Actions\Servers;
 
 use Exception;
-use Illuminate\Support\Facades\Event;
-use InvalidArgumentException;
 use IbisPanel\Contracts\Servers\TogglesServerSuspension;
 use IbisPanel\Events\Server\OperationCompleted;
 use IbisPanel\Facades\Daemon;
 use IbisPanel\Models\Server;
+use Illuminate\Support\Facades\Event;
+use InvalidArgumentException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 final readonly class ToggleServerSuspension implements TogglesServerSuspension

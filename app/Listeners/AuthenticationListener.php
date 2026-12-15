@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Listeners;
 
-use Illuminate\Auth\Events\Failed;
-use Illuminate\Auth\Events\PasswordReset;
-use Illuminate\Contracts\Events\Dispatcher;
 use IbisPanel\Events\Auth\DirectLogin;
 use IbisPanel\Extensions\Illuminate\Events\Contracts\SubscribesToEvents;
 use IbisPanel\Facades\Activity;
+use Illuminate\Auth\Events\Failed;
+use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Contracts\Events\Dispatcher;
 
 class AuthenticationListener implements SubscribesToEvents
 {

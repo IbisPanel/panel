@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Servers;
 
-use InvalidArgumentException;
 use IbisPanel\Models\Server;
+use InvalidArgumentException;
 
 class EnvironmentService
 {

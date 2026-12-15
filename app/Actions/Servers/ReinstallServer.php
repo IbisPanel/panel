@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Servers;
 
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Contracts\Servers\ReinstallsServers;
 use IbisPanel\Exceptions\DisplayException;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Facades\Daemon;
 use IbisPanel\Models\Server;
+use Illuminate\Support\Facades\DB;
 
 final readonly class ReinstallServer implements ReinstallsServers
 {

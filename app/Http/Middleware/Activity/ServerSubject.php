@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Middleware\Activity;
 
 use Closure;
-use Illuminate\Http\Request;
 use IbisPanel\Facades\LogTarget;
 use IbisPanel\Http\Concerns\ResolvesRequestContext;
 use IbisPanel\Models\Server;
+use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class ServerSubject

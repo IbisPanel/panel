@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Locations;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use IbisPanel\Contracts\Locations\CreatesLocations;
 use IbisPanel\Models\Location;
 use IbisPanel\Services\Extensions\ExtensionFields;
 use IbisPanel\Services\Extensions\ValidatedExtensionValues;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 final readonly class CreateLocation implements CreatesLocations
 {

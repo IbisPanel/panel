@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Str;
 use IbisPanel\Helpers\Time;
+use Illuminate\Support\Str;
 
 return [
     /*

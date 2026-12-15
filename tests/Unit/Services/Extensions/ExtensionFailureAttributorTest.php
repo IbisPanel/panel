@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionFailureAttributorTest;
 
-use Illuminate\Support\Facades\File;
-use Mockery;
 use IbisPanel\Services\Extensions\ExtensionFailureAttributor;
 use IbisPanel\Services\Extensions\ExtensionManifest;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\File;
+use Mockery;
 use RuntimeException;
 use Throwable;
 

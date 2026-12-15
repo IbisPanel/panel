@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use IbisPanel\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use phpseclib3\Crypt\PublicKeyLoader;
-use IbisPanel\Models\User;
 
 class UserSSHKeyFactory extends Factory
 {

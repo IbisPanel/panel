@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\MinecraftContentTest;
 
-use Illuminate\Http\Client\Request;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Queue;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Jobs\MinecraftContentInstallJob;
 use IbisPanel\Models\Tag;
 use IbisPanel\Services\Minecraft\MinecraftContentService;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonFile;
+use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Queue;
 use RuntimeException;
 
 uses(ClientApiIntegrationTestCase::class);

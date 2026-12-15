@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin;
 
+use IbisPanel\Http\Requests\Api\Admin\Activity\GetActivityLogsRequest;
+use IbisPanel\Models\ActivityLog;
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use IbisPanel\Http\Requests\Api\Admin\Activity\GetActivityLogsRequest;
-use IbisPanel\Models\ActivityLog;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Activity', 'Panel-wide activity log covering every actor and subject.')]

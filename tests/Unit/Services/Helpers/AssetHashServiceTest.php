@@ -4,20 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Helpers\AssetHashServiceTest;
 
-use Illuminate\Filesystem\FilesystemManager;
 use IbisPanel\Services\Helpers\AssetHashService;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Filesystem\FilesystemManager;
 
 uses(TestCase::class);
 test('reads native vite entries for the panel and extension runtime', function () {
-    // The service memoizes the manifest statically; clear any manifest another
-    // test in the same process may have loaded so the fixture below is honored.
-    (function () {
-        static::$manifest = null;
-    })->bindTo(null, AssetHashService::class)();
     config()->set('ibispanel.assets.use_hash', true);
     $manifest = [AssetHashService::MAIN_ENTRY => ['file' => 'bundle.abc.js', 'integrity' => 'sha384-main', 'css' => ['main.abc.css'], 'cssIntegrity' => ['main.abc.css' => 'sha384-css']], 'resources/scripts/ext-runtime/react.ts' => ['file' => 'ext-runtime.react.abc.js', 'integrity' => 'sha384-react'], 'invalid.ts' => ['file' => false]];
-    $root = sys_get_temp_dir().'/pterodactyl-asset-hash-'.uniqid();
+    $root = sys_get_temp_dir().'/ibispanel-asset-hash-'.uniqid();
     mkdir($root.'/assets', 0777, true);
     file_put_contents($root.'/'.AssetHashService::MANIFEST_PATH, json_encode($manifest, JSON_THROW_ON_ERROR));
     try {
@@ -31,6 +26,9 @@ test('reads native vite entries for the panel and extension runtime', function (
         $map = $service->importMap();
         $this->assertStringContainsString('"react":"/assets/ext-runtime.react.abc.js"', $map);
         $this->assertStringContainsString('"/assets/ext-runtime.react.abc.js":"sha384-react"', $map);
+        $fixture = new AssetHashService($this->app->make(FilesystemManager::class), base_path('tests/Fixtures'));
+        expect($fixture->url(AssetHashService::MAIN_ENTRY))->toBe('/assets/bundle.test.js');
+        expect($service->url(AssetHashService::MAIN_ENTRY))->toBe('/assets/bundle.abc.js');
     } finally {
         unlink($root.'/'.AssetHashService::MANIFEST_PATH);
         rmdir($root.'/assets');

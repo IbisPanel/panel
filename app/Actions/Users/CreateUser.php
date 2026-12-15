@@ -4,13 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Users;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Password;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\In;
-use Illuminate\Validation\Rules\Password as PasswordRule;
 use IbisPanel\Contracts\Users\CreatesUsers;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Models\User;
@@ -20,6 +13,13 @@ use IbisPanel\Rules\Username;
 use IbisPanel\Services\Appearance\AppearanceSettings;
 use IbisPanel\Services\Extensions\ExtensionFields;
 use IbisPanel\Services\Extensions\ValidatedExtensionValues;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\In;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 
 final readonly class CreateUser implements CreatesUsers
 {

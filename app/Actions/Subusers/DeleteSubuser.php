@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Subusers;
 
-use Illuminate\Foundation\Bus\PendingDispatch;
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Contracts\Subusers\DeletesSubusers;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Jobs\RevokeSftpAccessJob;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\Subuser;
+use Illuminate\Foundation\Bus\PendingDispatch;
+use Illuminate\Support\Facades\DB;
 
 final readonly class DeleteSubuser implements DeletesSubusers
 {

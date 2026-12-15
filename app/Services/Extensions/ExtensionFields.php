@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Extensions;
 
+use IbisPanel\Extensions\Fields;
+use IbisPanel\Rules\ExtensionFieldValue;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\Factory as ValidationFactory;
-use IbisPanel\Extensions\Fields;
-use IbisPanel\Rules\ExtensionFieldValue;
 use Throwable;
 use UnexpectedValueException;
 

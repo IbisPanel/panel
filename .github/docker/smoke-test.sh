@@ -61,7 +61,7 @@ environment=(
   -e HASHIDS_SALT=smoke-test-only -e DB_HOST="$database" -e DB_DATABASE=panel
   -e DB_USERNAME=panel -e DB_PASSWORD=smoke-test-only -e CACHE_STORE=redis
   -e SESSION_DRIVER=redis -e SESSION_CONNECTION=sessions -e QUEUE_CONNECTION=redis -e REDIS_HOST="$redis"
-  -e PTERODACTYL_EXTENSIONS_ENABLED=false
+  -e IBISPANEL_EXTENSIONS_ENABLED=false
   -e MAIL_MAILER=array
 )
 
@@ -155,7 +155,7 @@ test "$(docker exec "$redis" redis-cli get smoke-preserved)" = yes
 
 # Dynamic settings and extension state must remain live with optimization enabled.
 docker run -d --name "$dynamic" --network "$prefix" "${environment[@]}" \
-  -e APP_ENVIRONMENT_ONLY=false -e PTERODACTYL_EXTENSIONS_ENABLED=true \
+  -e APP_ENVIRONMENT_ONLY=false -e IBISPANEL_EXTENSIONS_ENABLED=true \
   -e QUEUE_WORKER_ENABLED=false -e SCHEDULER_ENABLED=false \
   -e PHP_FPM_MAX_CHILDREN=3 -e PHP_OPCACHE_MEMORY_CONSUMPTION=192 -e PHP_OPCACHE_REVALIDATE_FREQ=5 \
   "$image" >/dev/null

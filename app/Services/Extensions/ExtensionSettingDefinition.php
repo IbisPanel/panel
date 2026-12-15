@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace IbisPanel\Services\Extensions;
 
 use Closure;
+use IbisPanel\Rules\ValidExtensionSettingColor;
+use IbisPanel\Rules\ValidExtensionSettingType;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use InvalidArgumentException;
-use IbisPanel\Rules\ValidExtensionSettingColor;
-use IbisPanel\Rules\ValidExtensionSettingType;
 
 class ExtensionSettingDefinition
 {

@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Actions\Files\ReadFilesTest;
 
-use Illuminate\Http\Client\Request;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Actions\Files\ListDirectory;
 use IbisPanel\Actions\Files\ReadFileContents;
 use IbisPanel\Contracts\Files\ListsDirectories;
@@ -16,6 +14,8 @@ use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonFile;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Http;
 
 uses(TestCase::class);
 

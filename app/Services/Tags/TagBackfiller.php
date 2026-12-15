@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Tags;
 
-use Illuminate\Database\ConnectionInterface;
 use IbisPanel\Enum\EggSpecificTags;
 use IbisPanel\Rules\TagSlug;
+use Illuminate\Database\ConnectionInterface;
 use UnexpectedValueException;
 
 /**

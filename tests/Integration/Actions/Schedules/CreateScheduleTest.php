@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Schedules\CreateScheduleTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Contracts\Schedules\CreatesSchedules;
 use IbisPanel\Contracts\Schedules\CreatesScheduleTasks;
 use IbisPanel\Contracts\Schedules\DeletesSchedules;
@@ -15,6 +13,8 @@ use IbisPanel\Contracts\Schedules\UpdatesScheduleTasks;
 use IbisPanel\Exceptions\Http\HttpForbiddenException;
 use IbisPanel\Models\Schedule;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Validation\ValidationException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

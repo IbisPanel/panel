@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Servers;
 
-use Illuminate\Auth\Access\AuthorizationException;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Server;
+use Illuminate\Auth\Access\AuthorizationException;
 
 /**
  * Resolves workload capabilities from administrator-managed Egg metadata.

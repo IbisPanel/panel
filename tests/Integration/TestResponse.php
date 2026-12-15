@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Integration;
 
+use IbisPanel\Exceptions\DisplayException;
 use Illuminate\Http\Response;
 use Illuminate\Testing\Assert as PHPUnit;
 use Illuminate\Testing\TestResponse as IlluminateTestResponse;
 use Illuminate\Validation\ValidationException;
-use IbisPanel\Exceptions\DisplayException;
 
 class TestResponse extends IlluminateTestResponse
 {

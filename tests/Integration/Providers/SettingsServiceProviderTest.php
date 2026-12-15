@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Providers\SettingsServiceProviderTest;
 
+use IbisPanel\Models\Setting;
+use IbisPanel\Providers\SettingsServiceProvider;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Contracts\Encryption\Encrypter;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Psr\Log\LoggerInterface;
-use IbisPanel\Models\Setting;
-use IbisPanel\Providers\SettingsServiceProvider;
-use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

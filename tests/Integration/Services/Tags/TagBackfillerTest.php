@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Services\Tags\TagBackfillerTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Tag;
 use IbisPanel\Services\Tags\TagBackfiller;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

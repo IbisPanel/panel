@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace IbisPanel\Exceptions;
 
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -13,7 +14,6 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Validation\Validator;
-use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 use UnexpectedValueException;
@@ -23,13 +23,6 @@ use UnexpectedValueException;
  */
 final class ApiErrorResponse
 {
-    /**
-     * The validation parser in Laravel formats custom rules using the class name
-     * resulting in some weird rule names. This string will be parsed out and
-     * replaced with 'p_' in the response code.
-     */
-    private const string IBISPANEL_RULE_STRING = 'pterodactyl\_rules\_';
-
     /**
      * Render any exception as the error envelope with the status it implies.
      */
@@ -61,7 +54,7 @@ final class ApiErrorResponse
                 $normalizedField = str_replace('.', '_', $field);
                 $meta = [
                     'source_field' => $field,
-                    'rule' => str_replace(self::IBISPANEL_RULE_STRING, 'p_', $codes[$normalizedField][$key] ?? ''),
+                    'rule' => $codes[$normalizedField][$key] ?? '',
                 ];
 
                 $converted = self::toArray($exception)['errors'][0];
@@ -170,6 +163,9 @@ final class ApiErrorResponse
                 // Laravel's own rule objects are named after their class.
                 $cleaned[] = match (true) {
                     $reason === Password::class => self::passwordRuleCode($exception, $field),
+                    // The wire code stays stable across the namespace change.
+                    str_starts_with($reason, 'IbisPanel\\Rules\\'),
+                    str_starts_with($reason, 'Pterodactyl\\Rules\\') => 'p_'.Str::snake(class_basename($reason)),
                     str_starts_with($reason, 'Illuminate\\') => Str::snake(class_basename($reason)),
                     default => Str::snake($reason),
                 };

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Users;
 
-use Illuminate\Support\Facades\RateLimiter;
 use IbisPanel\Contracts\Users\UpdatesUserEmails;
 use IbisPanel\Contracts\Users\UpdatesUsers;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Models\User;
+use Illuminate\Support\Facades\RateLimiter;
 use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
 final readonly class UpdateUserEmail implements UpdatesUserEmails

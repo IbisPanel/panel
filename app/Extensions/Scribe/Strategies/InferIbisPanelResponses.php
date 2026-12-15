@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Extensions\Scribe\Strategies;
 
+use IbisPanel\Extensions\Scribe\Support\IbisPanelDocumentation;
+use IbisPanel\Http\Requests\Api\ApiRequest;
+use IbisPanel\Http\Requests\Api\Application\ApplicationApiRequest;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Response;
 use Knuckles\Camel\Extraction\ExtractedEndpointData;
 use Knuckles\Camel\Extraction\Response as ExtractedResponse;
 use Knuckles\Scribe\Extracting\Strategies\Strategy;
-use IbisPanel\Extensions\Scribe\Support\IbisPanelDocumentation;
-use IbisPanel\Http\Requests\Api\ApiRequest;
-use IbisPanel\Http\Requests\Api\Application\ApplicationApiRequest;
 use ReflectionFunctionAbstract;
 use ReflectionMethod;
 use ReflectionNamedType;

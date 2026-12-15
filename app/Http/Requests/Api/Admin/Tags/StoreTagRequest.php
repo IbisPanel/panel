@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Admin\Tags;
 
-use Illuminate\Support\Arr;
 use IbisPanel\Actions\Tags\CreateTag;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
+use Illuminate\Support\Arr;
 
 class StoreTagRequest extends AdminApiRequest
 {

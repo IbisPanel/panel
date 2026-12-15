@@ -4,11 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\DatabaseHosts\DatabaseHostControllerTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\Exceptions;
-use Illuminate\Testing\Assert;
-use PDOException;
 use IbisPanel\Exceptions\DisplayException;
 use IbisPanel\Extensions\DynamicDatabaseConnection;
 use IbisPanel\Models\ActivityLog;
@@ -16,6 +11,11 @@ use IbisPanel\Models\Database;
 use IbisPanel\Models\DatabaseHost;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Testing\Assert;
+use PDOException;
 
 use function ibisPanelTestCase;
 

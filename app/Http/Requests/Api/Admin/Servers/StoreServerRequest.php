@@ -5,9 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Requests\Api\Admin\Servers;
 
 use Closure;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Validation\Rule;
-use Illuminate\Validation\Validator;
 use IbisPanel\Actions\Servers\CreateServer;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
@@ -18,6 +15,9 @@ use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Objects\DeploymentObject;
 use IbisPanel\Models\Server;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class StoreServerRequest extends AdminApiRequest
 {

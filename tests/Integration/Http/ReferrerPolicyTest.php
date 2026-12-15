@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Http\ReferrerPolicyTest;
 
-use Illuminate\Support\Facades\Route;
 use IbisPanel\Tests\Integration\Http\HttpTestCase;
+use Illuminate\Support\Facades\Route;
 
 uses(HttpTestCase::class);
 

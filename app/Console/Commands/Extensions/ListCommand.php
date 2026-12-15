@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Extensions;
 
+use IbisPanel\Services\Extensions\ExtensionManifest;
+use IbisPanel\Services\Extensions\ExtensionRepository;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use IbisPanel\Services\Extensions\ExtensionManifest;
-use IbisPanel\Services\Extensions\ExtensionRepository;
 
 #[Description('List every installed extension and its state.')]
-#[Signature('p:extension:list')]
+#[Signature('ibis:extension:list', aliases: ['p:extension:list'])]
 class ListCommand extends Command
 {
     public function handle(ExtensionRepository $extensions): int

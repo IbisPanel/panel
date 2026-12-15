@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Eggs\Variables;
 
+use IbisPanel\Contracts\Eggs\ReordersEggVariables;
+use IbisPanel\Models\Egg;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
-use IbisPanel\Contracts\Eggs\ReordersEggVariables;
-use IbisPanel\Models\Egg;
 
 final readonly class ReorderEggVariables implements ReordersEggVariables
 {

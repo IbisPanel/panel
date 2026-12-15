@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace IbisPanel\Services\Extensions;
 
 use Composer\Semver\Semver;
-use Illuminate\Support\Collection;
 use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use Illuminate\Support\Collection;
 
 final class ExtensionCompatibility
 {

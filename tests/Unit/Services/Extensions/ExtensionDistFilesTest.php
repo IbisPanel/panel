@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionDistFilesTest;
 
-use Illuminate\Support\Facades\File;
 use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
 use IbisPanel\Services\Extensions\ExtensionDistFiles;
 use IbisPanel\Services\Extensions\ExtensionManifestValidator;
 use IbisPanel\Services\Extensions\ExtensionStylesheetInspector;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\File;
 
 uses(TestCase::class);
 

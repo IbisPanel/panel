@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Providers;
 
+use IbisPanel\Models\User;
 use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\ServiceProvider;
-use IbisPanel\Models\User;
 
 class BroadcastServiceProvider extends ServiceProvider
 {

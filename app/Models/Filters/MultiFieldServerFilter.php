@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace IbisPanel\Models\Filters;
 
 use BadMethodCallException;
+use IbisPanel\Models\Server;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
-use IbisPanel\Models\Server;
 use Spatie\QueryBuilder\Filters\Filter;
 
 /**

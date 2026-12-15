@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Concerns;
 
-use Illuminate\Contracts\Validation\Validator;
-use Illuminate\Database\Eloquent\Model;
 use IbisPanel\Http\Requests\Api\Application\ApplicationApiRequest;
 use IbisPanel\Services\Extensions\ExtensionFields;
 use IbisPanel\Services\Extensions\ExtensionSettingValueGuard;
 use IbisPanel\Services\Extensions\ValidatedExtensionValues;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Database\Eloquent\Model;
 use UnexpectedValueException;
 
 /**

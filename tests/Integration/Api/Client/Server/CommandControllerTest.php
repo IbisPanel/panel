@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\CommandControllerTest;
 
-use Illuminate\Http\Client\Request as HttpRequest;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonCommand;
+use Illuminate\Http\Client\Request as HttpRequest;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Http;
 
 uses(ClientApiIntegrationTestCase::class);
 test('validation error is returned if no command is present', function () {

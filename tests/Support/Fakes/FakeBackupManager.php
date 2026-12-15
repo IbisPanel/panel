@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Support\Fakes;
 
-use League\Flysystem\FilesystemAdapter;
 use IbisPanel\Extensions\Backups\BackupManager;
+use League\Flysystem\FilesystemAdapter;
 
 class FakeBackupManager extends BackupManager
 {

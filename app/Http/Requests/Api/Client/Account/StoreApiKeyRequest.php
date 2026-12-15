@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Requests\Api\Client\Account;
 
 use Closure;
-use Illuminate\Validation\Validator;
 use IbisPanel\Actions\Api\CreateAccountApiKey;
 use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 use IbisPanel\Validation\Concerns\ValidatesAllowedIps;
+use Illuminate\Validation\Validator;
 
 class StoreApiKeyRequest extends ClientApiRequest
 {

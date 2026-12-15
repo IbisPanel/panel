@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Exceptions\ApiErrorResponseTest;
 
+use IbisPanel\Exceptions\ApiErrorResponse;
+use IbisPanel\Tests\TestCase;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
-use IbisPanel\Exceptions\ApiErrorResponse;
-use IbisPanel\Tests\TestCase;
 use RuntimeException;
 use Throwable;
 

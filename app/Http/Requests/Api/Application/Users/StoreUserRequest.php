@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Application\Users;
 
-use Illuminate\Database\Eloquent\Model;
 use IbisPanel\Actions\Users\CreateUser;
 use IbisPanel\Http\Requests\Api\Application\ApplicationApiRequest;
 use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Acl\Api\AdminAcl;
+use Illuminate\Database\Eloquent\Model;
 
 class StoreUserRequest extends ApplicationApiRequest
 {

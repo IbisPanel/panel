@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Lang\ActivityTranslationsTest;
 
+use IbisPanel\Tests\TestCase;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Lang;
 use PhpToken;
-use IbisPanel\Tests\TestCase;
 use Symfony\Component\Finder\SplFileInfo;
 
 uses(TestCase::class);

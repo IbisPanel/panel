@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Backups\DeleteBackupTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Contracts\Backups\DeletesBackups;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
 use IbisPanel\Exceptions\Service\Backup\BackupLockedException;
@@ -15,6 +13,8 @@ use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeBackupManager;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonBackup;
 use IbisPanel\Tests\Support\Fakes\FakeS3Filesystem;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Http;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 test('locked backup cannot be deleted', function () {

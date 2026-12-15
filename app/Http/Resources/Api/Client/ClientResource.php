@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Client;
 
-use Illuminate\Database\Eloquent\Model;
-use InvalidArgumentException;
 use IbisPanel\Data\ServerState;
 use IbisPanel\Exceptions\Resource\InvalidResourceLevelException;
 use IbisPanel\Http\Resources\Api\ApiResource;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
+use Illuminate\Database\Eloquent\Model;
+use InvalidArgumentException;
 use UnexpectedValueException;
 
 /**

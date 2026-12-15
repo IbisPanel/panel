@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Extensions;
 
+use IbisPanel\Contracts\Extensions\RemovesExtensions;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use IbisPanel\Contracts\Extensions\RemovesExtensions;
-use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 
 #[Description("Remove an extension's files, published assets, and install record.")]
-#[Signature('p:extension:remove {id : The extension identifier.}')]
+#[Signature('ibis:extension:remove {id : The extension identifier.}', aliases: ['p:extension:remove'])]
 class RemoveCommand extends Command
 {
     public function handle(RemovesExtensions $installer): int

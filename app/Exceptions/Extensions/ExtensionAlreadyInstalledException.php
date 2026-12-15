@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Exceptions\Extensions;
 
+use IbisPanel\Exceptions\ApiErrorResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use IbisPanel\Exceptions\ApiErrorResponse;
 
 /**
  * A package would replace an installed extension with the same id, and the caller did not

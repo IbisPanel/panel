@@ -4,11 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Databases\CreateDatabaseHostTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\Crypt;
-use Illuminate\Validation\ValidationException;
-use InvalidArgumentException;
-use PDOException;
 use IbisPanel\Contracts\Databases\CreatesDatabaseHosts;
 use IbisPanel\Extensions\DynamicDatabaseConnection;
 use IbisPanel\Models\DatabaseHost;
@@ -16,6 +11,11 @@ use IbisPanel\Models\Location;
 use IbisPanel\Models\Node;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDynamicDatabaseConnection;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
+use PDOException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

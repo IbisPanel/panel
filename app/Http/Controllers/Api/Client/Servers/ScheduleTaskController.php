@@ -4,12 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Response;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Schedules\CreatesScheduleTasks;
 use IbisPanel\Contracts\Schedules\DeletesScheduleTasks;
 use IbisPanel\Contracts\Schedules\UpdatesScheduleTasks;
@@ -22,6 +16,12 @@ use IbisPanel\Http\Resources\Api\Client\TaskResource;
 use IbisPanel\Models\Schedule;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\Task;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Server Schedules', 'Create, update, execute, delete, and manage scheduled server tasks.')]

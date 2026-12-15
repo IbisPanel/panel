@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\ServerTransfer;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * @extends Factory<ServerTransfer>

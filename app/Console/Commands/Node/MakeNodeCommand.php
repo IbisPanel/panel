@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Node;
 
+use IbisPanel\Contracts\Nodes\CreatesNodes;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Validation\ValidationException;
-use IbisPanel\Contracts\Nodes\CreatesNodes;
 
 #[Description('Creates a new node on the system via the CLI.')]
-#[Signature('p:node:make
+#[Signature('ibis:node:make
                             {--name= : A name to identify the node.}
                             {--description= : A description to identify the node.}
                             {--locationId= : A valid locationId.}
@@ -27,7 +27,7 @@ use IbisPanel\Contracts\Nodes\CreatesNodes;
                             {--uploadSize= : Enter the maximum upload filesize.}
                             {--daemonListeningPort= : Enter the wings listening port.}
                             {--daemonSFTPPort= : Enter the wings SFTP listening port.}
-                            {--daemonBase= : Enter the base folder.}')]
+                            {--daemonBase= : Enter the base folder.}', aliases: ['p:node:make'])]
 class MakeNodeCommand extends Command
 {
     /**

@@ -4,11 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
-use Illuminate\Http\JsonResponse;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Subusers\CreatesSubusers;
 use IbisPanel\Contracts\Subusers\DeletesSubusers;
 use IbisPanel\Contracts\Subusers\UpdatesSubusers;
@@ -24,6 +19,11 @@ use IbisPanel\Http\Resources\Api\ApiResourceCollection;
 use IbisPanel\Http\Resources\Api\Client\SubuserResource;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\Subuser;
+use Illuminate\Http\JsonResponse;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 use Throwable;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]

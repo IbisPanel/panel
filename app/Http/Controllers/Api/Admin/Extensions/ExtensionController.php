@@ -4,13 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Extensions;
 
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Response;
-use Knuckles\Scribe\Attributes\BodyParam;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Extensions\InstallsExtensions;
 use IbisPanel\Contracts\Extensions\RemovesExtensions;
 use IbisPanel\Contracts\Extensions\ReplacesExtensionSettingFiles;
@@ -34,6 +27,13 @@ use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettingsRegistry;
 use IbisPanel\Support\JsonEmptyObject;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
+use Knuckles\Scribe\Attributes\BodyParam;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Extensions', 'Install, inspect, enable, disable, and remove panel extensions.')]
@@ -75,7 +75,7 @@ class ExtensionController extends AdminApiController
         ],
         'meta' => [
             'enabled' => true,
-            'directory' => '/var/www/pterodactyl/extensions',
+            'directory' => '/var/www/ibispanel/extensions',
         ],
     ];
 

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Servers;
 
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
-use LogicException;
 use IbisPanel\Contracts\Servers\ChangesServerEgg;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\ServerVariable;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use LogicException;
 
 final readonly class ChangeServerEgg implements ChangesServerEgg
 {

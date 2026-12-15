@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Application\Servers\Databases;
 
-use Illuminate\Database\Query\Builder;
-use Illuminate\Validation\Rule;
 use IbisPanel\Http\Requests\Api\Application\ApplicationApiRequest;
 use IbisPanel\Models\Server;
 use IbisPanel\Services\Acl\Api\AdminAcl;
 use IbisPanel\Support\DatabaseName;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Validation\Rule;
 
 class StoreServerDatabaseRequest extends ApplicationApiRequest
 {

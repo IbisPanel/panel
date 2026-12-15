@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Integration\Api\Admin;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Traits\Http\IntegrationJsonRequestAssertions;
 use IbisPanel\Tests\Traits\Integration\CreatesTestModels;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 abstract class AdminApiIntegrationTestCase extends IntegrationTestCase
 {

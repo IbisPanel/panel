@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Subusers\UpdateSubuserTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\Bus;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Contracts\Subusers\UpdatesSubusers;
 use IbisPanel\Jobs\RevokeSftpAccessJob;
 use IbisPanel\Models\Subuser;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Extensions\ExtensionPermissionRegistry;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Validation\ValidationException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

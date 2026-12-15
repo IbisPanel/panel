@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionToolingTest;
 
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Process;
-use Mockery;
 use IbisPanel\Contracts\Extensions\InstallsExtensions;
 use IbisPanel\Services\Extensions\ExtensionManifestValidator;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Process;
+use Mockery;
 use ZipArchive;
 
 uses(TestCase::class);

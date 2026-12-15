@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Databases\DeployServerDatabaseTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Contracts\Databases\DeploysServerDatabases;
 use IbisPanel\Exceptions\Service\Database\NoSuitableDatabaseHostException;
 use IbisPanel\Models\Database;
@@ -14,6 +12,8 @@ use IbisPanel\Models\Node;
 use IbisPanel\Services\Databases\DatabaseHostGateway;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Validation\ValidationException;
 
 use function ibisPanelTestCase;
 

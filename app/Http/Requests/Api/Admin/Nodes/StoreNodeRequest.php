@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Requests\Api\Admin\Nodes;
 
 use Closure;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Validation\Validator;
 use IbisPanel\Actions\Nodes\CreateNode;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Http\Requests\Api\Admin\AdminApiRequest;
 use IbisPanel\Http\Requests\Concerns\ValidatesExtensionFields;
 use IbisPanel\Models\Node;
 use IbisPanel\Rules\Fqdn;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Validation\Validator;
 
 class StoreNodeRequest extends AdminApiRequest
 {

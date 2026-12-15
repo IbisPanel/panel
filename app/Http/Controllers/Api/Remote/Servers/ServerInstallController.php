@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Remote\Servers;
 
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use IbisPanel\Contracts\Servers\RecordsServerInstallResults;
 use IbisPanel\Http\Controllers\Controller;
 use IbisPanel\Http\Requests\Api\Remote\InstallationDataRequest;
 use IbisPanel\Services\Servers\ServerInstallService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class ServerInstallController extends Controller
 {

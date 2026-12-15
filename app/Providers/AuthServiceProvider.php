@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Providers;
 
-use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
-use Illuminate\Support\Facades\Gate;
-use Laravel\Sanctum\Sanctum;
 use IbisPanel\Models\ApiKey;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
 use IbisPanel\Policies\ServerPolicy;
+use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Gate;
+use Laravel\Sanctum\Sanctum;
 
 class AuthServiceProvider extends ServiceProvider
 {

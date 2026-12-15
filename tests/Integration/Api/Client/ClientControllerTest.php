@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\ClientControllerTest;
 
 use Closure;
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Database;
@@ -15,6 +14,7 @@ use IbisPanel\Models\Server;
 use IbisPanel\Models\ServerVariable;
 use IbisPanel\Models\Subuser;
 use IbisPanel\Models\User;
+use Illuminate\Support\Facades\DB;
 use Ramsey\Uuid\Uuid;
 
 uses(\IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase::class);

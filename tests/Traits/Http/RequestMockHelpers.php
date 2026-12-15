@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Traits\Http;
 
+use IbisPanel\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
 use InvalidArgumentException;
-use IbisPanel\Models\User;
 
 trait RequestMockHelpers
 {

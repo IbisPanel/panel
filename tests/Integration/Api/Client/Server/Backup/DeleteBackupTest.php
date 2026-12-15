@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Backup\DeleteBackupTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Event;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Events\ActivityLogged;
 use IbisPanel\Models\Backup;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonBackup;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Event;
 
 uses(ClientApiIntegrationTestCase::class);
 beforeEach(function () {

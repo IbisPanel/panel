@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Eggs;
 
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 use IbisPanel\Contracts\Eggs\UpdatesEggs;
 use IbisPanel\Models\Egg;
 use IbisPanel\Services\Extensions\ExtensionFields;
 use IbisPanel\Services\Extensions\ValidatedExtensionValues;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 final readonly class UpdateEgg implements UpdatesEggs
 {

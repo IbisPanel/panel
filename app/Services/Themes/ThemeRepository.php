@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Themes;
 
-use Illuminate\Support\Collection;
 use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use IbisPanel\Models\Setting;
 use IbisPanel\Services\Extensions\ExtensionManifest;
@@ -12,6 +11,7 @@ use IbisPanel\Services\Extensions\ExtensionManifestValidator;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
+use Illuminate\Support\Collection;
 
 /**
  * Installed themes, the active one, and the chain of parents each is built on.

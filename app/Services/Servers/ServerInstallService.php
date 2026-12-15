@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Servers;
 
-use Illuminate\Http\Request;
 use IbisPanel\Exceptions\Http\HttpForbiddenException;
 use IbisPanel\Http\Requests\Api\Remote\RemoteRequestNode;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Server;
+use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class ServerInstallService

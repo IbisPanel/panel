@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace IbisPanel\Extensions;
 
 use Hashids\Hashids as VendorHashids;
-use Illuminate\Support\Arr;
 use IbisPanel\Contracts\Extensions\HashidsInterface;
+use Illuminate\Support\Arr;
 
 class Hashids extends VendorHashids implements HashidsInterface
 {

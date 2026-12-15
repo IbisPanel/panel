@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Facades\Route;
 use IbisPanel\Http\Controllers\Auth\ForgotPasswordController;
 use IbisPanel\Http\Controllers\Auth\LoginCheckpointController;
 use IbisPanel\Http\Controllers\Auth\LoginController;
 use IbisPanel\Http\Controllers\Auth\ResetPasswordController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------

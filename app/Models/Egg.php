@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace IbisPanel\Models;
 
 use Database\Factories\EggFactory;
+use IbisPanel\Contracts\Models\Identifiable;
+use IbisPanel\Models\Traits\HasRealtimeIdentifier;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -14,8 +16,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
-use IbisPanel\Contracts\Models\Identifiable;
-use IbisPanel\Models\Traits\HasRealtimeIdentifier;
 use RuntimeException;
 
 /**

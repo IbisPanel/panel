@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Models\Builders;
 
-use Illuminate\Database\Eloquent\Builder;
 use IbisPanel\Models\Node;
+use Illuminate\Database\Eloquent\Builder;
 
 /**
  * @template TModel of Node

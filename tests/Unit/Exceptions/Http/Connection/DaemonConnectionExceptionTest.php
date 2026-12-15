@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Exceptions\Http\Connection\DaemonConnectionExceptionTest;
 
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Tests\TestCase;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Monolog\Handler\TestHandler;
 use Monolog\Level;
 use Monolog\Logger;
-use IbisPanel\Exceptions\DisplayException;
-use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
-use IbisPanel\Tests\TestCase;
 
 uses(TestCase::class);
 test('reports warning with request context for client errors', function () {

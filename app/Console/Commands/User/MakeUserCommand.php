@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\User;
 
+use IbisPanel\Contracts\Users\CreatesUsers;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Validation\ValidationException;
-use IbisPanel\Contracts\Users\CreatesUsers;
 use Throwable;
 
 #[Description('Creates a user on the system via the CLI.')]
-#[Signature('p:user:make {--email=} {--username=} {--name-first=} {--name-last=} {--password=} {--admin=} {--no-password}')]
+#[Signature('ibis:user:make {--email=} {--username=} {--name-first=} {--name-last=} {--password=} {--admin=} {--no-password}', aliases: ['p:user:make'])]
 class MakeUserCommand extends Command
 {
     /**

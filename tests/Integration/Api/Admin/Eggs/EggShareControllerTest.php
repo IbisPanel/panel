@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Eggs\EggShareControllerTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Http\UploadedFile;
 use IbisPanel\Contracts\Eggs\ExportsEggs;
 use IbisPanel\Models\Egg;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use Illuminate\Http\Response;
+use Illuminate\Http\UploadedFile;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 error when accessed by a user that is not a root administrator. */

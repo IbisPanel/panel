@@ -4,12 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Nodes;
 
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
 use IbisPanel\Contracts\Nodes\UpdatesNodes;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
 use IbisPanel\Exceptions\Service\Node\ConfigurationNotPersistedException;
@@ -17,6 +11,12 @@ use IbisPanel\Facades\Daemon;
 use IbisPanel\Models\Node;
 use IbisPanel\Services\Extensions\ExtensionFields;
 use IbisPanel\Services\Extensions\ValidatedExtensionValues;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 
 final readonly class UpdateNode implements UpdatesNodes
 {

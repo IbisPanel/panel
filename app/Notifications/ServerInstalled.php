@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Notifications;
 
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Notifications\Notification;
 use IbisPanel\Contracts\Core\ReceivesEvents;
 use IbisPanel\Events\Event;
 use IbisPanel\Events\Server\Installed;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Notifications\Notification;
 
 class ServerInstalled extends Notification implements ReceivesEvents, ShouldQueue
 {

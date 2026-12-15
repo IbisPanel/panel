@@ -5,17 +5,17 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
 use Carbon\CarbonImmutable;
-use Illuminate\Http\JsonResponse;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Enum\JwtScope;
 use IbisPanel\Http\Controllers\Api\Client\ClientApiController;
 use IbisPanel\Http\Requests\Api\Client\Servers\Files\UploadFileRequest;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Nodes\NodeJwt;
+use Illuminate\Http\JsonResponse;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Server Files', 'Browse, read, mutate, archive, and transfer server files through Wings.')]

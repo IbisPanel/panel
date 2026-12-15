@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Client\Servers;
 
-use Illuminate\Validation\Rule;
 use IbisPanel\Contracts\Http\ClientPermissionsRequest;
 use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 use IbisPanel\Models\Task;
+use Illuminate\Validation\Rule;
 
 class SendPowerRequest extends ClientApiRequest implements ClientPermissionsRequest
 {

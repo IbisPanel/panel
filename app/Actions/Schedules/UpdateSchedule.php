@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Schedules;
 
-use Illuminate\Support\Facades\Validator;
 use IbisPanel\Contracts\Schedules\UpdatesSchedules;
 use IbisPanel\Exceptions\DisplayException;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Models\Schedule;
+use Illuminate\Support\Facades\Validator;
 use Throwable;
 
 final class UpdateSchedule implements UpdatesSchedules

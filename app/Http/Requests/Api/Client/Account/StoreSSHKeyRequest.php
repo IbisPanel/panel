@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Requests\Api\Client\Account;
 
 use Closure;
+use IbisPanel\Actions\Users\CreateSshKey;
+use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 use Illuminate\Validation\Validator;
 use phpseclib3\Crypt\Common\PublicKey;
 use phpseclib3\Crypt\DSA;
 use phpseclib3\Crypt\PublicKeyLoader;
 use phpseclib3\Crypt\RSA;
 use phpseclib3\Exception\NoKeyLoadedException;
-use IbisPanel\Actions\Users\CreateSshKey;
-use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 use UnexpectedValueException;
 
 class StoreSSHKeyRequest extends ClientApiRequest

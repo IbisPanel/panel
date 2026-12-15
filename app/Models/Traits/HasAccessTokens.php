@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Models\Traits;
 
+use IbisPanel\Extensions\Laravel\Sanctum\NewAccessToken;
+use IbisPanel\Models\ApiKey;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\Contracts\HasAbilities;
 use Laravel\Sanctum\HasApiTokens;
 use Laravel\Sanctum\PersonalAccessToken;
 use Laravel\Sanctum\Sanctum;
-use IbisPanel\Extensions\Laravel\Sanctum\NewAccessToken;
-use IbisPanel\Models\ApiKey;
 
 /**
  * @template TToken of \Laravel\Sanctum\Contracts\HasAbilities

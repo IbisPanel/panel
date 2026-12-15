@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\ScheduleTask\DeleteScheduleTaskTest;
 
-use Illuminate\Http\Response;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Models\Schedule;
 use IbisPanel\Models\Task;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use Illuminate\Http\Response;
 
 uses(ClientApiIntegrationTestCase::class);
 test('schedule not belonging to server returns error', function () {

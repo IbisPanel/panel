@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Eggs\Scripts;
 
-use Illuminate\Support\Facades\Validator;
 use IbisPanel\Contracts\Eggs\UpdatesEggInstallScripts;
 use IbisPanel\Exceptions\Service\Egg\InvalidCopyFromException;
 use IbisPanel\Models\Egg;
+use Illuminate\Support\Facades\Validator;
 
 final class UpdateInstallScript implements UpdatesEggInstallScripts
 {

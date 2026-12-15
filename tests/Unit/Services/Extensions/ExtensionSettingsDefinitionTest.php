@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionSettingsDefinitionTest;
 
-use InvalidArgumentException;
 use IbisPanel\Rules\ValidExtensionSettingType;
 use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettings;
 use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
 use IbisPanel\Tests\TestCase;
+use InvalidArgumentException;
 use UnexpectedValueException;
 
 use function ibisPanelTestCase;

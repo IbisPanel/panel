@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\ExtensionProgressControllerTest;
 
-use Illuminate\Support\Facades\File;
 use IbisPanel\Contracts\Extensions\InstallsExtensions;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Extensions\ExtensionJobProgress;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use Illuminate\Support\Facades\File;
 
 uses(ClientApiIntegrationTestCase::class);
 beforeEach(function (): void {

@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Services\Extensions\ExtensionRouteAuthorizationTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\File;
 use IbisPanel\Extensions\ExtensionProvider;
 use IbisPanel\Models\ApiKey;
 use IbisPanel\Models\Extension;
@@ -15,6 +13,8 @@ use IbisPanel\Services\Acl\Api\AdminAcl;
 use IbisPanel\Services\Extensions\ExtensionProviderLoader;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\File;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

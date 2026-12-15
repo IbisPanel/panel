@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Application\Servers\ServerManagementTest;
 
-use Illuminate\Http\Response;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Database;
 use IbisPanel\Models\DatabaseHost;
@@ -18,6 +17,7 @@ use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCas
 use IbisPanel\Tests\Support\Fakes\FakeDaemonRevocation;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
 use IbisPanel\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use Illuminate\Http\Response;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('server can be fetched by external id', function (): void {

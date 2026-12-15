@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionSettingFieldTypesTest;
 
-use Illuminate\Support\Facades\Validator;
-use InvalidArgumentException;
 use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettingFiles;
 use IbisPanel\Services\Extensions\ExtensionSettings;
 use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\Validator;
+use InvalidArgumentException;
 
 use function ibisPanelTestCase;
 

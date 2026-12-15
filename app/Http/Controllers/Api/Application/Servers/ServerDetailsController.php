@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Application\Servers;
 
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Servers\UpdatesServerBuild;
 use IbisPanel\Contracts\Servers\UpdatesServerDetails;
 use IbisPanel\Exceptions\DisplayException;
@@ -18,6 +14,10 @@ use IbisPanel\Http\Requests\Api\Application\Servers\UpdateServerBuildConfigurati
 use IbisPanel\Http\Requests\Api\Application\Servers\UpdateServerDetailsRequest;
 use IbisPanel\Http\Resources\Api\Application\ServerResource;
 use IbisPanel\Models\Server;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 
 #[Group('Application API', 'Root administrator endpoints for managing panel resources using application API tokens.')]
 #[Subgroup('Servers', 'Create, update, retrieve, manage, and delete servers.')]

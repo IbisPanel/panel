@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Notifications;
 
+use IbisPanel\Models\User;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use IbisPanel\Models\User;
 
 class MailTested extends Notification
 {

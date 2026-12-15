@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Settings\SettingsControllerTest;
 
-use Illuminate\Contracts\Encryption\Encrypter;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Notification;
 use IbisPanel\Models\Setting;
 use IbisPanel\Notifications\MailTested;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use Illuminate\Contracts\Encryption\Encrypter;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Notification;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 error when accessed by a non-root-administrator. */

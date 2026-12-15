@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Providers;
 
-use Illuminate\Support\ServiceProvider;
 use IbisPanel\Services\Activity\ActivityLogBatchService;
 use IbisPanel\Services\Activity\ActivityLogTargetableService;
+use Illuminate\Support\ServiceProvider;
 
 class ActivityLogServiceProvider extends ServiceProvider
 {

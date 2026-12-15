@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Nodes;
 
+use IbisPanel\Contracts\Allocations\DeletesAllocations;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Nodes\Allocations\BulkDeleteAllocationRequest;
+use IbisPanel\Models\Allocation;
+use IbisPanel\Models\Node;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -11,12 +17,6 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use IbisPanel\Contracts\Allocations\DeletesAllocations;
-use IbisPanel\Facades\Activity;
-use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
-use IbisPanel\Http\Requests\Api\Admin\Nodes\Allocations\BulkDeleteAllocationRequest;
-use IbisPanel\Models\Allocation;
-use IbisPanel\Models\Node;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Node Allocations', 'Create, update, retrieve, and delete node allocations.')]

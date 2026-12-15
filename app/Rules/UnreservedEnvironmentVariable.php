@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace IbisPanel\Rules;
 
 use Closure;
-use Illuminate\Contracts\Validation\ValidationRule;
 use IbisPanel\Models\EggVariable;
+use Illuminate\Contracts\Validation\ValidationRule;
 
 class UnreservedEnvironmentVariable implements ValidationRule
 {

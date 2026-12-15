@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Http\Middleware\MaintenanceMiddlewareTest;
 
-use Illuminate\Contracts\Routing\ResponseFactory;
-use Illuminate\Http\Response;
-use InvalidArgumentException;
 use IbisPanel\Http\Middleware\MaintenanceMiddleware;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\Support\Fakes\FakeResponseFactory;
+use Illuminate\Contracts\Routing\ResponseFactory;
+use Illuminate\Http\Response;
+use InvalidArgumentException;
 
 use function ibisPanelTestCase;
 

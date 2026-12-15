@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Servers;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
-use LogicException;
 use IbisPanel\Contracts\Servers\ChangesServerEgg;
 use IbisPanel\Contracts\Servers\UpdatesServerDockerImage;
 use IbisPanel\Contracts\Servers\UpdatesServerStartup;
@@ -15,6 +12,9 @@ use IbisPanel\Models\Egg;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Servers\VariableValidatorService;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use LogicException;
 use UnexpectedValueException;
 
 final readonly class UpdateServerStartup implements UpdatesServerStartup

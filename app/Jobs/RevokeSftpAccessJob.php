@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Jobs;
 
+use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Models\Node;
+use IbisPanel\Models\Server;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 use Illuminate\Queue\Attributes\WithoutRelations;
-use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
-use IbisPanel\Facades\Daemon;
-use IbisPanel\Models\Node;
-use IbisPanel\Models\Server;
 
 /**
  * Revokes all SFTP access for a user on a given node or for a specific server.

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Eggs\Variables;
 
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Validator;
 use IbisPanel\Contracts\Eggs\UpdatesEggVariables;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\EggVariable;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Validator;
 
 final class UpdateEggVariable implements UpdatesEggVariables
 {

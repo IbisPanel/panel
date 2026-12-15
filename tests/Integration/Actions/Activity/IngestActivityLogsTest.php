@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Integration\Actions\Activity\IngestActivityLogsTest;
 
 use Carbon\CarbonImmutable;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Contracts\Activity\IngestsActivityLogs;
 use IbisPanel\Models\ActivityLog;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Validation\ValidationException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

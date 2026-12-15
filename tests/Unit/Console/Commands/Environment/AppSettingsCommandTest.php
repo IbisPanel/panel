@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Console\Commands\Environment\AppSettingsCommandTest;
 
+use IbisPanel\Tests\TestCase;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use IbisPanel\Tests\TestCase;
 
 use function ibisPanelTestCase;
 
 uses(TestCase::class);
 test('telemetry option is written as passed', function (string $option, string $expected): void {
     $environment = runSetup(['--telemetry' => $option]);
-    expect($environment)->toContain("PTERODACTYL_TELEMETRY_ENABLED={$expected}");
+    expect($environment)->toContain("IBISPANEL_TELEMETRY_ENABLED={$expected}");
 })->with([['false', 'false'], ['true', 'true']]);
 test('settings ui option is written as passed', function (string $option, string $expected): void {
     $environment = runSetup(['--settings-ui' => $option]);

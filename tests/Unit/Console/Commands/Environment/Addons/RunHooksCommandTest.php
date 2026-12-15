@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Console\Commands\Environment\Addons\RunHooksCommandTest;
 
+use IbisPanel\Tests\TestCase;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Testing\PendingCommand;
-use IbisPanel\Tests\TestCase;
 
 use function ibisPanelTestCase;
 

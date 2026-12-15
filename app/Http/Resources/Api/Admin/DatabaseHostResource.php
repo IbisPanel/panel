@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Admin;
 
-use Illuminate\Http\Request;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
 use IbisPanel\Http\Resources\Api\ApiResource;
 use IbisPanel\Http\Resources\Api\ApiResourceCollection;
@@ -14,6 +13,7 @@ use IbisPanel\Models\Database;
 use IbisPanel\Models\DatabaseHost;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
+use Illuminate\Http\Request;
 use UnexpectedValueException;
 
 /**

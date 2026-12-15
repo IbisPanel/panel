@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Architecture\OpenApiContractTest;
 
 use Generator;
+use IbisPanel\Tests\Support\OpenApiSpecValidator;
+use IbisPanel\Tests\TestCase;
 use Illuminate\Routing\Route as RegisteredRoute;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
-use IbisPanel\Tests\Support\OpenApiSpecValidator;
-use IbisPanel\Tests\TestCase;
 use Symfony\Component\Yaml\Yaml;
 
 uses(TestCase::class);

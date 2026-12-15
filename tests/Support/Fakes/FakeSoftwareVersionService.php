@@ -7,9 +7,9 @@ namespace IbisPanel\Tests\Support\Fakes;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
+use IbisPanel\Services\Helpers\SoftwareVersionService;
 use Illuminate\Cache\ArrayStore;
 use Illuminate\Cache\Repository;
-use IbisPanel\Services\Helpers\SoftwareVersionService;
 
 class FakeSoftwareVersionService extends SoftwareVersionService
 {

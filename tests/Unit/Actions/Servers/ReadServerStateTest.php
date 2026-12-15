@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Actions\Servers\ReadServerStateTest;
 
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Actions\Servers\ReadServerState;
 use IbisPanel\Contracts\Servers\ReadsServerState;
 use IbisPanel\Data\ServerState;
@@ -14,6 +12,8 @@ use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 
 uses(TestCase::class);
 

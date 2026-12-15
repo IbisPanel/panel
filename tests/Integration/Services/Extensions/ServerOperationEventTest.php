@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Services\Extensions\ServerOperationEventTest;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Event;
 use IbisPanel\Events\Server\OperationCompleted;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 
 uses(IntegrationTestCase::class);
 

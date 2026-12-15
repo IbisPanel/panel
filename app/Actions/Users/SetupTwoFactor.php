@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace IbisPanel\Actions\Users;
 
 use Exception;
-use Illuminate\Support\Facades\Crypt;
 use IbisPanel\Contracts\Users\SetsUpTwoFactor;
 use IbisPanel\Models\User;
+use Illuminate\Support\Facades\Crypt;
 use RuntimeException;
 
 final readonly class SetupTwoFactor implements SetsUpTwoFactor

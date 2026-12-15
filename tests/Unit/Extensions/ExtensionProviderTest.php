@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Extensions\ExtensionProviderTest;
 
-use Illuminate\Routing\Route as IlluminateRoute;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Route;
-use Mockery;
 use IbisPanel\Extensions\ExtensionProvider;
 use IbisPanel\Http\Middleware\Activity\ServerSubject;
 use IbisPanel\Http\Middleware\Api\Application\AuthorizeExtensionApplicationRequest;
@@ -18,6 +14,10 @@ use IbisPanel\Http\Middleware\RequireTwoFactorAuthentication;
 use IbisPanel\Services\Extensions\ExtensionManifest;
 use IbisPanel\Services\Extensions\ExtensionManifestValidator;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Routing\Route as IlluminateRoute;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Route;
+use Mockery;
 use RuntimeException;
 
 use function ibisPanelTestCase;

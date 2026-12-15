@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Console\Commands\UpgradeCommandTest;
 
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 use Illuminate\Process\Exceptions\ProcessFailedException;
 use Illuminate\Process\PendingProcess;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Process;
-use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class);
 
@@ -27,7 +27,7 @@ test('upgrade keeps maintenance enabled and reports failure when a deployment st
         return Process::result(errorOutput: 'Deployment failed', exitCode: $step === $failed ? 1 : 0);
     });
 
-    expect(fn () => Artisan::call('p:upgrade', ['--user' => 'tester', '--group' => 'tester', '--no-interaction' => true]))
+    expect(fn () => Artisan::call('ibis:upgrade', ['--url' => 'https://example.invalid/release.tar.gz', '--user' => 'tester', '--group' => 'tester', '--no-interaction' => true]))
         ->toThrow(ProcessFailedException::class);
 
     Process::assertRan(fn (PendingProcess $process): bool => $process->command === [PHP_BINARY, 'artisan', 'down', '--no-interaction']);

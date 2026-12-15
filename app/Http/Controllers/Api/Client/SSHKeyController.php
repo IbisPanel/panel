@@ -4,11 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Client;
 
-use Illuminate\Http\JsonResponse;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Users\CreatesSshKeys;
 use IbisPanel\Contracts\Users\DeletesSshKeys;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
@@ -18,6 +13,11 @@ use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 use IbisPanel\Http\Resources\Api\ApiResourceCollection;
 use IbisPanel\Http\Resources\Api\Client\UserSSHKeyResource;
 use IbisPanel\Models\UserSSHKey;
+use Illuminate\Http\JsonResponse;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Account SSH Keys', 'Manage SSH public keys for the authenticated user.')]

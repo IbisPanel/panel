@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Users;
 
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Str;
 use IbisPanel\Contracts\Users\UpdatesUserPasswords;
 use IbisPanel\Contracts\Users\UpdatesUsers;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 final readonly class UpdateUserPassword implements UpdatesUserPasswords
 {

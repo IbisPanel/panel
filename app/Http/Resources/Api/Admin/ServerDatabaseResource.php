@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Admin;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Crypt;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
 use IbisPanel\Facades\Hashids;
 use IbisPanel\Http\Resources\Api\ApiResource;
 use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
 use IbisPanel\Models\Database;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
 
 /**
  * @extends AdminResource<Database>

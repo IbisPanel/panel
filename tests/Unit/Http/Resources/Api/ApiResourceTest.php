@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Http\Resources\Api\ApiResourceTest;
 
-use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Pagination\LengthAwarePaginator;
-use LogicException;
 use IbisPanel\Http\Resources\Api\Admin\AdminResource;
 use IbisPanel\Http\Resources\Api\ApiResource;
 use IbisPanel\Http\Resources\Api\ApiResourceCollection;
@@ -18,6 +14,10 @@ use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
 use IbisPanel\Http\Resources\Wings\ServerConfigurationCollection;
 use IbisPanel\Models\Location;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Pagination\LengthAwarePaginator;
+use LogicException;
 
 uses(TestCase::class);
 

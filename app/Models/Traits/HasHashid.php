@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Models\Traits;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use IbisPanel\Facades\Hashids;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 trait HasHashid
 {

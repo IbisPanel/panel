@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Extensions;
 
-use InvalidArgumentException;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Extensions\Contracts\ManagesExtensionSettings;
+use InvalidArgumentException;
 
 class ExtensionSettingsDefinition implements ManagesExtensionSettings
 {

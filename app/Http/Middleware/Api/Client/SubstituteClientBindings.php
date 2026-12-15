@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Middleware\Api\Client;
 
 use Closure;
+use IbisPanel\Models\Server;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Routing\Route;
-use IbisPanel\Models\Server;
 use Symfony\Component\HttpFoundation\Response;
 use UnexpectedValueException;
 

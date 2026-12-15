@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Providers;
 
+use IbisPanel\Extensions\Backups\BackupManager;
 use Illuminate\Contracts\Support\DeferrableProvider;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
-use IbisPanel\Extensions\Backups\BackupManager;
 
 class BackupsServiceProvider extends ServiceProvider implements DeferrableProvider
 {

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Servers;
 
-use Illuminate\Support\Collection;
 use IbisPanel\Models\Permission;
 use IbisPanel\Services\Extensions\ExtensionPermissionRegistry;
+use Illuminate\Support\Collection;
 
 final readonly class SubuserPermissionCatalog
 {

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Support\Fakes;
 
-use PHPUnit\Framework\Assert;
 use IbisPanel\Services\Databases\DatabaseHostGateway;
+use PHPUnit\Framework\Assert;
 use Throwable;
 
 /**

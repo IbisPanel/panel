@@ -4,11 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Servers;
 
-use Illuminate\Http\Response;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Servers\AttachesMountsToServers;
 use IbisPanel\Contracts\Servers\DetachesMountsFromServers;
 use IbisPanel\Facades\Activity;
@@ -20,6 +15,11 @@ use IbisPanel\Http\Requests\Api\Admin\Servers\StoreServerMountRequest;
 use IbisPanel\Http\Resources\Api\Admin\MountResource;
 use IbisPanel\Models\Mount;
 use IbisPanel\Models\Server;
+use Illuminate\Http\Response;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]

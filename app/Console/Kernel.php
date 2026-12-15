@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console;
 
+use IbisPanel\Services\Extensions\ExtensionConsoleRegistry;
 use Illuminate\Console\Application;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-use IbisPanel\Services\Extensions\ExtensionConsoleRegistry;
 
 /**
  * Laravel's console kernel, except that extension commands reach the console application

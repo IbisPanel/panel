@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Themes\ThemeControllerTest;
 
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
 use IbisPanel\Models\Extension;
 use IbisPanel\Models\ExtensionSetting;
 use IbisPanel\Models\Setting;
@@ -14,6 +11,9 @@ use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Services\Themes\ThemeRepository;
 use IbisPanel\Services\Themes\ThemeResolver;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 use function ibisPanelTestCase;
 

@@ -5,12 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Extensions;
 
 use Closure;
-use Illuminate\Console\Scheduling\Schedule;
-use Illuminate\Contracts\Foundation\Application;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\ServiceProvider;
 use IbisPanel\Events\Server\OperationCompleted;
 use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use IbisPanel\Http\Middleware\Activity\ServerSubject;
@@ -31,6 +25,12 @@ use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Services\Extensions\ExtensionSettings;
 use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettingsRegistry;
+use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\ServiceProvider;
 use Throwable;
 
 /**

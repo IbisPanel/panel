@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Admin;
 
-use Illuminate\Http\Request;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
 use IbisPanel\Http\Resources\Api\ApiResourceCollection;
 use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
 use IbisPanel\Models\Mount;
+use Illuminate\Http\Request;
 
 /**
  * @extends AdminResource<Mount>

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+use IbisPanel\Extensions\Scribe\OpenApi\IbisPanelOpenApiGenerator;
+use IbisPanel\Extensions\Scribe\Strategies\InferIbisPanelBodyParameters;
+use IbisPanel\Extensions\Scribe\Strategies\InferIbisPanelResponses;
+use IbisPanel\Extensions\Scribe\Strategies\InferIbisPanelUrlParameters;
+use IbisPanel\Extensions\Scribe\Strategies\UseIbisPanelResponseAttributes;
 use Knuckles\Scribe\Config\AuthIn;
 use Knuckles\Scribe\Config\Defaults;
 use Knuckles\Scribe\Extracting\Strategies;
@@ -11,11 +16,6 @@ use Knuckles\Scribe\Extracting\Strategies\QueryParameters\GetFromFormRequest;
 use Knuckles\Scribe\Extracting\Strategies\Responses\ResponseCalls;
 use Knuckles\Scribe\Extracting\Strategies\Responses\UseResponseAttributes;
 use Knuckles\Scribe\Extracting\Strategies\StaticData;
-use IbisPanel\Extensions\Scribe\OpenApi\IbisPanelOpenApiGenerator;
-use IbisPanel\Extensions\Scribe\Strategies\InferIbisPanelBodyParameters;
-use IbisPanel\Extensions\Scribe\Strategies\InferIbisPanelResponses;
-use IbisPanel\Extensions\Scribe\Strategies\InferIbisPanelUrlParameters;
-use IbisPanel\Extensions\Scribe\Strategies\UseIbisPanelResponseAttributes;
 
 use function Knuckles\Scribe\Config\removeStrategies;
 

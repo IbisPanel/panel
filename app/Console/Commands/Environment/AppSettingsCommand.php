@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace IbisPanel\Console\Commands\Environment;
 
 use DateTimeZone;
+use IbisPanel\Exceptions\IbisPanelException;
+use IbisPanel\Traits\Commands\EnvironmentWriterTrait;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Str;
-use IbisPanel\Exceptions\IbisPanelException;
-use IbisPanel\Traits\Commands\EnvironmentWriterTrait;
 
 #[Description('Configure basic environment settings for the Panel.')]
-#[Signature('p:environment:setup
+#[Signature('ibis:environment:setup
                             {--new-salt : Whether or not to generate a new salt for Hashids.}
                             {--author= : The email that services created on this instance should be linked to.}
                             {--url= : The URL that this Panel is running on.}
@@ -26,7 +26,7 @@ use IbisPanel\Traits\Commands\EnvironmentWriterTrait;
                             {--redis-pass= : Password used to connect to redis.}
                             {--redis-port= : Port to connect to redis over.}
                             {--settings-ui= : Enable or disable the settings UI.}
-                            {--telemetry= : Enable or disable anonymous telemetry.}')]
+                            {--telemetry= : Enable or disable anonymous telemetry.}', aliases: ['p:environment:setup'])]
 class AppSettingsCommand extends Command
 {
     use EnvironmentWriterTrait;
@@ -132,7 +132,7 @@ class AppSettingsCommand extends Command
         } else {
             $this->variables['IBISPANEL_TELEMETRY_ENABLED'] = $this->confirm(
                 'Enable sending anonymous telemetry data?',
-                config()->boolean('ibispanel.telemetry.enabled', true)
+                config()->boolean('ibispanel.telemetry.enabled', false)
             ) ? 'true' : 'false';
         }
 

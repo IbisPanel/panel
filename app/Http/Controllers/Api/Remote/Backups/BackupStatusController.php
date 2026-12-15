@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Remote\Backups;
 
-use Illuminate\Http\JsonResponse;
 use IbisPanel\Contracts\Backups\CompletesBackups;
 use IbisPanel\Contracts\Backups\RestoresBackupStatuses;
 use IbisPanel\Exceptions\Http\HttpForbiddenException;
@@ -13,6 +12,7 @@ use IbisPanel\Http\Requests\Api\Remote\RemoteRequestNode;
 use IbisPanel\Http\Requests\Api\Remote\ReportBackupCompleteRequest;
 use IbisPanel\Http\Requests\Api\Remote\ReportBackupRestoreRequest;
 use IbisPanel\Models\Backup;
+use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Throwable;
 

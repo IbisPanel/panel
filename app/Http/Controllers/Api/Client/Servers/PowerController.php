@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
+use IbisPanel\Contracts\Servers\SendsServerPower;
+use IbisPanel\Http\Controllers\Api\Client\ClientApiController;
+use IbisPanel\Http\Requests\Api\Client\Servers\SendPowerRequest;
+use IbisPanel\Models\Server;
 use Illuminate\Http\Response;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use IbisPanel\Contracts\Servers\SendsServerPower;
-use IbisPanel\Http\Controllers\Api\Client\ClientApiController;
-use IbisPanel\Http\Requests\Api\Client\Servers\SendPowerRequest;
-use IbisPanel\Models\Server;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Server Overview', 'Inspect and control an accessible server.')]

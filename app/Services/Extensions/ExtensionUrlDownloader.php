@@ -6,6 +6,7 @@ namespace IbisPanel\Services\Extensions;
 
 use Carbon\CarbonImmutable;
 use GuzzleHttp\Exception\TransferException;
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
@@ -19,7 +20,6 @@ use Lcobucci\JWT\UnencryptedToken;
 use Lcobucci\JWT\Validation\Constraint\SignedWith;
 use Lcobucci\JWT\Validation\Validator;
 use Psr\Http\Message\ResponseInterface;
-use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use Throwable;
 use UnexpectedValueException;
 

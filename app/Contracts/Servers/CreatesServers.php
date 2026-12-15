@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Contracts\Servers;
 
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Exceptions\DisplayException;
 use IbisPanel\Exceptions\Service\Deployment\NoViableAllocationException;
 use IbisPanel\Exceptions\Service\Deployment\NoViableNodeException;
 use IbisPanel\Models\Objects\DeploymentObject;
 use IbisPanel\Models\Server;
+use Illuminate\Validation\ValidationException;
 use Throwable;
 
 interface CreatesServers

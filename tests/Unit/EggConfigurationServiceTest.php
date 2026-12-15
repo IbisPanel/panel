@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\EggConfigurationServiceTest;
 
-use Illuminate\Support\Facades\Exceptions;
-use JsonException;
-use PHPUnit\Framework\Assert;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Server;
 use IbisPanel\Services\Eggs\EggConfigurationService;
 use IbisPanel\Services\Servers\ServerConfigurationStructureService;
 use IbisPanel\Support\JsonEmptyObject;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\Exceptions;
+use JsonException;
+use PHPUnit\Framework\Assert;
 
 uses(TestCase::class);
 test('maps legacy placeholders into the wings configuration', function () {

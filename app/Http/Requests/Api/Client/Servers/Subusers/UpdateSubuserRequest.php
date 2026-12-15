@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Client\Servers\Subusers;
 
-use Illuminate\Contracts\Container\BindingResolutionException;
-use Illuminate\Support\Arr;
 use IbisPanel\Actions\Subusers\CreateSubuser;
 use IbisPanel\Enum\Permissions;
+use Illuminate\Contracts\Container\BindingResolutionException;
+use Illuminate\Support\Arr;
 
 class UpdateSubuserRequest extends SubuserRequest
 {

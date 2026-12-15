@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Auth;
 
+use IbisPanel\Data\LoginResult;
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Http\Controllers\Controller;
+use IbisPanel\Traits\Helpers\ThrottlesLogins;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
-use IbisPanel\Data\LoginResult;
-use IbisPanel\Exceptions\DisplayException;
-use IbisPanel\Http\Controllers\Controller;
-use IbisPanel\Traits\Helpers\ThrottlesLogins;
 
 abstract class AbstractLoginController extends Controller
 {

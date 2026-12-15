@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Extensions\DynamicDatabaseConnectionTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Extensions\DynamicDatabaseConnection;
 use IbisPanel\Models\DatabaseHost;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace IbisPanel\Models\Filters;
 
 use BadMethodCallException;
-use Illuminate\Database\Eloquent\Builder;
 use IbisPanel\Models\Server;
+use Illuminate\Database\Eloquent\Builder;
 use Spatie\QueryBuilder\Filters\Filter;
 
 /**

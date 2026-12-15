@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Http\Controllers\Auth\PasswordResetActivityTest;
 
-use Illuminate\Auth\Events\PasswordReset;
-use Illuminate\Support\Facades\Event;
 use IbisPanel\Models\ActivityLog;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\Http\HttpTestCase;
+use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Support\Facades\Event;
 
 uses(HttpTestCase::class);
 

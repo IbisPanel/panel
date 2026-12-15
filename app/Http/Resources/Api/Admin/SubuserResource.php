@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Admin;
 
-use Illuminate\Http\Request;
 use IbisPanel\Models\Subuser;
+use Illuminate\Http\Request;
 
 /**
  * @extends AdminResource<Subuser>

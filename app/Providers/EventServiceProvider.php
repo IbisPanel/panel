@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Providers;
 
-use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use IbisPanel\Events\Server\Installed as ServerInstalledEvent;
 use IbisPanel\Listeners\AuthenticationListener;
 use IbisPanel\Listeners\RevocationListener;
@@ -16,6 +15,7 @@ use IbisPanel\Notifications\ServerInstalled as ServerInstalledNotification;
 use IbisPanel\Observers\ServerObserver;
 use IbisPanel\Observers\SubuserObserver;
 use IbisPanel\Observers\UserObserver;
+use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
 class EventServiceProvider extends ServiceProvider
 {

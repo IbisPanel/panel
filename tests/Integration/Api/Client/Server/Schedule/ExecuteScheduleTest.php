@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Schedule\ExecuteScheduleTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Bus;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Jobs\Schedule\RunTaskJob;
 use IbisPanel\Models\Schedule;
 use IbisPanel\Models\Task;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Bus;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('permissionsDataProvider', function () {

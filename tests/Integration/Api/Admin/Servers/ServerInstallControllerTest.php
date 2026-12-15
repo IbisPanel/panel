@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Servers\ServerInstallControllerTest;
 
-use Illuminate\Http\Response;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use Illuminate\Http\Response;
 
 uses(AdminApiIntegrationTestCase::class);
 test('toggle installed server marks installing', function () {

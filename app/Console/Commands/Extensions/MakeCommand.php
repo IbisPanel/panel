@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Extensions;
 
+use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use IbisPanel\Services\Extensions\Scaffolding\ExtensionScaffolder;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Console\PromptsForMissingInput;
-use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
-use IbisPanel\Services\Extensions\Scaffolding\ExtensionScaffolder;
 
 #[Description('Scaffold a new extension package (manifest, provider, a client API route with Scribe attributes, and an SDK frontend) or, with --theme, a theme.')]
-#[Signature('p:extension:make
+#[Signature('ibis:extension:make
                             {id : The extension identifier (lowercase slug, e.g. my-extension).}
                             {--name= : Display name (defaults to the id in headline case).}
                             {--description= : Manifest description.}
@@ -23,7 +23,7 @@ use IbisPanel\Services\Extensions\Scaffolding\ExtensionScaffolder;
                             {--css-only : With --theme: a theme of CSS alone, with no JavaScript entry.}
                             {--extends= : With --theme: the theme to build on. Scaffolds a child that inherits its views, skins, stylesheet and settings.}
                             {--out= : Parent directory: the package is created in <out>/<id> (defaults to the extensions directory).}
-                            {--force : Overwrite the target directory if it already exists.}')]
+                            {--force : Overwrite the target directory if it already exists.}', aliases: ['p:extension:make'])]
 class MakeCommand extends Command implements PromptsForMissingInput
 {
     public function handle(ExtensionScaffolder $scaffolder): int

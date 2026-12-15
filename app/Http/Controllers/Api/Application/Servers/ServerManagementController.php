@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Application\Servers;
 
-use Illuminate\Http\Response;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Servers\ReinstallsServers;
 use IbisPanel\Contracts\Servers\TogglesServerSuspension;
 use IbisPanel\Exceptions\DisplayException;
 use IbisPanel\Http\Controllers\Api\Application\ApplicationApiController;
 use IbisPanel\Http\Requests\Api\Application\Servers\ServerWriteRequest;
 use IbisPanel\Models\Server;
+use Illuminate\Http\Response;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 use Throwable;
 
 #[Group('Application API', 'Root administrator endpoints for managing panel resources using application API tokens.')]

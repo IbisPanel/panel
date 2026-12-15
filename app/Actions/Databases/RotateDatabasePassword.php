@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Databases;
 
-use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Contracts\Databases\RotatesDatabasePasswords;
 use IbisPanel\Extensions\DynamicDatabaseConnection;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Helpers\Utilities;
 use IbisPanel\Models\Database;
 use IbisPanel\Services\Databases\DatabaseHostGateway;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
 
 final readonly class RotateDatabasePassword implements RotatesDatabasePasswords
 {

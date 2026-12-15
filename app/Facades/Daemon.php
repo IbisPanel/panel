@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Facades;
 
-use Illuminate\Support\Facades\Facade;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Services\Daemon\DaemonManager;
 use IbisPanel\Services\Daemon\NodeClient;
 use IbisPanel\Services\Daemon\ServerClient;
+use Illuminate\Support\Facades\Facade;
 
 /**
  * @method static ServerClient server(Server $server, Node|null $node = null)

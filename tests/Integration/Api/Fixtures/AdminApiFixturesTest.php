@@ -5,9 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Integration\Api\Fixtures\AdminApiFixturesTest;
 
 use Closure;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\File;
 use IbisPanel\Contracts\Eggs\ExportsEggs;
 use IbisPanel\Extensions\Fields;
 use IbisPanel\Models\DatabaseHost;
@@ -23,6 +20,9 @@ use IbisPanel\Services\Extensions\ExtensionRegistration;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 use IbisPanel\Tests\Integration\Api\Fixtures\ApiFixtureWorld as World;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\File;
 
 uses(AdminApiIntegrationTestCase::class);
 

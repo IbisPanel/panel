@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Extensions;
 
-use Illuminate\Database\Migrations\Migrator;
-use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Event;
 use IbisPanel\Contracts\Extensions\SetsExtensionEnabled;
 use IbisPanel\Events\Extensions\ExtensionDisabled;
 use IbisPanel\Events\Extensions\ExtensionDisabling;
@@ -23,6 +19,10 @@ use IbisPanel\Services\Extensions\ExtensionManifest;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Services\Extensions\ExtensionRuntimeRefresher;
 use IbisPanel\Services\Themes\ThemeRepository;
+use Illuminate\Database\Migrations\Migrator;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 
 final readonly class SetExtensionEnabled implements SetsExtensionEnabled
 {

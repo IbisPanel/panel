@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Servers;
 
-use Illuminate\Http\Response;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
 use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
 use IbisPanel\Http\Requests\Api\Admin\Servers\GetServerRequest;
 use IbisPanel\Http\Resources\Api\Admin\ServerTransferResource;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\ServerTransfer;
+use Illuminate\Http\Response;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Servers', 'Create, update, retrieve, and operate servers.')]

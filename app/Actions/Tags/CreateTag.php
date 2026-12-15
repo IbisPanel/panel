@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Tags;
 
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use IbisPanel\Contracts\Tags\CreatesTags;
 use IbisPanel\Models\Tag;
 use IbisPanel\Rules\TagSlug;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 final readonly class CreateTag implements CreatesTags
 {

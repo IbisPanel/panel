@@ -6,12 +6,6 @@ namespace IbisPanel\Tests\Pest\Integration\Actions\Schedules\ProcessScheduleTest
 
 use Carbon\CarbonImmutable;
 use Exception;
-use Illuminate\Contracts\Bus\Dispatcher;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\Bus;
-use Illuminate\Support\Facades\DB;
-use InvalidArgumentException;
-use LogicException;
 use IbisPanel\Contracts\Schedules\ProcessesSchedules;
 use IbisPanel\Exceptions\DisplayException;
 use IbisPanel\Jobs\Schedule\RunTaskJob;
@@ -19,6 +13,12 @@ use IbisPanel\Models\Schedule;
 use IbisPanel\Models\Task;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\ThrowingDispatcher;
+use Illuminate\Contracts\Bus\Dispatcher;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\DB;
+use InvalidArgumentException;
+use LogicException;
 use Throwable;
 use TypeError;
 

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Admin;
 
-use Illuminate\Http\Request;
 use IbisPanel\Services\Extensions\ExtensionManifest;
 use IbisPanel\Services\Themes\ThemeRepository;
+use Illuminate\Http\Request;
 
 /**
  * A theme as the admin Themes page lists it; a null manifest is the built-in classic theme.

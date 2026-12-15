@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionSettingFilesTest;
 
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Actions\Extensions\ReplaceExtensionSettingFile;
 use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettingFiles;
@@ -14,6 +11,9 @@ use IbisPanel\Services\Extensions\ExtensionSettings;
 use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettingValueGuard;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use UnexpectedValueException;
 
 use function ibisPanelTestCase;

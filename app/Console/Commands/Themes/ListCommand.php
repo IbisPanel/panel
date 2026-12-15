@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Themes;
 
+use IbisPanel\Services\Extensions\ExtensionRepository;
+use IbisPanel\Services\Themes\ThemeRepository;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use IbisPanel\Services\Extensions\ExtensionRepository;
-use IbisPanel\Services\Themes\ThemeRepository;
 
 #[Description('List the built-in and installed themes: which one is active, and which are enabled.')]
-#[Signature('p:theme:list')]
+#[Signature('ibis:theme:list', aliases: ['p:theme:list'])]
 class ListCommand extends Command
 {
     public function handle(ThemeRepository $themes, ExtensionRepository $extensions): int

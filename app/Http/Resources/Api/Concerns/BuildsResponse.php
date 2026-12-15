@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Concerns;
 
+use IbisPanel\Http\Resources\Api\Includes\IncludeSet;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use IbisPanel\Http\Resources\Api\Includes\IncludeSet;
 
 trait BuildsResponse
 {

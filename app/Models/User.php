@@ -5,6 +5,12 @@ declare(strict_types=1);
 namespace IbisPanel\Models;
 
 use Database\Factories\UserFactory;
+use IbisPanel\Contracts\Models\Identifiable;
+use IbisPanel\Facades\Activity;
+use IbisPanel\Models\Traits\HasAccessTokens;
+use IbisPanel\Models\Traits\HasRealtimeIdentifier;
+use IbisPanel\Notifications\SendPasswordReset as ResetPasswordNotification;
+use IbisPanel\Traits\Helpers\AvailableLanguages;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
@@ -17,12 +23,6 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\TransientToken;
-use IbisPanel\Contracts\Models\Identifiable;
-use IbisPanel\Facades\Activity;
-use IbisPanel\Models\Traits\HasAccessTokens;
-use IbisPanel\Models\Traits\HasRealtimeIdentifier;
-use IbisPanel\Notifications\SendPasswordReset as ResetPasswordNotification;
-use IbisPanel\Traits\Helpers\AvailableLanguages;
 
 /**
  * @property-read int|null $subuser_of_count

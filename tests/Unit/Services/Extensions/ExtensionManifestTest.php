@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionManifestTest;
 
-use Illuminate\Contracts\Events\Dispatcher;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Route;
-use Mockery;
 use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
 use IbisPanel\Services\Extensions\ExtensionManifest;
@@ -16,6 +12,10 @@ use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Services\Extensions\ExtensionSettingFiles;
 use IbisPanel\Services\Extensions\ExtensionSettingsRegistry;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Contracts\Events\Dispatcher;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Route;
+use Mockery;
 use RuntimeException;
 
 use function ibisPanelTestCase;

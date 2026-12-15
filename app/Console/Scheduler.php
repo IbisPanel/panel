@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console;
 
-use Illuminate\Console\Scheduling\Schedule;
-use Illuminate\Database\Console\PruneCommand;
-use Illuminate\Database\QueryException;
 use IbisPanel\Console\Commands\Maintenance\CleanServiceBackupFilesCommand;
 use IbisPanel\Console\Commands\Maintenance\PruneOrphanedBackupsCommand;
 use IbisPanel\Console\Commands\Schedule\ProcessRunnableCommand;
 use IbisPanel\Contracts\Telemetry\SendsTelemetry;
 use IbisPanel\Models\ActivityLog;
 use IbisPanel\Models\Setting;
+use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Database\Console\PruneCommand;
+use Illuminate\Database\QueryException;
 use Ramsey\Uuid\Uuid;
 
 final class Scheduler
@@ -46,7 +46,7 @@ final class Scheduler
     private function scheduleTelemetry(Schedule $schedule): void
     {
         try {
-            $uuid = Setting::fetch('app:telemetry:uuid');
+            $uuid = Setting::fetch('apibis:telemetry:uuid');
         } catch (QueryException) {
             return;
         }
@@ -54,7 +54,7 @@ final class Scheduler
         if ($uuid === null) {
             try {
                 $uuid = Uuid::uuid4()->toString();
-                Setting::put('app:telemetry:uuid', $uuid);
+                Setting::put('apibis:telemetry:uuid', $uuid);
             } catch (QueryException) {
                 return;
             }

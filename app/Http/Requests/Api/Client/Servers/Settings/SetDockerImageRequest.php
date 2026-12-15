@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Client\Servers\Settings;
 
-use Illuminate\Validation\Rule;
 use IbisPanel\Actions\Eggs\CreateEgg;
 use IbisPanel\Contracts\Http\ClientPermissionsRequest;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 use IbisPanel\Models\Server;
+use Illuminate\Validation\Rule;
 use UnexpectedValueException;
 
 class SetDockerImageRequest extends ClientApiRequest implements ClientPermissionsRequest

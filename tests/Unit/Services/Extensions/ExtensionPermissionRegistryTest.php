@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionPermissionRegistryTest;
 
-use InvalidArgumentException;
 use IbisPanel\Services\Extensions\ExtensionPermissionRegistry;
 use IbisPanel\Tests\TestCase;
+use InvalidArgumentException;
 
 uses(TestCase::class);
 test('registers an extension permission group under ext.<id>', function (): void {

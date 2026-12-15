@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Console\Commands\Server\BulkPowerActionCommandTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonPower;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

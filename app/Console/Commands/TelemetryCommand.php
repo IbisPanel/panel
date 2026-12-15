@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands;
 
+use IbisPanel\Services\Telemetry\TelemetryCollectionService;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use IbisPanel\Services\Telemetry\TelemetryCollectionService;
 use Symfony\Component\VarDumper\VarDumper;
 
 #[Description('Displays the data that would be sent to the configured upstream telemetry service if enabled.')]
-#[Signature('p:telemetry')]
+#[Signature('ibis:telemetry', aliases: ['p:telemetry'])]
 class TelemetryCommand extends Command
 {
     /**

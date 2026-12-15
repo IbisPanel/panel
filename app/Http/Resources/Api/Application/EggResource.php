@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Application;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Arr;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
 use IbisPanel\Http\Resources\Api\ApiResource;
 use IbisPanel\Http\Resources\Api\ApiResourceCollection;
@@ -17,6 +15,8 @@ use IbisPanel\Models\Server;
 use IbisPanel\Models\Tag;
 use IbisPanel\Services\Acl\Api\AdminAcl;
 use IbisPanel\Support\JsonEmptyObject;
+use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 
 /**
  * @extends ApplicationResource<Egg>

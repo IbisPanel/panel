@@ -5,6 +5,11 @@ declare(strict_types=1);
 namespace IbisPanel\Extensions\Scribe\Strategies;
 
 use Closure;
+use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
+use IbisPanel\Http\Resources\Api\ApiResource;
+use IbisPanel\Http\Resources\Api\ApiResourceCollection;
+use IbisPanel\Http\Resources\Api\Includes\IncludeSet;
+use IbisPanel\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Request as RequestFacade;
@@ -12,11 +17,6 @@ use InvalidArgumentException;
 use Knuckles\Scribe\Attributes\ResponseFromApiResource;
 use Knuckles\Scribe\Extracting\DatabaseTransactionHelpers;
 use Knuckles\Scribe\Extracting\Strategies\Responses\UseResponseAttributes;
-use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
-use IbisPanel\Http\Resources\Api\ApiResource;
-use IbisPanel\Http\Resources\Api\ApiResourceCollection;
-use IbisPanel\Http\Resources\Api\Includes\IncludeSet;
-use IbisPanel\Models\User;
 
 class UseIbisPanelResponseAttributes extends UseResponseAttributes
 {

@@ -5,11 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Unit\Actions\Users\CompleteLoginTest;
 
 use Carbon\CarbonImmutable;
-use Illuminate\Contracts\Auth\StatefulGuard;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Session;
-use Mockery;
 use IbisPanel\Actions\Users\CompleteLogin;
 use IbisPanel\Contracts\Users\CompletesLogins;
 use IbisPanel\Data\LoginCheckpoint;
@@ -17,6 +12,11 @@ use IbisPanel\Data\LoginResult;
 use IbisPanel\Events\Auth\DirectLogin;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Contracts\Auth\StatefulGuard;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Session;
+use Mockery;
 
 uses(TestCase::class);
 

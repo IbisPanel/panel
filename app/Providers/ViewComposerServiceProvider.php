@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Providers;
 
+use IbisPanel\Http\ViewComposers\AssetComposer;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Support\ServiceProvider;
-use IbisPanel\Http\ViewComposers\AssetComposer;
 
 class ViewComposerServiceProvider extends ServiceProvider
 {

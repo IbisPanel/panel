@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Providers;
 
-use Illuminate\Support\ServiceProvider;
 use IbisPanel\Actions\Activity\IngestActivityLogs;
 use IbisPanel\Actions\Allocations\AssignAllocation;
 use IbisPanel\Actions\Allocations\AssignAvailableAllocation;
@@ -243,6 +242,7 @@ use IbisPanel\Contracts\Users\TogglesTwoFactor;
 use IbisPanel\Contracts\Users\UpdatesUserEmails;
 use IbisPanel\Contracts\Users\UpdatesUserPasswords;
 use IbisPanel\Contracts\Users\UpdatesUsers;
+use Illuminate\Support\ServiceProvider;
 
 class ActionServiceProvider extends ServiceProvider
 {

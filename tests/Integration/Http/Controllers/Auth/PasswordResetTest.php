@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Http\Controllers\Auth\PasswordResetTest;
 
-use Illuminate\Auth\Events\PasswordReset;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\Password;
 use IbisPanel\Contracts\Users\UpdatesUserPasswords;
 use IbisPanel\Events\Auth\FailedPasswordReset;
 use IbisPanel\Events\User\PasswordChanged;
 use IbisPanel\Models\User;
 use IbisPanel\Notifications\SendPasswordReset;
 use IbisPanel\Tests\Integration\Http\HttpTestCase;
+use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Password;
 
 uses(HttpTestCase::class);
 beforeEach(function () {

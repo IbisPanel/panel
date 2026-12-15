@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Extensions\Scribe\ResponseFromResourceTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Knuckles\Scribe\Tools\DocumentationConfig;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseFromResource;
 use IbisPanel\Extensions\Scribe\Strategies\UseIbisPanelResponseAttributes;
 use IbisPanel\Http\Resources\Api\Application\ServerVariableResource;
 use IbisPanel\Models\EggVariable;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Knuckles\Scribe\Tools\DocumentationConfig;
 
 /*
  * #[ResponseFromResource] documents a resource from the first model in the database, with

@@ -5,9 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Middleware\Api\Client\Server;
 
 use Closure;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\Request;
-use InvalidArgumentException;
 use IbisPanel\Http\Concerns\ResolvesRequestContext;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Backup;
@@ -17,6 +14,9 @@ use IbisPanel\Models\Server;
 use IbisPanel\Models\Subuser;
 use IbisPanel\Models\Task;
 use IbisPanel\Models\User;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 

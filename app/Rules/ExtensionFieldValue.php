@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace IbisPanel\Rules;
 
 use Closure;
-use Illuminate\Contracts\Validation\ValidationRule;
 use IbisPanel\Services\Extensions\ExtensionSettingValueGuard;
+use Illuminate\Contracts\Validation\ValidationRule;
 
 /** An extension field's value: a string, number, boolean or null, or a list of those. */
 final class ExtensionFieldValue implements ValidationRule

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Facades\Route;
 use IbisPanel\Http\Controllers\Base\ExtensionFileController;
 use IbisPanel\Http\Controllers\Base\IndexController;
 use IbisPanel\Http\Controllers\Base\LocaleController;
 use IbisPanel\Http\Middleware\RequireTwoFactorAuthentication;
 use IbisPanel\Services\Appearance\AppearanceSettings;
 use IbisPanel\Services\Extensions\ExtensionSettingFiles;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/appearance/manifest.webmanifest', function (AppearanceSettings $appearance) {
     return response()->json([

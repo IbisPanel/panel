@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Application\Users\UserControllerTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Hash;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Acl\Api\AdminAcl;
 use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Hash;
 
 uses(ApplicationApiIntegrationTestCase::class);
 /**

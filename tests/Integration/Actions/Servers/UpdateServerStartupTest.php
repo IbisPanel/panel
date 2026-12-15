@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Integration\Actions\Servers\UpdateServerStartupTest;
 
 use Exception;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Actions\Servers\UpdateServerDockerImage;
 use IbisPanel\Actions\Servers\UpdateServerVariable;
 use IbisPanel\Contracts\Servers\UpdatesServerDockerImage;
@@ -17,6 +15,8 @@ use IbisPanel\Models\Server;
 use IbisPanel\Models\ServerVariable;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Validation\ValidationException;
 use UnexpectedValueException;
 
 use function ibisPanelTestCase;

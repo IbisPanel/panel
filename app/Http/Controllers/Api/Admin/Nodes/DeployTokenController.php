@@ -4,12 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Nodes;
 
-use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Crypt;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Api\CreatesApiKeys;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
@@ -17,6 +11,12 @@ use IbisPanel\Http\Requests\Api\Admin\Nodes\DeployTokenRequest;
 use IbisPanel\Models\ApiKey;
 use IbisPanel\Models\Node;
 use IbisPanel\Services\Acl\Api\AdminAcl;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Crypt;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 use UnexpectedValueException;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]

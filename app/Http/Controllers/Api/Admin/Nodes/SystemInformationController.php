@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Nodes;
 
+use IbisPanel\Facades\Daemon;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Nodes\GetSystemInformationRequest;
+use IbisPanel\Models\Node;
 use Illuminate\Http\JsonResponse;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use IbisPanel\Facades\Daemon;
-use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
-use IbisPanel\Http\Requests\Api\Admin\Nodes\GetSystemInformationRequest;
-use IbisPanel\Models\Node;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Nodes', 'Create, update, retrieve, and delete Wings nodes.')]

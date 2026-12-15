@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Appearance;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\Setting;
 use IbisPanel\Services\Themes\ThemeResolver;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 /** First-party appearance values. The request-scoped instance avoids repeated settings queries on server lists. */
 class AppearanceSettings

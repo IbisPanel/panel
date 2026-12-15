@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Integration\Api\Remote\ActivityProcessingControllerTest;
 
 use Carbon\CarbonImmutable;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use IbisPanel\Models\ActivityLog;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 use function ibisPanelTestCase;
 

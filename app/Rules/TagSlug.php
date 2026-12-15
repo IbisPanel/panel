@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace IbisPanel\Rules;
 
 use Closure;
-use Illuminate\Contracts\Validation\ValidationRule;
 use IbisPanel\Models\Tag;
+use Illuminate\Contracts\Validation\ValidationRule;
 
 /**
  * A tag slug may not be purely numeric, because every Panel id is an integer:

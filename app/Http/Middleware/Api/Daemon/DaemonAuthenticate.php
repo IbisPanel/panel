@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Middleware\Api\Daemon;
 
 use Closure;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Crypt;
 use IbisPanel\Http\Concerns\ResolvesRequestContext;
 use IbisPanel\Models\Node;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;

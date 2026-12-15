@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Remote\Servers;
 
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use IbisPanel\Contracts\Nodes\ResetsServerStates;
 use IbisPanel\Exceptions\Http\HttpForbiddenException;
 use IbisPanel\Http\Controllers\Controller;
@@ -14,6 +12,8 @@ use IbisPanel\Http\Resources\Wings\ServerConfigurationCollection;
 use IbisPanel\Models\Server;
 use IbisPanel\Services\Eggs\EggConfigurationService;
 use IbisPanel\Services\Servers\ServerConfigurationStructureService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Throwable;
 
 class ServerDetailsController extends Controller

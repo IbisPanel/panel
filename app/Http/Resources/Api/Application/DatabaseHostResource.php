@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Application;
 
-use Illuminate\Http\Request;
 use IbisPanel\Http\Resources\Api\ApiResourceCollection;
 use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
 use IbisPanel\Http\Resources\Api\NullResource;
 use IbisPanel\Models\Database;
 use IbisPanel\Models\DatabaseHost;
 use IbisPanel\Services\Acl\Api\AdminAcl;
+use Illuminate\Http\Request;
 
 /**
  * @extends ApplicationResource<DatabaseHost>

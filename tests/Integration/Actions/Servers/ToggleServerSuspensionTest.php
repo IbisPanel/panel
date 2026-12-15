@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Servers\ToggleServerSuspensionTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Http;
-use InvalidArgumentException;
 use IbisPanel\Contracts\Servers\TogglesServerSuspension;
 use IbisPanel\Events\Server\OperationCompleted;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Http;
+use InvalidArgumentException;
 
 use function ibisPanelTestCase;
 

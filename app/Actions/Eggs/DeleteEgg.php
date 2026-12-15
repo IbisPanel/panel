@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Eggs;
 
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Contracts\Eggs\DeletesEggs;
 use IbisPanel\Exceptions\Service\Egg\HasChildrenException;
 use IbisPanel\Exceptions\Service\HasActiveServersException;
 use IbisPanel\Models\Egg;
+use Illuminate\Support\Facades\DB;
 
 final class DeleteEgg implements DeletesEggs
 {

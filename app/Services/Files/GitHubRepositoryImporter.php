@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Files;
 
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Contracts\Files\CreatesDirectories;
 use IbisPanel\Contracts\Files\DeletesFiles;
 use IbisPanel\Contracts\Files\ListsDirectories;
 use IbisPanel\Contracts\Files\WritesFileContents;
 use IbisPanel\Models\Server;
+use Illuminate\Support\Facades\Http;
 use RuntimeException;
 use Throwable;
 use ZipArchive;

@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Allocations\CreateAllocationsTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Contracts\Allocations\CreatesAllocations;
 use IbisPanel\Exceptions\Service\Allocation\InvalidPortMappingException;
 use IbisPanel\Exceptions\Service\Allocation\PortOutOfRangeException;
 use IbisPanel\Models\Node;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Validation\ValidationException;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

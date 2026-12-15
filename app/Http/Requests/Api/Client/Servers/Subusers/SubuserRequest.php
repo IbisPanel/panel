@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Api\Client\Servers\Subusers;
 
-use Illuminate\Http\Request;
 use IbisPanel\Contracts\Http\ClientPermissionsRequest;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Exceptions\Http\HttpForbiddenException;
@@ -13,6 +12,7 @@ use IbisPanel\Models\Server;
 use IbisPanel\Models\Subuser;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Servers\SubuserPermissionCatalog;
+use Illuminate\Http\Request;
 use UnexpectedValueException;
 
 abstract class SubuserRequest extends ClientApiRequest implements ClientPermissionsRequest

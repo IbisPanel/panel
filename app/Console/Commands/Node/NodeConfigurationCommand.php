@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Node;
 
+use IbisPanel\Models\Node;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
-use IbisPanel\Models\Node;
 
 #[Description('Displays the configuration for the specified node.')]
-#[Signature('p:node:configuration
+#[Signature('ibis:node:configuration
                             {node : The ID or UUID of the node to return the configuration for.}
-                            {--format=yaml : The output format. Options are "yaml" and "json".}')]
+                            {--format=yaml : The output format. Options are "yaml" and "json".}', aliases: ['p:node:configuration'])]
 class NodeConfigurationCommand extends Command
 {
     public function handle(): int

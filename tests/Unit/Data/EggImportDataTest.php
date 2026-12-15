@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Data\EggImportDataTest;
 
-use Illuminate\Http\UploadedFile;
 use IbisPanel\Data\EggImportData;
 use IbisPanel\Exceptions\Service\InvalidFileUploadException;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Http\UploadedFile;
 
 uses(TestCase::class);
 test('parses a v2 egg into typed import data', function () {

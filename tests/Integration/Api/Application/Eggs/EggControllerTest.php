@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Application\Eggs\EggControllerTest;
 
-use Illuminate\Http\Response;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\EggVariable;
 use IbisPanel\Models\Tag;
 use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use Illuminate\Http\Response;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('list all eggs', function (): void {

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Client;
 
+use IbisPanel\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-use IbisPanel\Models\User;
 
 /**
  * @extends ClientResource<User>

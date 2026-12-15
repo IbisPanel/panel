@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Extensions;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Event;
 use IbisPanel\Contracts\Extensions\RemovesExtensions;
 use IbisPanel\Events\Extensions\ExtensionRemoved;
 use IbisPanel\Events\Extensions\ExtensionRemoving;
@@ -24,6 +22,8 @@ use IbisPanel\Services\Extensions\ExtensionRuntimeRefresher;
 use IbisPanel\Services\Extensions\ExtensionSettingFiles;
 use IbisPanel\Services\FilesystemChanges;
 use IbisPanel\Services\Themes\ThemeRepository;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 
 final readonly class RemoveExtension implements RemovesExtensions
 {

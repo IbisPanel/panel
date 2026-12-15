@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 
 #[Description('Clean orphaned .bak files created when modifying services.')]
-#[Signature('p:maintenance:clean-service-backups')]
+#[Signature('ibis:maintenance:clean-service-backups', aliases: ['p:maintenance:clean-service-backups'])]
 class CleanServiceBackupFilesCommand extends Command
 {
     public const int BACKUP_THRESHOLD_MINUTES = 5;

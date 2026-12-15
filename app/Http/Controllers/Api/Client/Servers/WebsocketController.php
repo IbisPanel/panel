@@ -5,11 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Controllers\Api\Client\Servers;
 
 use Carbon\CarbonImmutable;
-use Illuminate\Http\JsonResponse;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Enum\JwtScope;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Exceptions\Http\HttpForbiddenException;
@@ -17,6 +12,11 @@ use IbisPanel\Http\Controllers\Api\Client\ClientApiController;
 use IbisPanel\Http\Requests\Api\Client\ClientApiRequest;
 use IbisPanel\Models\Server;
 use IbisPanel\Services\Nodes\NodeJwt;
+use Illuminate\Http\JsonResponse;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 
 #[Group('Client API', 'Endpoints authenticated as a panel user using a client API token.')]
 #[Subgroup('Server Overview', 'Inspect and control an accessible server.')]

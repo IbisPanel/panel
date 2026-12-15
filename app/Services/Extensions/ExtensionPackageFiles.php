@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace IbisPanel\Services\Extensions;
 
 use Closure;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Str;
 use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use IbisPanel\Services\FilesystemChanges;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Symfony\Component\Finder\Finder;
 
 final readonly class ExtensionPackageFiles

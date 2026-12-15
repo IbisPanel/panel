@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Services\Extensions;
 
+use IbisPanel\Extensions\Attributes\ApplicationApi;
+use IbisPanel\Extensions\Fields;
 use Illuminate\Contracts\Container\ContextualAttribute;
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
-use IbisPanel\Extensions\Attributes\ApplicationApi;
-use IbisPanel\Extensions\Fields;
 use ReflectionAttribute;
 use ReflectionClass;
 use ReflectionMethod;

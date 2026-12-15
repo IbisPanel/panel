@@ -6,11 +6,11 @@ declare(strict_types=1);
 // extension code. Composer loads this before Laravel boots or reads its caches.
 return spl_autoload_register(static function (string $legacy): void {
     $prefix = 'Pterodactyl\\';
-    if (strncasecmp($legacy, $prefix, strlen($prefix)) !== 0) {
+    if (strncasecmp($legacy, $prefix, mb_strlen($prefix)) !== 0) {
         return;
     }
 
-    $suffix = substr($legacy, strlen($prefix));
+    $suffix = mb_substr($legacy, mb_strlen($prefix));
     $segments = explode('\\', $suffix);
     $name = array_pop($segments);
     $renamed = [

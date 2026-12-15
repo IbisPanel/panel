@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Actions\Servers\SendServerPowerTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
 use IbisPanel\Contracts\Servers\SendsServerCommands;
 use IbisPanel\Contracts\Servers\SendsServerPower;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonCommand;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonPower;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 

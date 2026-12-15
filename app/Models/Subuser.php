@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace IbisPanel\Models;
 
 use Database\Factories\SubuserFactory;
+use IbisPanel\Models\Traits\HasHashid;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\Notifiable;
-use IbisPanel\Models\Traits\HasHashid;
 
 /**
  * @property list<string> $permissions

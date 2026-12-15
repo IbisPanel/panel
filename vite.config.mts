@@ -25,7 +25,7 @@ function integrityFor(outDir: string, fileName: string) {
 /** Add SRI data to Vite's native manifest without changing its shape or keys. */
 function manifestIntegrity() {
     return {
-        name: 'pterodactyl-manifest-integrity',
+        name: 'ibispanel-manifest-integrity',
         apply: 'build' as const,
         enforce: 'post' as const,
         writeBundle(options: { dir?: string }) {
@@ -54,7 +54,7 @@ function manifestIntegrity() {
 function mainEntryChunks(entry: string) {
     const chunks = new Set<string>();
     const plugin: Plugin = {
-        name: 'pterodactyl-main-entry-chunks',
+        name: 'ibispanel-main-entry-chunks',
         apply: 'build',
         generateBundle(_options, bundle) {
             const visit = (fileName: string) => {

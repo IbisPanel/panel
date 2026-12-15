@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Actions\Servers\ReadServerLogsTest;
 
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Actions\Servers\ReadServerLogs;
 use IbisPanel\Contracts\Servers\ReadsServerLogs;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
@@ -12,6 +11,7 @@ use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\Http;
 
 uses(TestCase::class);
 

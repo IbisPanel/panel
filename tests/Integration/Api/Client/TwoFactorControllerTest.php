@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\TwoFactorControllerTest;
 
 use Carbon\Carbon;
+use IbisPanel\Models\RecoveryToken;
+use IbisPanel\Models\User;
 use Illuminate\Http\Response;
 use PHPUnit\Framework\ExpectationFailedException;
 use PragmaRX\Google2FA\Google2FA;
-use IbisPanel\Models\RecoveryToken;
-use IbisPanel\Models\User;
 
 uses(\IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase::class);
 test('two factor image data is returned', function () {

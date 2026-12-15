@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Contracts\Activity;
 
-use Illuminate\Validation\ValidationException;
 use IbisPanel\Models\Node;
+use Illuminate\Validation\ValidationException;
 
 interface IngestsActivityLogs
 {

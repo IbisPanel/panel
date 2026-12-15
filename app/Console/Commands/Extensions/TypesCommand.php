@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Extensions;
 
-use Illuminate\Console\Attributes\Description;
-use Illuminate\Console\Attributes\Signature;
-use Illuminate\Console\Command;
-use Illuminate\Support\Facades\File;
 use IbisPanel\Services\Extensions\ExtensionManifest;
 use IbisPanel\Services\Extensions\ExtensionManifestValidator;
 use IbisPanel\Services\Extensions\ExtensionPermissionRegistry;
@@ -16,9 +12,13 @@ use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettingsRegistry;
 use IbisPanel\Services\Themes\ThemeRepository;
 use IbisPanel\Services\Themes\ThemeSetting;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\File;
 
 #[Description('Generate literal screen ids, frontend configuration types and theme settings types for an extension or theme.')]
-#[Signature('p:extension:types {path : Unpacked package path.} {--output= : Generated TypeScript file; defaults to src/client/extension-types.ts, or src/theme-types.ts for a theme.}')]
+#[Signature('ibis:extension:types {path : Unpacked package path.} {--output= : Generated TypeScript file; defaults to src/client/extension-types.ts, or src/theme-types.ts for a theme.}', aliases: ['p:extension:types'])]
 class TypesCommand extends Command
 {
     public function handle(ExtensionManifestValidator $validator, ExtensionSettingsRegistry $settings, ExtensionPermissionRegistry $permissions, ThemeRepository $themes, ExtensionRepository $extensions): int

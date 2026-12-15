@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Subusers;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 use IbisPanel\Contracts\Subusers\CreatesSubusers;
 use IbisPanel\Contracts\Users\CreatesUsers;
 use IbisPanel\Exceptions\Service\Subuser\ServerSubuserExistsException;
@@ -18,6 +14,10 @@ use IbisPanel\Models\Subuser;
 use IbisPanel\Models\User;
 use IbisPanel\Rules\UserEmail;
 use IbisPanel\Services\Servers\SubuserPermissionCatalog;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 final readonly class CreateSubuser implements CreatesSubusers
 {

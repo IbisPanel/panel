@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Middleware\Api\Client\Server;
 
 use Closure;
-use Illuminate\Http\Request;
 use IbisPanel\Exceptions\Http\Server\ServerStateConflictException;
 use IbisPanel\Http\Concerns\ResolvesRequestContext;
 use IbisPanel\Models\Server;
+use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 

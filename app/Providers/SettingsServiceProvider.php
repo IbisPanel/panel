@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace IbisPanel\Providers;
 
+use IbisPanel\Models\Setting;
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\Encryption\Encrypter;
@@ -11,7 +12,6 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\ServiceProvider;
 use Psr\Log\LoggerInterface as Log;
-use IbisPanel\Models\Setting;
 
 class SettingsServiceProvider extends ServiceProvider
 {
@@ -94,7 +94,7 @@ class SettingsServiceProvider extends ServiceProvider
             // The settings table and Admin API keep their existing persisted keys.
             $configKey = str_replace(':', '.', $key);
             if (str_starts_with($configKey, 'pterodactyl.')) {
-                $configKey = 'ibispanel.'.substr($configKey, strlen('pterodactyl.'));
+                $configKey = 'ibispanel.'.mb_substr($configKey, mb_strlen('pterodactyl.'));
             }
             $default = $config->get($configKey);
             $value = Arr::get($values, 'settings::'.$key, $default);

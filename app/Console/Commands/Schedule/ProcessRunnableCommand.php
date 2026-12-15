@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Schedule;
 
+use IbisPanel\Contracts\Schedules\ProcessesSchedules;
+use IbisPanel\Models\Schedule;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Log;
-use IbisPanel\Contracts\Schedules\ProcessesSchedules;
-use IbisPanel\Models\Schedule;
 use Throwable;
 
 #[Description('Process schedules in the database and determine which are ready to run.')]
-#[Signature('p:schedule:process')]
+#[Signature('ibis:schedule:process', aliases: ['p:schedule:process'])]
 class ProcessRunnableCommand extends Command
 {
     /**

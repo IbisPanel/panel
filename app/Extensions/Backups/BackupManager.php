@@ -6,13 +6,13 @@ namespace IbisPanel\Extensions\Backups;
 
 use Aws\S3\S3Client;
 use Closure;
+use IbisPanel\Extensions\Filesystem\S3Filesystem;
 use Illuminate\Config\Repository as ConfigRepository;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Arr;
 use InvalidArgumentException;
 use League\Flysystem\FilesystemAdapter;
 use League\Flysystem\InMemory\InMemoryFilesystemAdapter;
-use IbisPanel\Extensions\Filesystem\S3Filesystem;
 
 class BackupManager
 {

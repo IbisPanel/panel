@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Settings;
 
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Settings\SendTestMailRequest;
+use IbisPanel\Notifications\MailTested;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Notification;
 use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
-use IbisPanel\Http\Requests\Api\Admin\Settings\SendTestMailRequest;
-use IbisPanel\Notifications\MailTested;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Throwable;
 

@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Application\Nodes\NodeControllerTest;
 
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Models\Location;
 use IbisPanel\Models\Node;
 use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use Illuminate\Support\Facades\DB;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('node list returns allocated resources', function () {

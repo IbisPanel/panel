@@ -6,13 +6,6 @@ namespace IbisPanel\Tests\Pest\Integration\Jobs\Schedule\RunTaskJobTest;
 
 use Carbon\CarbonImmutable;
 use DateTimeInterface;
-use Illuminate\Contracts\Bus\Dispatcher;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\Bus;
-use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Facades\Http;
-use InvalidArgumentException;
-use LogicException;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
 use IbisPanel\Jobs\Schedule\RunTaskJob;
 use IbisPanel\Models\Schedule;
@@ -21,6 +14,13 @@ use IbisPanel\Models\Task;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonPower;
 use IbisPanel\Tests\Support\Fakes\ThrowingDispatcher;
+use Illuminate\Contracts\Bus\Dispatcher;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Http;
+use InvalidArgumentException;
+use LogicException;
 use TypeError;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);

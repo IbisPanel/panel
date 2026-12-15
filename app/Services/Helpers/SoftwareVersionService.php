@@ -7,8 +7,8 @@ namespace IbisPanel\Services\Helpers;
 use Carbon\CarbonImmutable;
 use Exception;
 use GuzzleHttp\Client;
-use Illuminate\Contracts\Cache\Repository as CacheRepository;
 use IbisPanel\Exceptions\Service\Helper\CdnVersionFetchingException;
+use Illuminate\Contracts\Cache\Repository as CacheRepository;
 
 class SoftwareVersionService
 {

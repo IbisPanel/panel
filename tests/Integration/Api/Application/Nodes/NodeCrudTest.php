@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Application\Nodes\NodeCrudTest;
 
-use Illuminate\Http\Response;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Location;
 use IbisPanel\Models\Node;
 use IbisPanel\Services\Acl\Api\AdminAcl;
 use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use Illuminate\Http\Response;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('node configuration points wings at the configured panel url', function () {

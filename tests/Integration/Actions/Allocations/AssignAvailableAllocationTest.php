@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Integration\Actions\Allocations\AssignAvailableAllocationTest;
 
 use Exception;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use InvalidArgumentException;
 use IbisPanel\Actions\Allocations\AssignAvailableAllocation;
 use IbisPanel\Exceptions\Service\Allocation\AutoAllocationNotEnabledException;
 use IbisPanel\Exceptions\Service\Allocation\NoAutoAllocationSpaceAvailableException;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use InvalidArgumentException;
 
 use function ibisPanelTestCase;
 

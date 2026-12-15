@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Application;
 
-use Illuminate\Http\Request;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
 use IbisPanel\Http\Resources\Api\ApiResourceCollection;
 use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
@@ -13,6 +12,7 @@ use IbisPanel\Models\Egg;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Tag;
 use IbisPanel\Services\Acl\Api\AdminAcl;
+use Illuminate\Http\Request;
 
 /**
  * @extends ApplicationResource<Tag>

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Http\Middleware\RedirectIfAuthenticatedTest;
 
-use Illuminate\Http\RedirectResponse;
 use IbisPanel\Http\Middleware\RedirectIfAuthenticated;
 use IbisPanel\Models\User;
+use Illuminate\Http\RedirectResponse;
 
 uses(\IbisPanel\Tests\Unit\Http\Middleware\MiddlewareTestCase::class);
 test('authenticated user is redirected', function () {

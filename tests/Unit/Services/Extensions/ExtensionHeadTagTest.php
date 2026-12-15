@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionHeadTagTest;
 
-use InvalidArgumentException;
 use IbisPanel\Services\Extensions\ExtensionHeadTag;
 use IbisPanel\Tests\TestCase;
+use InvalidArgumentException;
 
 uses(TestCase::class);
 

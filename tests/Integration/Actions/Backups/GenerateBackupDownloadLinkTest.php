@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Integration\Actions\Backups\GenerateBackupDownloadLinkTest;
 
 use Carbon\CarbonImmutable;
+use IbisPanel\Contracts\Backups\GeneratesBackupDownloadLinks;
+use IbisPanel\Enum\JwtScope;
+use IbisPanel\Models\Backup;
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Hmac\Sha256;
 use Lcobucci\JWT\Signer\Key\InMemory;
 use Lcobucci\JWT\Token\Plain;
 use Lcobucci\JWT\Validation\Constraint\SignedWith;
-use IbisPanel\Contracts\Backups\GeneratesBackupDownloadLinks;
-use IbisPanel\Enum\JwtScope;
-use IbisPanel\Models\Backup;
-use IbisPanel\Tests\Integration\IntegrationTestCase;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 test('it generates local url with jwt', function () {

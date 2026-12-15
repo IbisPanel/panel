@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionRepositoryTest;
 
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\File;
 use IbisPanel\Events\Extensions\ExtensionLoadFailed;
 use IbisPanel\Facades\Extensions;
 use IbisPanel\Services\Extensions\ExtensionManifestValidator;
 use IbisPanel\Services\Extensions\ExtensionProviderLoader;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\File;
 
 use function ibisPanelTestCase;
 

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Requests\Api\Admin\Nodes;
 
 use Closure;
-use Illuminate\Validation\Validator;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Models\Node;
+use Illuminate\Validation\Validator;
 
 class UpdateNodeRequest extends StoreNodeRequest
 {

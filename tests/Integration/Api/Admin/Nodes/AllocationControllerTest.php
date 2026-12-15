@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Nodes\AllocationControllerTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Testing\Assert;
 use IbisPanel\Models\ActivityLog;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Location;
 use IbisPanel\Models\Node;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use Illuminate\Http\Response;
+use Illuminate\Testing\Assert;
 
 uses(AdminApiIntegrationTestCase::class);
 beforeEach(function (): void {

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Console\GenerateKeyWithoutAppKeyTest;
 
-use Illuminate\Support\Facades\Process;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\Process;
 
 uses(TestCase::class);
 

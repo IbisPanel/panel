@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Http\ExtensionFrontendConfigTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\File;
 use IbisPanel\Models\Extension;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Extensions\ExtensionRepository;
@@ -13,6 +11,8 @@ use IbisPanel\Services\Extensions\ExtensionSettingDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettingsDefinition;
 use IbisPanel\Services\Extensions\ExtensionSettingsRegistry;
 use IbisPanel\Tests\Integration\Http\HttpTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\File;
 
 uses(HttpTestCase::class, DatabaseTransactions::class);
 beforeEach(function (): void {

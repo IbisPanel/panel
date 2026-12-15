@@ -5,11 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Integration\Actions\Servers\DeleteServerTest;
 
 use Exception;
-use Illuminate\Contracts\Debug\ExceptionHandler;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Contracts\Databases\DeletesDatabases;
 use IbisPanel\Contracts\Servers\DeletesServers;
 use IbisPanel\Events\Server\OperationCompleted;
@@ -21,6 +16,11 @@ use IbisPanel\Services\Databases\DatabaseHostGateway;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonServer;
 use IbisPanel\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Http;
 
 use function ibisPanelTestCase;
 

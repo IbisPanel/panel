@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Activity\ActivityControllerTest;
 
-use Illuminate\Http\Response;
 use IbisPanel\Facades\Activity;
 use IbisPanel\Models\ActivityLog;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
+use Illuminate\Http\Response;
 
 uses(AdminApiIntegrationTestCase::class);
 

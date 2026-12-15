@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Requests\Api\Admin\Servers;
 
 use Closure;
-use Illuminate\Validation\Validator;
 use IbisPanel\Actions\Servers\UpdateServerStartup;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Http\Requests\Concerns\ValidatesNodeAcceptsEgg;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\User;
+use Illuminate\Validation\Validator;
 
 class UpdateServerStartupRequest extends ServerWriteRequest
 {

@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Databases;
 
-use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
 use IbisPanel\Contracts\Databases\CreatesDatabases;
 use IbisPanel\Exceptions\Repository\DuplicateDatabaseNameException;
 use IbisPanel\Exceptions\Service\Database\DatabaseClientFeatureNotEnabledException;
@@ -18,6 +14,10 @@ use IbisPanel\Helpers\Utilities;
 use IbisPanel\Models\Database;
 use IbisPanel\Models\Server;
 use IbisPanel\Services\Databases\DatabaseHostGateway;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Throwable;
 
 final class CreateDatabase implements CreatesDatabases

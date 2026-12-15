@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Events\Server;
 
-use Illuminate\Queue\SerializesModels;
 use IbisPanel\Events\Event;
 use IbisPanel\Models\Server;
+use Illuminate\Queue\SerializesModels;
 
 class Creating extends Event
 {

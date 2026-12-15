@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Settings;
 
+use IbisPanel\Exceptions\DisplayException;
+use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
+use IbisPanel\Http\Requests\Api\Admin\Settings\UpdateMailSettingsRequest;
+use IbisPanel\Models\Setting;
+use IbisPanel\Providers\SettingsServiceProvider;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
@@ -12,11 +17,6 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Subgroup;
-use IbisPanel\Exceptions\DisplayException;
-use IbisPanel\Http\Controllers\Api\Admin\AdminApiController;
-use IbisPanel\Http\Requests\Api\Admin\Settings\UpdateMailSettingsRequest;
-use IbisPanel\Models\Setting;
-use IbisPanel\Providers\SettingsServiceProvider;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Settings', 'View and update global panel settings.')]

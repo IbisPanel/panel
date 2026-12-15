@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Wings;
 
-use Illuminate\Http\Resources\Json\ResourceCollection;
 use IbisPanel\Models\Server;
 use IbisPanel\Services\Eggs\EggConfigurationService;
 use IbisPanel\Services\Servers\ServerConfigurationStructureService;
+use Illuminate\Http\Resources\Json\ResourceCollection;
 use UnexpectedValueException;
 
 class ServerConfigurationCollection extends ResourceCollection

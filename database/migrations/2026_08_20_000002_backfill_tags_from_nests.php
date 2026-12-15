@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
+use IbisPanel\Services\Tags\TagBackfiller;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use IbisPanel\Services\Tags\TagBackfiller;
 
 return new class extends Migration
 {

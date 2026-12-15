@@ -12,8 +12,8 @@ use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Str;
 
 #[Description('Execute addon lifecycle hook scripts for the given event.')]
-#[Signature('p:environment:addons:run-hooks
-                            {event : The lifecycle event to run hooks for (e.g. post-install).}')]
+#[Signature('ibis:environment:addons:run-hooks
+                            {event : The lifecycle event to run hooks for (e.g. post-install).}', aliases: ['p:environment:addons:run-hooks'])]
 class RunHooksCommand extends Command
 {
     /**

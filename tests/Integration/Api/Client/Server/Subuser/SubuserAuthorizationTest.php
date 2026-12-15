@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\Server\Subuser\SubuserAuthorizationTest;
 
-use Illuminate\Support\Facades\Bus;
 use IbisPanel\Jobs\RevokeSftpAccessJob;
 use IbisPanel\Models\Subuser;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use Illuminate\Support\Facades\Bus;
 
 uses(ClientApiIntegrationTestCase::class);
 dataset('methodDataProvider', function () {

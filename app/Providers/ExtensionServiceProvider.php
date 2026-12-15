@@ -4,14 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Providers;
 
-use Illuminate\Cache\RateLimiting\Limit;
-use Illuminate\Console\Application as Artisan;
-use Illuminate\Console\Scheduling\Schedule;
-use Illuminate\Foundation\Console\AboutCommand;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Exceptions;
-use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\ServiceProvider;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Extensions\ExtensionActionDecorators;
 use IbisPanel\Services\Extensions\ExtensionAssetPublisher;
@@ -27,6 +19,14 @@ use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Services\Extensions\ExtensionSettingsRegistry;
 use IbisPanel\Services\Themes\ThemeRepository;
 use IbisPanel\Services\Themes\ThemeResolver;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Console\Application as Artisan;
+use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Foundation\Console\AboutCommand;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\ServiceProvider;
 use Throwable;
 
 class ExtensionServiceProvider extends ServiceProvider

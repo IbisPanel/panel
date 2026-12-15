@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Middleware;
 
 use Closure;
-use Illuminate\Http\Request;
 use IbisPanel\Services\Themes\ThemeResolver;
+use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Nodes\NodeIntrospectionControllerTest;
 
-use Illuminate\Http\Client\Request as HttpRequest;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Models\ApiKey;
 use IbisPanel\Models\Location;
 use IbisPanel\Models\Node;
 use IbisPanel\Services\Acl\Api\AdminAcl;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDaemonConfiguration;
+use Illuminate\Http\Client\Request as HttpRequest;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Http;
 
 uses(AdminApiIntegrationTestCase::class);
 /** Endpoints that should return a 403 when accessed by a non-root administrator. */

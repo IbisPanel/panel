@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use Carbon\CarbonImmutable;
-use Illuminate\Database\Eloquent\Factories\Factory;
 use IbisPanel\Models\Backup;
 use IbisPanel\Models\Server;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Ramsey\Uuid\Uuid;
 
 /**

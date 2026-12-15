@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Themes\ThemeManifestTest;
 
-use Illuminate\Support\Facades\File;
 use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use IbisPanel\Services\Extensions\ExtensionManifest;
 use IbisPanel\Services\Extensions\ExtensionManifestValidator;
 use IbisPanel\Services\Themes\ThemeSetting;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\File;
 
 use function ibisPanelTestCase;
 

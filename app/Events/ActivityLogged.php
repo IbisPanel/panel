@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Events;
 
+use IbisPanel\Models\ActivityLog;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
-use IbisPanel\Models\ActivityLog;
 
 class ActivityLogged extends Event
 {

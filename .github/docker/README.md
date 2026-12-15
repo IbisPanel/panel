@@ -1,4 +1,6 @@
-# Pterodactyl Panel Docker image
+# IbisPanel Docker image
+
+Publishing requires the `IBISPANEL_PUBLISH_IMAGES` repository variable set to `true` and `IBISPANEL_IMAGE` set to the owned `ghcr.io` image coordinate. Local builds use `ibispanel/panel` by default.
 
 The image includes PHP 8.4, Nginx, a queue worker, a supervised scheduler, and Composer with production dependencies. Node is used only to build frontend assets. Scribe and its required dependencies are included so API attributes and documentation commands work with `--no-dev`.
 
@@ -12,7 +14,7 @@ Start the dependencies, then run migrations as an explicit release step:
 docker compose up -d --wait database cache
 docker compose run --rm panel php artisan migrate --seed --force --isolated=1 --no-interaction
 docker compose up -d --wait panel
-docker compose exec panel php artisan p:user:make
+docker compose exec panel php artisan ibis:user:make
 ```
 
 For upgrades, back up the database and `/app/var/.env`, pull the selected image, stop the panel, run the migration command once, and start the panel again. Migrations and seeders never run automatically on container startup. A failed or competing migration exits nonzero; resolve it before starting the new release. Isolation requires the shared Redis cache configured in the example.
@@ -75,7 +77,7 @@ Supervisor and PHP worker output go to container logs. Application and scheduler
 Run generation against a disposable database with the panel schema, using the production image and its normal database/environment configuration:
 
 ```sh
-docker compose run --rm -e PTERODACTYL_EXTENSIONS_ENABLED=false panel composer docs:openapi:verify
+docker compose run --rm -e IBISPANEL_EXTENSIONS_ENABLED=false panel composer docs:openapi:verify
 ```
 
 Scribe executes factories while generating response examples. Use an isolated documentation environment, not the live production database. The command generates the Blade documentation and OpenAPI/Postman files, then verifies route coverage and the client contract. Generated files live in the command's container unless you mount an output directory or copy them out before removing the container. The image does not embed documentation generated from a developer's database.
@@ -97,7 +99,7 @@ Startup rebuilds Laravel caches as the application user after reading the deploy
 
 | Deployment | Caches prepared |
 | --- | --- |
-| `APP_ENVIRONMENT_ONLY=true`, `PTERODACTYL_EXTENSIONS_ENABLED=false` | Configuration, events, routes, and views |
+| `APP_ENVIRONMENT_ONLY=true`, `IBISPANEL_EXTENSIONS_ENABLED=false` | Configuration, events, routes, and views |
 | Database-managed settings, extensions disabled | Events, routes, and views; settings continue loading dynamically |
 | Extension system enabled (the application default) | Views; provider configuration, events, and routes remain dynamic |
 

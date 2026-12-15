@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\IncludesTest;
 
 use Closure;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\DB;
 use IbisPanel\Models\Database;
 use IbisPanel\Models\DatabaseHost;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\Subuser;
 use IbisPanel\Models\User;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 
 use function ibisPanelTestCase;
 

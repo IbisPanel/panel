@@ -4,22 +4,22 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Extensions;
 
-use Illuminate\Console\Attributes\Description;
-use Illuminate\Console\Attributes\Signature;
-use Illuminate\Console\Command;
-use Illuminate\Support\Facades\File;
 use IbisPanel\Contracts\Extensions\InstallsExtensions;
 use IbisPanel\Exceptions\Extensions\ExtensionAlreadyInstalledException;
 use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use IbisPanel\Services\Extensions\ExtensionDirectories;
 use IbisPanel\Services\Extensions\ExtensionManifest;
 use IbisPanel\Services\Extensions\ExtensionUrlDownloader;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\File;
 
 #[Description('Install an extension package into the extensions directory.')]
-#[Signature('p:extension:install
+#[Signature('ibis:extension:install
                             {path : Path to a .pteroext/.zip archive or an unpacked extension directory, or a signed install URL.}
                             {--enable : Enable the extension (and run its migrations) after installing.}
-                            {--replace : Replace an installed extension with the same id without asking.}')]
+                            {--replace : Replace an installed extension with the same id without asking.}', aliases: ['p:extension:install'])]
 class InstallCommand extends Command
 {
     public function handle(InstallsExtensions $installer, ExtensionUrlDownloader $urls, ExtensionDirectories $directories): int

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Http\Resources\Api\Includes\IncludeSetTest;
 
-use Illuminate\Http\Request;
 use IbisPanel\Http\Resources\Api\Includes\IncludeSet;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Http\Request;
 
 uses(TestCase::class);
 

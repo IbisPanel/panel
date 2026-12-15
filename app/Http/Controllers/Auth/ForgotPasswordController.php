@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Auth;
 
+use IbisPanel\Events\Auth\FailedPasswordReset;
+use IbisPanel\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
@@ -12,8 +14,6 @@ use Knuckles\Scribe\Attributes\Endpoint;
 use Knuckles\Scribe\Attributes\Group;
 use Knuckles\Scribe\Attributes\Response as ScribeResponse;
 use Knuckles\Scribe\Attributes\Unauthenticated;
-use IbisPanel\Events\Auth\FailedPasswordReset;
-use IbisPanel\Http\Controllers\Controller;
 
 #[Group('Authentication', 'Browser session authentication endpoints used by the panel frontend.', authenticated: false)]
 class ForgotPasswordController extends Controller

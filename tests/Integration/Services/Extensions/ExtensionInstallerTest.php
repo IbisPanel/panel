@@ -4,14 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Services\Extensions\ExtensionInstallerTest;
 
-use Illuminate\Database\Events\QueryExecuted;
-use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Exceptions;
-use Illuminate\Support\Facades\File;
-use Mockery;
 use IbisPanel\Contracts\Extensions\InstallsExtensions;
 use IbisPanel\Contracts\Extensions\RemovesExtensions;
 use IbisPanel\Contracts\Extensions\SetsExtensionEnabled;
@@ -33,6 +25,14 @@ use IbisPanel\Services\Extensions\ExtensionProviderLoader;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Services\Extensions\ExtensionSettings;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Database\Events\QueryExecuted;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\File;
+use Mockery;
 use RuntimeException;
 use ZipArchive;
 

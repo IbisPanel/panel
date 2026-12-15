@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\EnvironmentServiceTest;
 
-use Illuminate\Database\Eloquent\Collection;
-use InvalidArgumentException;
 use IbisPanel\Models\Egg;
 use IbisPanel\Models\EggVariable;
 use IbisPanel\Models\Location;
@@ -13,6 +11,8 @@ use IbisPanel\Models\Server;
 use IbisPanel\Models\ServerVariable;
 use IbisPanel\Services\Servers\EnvironmentService;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Database\Eloquent\Collection;
+use InvalidArgumentException;
 use stdClass;
 
 uses(TestCase::class);

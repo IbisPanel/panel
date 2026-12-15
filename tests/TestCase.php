@@ -6,6 +6,7 @@ namespace IbisPanel\Tests;
 
 use Carbon\Carbon;
 use Carbon\CarbonImmutable;
+use IbisPanel\Tests\Support\OpenApiSpecValidator;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Routing\Events\RouteMatched;
 use Illuminate\Support\Facades\Event;
@@ -14,7 +15,6 @@ use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Sleep;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
-use IbisPanel\Tests\Support\OpenApiSpecValidator;
 
 abstract class TestCase extends BaseTestCase
 {

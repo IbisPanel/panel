@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Requests\Concerns;
 
-use Illuminate\Contracts\Validation\Validator;
-use Illuminate\Support\Collection;
 use IbisPanel\Models\Tag;
 use IbisPanel\Rules\TagSlug;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Support\Collection;
 
 /**
  * Shared deploy tag handling for the server store requests and the deployable nodes

@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace IbisPanel\Extensions\Illuminate\Auth\Passwords;
 
 use Closure;
+use IbisPanel\Models\User;
 use Illuminate\Auth\Events\PasswordResetLinkSent;
 use Illuminate\Auth\Passwords\PasswordBroker as IlluminatePasswordBroker;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-use IbisPanel\Models\User;
 use SensitiveParameter;
 use UnexpectedValueException;
 

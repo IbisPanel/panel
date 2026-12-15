@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace IbisPanel\Console\Commands\Location;
 
+use IbisPanel\Contracts\Locations\DeletesLocations;
+use IbisPanel\Exceptions\Service\Location\HasActiveNodesException;
+use IbisPanel\Models\Location;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Collection;
-use IbisPanel\Contracts\Locations\DeletesLocations;
-use IbisPanel\Exceptions\Service\Location\HasActiveNodesException;
-use IbisPanel\Models\Location;
 
 #[Description('Deletes a location from the Panel.')]
-#[Signature('p:location:delete {--short= : The short code of the location to delete.}')]
+#[Signature('ibis:location:delete {--short= : The short code of the location to delete.}', aliases: ['p:location:delete'])]
 class DeleteLocationCommand extends Command
 {
     /** @var Collection<int, Location> */

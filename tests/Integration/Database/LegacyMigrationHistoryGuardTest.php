@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Database\LegacyMigrationHistoryGuardTest;
 
+use IbisPanel\Tests\Integration\IntegrationTestCase;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
-use IbisPanel\Tests\Integration\IntegrationTestCase;
 use RuntimeException;
 
 uses(IntegrationTestCase::class);

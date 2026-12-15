@@ -5,9 +5,6 @@ declare(strict_types=1);
 namespace IbisPanel\Services\Telemetry;
 
 use Exception;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\DB;
-use PDO;
 use IbisPanel\Facades\Daemon;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Backup;
@@ -18,6 +15,9 @@ use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Models\Setting;
 use IbisPanel\Models\User;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
+use PDO;
 use Ramsey\Uuid\Uuid;
 
 class TelemetryCollectionService

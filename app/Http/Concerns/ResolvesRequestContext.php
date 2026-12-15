@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Concerns;
 
+use IbisPanel\Models\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
 use LogicException;
-use IbisPanel\Models\User;
 
 trait ResolvesRequestContext
 {

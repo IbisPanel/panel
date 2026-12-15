@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Application\Users\ExternalUserControllerTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Support\Str;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use Illuminate\Http\Response;
+use Illuminate\Support\Str;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('get remote user', function () {

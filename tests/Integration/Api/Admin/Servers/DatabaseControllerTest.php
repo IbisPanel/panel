@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Admin\Servers\DatabaseControllerTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Testing\Assert;
 use IbisPanel\Contracts\Extensions\HashidsInterface;
 use IbisPanel\Models\Database;
 use IbisPanel\Models\DatabaseHost;
 use IbisPanel\Services\Databases\DatabaseHostGateway;
 use IbisPanel\Tests\Integration\Api\Admin\AdminApiIntegrationTestCase;
 use IbisPanel\Tests\Support\Fakes\FakeDatabaseHostGateway;
+use Illuminate\Http\Response;
+use Illuminate\Testing\Assert;
 use RuntimeException;
 
 use function ibisPanelTestCase;

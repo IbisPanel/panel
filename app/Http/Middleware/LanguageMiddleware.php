@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace IbisPanel\Http\Middleware;
 
 use Closure;
-use Illuminate\Foundation\Application;
-use Illuminate\Http\Request;
 use IbisPanel\Models\User;
 use IbisPanel\Services\Appearance\AppearanceSettings;
+use Illuminate\Foundation\Application;
+use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class LanguageMiddleware

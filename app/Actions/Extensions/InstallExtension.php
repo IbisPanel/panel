@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Actions\Extensions;
 
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Event;
 use IbisPanel\Contracts\Extensions\InstallsExtensions;
 use IbisPanel\Contracts\Extensions\SetsExtensionEnabled;
 use IbisPanel\Events\Extensions\ExtensionInstalled;
@@ -23,6 +21,8 @@ use IbisPanel\Services\Extensions\ExtensionPackageFiles;
 use IbisPanel\Services\Extensions\ExtensionPackageLocator;
 use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Services\Extensions\ExtensionRuntimeRefresher;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 
 final readonly class InstallExtension implements InstallsExtensions
 {

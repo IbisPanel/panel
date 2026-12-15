@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace IbisPanel\Services\Extensions;
 
 use Closure;
-use Illuminate\Support\Facades\File;
 use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
+use Illuminate\Support\Facades\File;
 
 final class ExtensionLock
 {

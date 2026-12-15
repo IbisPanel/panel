@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Application;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use IbisPanel\Http\Resources\Api\ApiResource;
 use IbisPanel\Http\Resources\Api\ApiResourceCollection;
 use IbisPanel\Http\Resources\Api\Includes\IncludedResource;
@@ -14,6 +12,8 @@ use IbisPanel\Models\Location;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Tag;
 use IbisPanel\Services\Acl\Api\AdminAcl;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 /**
  * @extends ApplicationResource<Node>

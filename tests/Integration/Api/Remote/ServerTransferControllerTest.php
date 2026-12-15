@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Remote\ServerTransferControllerTest;
 
-use Illuminate\Foundation\Testing\DatabaseTransactions;
-use Illuminate\Http\Client\Request;
-use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Events\Server\OperationCompleted;
 use IbisPanel\Models\Allocation;
 use IbisPanel\Models\Location;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\ServerTransfer;
 use IbisPanel\Tests\Integration\IntegrationTestCase;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Http;
 
 uses(IntegrationTestCase::class, DatabaseTransactions::class);
 beforeEach(function () {

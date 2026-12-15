@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\WingsJsonResponseTest;
 
-use Illuminate\Support\Facades\Http;
 use IbisPanel\Exceptions\Http\Connection\DaemonConnectionException;
 use IbisPanel\Facades\Daemon;
 use IbisPanel\Models\Node;
 use IbisPanel\Models\Server;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\Http;
 use Throwable;
 
 uses(TestCase::class);

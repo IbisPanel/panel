@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Client\ApiKeyControllerTest;
 
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Event;
 use IbisPanel\Events\ActivityLogged;
 use IbisPanel\Models\ApiKey;
 use IbisPanel\Models\User;
 use IbisPanel\Tests\Integration\Api\Client\ClientApiIntegrationTestCase;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Event;
 
 uses(ClientApiIntegrationTestCase::class);
 /**

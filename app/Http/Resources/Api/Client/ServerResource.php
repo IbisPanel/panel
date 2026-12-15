@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Resources\Api\Client;
 
-use Illuminate\Http\Request;
 use IbisPanel\Enum\Permissions;
 use IbisPanel\Extensions\Scribe\Attributes\ResponseField;
 use IbisPanel\Http\Resources\Api\ApiResource;
@@ -19,6 +18,7 @@ use IbisPanel\Models\Subuser;
 use IbisPanel\Services\Appearance\AppearanceSettings;
 use IbisPanel\Services\Servers\MinecraftPropertiesFile;
 use IbisPanel\Services\Servers\ServerCapabilities;
+use Illuminate\Http\Request;
 use UnexpectedValueException;
 
 /**

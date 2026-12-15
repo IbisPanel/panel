@@ -4,15 +4,6 @@ declare(strict_types=1);
 
 namespace IbisPanel\Http\Controllers\Api\Admin\Themes;
 
-use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Collection;
-use Knuckles\Scribe\Attributes\BodyParam;
-use Knuckles\Scribe\Attributes\Endpoint;
-use Knuckles\Scribe\Attributes\Group;
-use Knuckles\Scribe\Attributes\Response as ScribeResponse;
-use Knuckles\Scribe\Attributes\Subgroup;
 use IbisPanel\Contracts\Extensions\ReplacesExtensionSettingFiles;
 use IbisPanel\Contracts\Extensions\UpdatesExtensionSettings;
 use IbisPanel\Contracts\Themes\ActivatesThemes;
@@ -33,6 +24,15 @@ use IbisPanel\Services\Extensions\ExtensionRepository;
 use IbisPanel\Services\Themes\ThemeRepository;
 use IbisPanel\Services\Themes\ThemeResolver;
 use IbisPanel\Services\Themes\ThemeSetting;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Collection;
+use Knuckles\Scribe\Attributes\BodyParam;
+use Knuckles\Scribe\Attributes\Endpoint;
+use Knuckles\Scribe\Attributes\Group;
+use Knuckles\Scribe\Attributes\Response as ScribeResponse;
+use Knuckles\Scribe\Attributes\Subgroup;
 
 #[Group('Admin API', 'Root administrator endpoints for managing panel configuration and resources.')]
 #[Subgroup('Themes', 'Activate, preview and configure the theme the panel renders with.')]

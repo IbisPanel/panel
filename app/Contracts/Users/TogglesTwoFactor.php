@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Contracts\Users;
 
+use IbisPanel\Exceptions\Service\User\TwoFactorAuthenticationTokenInvalid;
+use IbisPanel\Models\User;
 use PragmaRX\Google2FA\Exceptions\IncompatibleWithGoogleAuthenticatorException;
 use PragmaRX\Google2FA\Exceptions\InvalidCharactersException;
 use PragmaRX\Google2FA\Exceptions\SecretKeyTooShortException;
-use IbisPanel\Exceptions\Service\User\TwoFactorAuthenticationTokenInvalid;
-use IbisPanel\Models\User;
 use Throwable;
 
 interface TogglesTwoFactor

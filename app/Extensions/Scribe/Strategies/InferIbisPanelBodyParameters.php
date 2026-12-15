@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace IbisPanel\Extensions\Scribe\Strategies;
 
+use IbisPanel\Extensions\Scribe\Support\IbisPanelDocumentation;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
@@ -12,7 +13,6 @@ use Illuminate\Support\Arr;
 use Illuminate\Validation\Rules\Password;
 use Knuckles\Scribe\Extracting\Strategies\BodyParameters\GetFromFormRequest;
 use Knuckles\Scribe\Tools\Globals;
-use IbisPanel\Extensions\Scribe\Support\IbisPanelDocumentation;
 use ReflectionClass;
 use ReflectionFunctionAbstract;
 use ReflectionNamedType;

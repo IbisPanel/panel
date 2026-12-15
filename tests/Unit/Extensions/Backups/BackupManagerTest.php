@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Extensions\Backups\BackupManagerTest;
 
-use InvalidArgumentException;
-use League\Flysystem\InMemory\InMemoryFilesystemAdapter;
 use IbisPanel\Extensions\Backups\BackupManager;
 use IbisPanel\Tests\TestCase;
+use InvalidArgumentException;
+use League\Flysystem\InMemory\InMemoryFilesystemAdapter;
 
 uses(TestCase::class);
 test('resolves custom creators by adapter name', function () {

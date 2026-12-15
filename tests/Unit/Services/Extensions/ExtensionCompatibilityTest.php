@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Unit\Services\Extensions\ExtensionCompatibilityTest;
 
-use Illuminate\Support\Facades\File;
 use IbisPanel\Exceptions\Extensions\InvalidExtensionException;
 use IbisPanel\Services\Extensions\ExtensionCompatibility;
 use IbisPanel\Services\Extensions\ExtensionManifest;
 use IbisPanel\Tests\TestCase;
+use Illuminate\Support\Facades\File;
 
 uses(TestCase::class);
 

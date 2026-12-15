@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Support\Fakes;
 
-use PHPUnit\Framework\Assert;
 use IbisPanel\Extensions\Filesystem\S3Filesystem;
+use PHPUnit\Framework\Assert;
 
 class FakeS3Filesystem extends S3Filesystem
 {

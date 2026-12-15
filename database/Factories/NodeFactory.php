@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
+use IbisPanel\Models\Location;
+use IbisPanel\Models\Node;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Str;
-use IbisPanel\Models\Location;
-use IbisPanel\Models\Node;
 use Ramsey\Uuid\Uuid;
 
 /**

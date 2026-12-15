@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace IbisPanel\Support;
 
+use IbisPanel\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
-use IbisPanel\Models\User;
 use Spatie\QueryBuilder\AllowedFilter;
 
 class ActivityLogFilters

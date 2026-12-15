@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace IbisPanel\Tests\Pest\Integration\Api\Application\Location\LocationControllerTest;
 
-use Illuminate\Http\Response;
 use IbisPanel\Models\Location;
 use IbisPanel\Models\Node;
 use IbisPanel\Tests\Integration\Api\Application\ApplicationApiIntegrationTestCase;
+use Illuminate\Http\Response;
 
 uses(ApplicationApiIntegrationTestCase::class);
 test('get locations', function (): void {
