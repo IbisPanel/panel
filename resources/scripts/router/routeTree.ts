@@ -173,10 +173,10 @@ const dashboardRoute = createRoute({
             revalidateIfStale: true,
         });
 
-        await context.queryClient.ensureQueryData({
-            ...accountServersQueryOptions({ page: deps.page, type: user.rootAdmin ? deps.type : undefined }),
-            revalidateIfStale: true,
-        });
+        // The dashboard renders notices even while its server list is loading or unavailable.
+        void context.queryClient.prefetchQuery(
+            accountServersQueryOptions({ page: deps.page, type: user.rootAdmin ? deps.type : undefined })
+        );
     },
     component: pageRoute('page.dashboard'),
 });

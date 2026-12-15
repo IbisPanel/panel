@@ -165,6 +165,13 @@ it('sends guests to sign in with the page they asked for', { timeout: 20_000 }, 
     expect(router.state.location.search).toEqual({ redirect: '/panel/nodes/42/settings?tab=network' });
 });
 
+it('opens the dashboard even if the server-list request fails', { timeout: 20_000 }, async () => {
+    const { leaf, requests } = await loadRoute('/');
+
+    expect(leaf.status).toBe('success');
+    expect(requests).toContain('/api/client?page=1');
+});
+
 it('denies a server tab before its loader requests data the subuser cannot read', { timeout: 20_000 }, async () => {
     const { createTestServer } = await import('@/sdk/testing');
     const { serverQueryOptions } = await import('@/api/server/queries');
